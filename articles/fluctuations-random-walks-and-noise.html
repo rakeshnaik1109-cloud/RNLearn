@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise — RNLearn</title>
+  <meta name="description" content="Why averages are never exact: random walks and diffusion, Einstein’s theory of Brownian motion, the thermal noise in every resistor, and the fluctuation–dissipation theorem.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fluctuations-random-walks-and-noise.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise — RNLearn">
+  <meta property="og:description" content="Why averages are never exact: random walks and diffusion, Einstein’s theory of Brownian motion, the thermal noise in every resistor, and the fluctuation–dissipation theorem.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fluctuations-random-walks-and-noise.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise — RNLearn">
+  <meta name="twitter:description" content="Why averages are never exact: random walks and diffusion, Einstein’s theory of Brownian motion, the thermal noise in every resistor, and the fluctuation–dissipation theorem.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise",
+    "description": "Why averages are never exact: random walks and diffusion, Einstein’s theory of Brownian motion, the thermal noise in every resistor, and the fluctuation–dissipation theorem.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-07",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fluctuations-random-walks-and-noise.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise</h1>
+        <p class="article-standfirst">
+          Pollen grains jiggle in water, every resistor hisses with noise, and no thermometer reading is perfectly steady. Statistical mechanics predicts not just averages but how much things fluctuate around them, and those fluctuations turned out to be the proof that atoms exist.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-07">7 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>21 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="free-energy-and-equilibrium.html">← Part 5: Free Energy and Equilibrium: Chemical Potential, Reactions and Binding</a>
+    <a href="quantum-statistics-bosons-and-fermions.html">Part 7: Quantum Statistics: Bosons, Fermions and the Glow of Hot Things →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Jiggling Particles</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Random Walk</a></li>
+              <li><a class="toc-link" href="#section-4">4. Diffusion</a></li>
+              <li><a class="toc-link" href="#section-5">5. Einstein, Perrin and the Reality of Atoms</a></li>
+              <li><a class="toc-link" href="#section-6">6. Noise in Every Wire</a></li>
+              <li><a class="toc-link" href="#section-7">7. Fluctuation and Dissipation</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> fluctuations, the small random departures from average behaviour that the first five parts mostly ignored. We follow a random walker, derive the law of diffusion, and retell how Einstein’s theory of Brownian motion let Jean Perrin count molecules under a microscope. Then we hear thermal motion as electrical noise in every resistor and meet the fluctuation–dissipation theorem, which says that the jiggling and the friction of a system are two faces of the same molecular collisions.</p>
+            <p><strong>You need:</strong> <a href="temperature-and-the-boltzmann-distribution.html">Part 3</a> (temperature and k<sub>B</sub>T) and <a href="the-ideal-gas-from-scratch.html">Part 4</a> (equipartition). Some familiarity with averages and the bell curve helps.</p>
+            <p><strong>Try:</strong> four interactive figures, including two thousand random walkers, a Brownian bead you can shrink and heat, the noise voltage of a resistor, and a small system fluctuating in contact with a heat bath, plus five worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Jiggling Particles</h2>
+            <p>In the summer of 1827 the Scottish botanist Robert Brown was studying pollen from a wild flower under his microscope when he noticed that tiny particles released from the grains, suspended in water, never stopped moving. They jiggled and darted about without any visible cause. Brown first suspected some vital force of life, but then found that particles of long-dead plants, powdered glass and rock behaved in exactly the same way. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> For almost eighty years nobody could explain this <strong>Brownian motion</strong>.</p>
+            <p>The explanation, given by Albert Einstein in 1905 and Marian Smoluchowski in 1906, is that the particles are being battered from all sides by water molecules. A particle a micrometre across suffers something like $10^{19}$ collisions every second; the pushes almost cancel, but not quite, and the leftover imbalance kicks it this way and that. Brownian motion is the visible trace of the invisible molecular chaos of Part 1, and studying it settled the question of whether atoms are real. This part is about such <em>fluctuations</em>: why they exist, how big they are, and what they tell us.</p>
+            <figure class="fig" data-fig="fig-sm-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 opens the second half of the series with fluctuations and noise. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sm6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Brown’s microscope to the fluctuation–dissipation theorem, 1827–1951.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Random Walk</h2>
+            <p>In 1905 the statistician Karl Pearson posed a puzzle in <em>Nature</em>: a man walks a fixed distance, turns through a random angle, walks the same distance again, and so on. How far from the start is he likely to be after many steps? He called it “the problem of the random walk”. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Five years earlier the French mathematician Louis Bachelier had used the same idea in his doctoral thesis to model the ups and downs of prices on the Paris stock exchange. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+            <p>The simplest version is a walker on a line who steps one unit left or right with equal probability. After $N$ steps the position is $x = s_1 + s_2 + \cdots + s_N$ with each $s_i = \pm 1$. The average position is zero, by symmetry. But the average of $x^2$ is not: when we square the sum, the cross terms $s_is_j$ average to zero because different steps are independent, and each $s_i^2 = 1$, so</p>
+            <p>$$\langle x^2 \rangle = N, \qquad x_\text{rms} = \sqrt{N}.$$</p>
+            <p>This is the $\sqrt N$ law of Part 1 again. A random walker gets somewhere, but slowly: to go ten times further takes a hundred times as many steps. And although no one can predict where a particular walker will end up, a crowd of walkers spreads out in an entirely predictable way, into a bell-shaped distribution of width $\sqrt N$, as the central limit theorem guarantees. Figure 3 shows it.</p>
+            <figure class="fig" data-fig="fig-sm-walk">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Random walkers.</strong> Twenty-five sample paths of walkers stepping ±1 at random (left), and the positions of all 2,000 walkers (right) compared with a bell curve. The dashed lines mark ±√N, the typical distance after N steps.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Diffusion</h2>
+            <p>A molecule in a liquid or gas is a random walker. Each collision sends it off in a new direction, so after many collisions its displacement grows as the square root of time. Writing the step rate into the constant, the mean square displacement along any one direction is</p>
+            <p>$$\langle x^2\rangle = 2Dt,$$</p>
+            <p>where $D$ is the <strong>diffusion coefficient</strong> (in three dimensions $\langle r^2\rangle = 6Dt$). For a crowd of molecules, the same random walking makes the concentration $c$ obey the diffusion equation, $\partial c/\partial t = D\,\partial^2 c/\partial x^2$: molecules flow from high to low concentration at a rate proportional to the gradient, as Adolf Fick proposed in 1855 by analogy with the flow of heat. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> This is the chemical-potential flow of Part 5, seen molecule by molecule.</p>
+            <p>The square-root law makes diffusion fast over short distances and hopeless over long ones. A small molecule such as oxygen in water has $D \approx 2 \times 10^{-9}$ m²/s. A neurotransmitter crosses the 20-nanometre gap of a synapse in well under a microsecond; oxygen crosses a 10-micrometre cell in about a fortieth of a second; but to diffuse 1 centimetre takes about seven hours (Problem 3). That is why any animal bigger than a few millimetres needs a heart and blood vessels, and why stirring your coffee works so much better than waiting. The biophysicist Howard Berg’s book <em>Random Walks in Biology</em> is a delightful tour of such consequences. <span class="cite-group">[<a class="cite" href="#ref-15">15</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Einstein, Perrin and the Reality of Atoms</h2>
+            <p>In 1905 many leading scientists still doubted that atoms were real, rather than a convenient fiction for chemistry. Einstein set out to find an effect that would settle the matter, and found that the molecular theory of heat predicts that small particles suspended in a liquid must wander in exactly the random-walk manner, with a measurable diffusion coefficient. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> His key result connects diffusion to friction. A sphere of radius $a$ dragged through a liquid of viscosity $\eta$ feels a drag force $\gamma v$ with $\gamma = 6\pi\eta a$ (Stokes’s law), and Einstein showed that</p>
+            <p>$$D = \frac{k_\mathrm{B}T}{\gamma} = \frac{k_\mathrm{B}T}{6\pi\eta a}.$$</p>
+            <p>This is the <strong>Stokes–Einstein relation</strong>. Everything in it is measurable except $k_\mathrm{B} = R/N_\mathrm{A}$, so watching a particle diffuse gives Avogadro’s number. Smoluchowski reached the same conclusion independently in 1906, <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> and in 1908 Paul Langevin rederived it from Newton’s law with two forces, a smooth drag and a rapidly fluctuating random force, $m\,dv/dt = -\gamma v + F(t)$, the first <strong>Langevin equation</strong>. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <p>Jean Perrin took up the challenge. Using grains of gamboge resin about half a micrometre across, which he sorted by size with a centrifuge, he tracked their positions every 30 seconds under the microscope and confirmed that the mean square displacement grows in proportion to time, with the predicted dependence on size, viscosity and temperature. Combining these with his measurements of how the grains settle under gravity (Part 3), he obtained Avogadro’s number, around $6$–$7 \times 10^{23}$, in agreement with several other independent methods. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The doubters, notably the chemist Wilhelm Ostwald, conceded. Perrin won the 1926 Nobel Prize in Physics. (For more on how such tiny things were measured, see <a href="measuring-the-very-small.html">Measuring the Very Small</a>.)</p>
+            <figure class="fig" data-fig="fig-sm-brownian">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A Brownian bead.</strong> The simulated path of a bead in water, recorded every 0.05 s (left), and its mean square displacement against time lag (right), compared with Einstein’s prediction 4Dt for motion in a plane. Change the bead size and the temperature; the water’s viscosity changes with temperature too.
+              </figcaption>
+            </figure>
+            <p>The Stokes–Einstein relation is still used every day. Dynamic light scattering, which sizes nanoparticles, viruses and proteins in solution, measures how fast they diffuse and inverts the formula to get their radius. And single-particle tracking of molecules inside living cells reveals where they are free and where they are caged.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Noise in Every Wire</h2>
+            <p>The electrons in a resistor are also jiggling thermally, and their random motion produces a small fluctuating voltage across its ends, even with nothing connected. In 1927–1928 John B. Johnson at Bell Telephone Laboratories measured this noise carefully. He found that its power was proportional to the resistance and the absolute temperature, and did not depend at all on what the resistor was made of. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> His colleague Harry Nyquist explained it in a short paper printed right after Johnson’s, using nothing but thermodynamics and the equipartition theorem: <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p>$$\langle V^2\rangle = 4k_\mathrm{B}TR\,\Delta f,$$</p>
+            <p>where $\Delta f$ is the range of frequencies the measurement responds to. This <strong>Johnson–Nyquist noise</strong> sets a floor for every electronic measurement. A 1 MΩ resistor at room temperature, measured over 10 kHz, shows about 13 µV of noise (Problem 2), comparable to the signals from some sensors. Radio astronomers, who detect signals far weaker, cool their receivers to a few kelvin; the amplifiers that read out quantum computers sit even colder. Turned around, Johnson noise is a thermometer that needs no calibration against any material, and precise noise measurements helped fix the value of Boltzmann’s constant for the 2019 redefinition of the kelvin. <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span></p>
+            <figure class="fig" data-fig="fig-sm-johnson">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Johnson–Nyquist noise.</strong> The random voltage across a resistor (left) and a histogram of its values (right). The rms voltage √(4kTRΔf) is shown on the trace; change the resistance, temperature and bandwidth to see how it scales.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Fluctuation and Dissipation</h2>
+            <p>The Stokes–Einstein relation and the Johnson–Nyquist formula share a structure. In each, the size of the random fluctuations (diffusion, noise voltage) is fixed by the temperature and by the friction (drag coefficient $\gamma$, resistance $R$). This is no coincidence: the molecular collisions that slow a moving bead are the same collisions that kick it about at random, and the electron scattering that makes a resistor resist is the same scattering that makes it noisy. In 1951 Herbert Callen and Theodore Welton proved the general <strong>fluctuation–dissipation theorem</strong>: for any system near equilibrium, the spectrum of its spontaneous fluctuations is fixed by how strongly it absorbs energy when pushed. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>, <a class="cite" href="#ref-17">17</a>]</span> A system that dissipates energy must fluctuate, and vice versa.</p>
+            <p>Fluctuations also tell us how sharply defined a large system’s properties are. A system in contact with a heat bath has an energy that fluctuates, with variance $\langle\Delta E^2\rangle = k_\mathrm{B}T^2C$, where $C$ is its heat capacity. Since both $\langle E\rangle$ and $C$ grow in proportion to the number of particles $N$, the <em>relative</em> fluctuation falls as $1/\sqrt N$. For a single oscillator the energy jumps around by as much as its average; for $10^{23}$ particles it is steady to a few parts in $10^{12}$. That is why thermodynamics works for everyday objects, and why it must be extended, as Part 10 will show, for single molecules.</p>
+            <figure class="fig" data-fig="fig-sm-fluct">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Energy fluctuations shrink with size.</strong> N quantum oscillators exchange energy with a heat bath at random, following the Boltzmann distribution. The trace shows the energy per oscillator over time; the dashed line is the average and the shaded band the predicted spread. Increase N and watch the fluctuations fade as 1/√N.
+              </figcaption>
+            </figure>
+            <p>Fluctuations are also a tool. In optical tweezers, invented by Arthur Ashkin, <span class="cite-group">[<a class="cite" href="#ref-18">18</a>]</span> a focused laser beam holds a microscopic bead in a trap that acts like a spring of stiffness $\kappa$. By equipartition, $\tfrac12\kappa\langle x^2\rangle = \tfrac12 k_\mathrm{B}T$, so simply watching how much the trapped bead jiggles calibrates the spring (Problem 5). Biophysicists then use the bead to measure the piconewton forces exerted by single molecular motors, which we meet in Part 10.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1 (easy): a drunkard’s walk</div>
+              <p>A walker takes 10,000 steps of 1 metre, each in a random direction along a line. How far from the start is the walker likely to be? How many steps would it take to get 1 km away?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$x_\text{rms} = \sqrt{10{,}000} \times 1$ m = <strong>100 m</strong>, although the walker covered 10 km in total. To reach 1 km typically needs $1000^2 =$ <strong>1 million steps</strong>.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2 (easy): the noise of a resistor</div>
+              <p>Find the rms Johnson noise voltage of a 1 MΩ resistor at 300 K measured over a 10 kHz bandwidth. What happens if it is cooled to 4 K?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$\langle V^2\rangle = 4 \times 1.38 \times 10^{-23} \times 300 \times 10^6 \times 10^4 = 1.66 \times 10^{-10}$ V², so $V_\text{rms} \approx$ <strong>12.9 µV</strong>. At 4 K the noise power falls by 75 times and the voltage by $\sqrt{75} \approx 8.7$, to about <strong>1.5 µV</strong>.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3 (medium): why we need a heart</div>
+              <p>Oxygen in water has $D \approx 2 \times 10^{-9}$ m²/s. Using $\langle x^2\rangle = 2Dt$, estimate how long oxygen takes to diffuse 10 µm (across a cell) and 1 cm.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$t = x^2/2D$. For 10 µm: $(10^{-5})^2/(4 \times 10^{-9}) =$ <strong>0.025 s</strong>. For 1 cm: $(10^{-2})^2/(4 \times 10^{-9}) = 2.5 \times 10^4$ s, about <strong>7 hours</strong>. A thousand times the distance takes a million times as long. Organisms more than a millimetre or so thick need circulation to bring oxygen within diffusion range of every cell.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4 (medium): Perrin’s calculation</div>
+              <p>A bead 1.0 µm in diameter diffuses in water ($\eta = 1.0 \times 10^{-3}$ Pa·s) at 293 K. Find $D$ and the typical distance it moves along one direction in 1 s. Turning it round, how did Perrin get Avogadro’s number?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$D = k_\mathrm{B}T/(6\pi\eta a) = 4.04 \times 10^{-21}/(6\pi \times 10^{-3} \times 0.5 \times 10^{-6}) \approx$ <strong>$4.3 \times 10^{-13}$ m²/s</strong>, and $\sqrt{2Dt} \approx$ <strong>0.93 µm</strong> in 1 s, easily visible in a microscope. Perrin measured $D$ from the displacements, knew $\eta$, $a$ and $T$, and so found $k_\mathrm{B} = 6\pi\eta a D/T$; then $N_\mathrm{A} = R/k_\mathrm{B}$.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5 (harder): calibrating optical tweezers</div>
+              <p>A bead held in optical tweezers of stiffness $\kappa = 1.0 \times 10^{-5}$ N/m (10 pN per µm) at 300 K. What is the rms jiggle of its position along one direction? If the measured jiggle is 10 nm, what is the stiffness?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Equipartition gives $\langle x^2\rangle = k_\mathrm{B}T/\kappa = 4.14 \times 10^{-21}/10^{-5} = 4.1 \times 10^{-16}$ m², so $x_\text{rms} \approx$ <strong>20 nm</strong>. If it is 10 nm instead, $\kappa = k_\mathrm{B}T/x_\text{rms}^2 = 4.14 \times 10^{-21}/10^{-16} \approx$ <strong>$4.1 \times 10^{-5}$ N/m</strong>. A displacement of 10 nm then corresponds to a force of 0.4 pN, enough to sense the pull of a single protein.</p></details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Open questions: where does 1/f noise come from?</div>
+              <p>Johnson noise is “white”: it has the same power at every frequency. But almost every electronic device also shows an excess noise whose power rises as the frequency falls, roughly as $1/f$. Johnson himself reported this “flicker” noise in vacuum tubes in 1925. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> Similar $1/f$ fluctuations turn up in resistors and transistors, in the loudness of music, the flow of rivers, heartbeats and the brain’s electrical activity. For many specific devices the origin is understood, often as a mixture of many slow processes with a wide spread of time scales, such as electrons being trapped and released by defects. <span class="cite-group">[<a class="cite" href="#ref-14">14</a>]</span> Whether there is any single, universal explanation for why $1/f$ noise is so common has been debated for a century and is still unsettled.</p>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Try it yourself: random walks and noise</div>
+              <ol>
+                <li>In Figure 3, note the rms distance after 100 and after 400 steps. Is the ratio close to 2?</li>
+                <li>In Figure 4, compare beads of 0.5 µm and 2 µm. By what factor do their diffusion coefficients differ? Then heat the water from 275 K to 365 K: why does D rise by much more than the temperature ratio?</li>
+                <li>In Figure 5, find the resistance at which the noise reaches 1 µV at room temperature with a 10 kHz bandwidth.</li>
+                <li>In Figure 6, compare N = 1, 10 and 1,000. Does the relative fluctuation fall by about √10 each time N grows tenfold?</li>
+                <li>Put a drop of food colouring into a glass of still water without stirring and photograph it every few minutes. Does the coloured region grow faster at first and then more slowly, as the square-root law predicts? (Convection currents may spoil the experiment; cold water in a quiet place helps.)</li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Myth vs Reality: “you can see how fast a Brownian particle moves”</div>
+              <p><strong>The myth:</strong> watching a Brownian particle under the microscope shows its speed: divide the distance between two positions by the time between them.</p>
+              <p><strong>The reality:</strong> the apparent speed depends on how often you look, and shrinks the longer the interval, because displacement grows as $\sqrt t$, not $t$. The true thermal speed is far higher. A 1 µm glass bead in water has, by equipartition, an rms speed along each direction of about 2 mm/s, a thousand times what it appears to move in video, but it forgets its direction within about a ten-millionth of a second. Einstein realised in 1907 that this speed was effectively unmeasurable. It was finally resolved for beads in air in 2010 and in liquid in 2011, using optical tweezers and ultrafast detectors. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+              <p><strong>Why it matters:</strong> diffusion is not slow motion; it is fast motion in constantly changing directions. That distinction underlies every random-walk process.</p>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Key takeaways</div>
+              <ul>
+                <li>A random walk of N steps travels about √N steps; a crowd of walkers spreads into a bell curve.</li>
+                <li>Diffusion obeys $\langle x^2\rangle = 2Dt$: fast over micrometres, hopelessly slow over centimetres.</li>
+                <li>Brownian motion is the visible effect of molecular collisions. Einstein’s relation $D = k_\mathrm{B}T/6\pi\eta a$ let Perrin measure Avogadro’s number and settle the reality of atoms.</li>
+                <li>Every resistor produces a thermal noise voltage, $\langle V^2\rangle = 4k_\mathrm{B}TR\Delta f$.</li>
+                <li>The fluctuation–dissipation theorem: the friction a system shows when pushed fixes the size of its spontaneous fluctuations.</li>
+                <li>Relative fluctuations scale as $1/\sqrt N$, so large systems have sharp thermodynamic properties while single molecules do not.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Brown</td><td style="padding:0.6rem 0.8rem;">1773–1858<br>Scotland, England</td><td style="padding:0.6rem 0.8rem;">Microscopic observations (1827)</td><td style="padding:0.6rem 0.8rem;">Showed that the jiggling of tiny particles is not a sign of life.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Albert Einstein</td><td style="padding:0.6rem 0.8rem;">1879–1955<br>Germany, Switzerland, USA</td><td style="padding:0.6rem 0.8rem;">Theory of Brownian motion (1905)</td><td style="padding:0.6rem 0.8rem;">Linked diffusion to friction and showed how to count molecules.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Marian Smoluchowski</td><td style="padding:0.6rem 0.8rem;">1872–1917<br>Poland (Austria-Hungary)</td><td style="padding:0.6rem 0.8rem;">Kinetic theory of Brownian motion (1906)</td><td style="padding:0.6rem 0.8rem;">Independently derived the theory from collision statistics.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Paul Langevin</td><td style="padding:0.6rem 0.8rem;">1872–1946<br>France</td><td style="padding:0.6rem 0.8rem;">Langevin equation (1908)</td><td style="padding:0.6rem 0.8rem;">Invented the mathematics of motion with random forces.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Jean Perrin</td><td style="padding:0.6rem 0.8rem;">1870–1942<br>France</td><td style="padding:0.6rem 0.8rem;">Brownian motion experiments (1908–1909); Nobel Prize 1926</td><td style="padding:0.6rem 0.8rem;">Measured Avogadro’s number and convinced sceptics that atoms exist.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">John B. Johnson &amp; Harry Nyquist</td><td style="padding:0.6rem 0.8rem;">1887–1970 / 1889–1976<br>Sweden, USA</td><td style="padding:0.6rem 0.8rem;">Thermal noise in conductors (1928)</td><td style="padding:0.6rem 0.8rem;">Measured and explained the noise floor of all electronics.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Herbert Callen</td><td style="padding:0.6rem 0.8rem;">1919–1993<br>USA</td><td style="padding:0.6rem 0.8rem;">Fluctuation–dissipation theorem (1951, with Welton)</td><td style="padding:0.6rem 0.8rem;">Proved the general link between fluctuations and friction.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on random walks, diffusion and noise.</p>
+            <figure class="fig" data-fig="fig-quiz-sm6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and quotations in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Brown, Robert.</strong> (1828). "A brief account of microscopical observations made in the months of June, July and August, 1827, on the particles contained in the pollen of plants; and on the general existence of active molecules in organic and inorganic bodies." <em>Philosophical Magazine</em>, 4: 161–173.</li>
+              <li id="ref-2"><strong>Einstein, Albert.</strong> (1905). "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen." <em>Annalen der Physik</em>, 322(8): 549–560.</li>
+              <li id="ref-3"><strong>Smoluchowski, Marian von.</strong> (1906). "Zur kinetischen Theorie der Brownschen Molekularbewegung und der Suspensionen." <em>Annalen der Physik</em>, 326(14): 756–780.</li>
+              <li id="ref-4"><strong>Langevin, Paul.</strong> (1908). "Sur la théorie du mouvement brownien." <em>Comptes rendus de l’Académie des Sciences</em>, 146: 530–533.</li>
+              <li id="ref-5"><strong>Perrin, Jean.</strong> (1909). "Mouvement brownien et réalité moléculaire." <em>Annales de Chimie et de Physique</em>, 8th series, 18: 5–114.</li>
+              <li id="ref-6"><strong>Pearson, Karl.</strong> (1905). "The problem of the random walk." <em>Nature</em>, 72: 294.</li>
+              <li id="ref-7"><strong>Fick, Adolf.</strong> (1855). "Ueber Diffusion." <em>Annalen der Physik</em>, 170(1): 59–86.</li>
+              <li id="ref-8"><strong>Johnson, J. B.</strong> (1928). "Thermal agitation of electricity in conductors." <em>Physical Review</em>, 32(1): 97–109.</li>
+              <li id="ref-9"><strong>Nyquist, H.</strong> (1928). "Thermal agitation of electric charge in conductors." <em>Physical Review</em>, 32(1): 110–113.</li>
+              <li id="ref-10"><strong>Callen, Herbert B. &amp; Welton, Theodore A.</strong> (1951). "Irreversibility and generalized noise." <em>Physical Review</em>, 83(1): 34–40.</li>
+              <li id="ref-11"><strong>Bachelier, Louis.</strong> (1900). "Théorie de la spéculation." <em>Annales scientifiques de l’École Normale Supérieure</em>, 3rd series, 17: 21–86.</li>
+              <li id="ref-12"><strong>Huang, R., Chavez, I., Taute, K. M., Lukić, B., Jeney, S., Raizen, M. G. &amp; Florin, E.-L.</strong> (2011). "Direct observation of the full transition from ballistic to diffusive Brownian motion in a liquid." <em>Nature Physics</em>, 7(7): 576–580.</li>
+              <li id="ref-13"><strong>Johnson, J. B.</strong> (1925). "The Schottky effect in low frequency circuits." <em>Physical Review</em>, 26(1): 71–85.</li>
+              <li id="ref-14"><strong>Dutta, P. &amp; Horn, P. M.</strong> (1981). "Low-frequency fluctuations in solids: 1/f noise." <em>Reviews of Modern Physics</em>, 53(3): 497–516.</li>
+              <li id="ref-15"><strong>Berg, Howard C.</strong> (1993). <em>Random Walks in Biology</em>, expanded edition. Princeton: Princeton University Press.</li>
+              <li id="ref-16"><strong>Qu, J., Benz, S. P., Coakley, K., Rogalla, H., Tew, W. L., White, R., Zhou, K. &amp; Zhou, Z.</strong> (2017). "An improved electronic determination of the Boltzmann constant by Johnson noise thermometry." <em>Metrologia</em>, 54(4): 549–558.</li>
+              <li id="ref-17"><strong>Kubo, Ryogo.</strong> (1966). "The fluctuation-dissipation theorem." <em>Reports on Progress in Physics</em>, 29(1): 255–284.</li>
+              <li id="ref-18"><strong>Ashkin, A., Dziedzic, J. M., Bjorkholm, J. E. &amp; Chu, S.</strong> (1986). "Observation of a single-beam gradient force optical trap for dielectric particles." <em>Optics Letters</em>, 11(5): 288–290.</li>
+            </ol>
+          </section>
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise.” <em>RNLearn</em>, 07 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fluctuations-random-walks-and-noise.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fluctuations-random-walks-and-noise.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026fluctuations,
+  author = {Naik, Rakesh},
+  title  = {Fluctuations, Random Walks and Noise: From Brownian Motion to Johnson Noise},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fluctuations-random-walks-and-noise.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="free-energy-and-equilibrium.html">← Part 5: Free Energy and Equilibrium: Chemical Potential, Reactions and Binding</a>
+    <a href="quantum-statistics-bosons-and-fermions.html">Part 7: Quantum Statistics: Bosons, Fermions and the Glow of Hot Things →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/fluctuations-random-walks-and-noise.js"></script>
+</body>
+</html>

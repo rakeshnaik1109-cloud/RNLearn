@@ -7504,5 +7504,213 @@ window.RNLEARN_GLOSSARY = [
   [
    "Clausius-Clapeyron equation"
   ]
+ ],
+ [
+  "Random walk",
+  "A path made of successive random steps. After N steps of length a, the typical distance from the start grows as a√N.",
+  [
+   "random walks"
+  ]
+ ],
+ [
+  "Diffusion coefficient",
+  "The constant D measuring how fast particles spread by random motion: the mean squared displacement grows as 2Dt in each dimension.",
+  []
+ ],
+ [
+  "Stokes–Einstein relation",
+  "D = k_BT/(6πηr): the diffusion coefficient of a sphere of radius r in a fluid of viscosity η, linking random motion to friction.",
+  []
+ ],
+ [
+  "Johnson–Nyquist noise",
+  "The random voltage across any resistor caused by thermal motion of its electrons, with mean square 4k_BTRΔf.",
+  [
+   "Johnson noise",
+   "thermal noise"
+  ]
+ ],
+ [
+  "Fluctuation–dissipation theorem",
+  "The principle that the random fluctuations of a system at equilibrium and its friction or resistance when pushed are determined by each other.",
+  []
+ ],
+ [
+  "Langevin equation",
+  "An equation of motion for a particle subject to friction plus a random thermal force, used to model Brownian motion.",
+  []
+ ],
+ [
+  "Bose–Einstein distribution",
+  "The average occupation of a quantum state by bosons at temperature T: 1/(e^((E−μ)/kT) − 1), which can be very large.",
+  [
+   "Bose-Einstein distribution"
+  ]
+ ],
+ [
+  "Fermi energy",
+  "The energy of the highest occupied state in a system of fermions at absolute zero, several electronvolts for electrons in a metal.",
+  []
+ ],
+ [
+  "Phonon",
+  "A quantum of vibration of a crystal lattice; phonons behave as bosons and carry heat and sound in solids.",
+  [
+   "phonons"
+  ]
+ ],
+ [
+  "Degeneracy pressure",
+  "The pressure of a dense gas of fermions that remains even at absolute zero because of the Pauli exclusion principle; it supports white dwarfs and neutron stars.",
+  []
+ ],
+ [
+  "Superfluid",
+  "A fluid that flows with zero viscosity, as liquid helium-4 does below 2.17 K.",
+  [
+   "superfluidity"
+  ]
+ ],
+ [
+  "Ising model",
+  "A lattice of spins that point up or down, with an energy favouring aligned neighbours; the simplest model with a phase transition.",
+  []
+ ],
+ [
+  "Phase transition",
+  "An abrupt change in the state or organisation of matter at a particular temperature or pressure, such as melting, boiling or magnetisation.",
+  [
+   "phase transitions"
+  ]
+ ],
+ [
+  "Curie temperature",
+  "The temperature above which a ferromagnet loses its spontaneous magnetisation: 770 °C for iron.",
+  [
+   "Curie point"
+  ]
+ ],
+ [
+  "Order parameter",
+  "A quantity that is zero in the disordered phase and non-zero in the ordered phase, such as the magnetisation of a magnet.",
+  []
+ ],
+ [
+  "Mean-field theory",
+  "An approximation that replaces the interactions of each particle with its neighbours by their average effect.",
+  [
+   "mean field"
+  ]
+ ],
+ [
+  "Metropolis algorithm",
+  "A Monte Carlo method that samples states with Boltzmann probabilities by accepting random changes with probability min(1, e^(−ΔE/kT)).",
+  []
+ ],
+ [
+  "Critical exponent",
+  "A power describing how a quantity behaves near a critical point, such as β in m ∝ (T_c − T)^β.",
+  [
+   "critical exponents"
+  ]
+ ],
+ [
+  "Universality class",
+  "A set of systems that share the same critical exponents because they have the same dimension and symmetry, despite different microscopic details.",
+  [
+   "universality"
+  ]
+ ],
+ [
+  "Renormalization group",
+  "A method of repeatedly coarse-graining a system to see how its description changes with scale, explaining universality near critical points.",
+  []
+ ],
+ [
+  "Spontaneous symmetry breaking",
+  "When a system settles into a state with less symmetry than the laws governing it, such as a magnet choosing one direction.",
+  []
+ ],
+ [
+  "Shannon entropy",
+  "The average information per symbol of a source, H = −Σ p log₂ p bits; the limit of lossless compression.",
+  [
+   "information entropy"
+  ]
+ ],
+ [
+  "Gibbs entropy",
+  "The entropy of a probability distribution over microstates, S = −k_B Σ p ln p, which reduces to k_B ln Ω for equal probabilities.",
+  []
+ ],
+ [
+  "Principle of maximum entropy",
+  "The rule of choosing the probability distribution with the largest entropy consistent with what is known, proposed by E. T. Jaynes in 1957.",
+  [
+   "maximum entropy"
+  ]
+ ],
+ [
+  "Szilard engine",
+  "A thought experiment with one molecule in a box, showing that one bit of information can yield at most k_BT ln 2 of work.",
+  []
+ ],
+ [
+  "Bit",
+  "The unit of information: the answer to one yes-or-no question with equally likely answers.",
+  [
+   "bits"
+  ]
+ ],
+ [
+  "Fluctuation theorem",
+  "An exact relation giving the ratio of probabilities of entropy-producing and entropy-consuming trajectories: P(−σ)/P(σ) = e^(−σ/k_B).",
+  []
+ ],
+ [
+  "Jarzynski equality",
+  "⟨e^(−W/kT)⟩ = e^(−ΔF/kT): free-energy differences can be obtained from repeated irreversible processes.",
+  []
+ ],
+ [
+  "Crooks fluctuation theorem",
+  "A relation between the work distributions of a process and its time reverse, from which the Jarzynski equality follows.",
+  []
+ ],
+ [
+  "Molecular motor",
+  "A protein machine, such as kinesin or ATP synthase, that converts chemical energy into directed motion.",
+  [
+   "molecular motors"
+  ]
+ ],
+ [
+  "Brownian ratchet",
+  "A device or model that turns random thermal motion into directed motion using an asymmetric potential and an energy input.",
+  []
+ ],
+ [
+  "Dissipative structure",
+  "An ordered pattern, such as convection cells, that exists only while energy or matter flows through a system.",
+  [
+   "dissipative structures"
+  ]
+ ],
+ [
+  "Onsager reciprocal relations",
+  "The symmetry of the coefficients linking flows and forces near equilibrium, derived by Lars Onsager in 1931.",
+  []
+ ],
+ [
+  "Turing pattern",
+  "A pattern of spots or stripes formed by two chemicals reacting and diffusing at different rates.",
+  [
+   "Turing patterns"
+  ]
+ ],
+ [
+  "Entropy production",
+  "The rate at which irreversible processes create entropy, always positive.",
+  []
  ]
 ];

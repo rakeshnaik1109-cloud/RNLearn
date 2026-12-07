@@ -450,7 +450,7 @@ def build_site(root_dir, check_mode=False):
             if any((x.get("series") or {}).get("id") == "making-sense-of-data" for x in posts):
                 lede += " Making Sense of Data: a nine-part series on the statistics used in real experiments."
             if any((x.get("series") or {}).get("id") == "counting-the-ways" for x in posts):
-                lede += " Counting the Ways: a ten-part series on statistical mechanics, from counting microstates to entropy, temperature, free energy and phase transitions."
+                lede += " Counting the Ways: a ten-part series on statistical mechanics, from counting microstates to entropy, temperature, free energy, phase transitions, information and life far from equilibrium."
             if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):

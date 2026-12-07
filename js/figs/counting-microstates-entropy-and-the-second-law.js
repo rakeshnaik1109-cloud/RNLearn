@@ -150,7 +150,7 @@
     ['Quantum Statistics', 'Identical particles, bosons and fermions, Planck’s black-body law, solids and electrons in metals.', 'Quantum'],
     ['Phase Transitions and the Ising Model', 'Magnets, mean-field theory, Monte Carlo simulation, critical points and universality.', 'Ising'],
     ['Entropy as Information', 'Gibbs and Shannon entropy, maximum entropy, Maxwell’s demon and links to machine learning.', 'Information'],
-    ['Beyond Equilibrium', 'The Boltzmann equation, fluctuation theorems, molecular motors and life far from equilibrium.', 'Beyond']
+    ['Beyond Equilibrium', 'Onsager’s relations, Turing patterns, fluctuation theorems, molecular motors and life far from equilibrium.', 'Beyond']
   ];
   function seriesMap(figEl) {
     var container = figEl.querySelector('.fig-container');
