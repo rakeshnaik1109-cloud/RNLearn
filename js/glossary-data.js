@@ -7298,5 +7298,211 @@ window.RNLEARN_GLOSSARY = [
   "Human potential movement",
   "A movement from the 1960s, centred on places like the Esalen Institute in California, which used group therapy and body work to help people realise their potential.",
   []
+ ],
+ [
+  "Macrostate",
+  "A description of a system by a few bulk quantities such as energy, volume, pressure and temperature. Each macrostate contains many microstates.",
+  [
+   "macrostates"
+  ]
+ ],
+ [
+  "Mean free path",
+  "The average distance a molecule travels between collisions: about 70 nm in air at room conditions.",
+  []
+ ],
+ [
+  "Fundamental postulate",
+  "The assumption that an isolated system in equilibrium is equally likely to be in any microstate consistent with its energy, volume and particle number.",
+  [
+   "equal a priori probabilities"
+  ]
+ ],
+ [
+  "Ergodic hypothesis",
+  "The idea that over time a system passes through or near all its accessible microstates, so time averages equal averages over microstates.",
+  [
+   "ergodicity"
+  ]
+ ],
+ [
+  "Lyapunov exponent",
+  "The rate at which small differences between nearby trajectories grow exponentially in a chaotic system.",
+  []
+ ],
+ [
+  "Laplace's demon",
+  "Laplace’s imagined intellect that, knowing every particle’s position and velocity, could predict the entire future.",
+  [
+   "Laplace’s demon"
+  ]
+ ],
+ [
+  "Multiplicity",
+  "The number of microstates that belong to a given macrostate, written Ω or W.",
+  []
+ ],
+ [
+  "Einstein solid",
+  "A model solid made of identical quantum oscillators that share energy in equal units (quanta).",
+  []
+ ],
+ [
+  "Stirling's approximation",
+  "The approximation ln N! ≈ N ln N − N, accurate for large N and essential for counting microstates.",
+  [
+   "Stirling’s approximation"
+  ]
+ ],
+ [
+  "Ehrenfest urn model",
+  "A model in which balls are moved one at a time at random between two urns, used to show both the approach to equilibrium and recurrence.",
+  [
+   "Ehrenfest model"
+  ]
+ ],
+ [
+  "Poincaré recurrence",
+  "The theorem that a bounded isolated system will return arbitrarily close to its initial state, given enough time.",
+  [
+   "recurrence theorem"
+  ]
+ ],
+ [
+  "Arrow of time",
+  "The one-way direction of time in everyday processes, such as mixing and cooling, despite time-symmetric microscopic laws.",
+  []
+ ],
+ [
+  "Boltzmann distribution",
+  "The probability of a system at temperature T being in a state of energy E is proportional to e^(−E/k_BT).",
+  [
+   "Boltzmann statistics"
+  ]
+ ],
+ [
+  "Partition function",
+  "Z = Σ e^(−E/k_BT), the sum of Boltzmann factors over all states. Averages, entropy and free energy follow from it.",
+  [
+   "partition functions"
+  ]
+ ],
+ [
+  "Canonical ensemble",
+  "A system held at fixed temperature by contact with a large heat reservoir; its states follow the Boltzmann distribution.",
+  []
+ ],
+ [
+  "Heat reservoir",
+  "A body so large that exchanging heat with a small system does not change its temperature.",
+  []
+ ],
+ [
+  "Schottky anomaly",
+  "A peak in the heat capacity of a system with a few energy levels, occurring when k_BT is comparable to the level spacing.",
+  []
+ ],
+ [
+  "Negative temperature",
+  "A state with more particles in high-energy levels than in low ones, possible when energy is bounded above; hotter than any positive temperature.",
+  [
+   "negative temperatures"
+  ]
+ ],
+ [
+  "Population inversion",
+  "More particles in an upper energy level than in a lower one, as needed in a laser.",
+  []
+ ],
+ [
+  "Barometric formula",
+  "The exponential fall of air density with height, n(h) = n₀e^(−mgh/k_BT), for an atmosphere at uniform temperature.",
+  []
+ ],
+ [
+  "Maxwell–Boltzmann distribution",
+  "The distribution of molecular speeds in a gas at temperature T, rising as v² and falling as e^(−mv²/2k_BT).",
+  [
+   "Maxwell distribution",
+   "Maxwell-Boltzmann distribution"
+  ]
+ ],
+ [
+  "Thermal de Broglie wavelength",
+  "λ = h/√(2πmk_BT), the typical quantum wavelength of a particle at temperature T. Quantum effects matter when it approaches the spacing between particles.",
+  []
+ ],
+ [
+  "Van der Waals equation",
+  "(P + a n²/V²)(V − nb) = nRT, a correction to the ideal gas law for molecular attraction (a) and size (b).",
+  []
+ ],
+ [
+  "Critical point",
+  "The temperature and pressure above which liquid and gas can no longer be told apart.",
+  []
+ ],
+ [
+  "Heat capacity",
+  "The heat needed to raise a body’s temperature by one kelvin.",
+  [
+   "heat capacities"
+  ]
+ ],
+ [
+  "Free energy",
+  "Energy minus temperature times entropy (F = E − TS or G = H − TS). Systems at fixed temperature move towards lower free energy.",
+  []
+ ],
+ [
+  "Helmholtz free energy",
+  "F = E − TS, minimised by a system at fixed temperature and volume. It equals −k_BT ln Z.",
+  []
+ ],
+ [
+  "Gibbs free energy",
+  "G = H − TS, minimised by a system at fixed temperature and pressure; used throughout chemistry and biology.",
+  []
+ ],
+ [
+  "Chemical potential",
+  "The free-energy change when one particle is added. Particles flow from high to low chemical potential.",
+  []
+ ],
+ [
+  "Law of mass action",
+  "At equilibrium, the ratio of product to reactant concentrations (each raised to its stoichiometric power) equals a constant K.",
+  []
+ ],
+ [
+  "Equilibrium constant",
+  "K = e^(−ΔG°/RT): the ratio of concentrations at chemical equilibrium.",
+  []
+ ],
+ [
+  "Dissociation constant",
+  "K_D: the concentration at which half the binding sites are occupied. Smaller K_D means tighter binding.",
+  []
+ ],
+ [
+  "Langmuir isotherm",
+  "θ = c/(c + K_D): the fraction of surface sites occupied at concentration c, assuming independent sites.",
+  [
+   "Langmuir adsorption isotherm"
+  ]
+ ],
+ [
+  "Hill equation",
+  "θ = cⁿ/(cⁿ + K^n): a binding curve with cooperativity, where the Hill coefficient n > 1 makes the response switch-like.",
+  [
+   "Hill coefficient"
+  ]
+ ],
+ [
+  "Clausius–Clapeyron equation",
+  "dP/dT = L/(TΔV): how the boiling or melting pressure changes with temperature.",
+  [
+   "Clausius-Clapeyron equation"
+  ]
  ]
 ];

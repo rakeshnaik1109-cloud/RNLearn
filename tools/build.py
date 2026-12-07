@@ -92,6 +92,12 @@ SERIES = {
         "label": "Minds Part",
         "lede": "A twelve-part series on the scientists and philosophers who changed how we know, told in pairs and groups around one big question each, from Socrates, Plato and Aristotle to Popper, Kuhn and Turing.",
     },
+    "counting-the-ways": {
+        "title": "Counting the Ways",
+        "parts": 10,
+        "label": "StatMech Part",
+        "lede": "A ten-part series on statistical mechanics from first principles: how counting the ways atoms can be arranged explains entropy, temperature, the gas laws, free energy, noise, quantum gases, phase transitions and life far from equilibrium, with interactive simulations and worked problems in every part.",
+    },
     "memory-from-synapse-to-silicon": {
         "title": "Memory, from Synapse to Silicon",
         "parts": 8,
@@ -443,6 +449,8 @@ def build_site(root_dir, check_mode=False):
             lede = "How We Measured the Universe: a twelve-part series on how people measured the Earth, the Moon, the Sun, the stars, light, time and atoms, with experiments you can try yourself."
             if any((x.get("series") or {}).get("id") == "making-sense-of-data" for x in posts):
                 lede += " Making Sense of Data: a nine-part series on the statistics used in real experiments."
+            if any((x.get("series") or {}).get("id") == "counting-the-ways" for x in posts):
+                lede += " Counting the Ways: a ten-part series on statistical mechanics, from counting microstates to entropy, temperature, free energy and phase transitions."
             if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):
