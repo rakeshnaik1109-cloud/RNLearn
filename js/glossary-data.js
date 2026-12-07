@@ -7210,5 +7210,93 @@ window.RNLEARN_GLOSSARY = [
   [
    "Maxwell's demon"
   ]
+ ],
+ [
+  "Neo-sannyas",
+  "Osho’s form of discipleship, begun in 1970: disciples took a new name, wore orange or maroon and a mala, and meditated, but did not renounce the world.",
+  [
+   "neo-sannyasin",
+   "neo-sannyasins"
+  ]
+ ],
+ [
+  "Sannyasin",
+  "In Hindu tradition, a person who has renounced home, possessions and worldly life in search of liberation; also a disciple of Osho.",
+  [
+   "sannyasins",
+   "sannyas"
+  ]
+ ],
+ [
+  "Darshan",
+  "Literally “seeing”: a meeting with a guru or holy person, believed to transmit blessing or insight.",
+  []
+ ],
+ [
+  "Ashram",
+  "A spiritual community or retreat where disciples live and practise with a teacher.",
+  [
+   "ashrams"
+  ]
+ ],
+ [
+  "Witnessing",
+  "Watching one’s breath, body, thoughts and feelings without judging or following them; in Sanskrit, sakshi. Central to Osho’s idea of meditation.",
+  [
+   "sakshi"
+  ]
+ ],
+ [
+  "No-mind",
+  "A state of awareness without thought, a term from Zen Buddhism that Osho used for the goal of meditation.",
+  []
+ ],
+ [
+  "Dynamic Meditation",
+  "A one-hour active meditation introduced by Osho in 1970, with five stages: chaotic breathing, catharsis, jumping with the sound “Hoo”, stillness and celebration.",
+  []
+ ],
+ [
+  "Catharsis",
+  "The release of pent-up emotion through expression, such as crying, shouting or shaking; from the Greek for “cleansing”.",
+  [
+   "cathartic"
+  ]
+ ],
+ [
+  "Tantra",
+  "A family of Indian traditions that treat the body and its energies, including sexual energy, as a path to spiritual liberation.",
+  [
+   "tantric"
+  ]
+ ],
+ [
+  "Mala",
+  "A string of beads, traditionally 108, used for counting prayers or mantras; Osho’s sannyasins wore one with a locket bearing his picture.",
+  [
+   "malas"
+  ]
+ ],
+ [
+  "Zorba the Buddha",
+  "Osho’s ideal of the “new man”, combining the passionate, worldly zest of Kazantzakis’s Zorba with the inner silence and awareness of the Buddha.",
+  []
+ ],
+ [
+  "Alford plea",
+  "In US law, a plea in which a defendant does not admit guilt but accepts that the prosecution has enough evidence to convict, and is sentenced as if guilty.",
+  []
+ ],
+ [
+  "Encounter group",
+  "A form of group therapy, popular in the 1960s and 1970s, in which members express feelings openly and confront one another.",
+  [
+   "encounter groups"
+  ]
+ ],
+ [
+  "Human potential movement",
+  "A movement from the 1960s, centred on places like the Esalen Institute in California, which used group therapy and body work to help people realise their potential.",
+  []
  ]
 ];
