@@ -7298,5 +7298,727 @@ window.RNLEARN_GLOSSARY = [
   "Human potential movement",
   "A movement from the 1960s, centred on places like the Esalen Institute in California, which used group therapy and body work to help people realise their potential.",
   []
+ ],
+ [
+  "Macrostate",
+  "A description of a system by a few bulk quantities such as energy, volume, pressure and temperature. Each macrostate contains many microstates.",
+  [
+   "macrostates"
+  ]
+ ],
+ [
+  "Mean free path",
+  "The average distance a molecule travels between collisions: about 70 nm in air at room conditions.",
+  []
+ ],
+ [
+  "Fundamental postulate",
+  "The assumption that an isolated system in equilibrium is equally likely to be in any microstate consistent with its energy, volume and particle number.",
+  [
+   "equal a priori probabilities"
+  ]
+ ],
+ [
+  "Ergodic hypothesis",
+  "The idea that over time a system passes through or near all its accessible microstates, so time averages equal averages over microstates.",
+  [
+   "ergodicity"
+  ]
+ ],
+ [
+  "Lyapunov exponent",
+  "The rate at which small differences between nearby trajectories grow exponentially in a chaotic system.",
+  []
+ ],
+ [
+  "Laplace's demon",
+  "Laplace’s imagined intellect that, knowing every particle’s position and velocity, could predict the entire future.",
+  [
+   "Laplace’s demon"
+  ]
+ ],
+ [
+  "Multiplicity",
+  "The number of microstates that belong to a given macrostate, written Ω or W.",
+  []
+ ],
+ [
+  "Einstein solid",
+  "A model solid made of identical quantum oscillators that share energy in equal units (quanta).",
+  []
+ ],
+ [
+  "Stirling's approximation",
+  "The approximation ln N! ≈ N ln N − N, accurate for large N and essential for counting microstates.",
+  [
+   "Stirling’s approximation"
+  ]
+ ],
+ [
+  "Ehrenfest urn model",
+  "A model in which balls are moved one at a time at random between two urns, used to show both the approach to equilibrium and recurrence.",
+  [
+   "Ehrenfest model"
+  ]
+ ],
+ [
+  "Poincaré recurrence",
+  "The theorem that a bounded isolated system will return arbitrarily close to its initial state, given enough time.",
+  [
+   "recurrence theorem"
+  ]
+ ],
+ [
+  "Arrow of time",
+  "The one-way direction of time in everyday processes, such as mixing and cooling, despite time-symmetric microscopic laws.",
+  []
+ ],
+ [
+  "Boltzmann distribution",
+  "The probability of a system at temperature T being in a state of energy E is proportional to e^(−E/k_BT).",
+  [
+   "Boltzmann statistics"
+  ]
+ ],
+ [
+  "Partition function",
+  "Z = Σ e^(−E/k_BT), the sum of Boltzmann factors over all states. Averages, entropy and free energy follow from it.",
+  [
+   "partition functions"
+  ]
+ ],
+ [
+  "Canonical ensemble",
+  "A system held at fixed temperature by contact with a large heat reservoir; its states follow the Boltzmann distribution.",
+  []
+ ],
+ [
+  "Heat reservoir",
+  "A body so large that exchanging heat with a small system does not change its temperature.",
+  []
+ ],
+ [
+  "Schottky anomaly",
+  "A peak in the heat capacity of a system with a few energy levels, occurring when k_BT is comparable to the level spacing.",
+  []
+ ],
+ [
+  "Negative temperature",
+  "A state with more particles in high-energy levels than in low ones, possible when energy is bounded above; hotter than any positive temperature.",
+  [
+   "negative temperatures"
+  ]
+ ],
+ [
+  "Population inversion",
+  "More particles in an upper energy level than in a lower one, as needed in a laser.",
+  []
+ ],
+ [
+  "Barometric formula",
+  "The exponential fall of air density with height, n(h) = n₀e^(−mgh/k_BT), for an atmosphere at uniform temperature.",
+  []
+ ],
+ [
+  "Maxwell–Boltzmann distribution",
+  "The distribution of molecular speeds in a gas at temperature T, rising as v² and falling as e^(−mv²/2k_BT).",
+  [
+   "Maxwell distribution",
+   "Maxwell-Boltzmann distribution"
+  ]
+ ],
+ [
+  "Thermal de Broglie wavelength",
+  "λ = h/√(2πmk_BT), the typical quantum wavelength of a particle at temperature T. Quantum effects matter when it approaches the spacing between particles.",
+  []
+ ],
+ [
+  "Van der Waals equation",
+  "(P + a n²/V²)(V − nb) = nRT, a correction to the ideal gas law for molecular attraction (a) and size (b).",
+  []
+ ],
+ [
+  "Critical point",
+  "The temperature and pressure above which liquid and gas can no longer be told apart.",
+  []
+ ],
+ [
+  "Heat capacity",
+  "The heat needed to raise a body’s temperature by one kelvin.",
+  [
+   "heat capacities"
+  ]
+ ],
+ [
+  "Free energy",
+  "Energy minus temperature times entropy (F = E − TS or G = H − TS). Systems at fixed temperature move towards lower free energy.",
+  []
+ ],
+ [
+  "Helmholtz free energy",
+  "F = E − TS, minimised by a system at fixed temperature and volume. It equals −k_BT ln Z.",
+  []
+ ],
+ [
+  "Gibbs free energy",
+  "G = H − TS, minimised by a system at fixed temperature and pressure; used throughout chemistry and biology.",
+  []
+ ],
+ [
+  "Chemical potential",
+  "The free-energy change when one particle is added. Particles flow from high to low chemical potential.",
+  []
+ ],
+ [
+  "Law of mass action",
+  "At equilibrium, the ratio of product to reactant concentrations (each raised to its stoichiometric power) equals a constant K.",
+  []
+ ],
+ [
+  "Equilibrium constant",
+  "K = e^(−ΔG°/RT): the ratio of concentrations at chemical equilibrium.",
+  []
+ ],
+ [
+  "Dissociation constant",
+  "K_D: the concentration at which half the binding sites are occupied. Smaller K_D means tighter binding.",
+  []
+ ],
+ [
+  "Langmuir isotherm",
+  "θ = c/(c + K_D): the fraction of surface sites occupied at concentration c, assuming independent sites.",
+  [
+   "Langmuir adsorption isotherm"
+  ]
+ ],
+ [
+  "Hill equation",
+  "θ = cⁿ/(cⁿ + K^n): a binding curve with cooperativity, where the Hill coefficient n > 1 makes the response switch-like.",
+  [
+   "Hill coefficient"
+  ]
+ ],
+ [
+  "Clausius–Clapeyron equation",
+  "dP/dT = L/(TΔV): how the boiling or melting pressure changes with temperature.",
+  [
+   "Clausius-Clapeyron equation"
+  ]
+ ],
+ [
+  "Random walk",
+  "A path made of successive random steps. After N steps of length a, the typical distance from the start grows as a√N.",
+  [
+   "random walks"
+  ]
+ ],
+ [
+  "Diffusion coefficient",
+  "The constant D measuring how fast particles spread by random motion: the mean squared displacement grows as 2Dt in each dimension.",
+  []
+ ],
+ [
+  "Stokes–Einstein relation",
+  "D = k_BT/(6πηr): the diffusion coefficient of a sphere of radius r in a fluid of viscosity η, linking random motion to friction.",
+  []
+ ],
+ [
+  "Johnson–Nyquist noise",
+  "The random voltage across any resistor caused by thermal motion of its electrons, with mean square 4k_BTRΔf.",
+  [
+   "Johnson noise",
+   "thermal noise"
+  ]
+ ],
+ [
+  "Fluctuation–dissipation theorem",
+  "The principle that the random fluctuations of a system at equilibrium and its friction or resistance when pushed are determined by each other.",
+  []
+ ],
+ [
+  "Langevin equation",
+  "An equation of motion for a particle subject to friction plus a random thermal force, used to model Brownian motion.",
+  []
+ ],
+ [
+  "Bose–Einstein distribution",
+  "The average occupation of a quantum state by bosons at temperature T: 1/(e^((E−μ)/kT) − 1), which can be very large.",
+  [
+   "Bose-Einstein distribution"
+  ]
+ ],
+ [
+  "Fermi energy",
+  "The energy of the highest occupied state in a system of fermions at absolute zero, several electronvolts for electrons in a metal.",
+  []
+ ],
+ [
+  "Phonon",
+  "A quantum of vibration of a crystal lattice; phonons behave as bosons and carry heat and sound in solids.",
+  [
+   "phonons"
+  ]
+ ],
+ [
+  "Degeneracy pressure",
+  "The pressure of a dense gas of fermions that remains even at absolute zero because of the Pauli exclusion principle; it supports white dwarfs and neutron stars.",
+  []
+ ],
+ [
+  "Superfluid",
+  "A fluid that flows with zero viscosity, as liquid helium-4 does below 2.17 K.",
+  [
+   "superfluidity"
+  ]
+ ],
+ [
+  "Ising model",
+  "A lattice of spins that point up or down, with an energy favouring aligned neighbours; the simplest model with a phase transition.",
+  []
+ ],
+ [
+  "Phase transition",
+  "An abrupt change in the state or organisation of matter at a particular temperature or pressure, such as melting, boiling or magnetisation.",
+  [
+   "phase transitions"
+  ]
+ ],
+ [
+  "Curie temperature",
+  "The temperature above which a ferromagnet loses its spontaneous magnetisation: 770 °C for iron.",
+  [
+   "Curie point"
+  ]
+ ],
+ [
+  "Order parameter",
+  "A quantity that is zero in the disordered phase and non-zero in the ordered phase, such as the magnetisation of a magnet.",
+  []
+ ],
+ [
+  "Mean-field theory",
+  "An approximation that replaces the interactions of each particle with its neighbours by their average effect.",
+  [
+   "mean field"
+  ]
+ ],
+ [
+  "Metropolis algorithm",
+  "A Monte Carlo method that samples states with Boltzmann probabilities by accepting random changes with probability min(1, e^(−ΔE/kT)).",
+  []
+ ],
+ [
+  "Critical exponent",
+  "A power describing how a quantity behaves near a critical point, such as β in m ∝ (T_c − T)^β.",
+  [
+   "critical exponents"
+  ]
+ ],
+ [
+  "Universality class",
+  "A set of systems that share the same critical exponents because they have the same dimension and symmetry, despite different microscopic details.",
+  [
+   "universality"
+  ]
+ ],
+ [
+  "Renormalization group",
+  "A method of repeatedly coarse-graining a system to see how its description changes with scale, explaining universality near critical points.",
+  []
+ ],
+ [
+  "Spontaneous symmetry breaking",
+  "When a system settles into a state with less symmetry than the laws governing it, such as a magnet choosing one direction.",
+  []
+ ],
+ [
+  "Shannon entropy",
+  "The average information per symbol of a source, H = −Σ p log₂ p bits; the limit of lossless compression.",
+  [
+   "information entropy"
+  ]
+ ],
+ [
+  "Gibbs entropy",
+  "The entropy of a probability distribution over microstates, S = −k_B Σ p ln p, which reduces to k_B ln Ω for equal probabilities.",
+  []
+ ],
+ [
+  "Principle of maximum entropy",
+  "The rule of choosing the probability distribution with the largest entropy consistent with what is known, proposed by E. T. Jaynes in 1957.",
+  [
+   "maximum entropy"
+  ]
+ ],
+ [
+  "Szilard engine",
+  "A thought experiment with one molecule in a box, showing that one bit of information can yield at most k_BT ln 2 of work.",
+  []
+ ],
+ [
+  "Bit",
+  "The unit of information: the answer to one yes-or-no question with equally likely answers.",
+  [
+   "bits"
+  ]
+ ],
+ [
+  "Fluctuation theorem",
+  "An exact relation giving the ratio of probabilities of entropy-producing and entropy-consuming trajectories: P(−σ)/P(σ) = e^(−σ/k_B).",
+  []
+ ],
+ [
+  "Jarzynski equality",
+  "⟨e^(−W/kT)⟩ = e^(−ΔF/kT): free-energy differences can be obtained from repeated irreversible processes.",
+  []
+ ],
+ [
+  "Crooks fluctuation theorem",
+  "A relation between the work distributions of a process and its time reverse, from which the Jarzynski equality follows.",
+  []
+ ],
+ [
+  "Molecular motor",
+  "A protein machine, such as kinesin or ATP synthase, that converts chemical energy into directed motion.",
+  [
+   "molecular motors"
+  ]
+ ],
+ [
+  "Brownian ratchet",
+  "A device or model that turns random thermal motion into directed motion using an asymmetric potential and an energy input.",
+  []
+ ],
+ [
+  "Dissipative structure",
+  "An ordered pattern, such as convection cells, that exists only while energy or matter flows through a system.",
+  [
+   "dissipative structures"
+  ]
+ ],
+ [
+  "Onsager reciprocal relations",
+  "The symmetry of the coefficients linking flows and forces near equilibrium, derived by Lars Onsager in 1931.",
+  []
+ ],
+ [
+  "Turing pattern",
+  "A pattern of spots or stripes formed by two chemicals reacting and diffusing at different rates.",
+  [
+   "Turing patterns"
+  ]
+ ],
+ [
+  "Entropy production",
+  "The rate at which irreversible processes create entropy, always positive.",
+  []
+ ],
+ [
+  "Planck’s constant",
+  "The fundamental constant h = 6.626 × 10⁻³⁴ J s linking the energy of a quantum to its frequency, E = hf.",
+  [
+   "Planck's constant",
+   "Planck constant"
+  ]
+ ],
+ [
+  "Electronvolt",
+  "The energy an electron gains when accelerated through one volt, 1.602 × 10⁻¹⁹ J.",
+  [
+   "electronvolts",
+   "eV"
+  ]
+ ],
+ [
+  "Bohr model",
+  "Niels Bohr’s 1913 model of the hydrogen atom, with electrons in fixed orbits of energy −13.6 eV/n² and light emitted in jumps between them.",
+  [
+   "Bohr atom"
+  ]
+ ],
+ [
+  "Compton scattering",
+  "The scattering of X-rays or gamma rays by electrons, with an increase in wavelength that shows photons carry momentum.",
+  [
+   "Compton effect"
+  ]
+ ],
+ [
+  "Diffraction",
+  "The spreading and interference of waves passing through openings or scattering off regular structures such as crystals.",
+  []
+ ],
+ [
+  "Double-slit experiment",
+  "An experiment in which waves or particles pass through two slits and form an interference pattern, the classic demonstration of quantum behaviour.",
+  [
+   "double slit"
+  ]
+ ],
+ [
+  "Complementarity",
+  "Bohr’s principle that wave and particle descriptions are both needed but cannot be displayed in the same experiment.",
+  []
+ ],
+ [
+  "Schrödinger equation",
+  "The fundamental equation of quantum mechanics, iħ ∂ψ/∂t = Ĥψ, governing how wavefunctions evolve in time.",
+  [
+   "Schrodinger equation"
+  ]
+ ],
+ [
+  "Complex number",
+  "A number a + ib built from real numbers and i, where i² = −1; pictured as an arrow in a plane.",
+  [
+   "complex numbers"
+  ]
+ ],
+ [
+  "Stationary state",
+  "A quantum state of definite energy whose probability distribution does not change with time.",
+  [
+   "stationary states"
+  ]
+ ],
+ [
+  "Zero-point energy",
+  "The lowest possible energy of a confined quantum system, which is always above the classical minimum.",
+  []
+ ],
+ [
+  "Particle in a box",
+  "The model of a particle confined between impenetrable walls, with energies n²h²/8mL².",
+  []
+ ],
+ [
+  "Quantum dot",
+  "A semiconductor crystal a few nanometres across whose colour is set by its size through quantum confinement.",
+  [
+   "quantum dots"
+  ]
+ ],
+ [
+  "Hilbert space",
+  "The abstract vector space in which quantum states live.",
+  []
+ ],
+ [
+  "Wave packet",
+  "A localised wave made by adding many waves of different wavelengths; the quantum picture of a particle.",
+  [
+   "wave packets"
+  ]
+ ],
+ [
+  "Observable",
+  "A measurable quantity in quantum mechanics, represented by an operator whose eigenvalues are the possible results.",
+  [
+   "observables"
+  ]
+ ],
+ [
+  "Eigenstate",
+  "A state with a definite value of some observable; measuring that observable always gives the same result.",
+  [
+   "eigenstates"
+  ]
+ ],
+ [
+  "Wavefunction collapse",
+  "The sudden change of a quantum state to the eigenstate matching a measurement’s result.",
+  [
+   "collapse"
+  ]
+ ],
+ [
+  "Quantum tunnelling",
+  "The passage of a quantum particle through an energy barrier higher than its own energy.",
+  [
+   "tunnelling",
+   "tunneling"
+  ]
+ ],
+ [
+  "Potential barrier",
+  "A region where a particle’s potential energy exceeds its total energy, forbidden in classical physics.",
+  [
+   "barrier"
+  ]
+ ],
+ [
+  "Alpha decay",
+  "Radioactive decay in which a nucleus emits a helium nucleus by tunnelling through its electrical barrier.",
+  []
+ ],
+ [
+  "Harmonic oscillator",
+  "A system with a restoring force proportional to displacement; its quantum energy levels are (n + ½)ħω.",
+  [
+   "quantum harmonic oscillator"
+  ]
+ ],
+ [
+  "Correspondence principle",
+  "Bohr’s principle that quantum predictions approach classical ones for large quantum numbers.",
+  []
+ ],
+ [
+  "Orbital",
+  "The wavefunction of an electron in an atom or molecule; its square gives where the electron is likely to be found.",
+  [
+   "orbitals",
+   "atomic orbital"
+  ]
+ ],
+ [
+  "Quantum number",
+  "An integer or half-integer labelling a quantum state, such as n, l and m for hydrogen.",
+  [
+   "quantum numbers"
+  ]
+ ],
+ [
+  "Electron configuration",
+  "The arrangement of an atom’s electrons among its orbitals, such as 1s² 2s² 2p² for carbon.",
+  [
+   "electron configurations"
+  ]
+ ],
+ [
+  "Ionisation energy",
+  "The energy needed to remove an electron from an atom.",
+  [
+   "ionization energy",
+   "ionisation energies"
+  ]
+ ],
+ [
+  "Bohr radius",
+  "The most probable distance of the electron from the nucleus in hydrogen’s ground state, 0.0529 nm.",
+  []
+ ],
+ [
+  "Spin",
+  "An intrinsic angular momentum of particles; for an electron its component along any axis is +ħ/2 or −ħ/2.",
+  [
+   "electron spin"
+  ]
+ ],
+ [
+  "Stern–Gerlach experiment",
+  "The 1922 experiment in which silver atoms passing through an uneven magnetic field split into two beams.",
+  [
+   "Stern-Gerlach experiment"
+  ]
+ ],
+ [
+  "Bloch sphere",
+  "A sphere on which every state of a two-level quantum system is represented by a point.",
+  []
+ ],
+ [
+  "Larmor precession",
+  "The circling of a magnetic moment, such as a spin, about a magnetic field at a frequency proportional to the field.",
+  []
+ ],
+ [
+  "Nuclear magnetic resonance",
+  "The absorption of radio waves by nuclear spins precessing in a magnetic field, the basis of NMR spectroscopy and MRI.",
+  [
+   "NMR"
+  ]
+ ],
+ [
+  "EPR paradox",
+  "The 1935 argument by Einstein, Podolsky and Rosen that quantum mechanics is incomplete.",
+  [
+   "EPR"
+  ]
+ ],
+ [
+  "Bell’s theorem",
+  "John Bell’s 1964 proof that no local hidden-variable theory can reproduce all predictions of quantum mechanics.",
+  [
+   "Bell's theorem",
+   "Bell inequality"
+  ]
+ ],
+ [
+  "No-signalling theorem",
+  "The result that entanglement cannot be used to send information faster than light.",
+  []
+ ],
+ [
+  "Quantum teleportation",
+  "Transfer of an unknown quantum state using shared entanglement and an ordinary message.",
+  [
+   "teleportation"
+  ]
+ ],
+ [
+  "Measurement problem",
+  "The unresolved question of how and when quantum superpositions give way to single definite measurement outcomes.",
+  []
+ ],
+ [
+  "Many-worlds interpretation",
+  "Everett’s view that the wavefunction never collapses and every measurement outcome occurs in a separate branch.",
+  [
+   "many worlds"
+  ]
+ ],
+ [
+  "Pilot-wave theory",
+  "De Broglie and Bohm’s deterministic theory in which particles have definite positions guided by the wavefunction.",
+  [
+   "Bohmian mechanics"
+  ]
+ ],
+ [
+  "Schrödinger’s cat",
+  "Schrödinger’s 1935 thought experiment of a cat whose fate is tied to a single atom’s decay.",
+  [
+   "Schrödinger's cat"
+  ]
+ ],
+ [
+  "Quantum gate",
+  "An operation that rotates the state of one or more qubits, the building block of a quantum algorithm.",
+  [
+   "quantum gates"
+  ]
+ ],
+ [
+  "Shor’s algorithm",
+  "Peter Shor’s 1994 quantum algorithm for factoring large numbers efficiently.",
+  [
+   "Shor's algorithm"
+  ]
+ ],
+ [
+  "Grover’s algorithm",
+  "Lov Grover’s 1996 quantum algorithm for finding an item in an unsorted list in about √N steps.",
+  [
+   "Grover's algorithm"
+  ]
+ ],
+ [
+  "Quantum key distribution",
+  "Sharing a secret key using quantum states, so that any eavesdropping is revealed.",
+  [
+   "QKD",
+   "BB84"
+  ]
+ ],
+ [
+  "No-cloning theorem",
+  "The result that an unknown quantum state cannot be copied perfectly.",
+  []
+ ],
+ [
+  "Stimulated emission",
+  "Emission of a photon by an excited atom triggered by an identical passing photon, the principle of the laser.",
+  []
  ]
 ];

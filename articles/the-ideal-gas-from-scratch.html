@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ideal Gas from Scratch: Speeds, Pressure and Equipartition — RNLearn</title>
+  <meta name="description" content="Maxwell&#x27;s speed distribution, a gas relaxing to it, the ideal gas law from the partition function, equipartition and why it failed, and real gases from van der Waals to the critical point.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ideal-gas-from-scratch.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Ideal Gas from Scratch: Speeds, Pressure and Equipartition — RNLearn">
+  <meta property="og:description" content="Maxwell&#x27;s speed distribution, a gas relaxing to it, the ideal gas law from the partition function, equipartition and why it failed, and real gases from van der Waals to the critical point.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ideal-gas-from-scratch.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Ideal Gas from Scratch: Speeds, Pressure and Equipartition — RNLearn">
+  <meta name="twitter:description" content="Maxwell&#x27;s speed distribution, a gas relaxing to it, the ideal gas law from the partition function, equipartition and why it failed, and real gases from van der Waals to the critical point.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Ideal Gas from Scratch: Speeds, Pressure and Equipartition",
+    "description": "Maxwell&#x27;s speed distribution, a gas relaxing to it, the ideal gas law from the partition function, equipartition and why it failed, and real gases from van der Waals to the critical point.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-07",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ideal-gas-from-scratch.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Ideal Gas from Scratch: Speeds, Pressure and Equipartition</h1>
+        <p class="article-standfirst">
+          Air molecules do not all move at the same speed. Maxwell worked out in 1860 how their speeds are spread, and the whole behaviour of gases follows: pressure, heat capacity, and the clue to quantum theory hidden in the heat capacity of hydrogen.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-07">7 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>22 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="temperature-and-the-boltzmann-distribution.html">← Part 3: Temperature and the Boltzmann Distribution</a>
+    <a href="free-energy-and-equilibrium.html">Part 5: Free Energy and Equilibrium: Chemical Potential, Reactions and Binding →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Not All Molecules Move at the Same Speed</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Maxwell’s Speed Distribution</a></li>
+              <li><a class="toc-link" href="#section-4">4. How a Gas Finds Maxwell’s Curve</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Ideal Gas from the Partition Function</a></li>
+              <li><a class="toc-link" href="#section-6">6. Equipartition and Its Failure</a></li>
+              <li><a class="toc-link" href="#section-7">7. Real Gases and the Critical Point</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the ideal gas, built from nothing but the Boltzmann distribution. We derive Maxwell’s distribution of molecular speeds and watch a simulated gas relax into it, obtain the ideal gas law and the entropy of a gas from the partition function, and meet the equipartition theorem, whose failure for the heat capacity of hydrogen was one of the first cracks in classical physics. Finally we leave the ideal world and see how van der Waals explained liquids, boiling and the critical point.</p>
+            <p><strong>You need:</strong> <a href="temperature-and-the-boltzmann-distribution.html">Part 3</a> (the Boltzmann factor and the partition function). A Gaussian integral appears once; you can take its value on trust.</p>
+            <p><strong>Try:</strong> four interactive figures, including Maxwell’s distribution for five gases, a box of colliding discs, the heat capacities of hydrogen and nitrogen, and the van der Waals isotherms of carbon dioxide, plus five worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Not All Molecules Move at the Same Speed</h2>
+            <p>The molecules in the air around you move at about 500 metres per second, faster than a passenger jet. That is an average. At any moment some molecules are almost at rest and a few are moving at over 1,500 metres per second, while every collision, billions of times a second for each molecule, reshuffles who is fast and who is slow. Yet the <em>proportion</em> moving at each speed never changes, as long as the temperature stays the same.</p>
+            <p>The spread of speeds is not a detail. It is why a puddle evaporates at room temperature, far below boiling: the fastest molecules at the surface escape and carry away more than their share of energy, which is also why sweating cools you. It is why the Moon has no atmosphere and why Earth has lost almost all its hydrogen. And, as we will see, the way the energy of a gas is shared among its molecules hid one of the first clues that classical physics was incomplete.</p>
+            <figure class="fig" data-fig="fig-sm-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 builds the ideal gas from the Boltzmann distribution. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sm4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From heat as motion to a precise test of Maxwell’s law, 1857–1955.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Maxwell’s Speed Distribution</h2>
+            <p>In 1857 Rudolf Clausius estimated that air molecules move at hundreds of metres per second. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Critics asked why, then, a smell takes minutes to cross a room. Clausius replied that molecules collide constantly and zigzag, introducing the mean free path (Part 1). Three years later James Clerk Maxwell, then 28, asked a sharper question: if the molecules keep colliding, what fraction of them has each speed? <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>With the Boltzmann factor the answer takes three lines. A molecule of mass $m$ with velocity components $(v_x, v_y, v_z)$ has kinetic energy $\tfrac12 m(v_x^2 + v_y^2 + v_z^2)$, so the probability of each velocity is proportional to $e^{-mv^2/2k_\mathrm{B}T}$. That favours slow molecules. But we want speeds, not velocities, and all velocities with the same speed $v$ lie on a sphere of radius $v$ and area $4\pi v^2$ in “velocity space”. There are more ways to be fast than to be slow, just as a large sphere has more surface than a small one. Multiplying the two factors and normalising gives the <strong>Maxwell–Boltzmann distribution</strong>:</p>
+            <p>$$f(v) = 4\pi\left(\frac{m}{2\pi k_\mathrm{B}T}\right)^{3/2} v^2\, e^{-mv^2/2k_\mathrm{B}T}.$$</p>
+            <p>The $v^2$ makes the curve rise from zero; the exponential makes it fall. Three speeds summarise it: the most probable $v_p = \sqrt{2k_\mathrm{B}T/m}$, the mean $\bar v = \sqrt{8k_\mathrm{B}T/\pi m}$ and the root-mean-square $v_\text{rms} = \sqrt{3k_\mathrm{B}T/m}$, in the ratio $1 : 1.128 : 1.225$. The last follows directly from the average kinetic energy, $\tfrac12 m\langle v^2\rangle = \tfrac32 k_\mathrm{B}T$, the link between temperature and motion that Part 1 found from pressure.</p>
+            <figure class="fig" data-fig="fig-sm-maxwell">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Maxwell’s distribution of molecular speeds.</strong> Choose a gas and a temperature. The dashed lines mark the most probable, mean and root-mean-square speeds; the shaded area is the fraction of molecules faster than the threshold v*.
+              </figcaption>
+            </figure>
+            <p>Maxwell’s distribution was a prediction about something nobody could see, and it took decades to test directly. In 1920 Otto Stern sent a beam of silver atoms from a hot oven through a slit on a rapidly rotating apparatus and measured how far the deposit was smeared out by the rotation. The speeds came out as expected. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> In 1955 Robert Miller and Polykarp Kusch passed beams of potassium and thallium atoms through a spinning cylinder cut with helical grooves, which lets through only atoms of one chosen speed, and traced out the distribution in detail. It matched Maxwell’s formula closely. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. How a Gas Finds Maxwell’s Curve</h2>
+            <p>Maxwell’s distribution describes a gas in equilibrium. But what if a gas starts with some other distribution, say with every molecule at the same speed? In 1872 Boltzmann proved that collisions drive any initial distribution towards Maxwell’s, the result now called the H-theorem, which we met in Part 2. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Figure 4 shows it happening. A hundred discs bounce around a box, colliding elastically, so the total energy never changes. They start with identical speeds in random directions. After only a few collisions per disc, the histogram of speeds has spread out and settled onto the equilibrium curve. (In two dimensions the shell factor is the circumference $2\pi v$ rather than the area $4\pi v^2$, so the curve rises linearly from zero.)</p>
+            <figure class="fig" data-fig="fig-sm-disks">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A gas relaxing to equilibrium.</strong> A hundred discs collide elastically in a box. They all start at the same speed, yet within a few collisions each the histogram of speeds (blue bars, averaged over recent moments) matches Maxwell’s two-dimensional distribution (amber curve). Press restart to watch it again.
+              </figcaption>
+            </figure>
+            <p>Notice that nothing in the simulation “knows” about temperature or Boltzmann factors. Each collision obeys Newton’s laws and conserves energy and momentum. The Maxwell distribution emerges because it is the distribution with by far the most microstates for the given total energy: the counting of Part 2 at work. Notice too what equilibrium means. The individual discs never stop changing speed; only the statistics are constant.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Ideal Gas from the Partition Function</h2>
+            <p>Now let us derive the gas laws with the recipe of Part 3: list the states, sum the Boltzmann factors, differentiate. For one molecule in a box of volume $V$, the sum over its states becomes an integral over positions and momenta. The positions give a factor $V$; the momenta give three Gaussian integrals. The result is</p>
+            <p>$$Z_1 = \frac{V}{\lambda^3}, \qquad \lambda = \frac{h}{\sqrt{2\pi m k_\mathrm{B}T}}.$$</p>
+            <p>The length $\lambda$ is the <strong>thermal de Broglie wavelength</strong>, roughly the quantum wavelength of a molecule at temperature $T$. So $Z_1$ has a simple meaning: it counts how many boxes of size $\lambda^3$ fit into the volume. For nitrogen at room temperature $\lambda \approx 0.02$ nm, far smaller than the 3.4 nm average spacing between molecules, so the molecules behave like classical particles.</p>
+            <p>For $N$ molecules that do not interact, the partition function is $Z = Z_1^N/N!$. The $N!$ is there because swapping two identical molecules does not produce a new microstate. Gibbs added it to avoid a paradox: without it, mixing two samples of the same gas would appear to increase entropy. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> In Part 5 we will meet the free energy $F = -k_\mathrm{B}T\ln Z$ and the rule that pressure is $P = -\partial F/\partial V$. Since $\ln Z = N\ln V + (\text{terms without } V)$, this gives</p>
+            <p>$$P = \frac{Nk_\mathrm{B}T}{V}, \quad\text{or}\quad PV = nRT,$$</p>
+            <p>the ideal gas law, with $R = N_\mathrm{A}k_\mathrm{B} = 8.314$ J/(mol·K). The average energy, $-\partial\ln Z/\partial\beta$, comes out as $\tfrac32 Nk_\mathrm{B}T$. And the entropy is the <strong>Sackur–Tetrode equation</strong>, found in 1911–1912:</p>
+            <p>$$S = Nk_\mathrm{B}\left[\ln\!\left(\frac{V}{N\lambda^3}\right) + \frac52\right].$$</p>
+            <p>This is remarkable. Planck’s constant $h$, the hallmark of quantum mechanics, appears in the entropy of a gas of classical molecules, and the formula agrees with experiment: for argon at 25 °C and 1 bar it gives 154.8 J/(mol·K), exactly the value found from careful heat measurements. <span class="cite-group">[<a class="cite" href="#ref-14">14</a>, <a class="cite" href="#ref-15">15</a>]</span> Entropy counts states, and quantum mechanics sets how big a state is.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Equipartition and Its Failure</h2>
+            <p>The $\tfrac32 k_\mathrm{B}T$ per molecule has a simple origin. The kinetic energy has three terms, $\tfrac12 mv_x^2 + \tfrac12 mv_y^2 + \tfrac12 mv_z^2$, and each holds on average $\tfrac12 k_\mathrm{B}T$. This generalises to the <strong>equipartition theorem</strong>: in classical physics, every term in the energy that is quadratic in a position or momentum holds an average of $\tfrac12 k_\mathrm{B}T$. Each such term is one <strong>degree of freedom</strong>.</p>
+            <p>The theorem predicts heat capacities by counting. A monatomic gas such as helium has 3 degrees of freedom, so its molar heat capacity at constant volume is $C_V = \tfrac32 R = 12.5$ J/(mol·K), exactly as measured. A diatomic molecule such as nitrogen can also rotate about two axes (2 more terms) and vibrate along its bond (kinetic plus potential energy, 2 more), so equipartition predicts $C_V = \tfrac72 R$. A solid, with 3 kinetic and 3 potential terms per atom, should have $3R \approx 25$ J/(mol·K), the rule found empirically by Pierre Dulong and Alexis Petit in 1819. <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span></p>
+            <p>But diatomic gases at room temperature have $C_V \approx \tfrac52 R$, not $\tfrac72 R$: the vibration seems to be missing. Worse, Maxwell could see no reason why it should be. In 1875 he called this “the greatest difficulty yet encountered by the molecular theory”. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> In 1900 Lord Kelvin gave a famous lecture on two “clouds” hanging over the physics of his day; the second was equipartition. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> And in 1912 Arnold Eucken found that hydrogen cooled below about 60 K has a heat capacity of only $\tfrac32 R$, as if its molecules had stopped rotating too. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <p>Quantum mechanics resolved the puzzle. Rotation and vibration can absorb energy only in steps, as in Part 3. When $k_\mathrm{B}T$ is much smaller than the step, the motion is almost never excited and contributes nothing: it is <em>frozen out</em>, exactly as for the oscillator in Part 3’s Figure 6. Each kind of motion has a characteristic temperature, the step divided by $k_\mathrm{B}$. For hydrogen, light and tightly bound, rotation switches on near 85 K and vibration near 6,300 K; for nitrogen, near 3 K and 3,400 K. <span class="cite-group">[<a class="cite" href="#ref-17">17</a>]</span> At room temperature both gases rotate but do not vibrate, hence $\tfrac52 R$. Kelvin’s cloud was quantum theory in disguise.</p>
+            <figure class="fig" data-fig="fig-sm-cv">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Heat capacities of hydrogen and nitrogen.</strong> A model with quantum rotation and vibration. Classical equipartition predicts a constant 7/2 R; instead the heat capacity climbs in steps as rotation and then vibration wake up. The temperature axis is logarithmic.
+              </figcaption>
+            </figure>
+            <p>The real hydrogen curve differs from the model in an interesting way. Hydrogen comes in two forms, with the two proton spins parallel or opposite, which convert into each other only very slowly and have different allowed rotational states. David Dennison explained the measured curve in 1927 by treating them as a mixture, an early triumph for the quantum theory of identical particles that Part 7 will explore. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Real Gases and the Critical Point</h2>
+            <p>The ideal gas law ignores two facts: molecules take up space, and they attract each other when close. Squeeze a real gas hard enough and it becomes a liquid. In 1869 Thomas Andrews found that carbon dioxide behaves differently above and below about 31 °C. Below it, compressing the gas eventually makes it condense, with liquid and vapour separated by a sharp surface. Above it, no amount of pressure produces a liquid; the gas simply gets steadily denser. He called 31 °C the <strong>critical point</strong>. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <p>Four years later the Dutch physicist Johannes Diderik van der Waals explained Andrews’s results in his doctoral thesis with two corrections to the ideal gas law. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Each molecule excludes others from a small volume, so the volume available is $V - nb$. And attractions pull molecules back from the walls, reducing the pressure by an amount proportional to the square of the density, $an^2/V^2$. The result is the <strong>van der Waals equation</strong>:</p>
+            <p>$$\left(P + \frac{an^2}{V^2}\right)(V - nb) = nRT.$$</p>
+            <p>Figure 6 plots it for carbon dioxide. At high temperature the curves look like the ideal gas. Below a critical temperature they develop a wiggle, where squeezing the gas would lower its pressure, an unstable situation. The real substance avoids the wiggle by separating into liquid and vapour at a constant pressure, the vapour pressure, which Maxwell showed is placed so that the areas above and below the line are equal. Where the wiggle first appears is the critical point, at $T_c = 8a/27Rb$, $P_c = a/27b^2$ and $V_c = 3b$ per mole. Van der Waals received the 1910 Nobel Prize in Physics.</p>
+            <figure class="fig" data-fig="fig-sm-vdw">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Van der Waals isotherms for carbon dioxide.</strong> Pressure against volume per mole at the chosen temperature (purple), compared with an ideal gas (dashed blue). Below the critical temperature the green line shows where the substance boils, by Maxwell’s equal-area rule. Faint lines are isotherms at 260 K, the critical temperature and 340 K.
+              </figcaption>
+            </figure>
+            <p>The van der Waals equation is only approximate. It gets carbon dioxide’s critical temperature and pressure almost right but overestimates the critical volume by a third (Problem 5). Its deeper value is conceptual: it showed that liquid and gas are two forms of the same fluid, continuously connected around the critical point, and that the liquid arises from the competition between attraction (which matters at low temperature) and thermal motion (which wins at high temperature). The behaviour near the critical point turned out to be far subtler than van der Waals’s equation suggests, a story for Part 8.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1 (easy): the speed of oxygen</div>
+              <p>Find the most probable, mean and rms speeds of oxygen molecules (mass 32.0 u) at 300 K.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$m = 32.0 \times 1.661 \times 10^{-27} = 5.31 \times 10^{-26}$ kg and $k_\mathrm{B}T = 4.14 \times 10^{-21}$ J, so $2k_\mathrm{B}T/m = 1.56 \times 10^{5}$ m²/s². Then $v_p = \sqrt{1.56 \times 10^5} \approx$ <strong>395 m/s</strong>, $\bar v = 1.128\,v_p \approx$ <strong>446 m/s</strong> and $v_\text{rms} = 1.225\,v_p \approx$ <strong>484 m/s</strong>.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2 (easy): heating helium and nitrogen</div>
+              <p>How much heat does it take to warm one mole of helium, and one mole of nitrogen, by 10 K at constant volume near room temperature?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Helium: $\tfrac32 R \times 10 = 1.5 \times 8.314 \times 10 \approx$ <strong>125 J</strong>. Nitrogen (rotating but not vibrating): $\tfrac52 R \times 10 \approx$ <strong>208 J</strong>. The extra 83 J goes into rotation. At 3,000 K nitrogen would need nearly $\tfrac72 R \times 10 \approx 290$ J, as vibration wakes up.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3 (medium): how big is a mole of gas?</div>
+              <p>Find the volume of one mole of ideal gas at 0 °C and 1 atm (101,325 Pa), and at 25 °C and 1 bar.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$V = RT/P = 8.314 \times 273.15/101{,}325 = 0.0224$ m³ = <strong>22.4 litres</strong>. At 25 °C and 1 bar: $8.314 \times 298.15/100{,}000 = 0.0248$ m³ = <strong>24.8 litres</strong>. Either way, a mole of any gas fills about a cube 28–29 cm on a side, whatever the gas, because ideal gas pressure does not depend on the mass of the molecules.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4 (medium): when does quantum mechanics matter?</div>
+              <p>Find the thermal de Broglie wavelength of helium atoms (mass 4.00 u) at 4 K and compare it with the spacing between atoms in liquid helium (density 0.125 g/cm³).</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$m = 6.65 \times 10^{-27}$ kg, so $\lambda = h/\sqrt{2\pi m k_\mathrm{B}T} = 6.63 \times 10^{-34}/\sqrt{2\pi \times 6.65 \times 10^{-27} \times 5.52 \times 10^{-23}} \approx$ <strong>0.44 nm</strong>. The number density of the liquid is $0.125/4.00 \times 6.02 \times 10^{23} = 1.9 \times 10^{22}$ per cm³, so the spacing is about $n^{-1/3} \approx$ <strong>0.38 nm</strong>. The wavelength is larger than the spacing: the atoms’ quantum waves overlap, and helium near absolute zero is a quantum liquid that never freezes at normal pressure and becomes a superfluid below 2.17 K.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5 (harder): the critical point of carbon dioxide</div>
+              <p>With van der Waals constants $a = 0.364$ Pa·m⁶/mol² and $b = 4.27 \times 10^{-5}$ m³/mol, find the critical temperature, pressure and molar volume of CO₂ and compare with the measured 304.1 K, 73.8 bar and 94 cm³/mol.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$T_c = 8a/(27Rb) = 2.912/(27 \times 8.314 \times 4.27 \times 10^{-5}) =$ <strong>303.8 K</strong>. $P_c = a/(27b^2) = 0.364/(27 \times 1.823 \times 10^{-9}) = 7.39 \times 10^6$ Pa = <strong>73.9 bar</strong>. $V_c = 3b =$ <strong>128 cm³/mol</strong>. The temperature and pressure agree well (the constants are usually chosen to fit them), but the volume is 36 % too big. Equivalently, the van der Waals equation predicts $P_cV_c/RT_c = 3/8 = 0.375$, while real fluids give about 0.27–0.29.</p></details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Open questions: can Boltzmann’s equation be derived from Newton’s?</div>
+              <p>Boltzmann’s 1872 equation for how a gas’s velocity distribution changes rests on an assumption, the <em>Stosszahlansatz</em> or “molecular chaos”: that the velocities of two molecules about to collide are uncorrelated. Deriving this from Newton’s laws for billions of hard spheres was part of David Hilbert’s sixth problem, posed in 1900. In 1975 Oscar Lanford proved the derivation, but only for a time shorter than a fraction of the average time between collisions, far too short to see the approach to equilibrium. <span class="cite-group">[<a class="cite" href="#ref-18">18</a>]</span> In 2024–2025 Yu Deng, Zaher Hani and Xiao Ma announced a proof valid for as long as the Boltzmann equation itself has a smooth solution, and with it a route from Newton’s laws through Boltzmann’s equation to the equations of fluid flow. <span class="cite-group">[<a class="cite" href="#ref-19">19</a>]</span> If the proofs hold up under scrutiny, a central link in statistical mechanics, from reversible molecules to irreversible gases, will finally be mathematically secure.</p>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Try it yourself: speeds, heat capacities and real gases</div>
+              <ol>
+                <li>In Figure 3, compare helium and xenon at 300 K. By what factor do their most probable speeds differ? Check that it is $\sqrt{131.3/4.0} \approx 5.7$.</li>
+                <li>In Figure 3, set the threshold to 11,200 m/s, Earth’s escape speed, and find the temperature at which a noticeable fraction of helium could escape. Why does the upper atmosphere, at over 1,000 K, still lose helium slowly?</li>
+                <li>In Figure 4, restart and count roughly how many collisions per disc it takes before the histogram matches the curve.</li>
+                <li>In Figure 6, find the temperature at which the boiling line disappears. Compare it with Andrews’s 31 °C.</li>
+                <li>Wet the back of one hand and blow on both hands. The wet one feels colder: you are removing the fastest water molecules, the tail of Maxwell’s distribution.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Myth vs Reality: “temperature is the speed of the molecules”</div>
+              <p><strong>The myth:</strong> at a given temperature, all the molecules in a gas move at the same speed, and temperature simply measures that speed.</p>
+              <p><strong>The reality:</strong> temperature fixes the <em>distribution</em> of speeds, not a single speed. In air at room temperature some molecules are nearly still and a few exceed three times the average. The spread has visible consequences. Evaporation happens below the boiling point because the fastest molecules escape, which cools the liquid left behind; physicists used exactly this “evaporative cooling”, removing the fastest atoms from a trapped gas, to reach the billionths of a kelvin needed for the first Bose–Einstein condensates in 1995. And different gases at the same temperature move at different speeds: hydrogen molecules four times faster than oxygen. What they share is the average kinetic energy, $\tfrac32 k_\mathrm{B}T$. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+              <p><strong>Why it matters:</strong> thinking in distributions, not single values, is the heart of statistical mechanics.</p>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Key takeaways</div>
+              <ul>
+                <li>Molecular speeds follow the Maxwell–Boltzmann distribution, $f(v) \propto v^2 e^{-mv^2/2k_\mathrm{B}T}$: a Boltzmann factor times the number of velocities with each speed.</li>
+                <li>The most probable, mean and rms speeds are in the ratio $1 : 1.128 : 1.225$; for air at room temperature they are around 400–500 m/s.</li>
+                <li>Collisions drive any starting distribution to Maxwell’s, because it has the most microstates.</li>
+                <li>The partition function of an ideal gas, $Z = (V/\lambda^3)^N/N!$, gives $PV = Nk_\mathrm{B}T$, $E = \tfrac32 Nk_\mathrm{B}T$ and the Sackur–Tetrode entropy.</li>
+                <li>Classical equipartition gives $\tfrac12 k_\mathrm{B}T$ per quadratic degree of freedom, but quantum steps freeze out rotation and vibration at low temperature.</li>
+                <li>The van der Waals equation adds molecular size and attraction, explaining condensation and the critical point.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">James Clerk Maxwell</td><td style="padding:0.6rem 0.8rem;">1831–1879<br>Scotland, England</td><td style="padding:0.6rem 0.8rem;">Distribution of molecular speeds (1860)</td><td style="padding:0.6rem 0.8rem;">Introduced probability into physics as a law of nature.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Rudolf Clausius</td><td style="padding:0.6rem 0.8rem;">1822–1888<br>Germany</td><td style="padding:0.6rem 0.8rem;">“The kind of motion we call heat” (1857)</td><td style="padding:0.6rem 0.8rem;">Estimated molecular speeds and introduced the mean free path.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Johannes Diderik van der Waals</td><td style="padding:0.6rem 0.8rem;">1837–1923<br>Netherlands</td><td style="padding:0.6rem 0.8rem;">Equation of state (1873); Nobel Prize 1910</td><td style="padding:0.6rem 0.8rem;">Explained liquids and the critical point with molecular size and attraction.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Thomas Andrews</td><td style="padding:0.6rem 0.8rem;">1813–1885<br>Ireland</td><td style="padding:0.6rem 0.8rem;">Critical point of carbon dioxide (1869)</td><td style="padding:0.6rem 0.8rem;">Showed that liquid and gas merge above a critical temperature.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Arnold Eucken</td><td style="padding:0.6rem 0.8rem;">1884–1950<br>Germany</td><td style="padding:0.6rem 0.8rem;">Heat capacity of hydrogen at low temperature (1912)</td><td style="padding:0.6rem 0.8rem;">Saw molecular rotation freeze out, evidence for quantum steps.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Otto Stern</td><td style="padding:0.6rem 0.8rem;">1888–1969<br>Germany, USA</td><td style="padding:0.6rem 0.8rem;">Molecular-beam speed measurement (1920); Nobel Prize 1943</td><td style="padding:0.6rem 0.8rem;">Pioneered molecular beams, making single-speed atoms measurable.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Otto Sackur &amp; Hugo Tetrode</td><td style="padding:0.6rem 0.8rem;">1880–1914 / 1895–1931<br>Germany, Netherlands</td><td style="padding:0.6rem 0.8rem;">Entropy of an ideal gas (1911–1912)</td><td style="padding:0.6rem 0.8rem;">Showed that Planck’s constant sets the absolute entropy of a gas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on the ideal gas, equipartition and real gases.</p>
+            <figure class="fig" data-fig="fig-quiz-sm4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and quotations in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Maxwell, James Clerk.</strong> (1860). "Illustrations of the dynamical theory of gases." <em>Philosophical Magazine</em>, 4th series, 19: 19–32 and 20: 21–37.</li>
+              <li id="ref-2"><strong>Clausius, Rudolf.</strong> (1857). "Ueber die Art der Bewegung, welche wir Wärme nennen." <em>Annalen der Physik</em>, 176(3): 353–380.</li>
+              <li id="ref-3"><strong>Boltzmann, Ludwig.</strong> (1872). "Weitere Studien über das Wärmegleichgewicht unter Gasmolekülen." <em>Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien</em>, 66: 275–370.</li>
+              <li id="ref-4"><strong>Stern, Otto.</strong> (1920). "Eine direkte Messung der thermischen Molekulargeschwindigkeit." <em>Zeitschrift für Physik</em>, 2: 49–56.</li>
+              <li id="ref-5"><strong>Miller, R. C. &amp; Kusch, P.</strong> (1955). "Velocity distributions in potassium and thallium atomic beams." <em>Physical Review</em>, 99(4): 1314–1321.</li>
+              <li id="ref-6"><strong>Maxwell, James Clerk.</strong> (1875). "On the dynamical evidence of the molecular constitution of bodies." <em>Nature</em>, 11: 357–359 and 374–377.</li>
+              <li id="ref-7"><strong>Thomson, William (Lord Kelvin).</strong> (1901). "Nineteenth century clouds over the dynamical theory of heat and light." <em>Philosophical Magazine</em>, 6th series, 2(7): 1–40.</li>
+              <li id="ref-8"><strong>Eucken, Arnold.</strong> (1912). "Die Molekularwärme des Wasserstoffs bei tiefen Temperaturen." <em>Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften</em>, 141–151.</li>
+              <li id="ref-9"><strong>Dennison, David M.</strong> (1927). "A note on the specific heat of the hydrogen molecule." <em>Proceedings of the Royal Society A</em>, 115(771): 483–486.</li>
+              <li id="ref-10"><strong>Andrews, Thomas.</strong> (1869). "On the continuity of the gaseous and liquid states of matter." <em>Philosophical Transactions of the Royal Society</em>, 159: 575–590.</li>
+              <li id="ref-11"><strong>van der Waals, Johannes Diderik.</strong> (1873). <em>Over de Continuïteit van den Gas- en Vloeistoftoestand</em>. Doctoral thesis, Leiden University.</li>
+              <li id="ref-12"><strong>Schroeder, Daniel V.</strong> (2000). <em>An Introduction to Thermal Physics</em>, chapters 1, 5 and 6. San Francisco: Addison Wesley Longman.</li>
+              <li id="ref-13"><strong>Gibbs, J. Willard.</strong> (1902). <em>Elementary Principles in Statistical Mechanics</em>, chapter 15. New York: Charles Scribner’s Sons.</li>
+              <li id="ref-14"><strong>Sackur, Otto.</strong> (1911). "Die Anwendung der kinetischen Theorie der Gase auf chemische Probleme." <em>Annalen der Physik</em>, 341(15): 958–980.</li>
+              <li id="ref-15"><strong>Tetrode, Hugo.</strong> (1912). "Die chemische Konstante der Gase und das elementare Wirkungsquantum." <em>Annalen der Physik</em>, 343(7): 434–442.</li>
+              <li id="ref-16"><strong>Petit, Alexis-Thérèse &amp; Dulong, Pierre-Louis.</strong> (1819). "Recherches sur quelques points importants de la théorie de la chaleur." <em>Annales de Chimie et de Physique</em>, 10: 395–413.</li>
+              <li id="ref-17"><strong>Huber, K. P. &amp; Herzberg, G.</strong> (1979). <em>Molecular Spectra and Molecular Structure IV: Constants of Diatomic Molecules</em>. New York: Van Nostrand Reinhold.</li>
+              <li id="ref-18"><strong>Lanford, Oscar E.</strong> (1975). "Time evolution of large classical systems." In J. Moser (ed.), <em>Dynamical Systems, Theory and Applications</em>, Lecture Notes in Physics 38, pp. 1–111. Berlin: Springer.</li>
+              <li id="ref-19"><strong>Deng, Yu, Hani, Zaher &amp; Ma, Xiao.</strong> (2025). "Hilbert’s sixth problem: derivation of fluid equations via Boltzmann’s kinetic theory." arXiv:2503.01800.</li>
+            </ol>
+          </section>
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “The Ideal Gas from Scratch: Speeds, Pressure and Equipartition.” <em>RNLearn</em>, 07 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ideal-gas-from-scratch.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ideal-gas-from-scratch.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026the,
+  author = {Naik, Rakesh},
+  title  = {The Ideal Gas from Scratch: Speeds, Pressure and Equipartition},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ideal-gas-from-scratch.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="temperature-and-the-boltzmann-distribution.html">← Part 3: Temperature and the Boltzmann Distribution</a>
+    <a href="free-energy-and-equilibrium.html">Part 5: Free Energy and Equilibrium: Chemical Potential, Reactions and Binding →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-ideal-gas-from-scratch.js"></script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy — RNLearn</title>
+  <meta name="description" content="Entropy as missing information: Gibbs and Shannon entropy, maximum entropy and the Boltzmann distribution, Maxwell’s demon, Szilard’s engine and Landauer’s principle.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/entropy-as-information.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy — RNLearn">
+  <meta property="og:description" content="Entropy as missing information: Gibbs and Shannon entropy, maximum entropy and the Boltzmann distribution, Maxwell’s demon, Szilard’s engine and Landauer’s principle.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/entropy-as-information.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy — RNLearn">
+  <meta name="twitter:description" content="Entropy as missing information: Gibbs and Shannon entropy, maximum entropy and the Boltzmann distribution, Maxwell’s demon, Szilard’s engine and Landauer’s principle.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy",
+    "description": "Entropy as missing information: Gibbs and Shannon entropy, maximum entropy and the Boltzmann distribution, Maxwell’s demon, Szilard’s engine and Landauer’s principle.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-07",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/entropy-as-information.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy</h1>
+        <p class="article-standfirst">
+          The formula for the entropy of a gas and the formula for the information in a message turned out to be the same. Following that coincidence leads from a thought experiment about a molecule-sorting demon to experiments that measure the heat released when a single bit is erased.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-07">7 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>21 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="phase-transitions-and-the-ising-model.html">← Part 8: Phase Transitions and the Ising Model: Magnets, Critical Points and Universality</a>
+    <a href="beyond-equilibrium-fluctuation-theorems-and-life.html">Part 10: Beyond Equilibrium: Fluctuation Theorems, Molecular Motors and Life →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Twenty Questions</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Gibbs Entropy</a></li>
+              <li><a class="toc-link" href="#section-4">4. Shannon Entropy</a></li>
+              <li><a class="toc-link" href="#section-5">5. Maximum Entropy</a></li>
+              <li><a class="toc-link" href="#section-6">6. Maxwell’s Demon</a></li>
+              <li><a class="toc-link" href="#section-7">7. Information Everywhere</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the discovery that entropy is information. We start with Gibbs’s formula for entropy in terms of probabilities, meet the identical formula that Claude Shannon found for communication, and use Edwin Jaynes’s idea of maximum entropy to derive the Boltzmann distribution from reasoning alone. Then we follow the 150-year struggle with Maxwell’s demon, which ended with a surprising answer: the demon pays not for learning but for forgetting.</p>
+            <p><strong>You need:</strong> <a href="counting-microstates-entropy-and-the-second-law.html">Part 2</a> (Boltzmann’s entropy $S = k_\mathrm{B}\ln\Omega$) and <a href="temperature-and-the-boltzmann-distribution.html">Part 3</a> (the Boltzmann distribution). Logarithms in base 2 appear; $\log_2 x = \ln x / \ln 2$.</p>
+            <p><strong>Try:</strong> four interactive figures: the entropy of a biased coin, the letter statistics of any text you type, a maximum-entropy die, and a step-by-step Szilard engine, plus five worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Twenty Questions</h2>
+            <p>In the game of twenty questions, one player thinks of something and the other tries to identify it with yes-or-no questions. A clever questioner halves the possibilities each time, so twenty questions can single out one thing from $2^{20}$, about a million. Each answer, when the two options are equally likely, delivers one <strong>bit</strong> of information. Identifying one of $\Omega$ equally likely possibilities needs $\log_2\Omega$ bits.</p>
+            <p>That should look familiar. Boltzmann’s entropy, $S = k_\mathrm{B}\ln\Omega$, is the same logarithm of the same count, just in different units. The entropy of a gas is, quite literally, the number of yes-or-no questions you would need to answer to pin down its exact microstate once you know its temperature and pressure: about $10^{24}$ for a litre of air. Entropy measures <em>missing information</em>. This part follows how that idea emerged, from a thought experiment about a sorting demon, through the engineering of telephone lines, to experiments that measure the heat given off when a single bit is erased.</p>
+            <figure class="fig" data-fig="fig-sm-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 9 reinterprets the entropy of Part 2 as information. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sm9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Maxwell’s demon to measuring the cost of erasure, 1867–2012.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Gibbs Entropy</h2>
+            <p>Boltzmann’s formula assumes that all $\Omega$ microstates are equally likely. In his 1902 book <em>Elementary Principles in Statistical Mechanics</em>, J. Willard Gibbs gave the general version, for microstates with any probabilities $p_i$: <span class="cite-group">[<a class="cite" href="#ref-18">18</a>]</span></p>
+            <p>$$S = -k_\mathrm{B}\sum_i p_i \ln p_i.$$</p>
+            <p>If every $p_i = 1/\Omega$, the sum is $\Omega \times (1/\Omega)\ln\Omega$ and we recover $S = k_\mathrm{B}\ln\Omega$. If one state is certain ($p = 1$), the entropy is zero. In between, the formula rewards spreading probability out. It is largest, for a given number of states, when the probabilities are equal, and it is additive: two independent systems have entropies that add.</p>
+            <p>Applied to the Boltzmann distribution of Part 3, the Gibbs entropy reproduces the thermodynamic entropy exactly. But the formula itself says nothing about energy or atoms. It is a property of a probability distribution, and so it applies to anything we can be uncertain about.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Shannon Entropy</h2>
+            <p>In 1948 Claude Shannon, a mathematician at Bell Telephone Laboratories, published “A Mathematical Theory of Communication”. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Building on Ralph Hartley’s 1928 idea of measuring information by a logarithm, <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> he asked how much information a source of messages produces per symbol, on average. Requiring a few reasonable properties (continuity, that more equally likely options means more uncertainty, and that the measure adds up sensibly for combined choices) leads to a unique answer:</p>
+            <p>$$H = -\sum_i p_i \log_2 p_i \ \text{ bits}.$$</p>
+            <p>This is Gibbs’s formula without Boltzmann’s constant, in base 2. Shannon proved that $H$ is the limit to which messages from the source can be compressed without loss, and it underlies every zip file, mobile phone and streaming video. According to a story Myron Tribus heard from Shannon, it was John von Neumann who suggested the name: “You should call it entropy… nobody knows what entropy really is, so in a debate you will always have the advantage.” <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+            <figure class="fig" data-fig="fig-sm-shannon">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The entropy of a coin.</strong> A fair coin gives one bit per flip; a biased coin gives less, because its outcomes are more predictable. The sample of 60 flips shows what each bias looks like.
+              </figcaption>
+            </figure>
+            <p>Real messages are far more predictable than random symbols. Shannon estimated, using people guessing the next letter of a text, that printed English carries only about one bit per letter once all the context is used, compared with $\log_2 27 \approx 4.75$ bits if the 26 letters and space were equally likely. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Figure 4 lets you measure the first steps of this for any text.</p>
+            <figure class="fig" data-fig="fig-sm-textentropy">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. How much information is in a text?</strong> Type or paste any text. The bars show how often each letter appears; the readout gives the entropy per character, first ignoring context and then knowing the previous character.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Maximum Entropy</h2>
+            <p>In 1957 the physicist Edwin Jaynes turned the connection around. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> If entropy measures missing information, then statistical mechanics is a problem of <em>inference</em>: given only a few facts about a system, such as its average energy, what probabilities should we assign to its microstates? Jaynes’s answer, the <strong>principle of maximum entropy</strong>, is to choose the distribution with the largest entropy consistent with what we know. Any other choice would assume information we do not have.</p>
+            <p>With no constraint except normalisation, maximum entropy gives equal probabilities, Boltzmann’s assumption. Add the constraint that the average energy is fixed, maximise $-\sum p_i\ln p_i$ subject to $\sum p_i = 1$ and $\sum p_i E_i = U$ (using Lagrange multipliers), and the answer is</p>
+            <p>$$p_i = \frac{e^{-\beta E_i}}{Z},$$</p>
+            <p>the Boltzmann distribution, with $\beta = 1/k_\mathrm{B}T$ emerging as the multiplier that fixes the average. Jaynes’s favourite illustration was a die whose average roll is known to be 4.5 instead of 3.5. Figure 5 solves it.</p>
+            <figure class="fig" data-fig="fig-sm-maxent">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Jaynes’s die.</strong> Knowing only the average roll, the maximum-entropy probabilities rise or fall exponentially with the face number, exactly like a Boltzmann distribution. At an average of 3.5 they are all equal.
+              </figcaption>
+            </figure>
+            <p>Whether maximum entropy is a deep principle or a clever reformulation is still debated, but it has become a practical tool far beyond physics, in image reconstruction, ecology, natural-language processing and economics.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Maxwell’s Demon</h2>
+            <p>In 1867, in a letter to Peter Guthrie Tait, and in print in his 1871 <em>Theory of Heat</em>, Maxwell imagined a “being whose faculties are so sharpened that he can follow every molecule in its course”. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The being guards a small door between two chambers of gas at the same temperature, letting fast molecules pass one way and slow ones the other. Without doing any work, it makes one side hot and the other cold, in apparent defiance of the second law. Kelvin named it a “demon”.</p>
+            <p>In 1929 Leo Szilard reduced the demon to its essentials: a box containing a single molecule. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Insert a partition, find out which half the molecule is in, and let it push the partition as a piston. Isothermal expansion of a one-molecule gas from half the box to the whole box extracts work $k_\mathrm{B}T\ln 2$ from the surrounding heat. Repeat, and you have a perpetual motion machine of the second kind, powered by one bit of information each cycle. Figure 6 steps through it.</p>
+            <figure class="fig" data-fig="fig-sm-szilard">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Szilard’s one-molecule engine.</strong> Step through the cycle: insert a partition, measure which side the molecule is on, let it expand, and reset the memory. The last step is where the second law collects its due.
+              </figcaption>
+            </figure>
+            <p>Where is the catch? Szilard argued that the measurement itself must produce at least $k_\mathrm{B}\ln 2$ of entropy. Léon Brillouin later argued that the demon needs light to see molecules, and that each photon costs more than the information it brings. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Both answers turned out to be wrong in principle. In 1961 Rolf Landauer of IBM showed that the unavoidable cost of computation lies in <em>logically irreversible</em> steps, those that throw information away: <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <p>$$Q_\text{erase} \ge k_\mathrm{B}T\ln 2 \ \text{ per bit}.$$</p>
+            <p>In 1982 his colleague Charles Bennett applied this to the demon. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Measurement can be done reversibly, in principle at no cost. But the demon’s memory fills up, and to keep working it must erase old records. That erasure releases at least as much heat as the engine gained. The demon is defeated by forgetting, not by knowing. (This is the physical root of the link between memory and the arrow of time explored in <a href="what-is-memory.html">What Is Memory?</a>.)</p>
+            <p>The story is now experimental. In 2010 Shoichi Toyabe and colleagues used feedback on a jiggling microscopic bead to convert information into free energy, a working Szilard-type engine. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> In 2012 Antoine Bérut and colleagues erased a one-bit memory made of a glass bead in a double-well optical trap and measured average heat approaching the Landauer limit. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Information, it turns out, is physical.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Information Everywhere</h2>
+            <p>The same formulas now run modern machine learning. When a classifier assigns probabilities $q_i$ to outcomes whose true frequencies are $p_i$, the standard training loss is the <strong>cross-entropy</strong> $-\sum p_i\log q_i$. It is never less than the true entropy $H(p)$, and the excess is the <strong>Kullback–Leibler divergence</strong> <span class="cite-group">[<a class="cite" href="#ref-17">17</a>]</span></p>
+            <p>$$D_\mathrm{KL}(p\,\|\,q) = \sum_i p_i\log\frac{p_i}{q_i} \;\ge\; 0,$$</p>
+            <p>which is zero only when the model matches the data. Training a network is therefore minimising missing information (see <a href="loss-functions.html">Loss Functions</a>). The “free energy” minimised in variational inference is the same $F = U - TS$ as Part 5, with energy replaced by a model’s error and entropy by its uncertainty. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span></p>
+            <p>Landauer’s limit is tiny: $2.9 \times 10^{-21}$ J per bit at room temperature. Today’s chips dissipate thousands to millions of times more energy per logical operation, so the limit is not yet a practical barrier. But it sets the ultimate floor for irreversible computing, and it motivates research on reversible and adiabatic logic that would avoid erasing information at all. <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1 (easy): dice and coins</div>
+              <p>What is the entropy, in bits, of one roll of a fair die? Of a coin that lands heads 90 % of the time?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Die: six equally likely outcomes, $H = \log_2 6 =$ <strong>2.585 bits</strong>. Coin: $H = -0.9\log_2 0.9 - 0.1\log_2 0.1 = 0.137 + 0.332 =$ <strong>0.469 bits</strong>. A thousand such flips could be compressed to about 469 bits.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2 (easy): the price of forgetting</div>
+              <p>What is the minimum heat released when one bit is erased at 300 K? When a gigabyte ($8 \times 10^9$ bits) is erased?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$k_\mathrm{B}T\ln 2 = 1.381 \times 10^{-23} \times 300 \times 0.693 =$ <strong>$2.87 \times 10^{-21}$ J</strong>. For a gigabyte: $8 \times 10^9 \times 2.87 \times 10^{-21} =$ <strong>$2.3 \times 10^{-11}$ J</strong>, roughly the energy a grain of sand gains by falling a couple of micrometres. Real hardware uses vastly more.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3 (medium): Gibbs entropy in action</div>
+              <p>Show that the Gibbs entropy reduces to $k_\mathrm{B}\ln\Omega$ for equal probabilities. Then find the entropy of a two-level system with energy gap $\varepsilon$ at $k_\mathrm{B}T = \varepsilon$.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>With $p_i = 1/\Omega$: $S = -k_\mathrm{B}\sum_{i=1}^{\Omega}\frac{1}{\Omega}\ln\frac{1}{\Omega} = k_\mathrm{B}\ln\Omega$. For the two-level system, $p_1 = 1/(1 + e^{-1}) = 0.731$ and $p_2 = 0.269$, so $S = -k_\mathrm{B}(0.731\ln 0.731 + 0.269\ln 0.269) = k_\mathrm{B}(0.229 + 0.353) =$ <strong>$0.582\,k_\mathrm{B}$</strong>, below the maximum $k_\mathrm{B}\ln 2 = 0.693\,k_\mathrm{B}$ reached at infinite temperature.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4 (medium): a mole of Szilard engines</div>
+              <p>A mole of Szilard engines each use one bit at 300 K. How much work do they extract per cycle? How high would that lift a 1 kg mass?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$N_\mathrm{A}k_\mathrm{B}T\ln 2 = RT\ln 2 = 8.314 \times 300 \times 0.693 =$ <strong>1729 J</strong>, enough to lift 1 kg by $1729/9.81 \approx$ <strong>176 m</strong>. Information about a mole of molecules is worth macroscopic work, which is why the demon’s bookkeeping matters.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5 (harder): Jaynes’s die</div>
+              <p>A die’s average roll is 4.5. Using maximum entropy, find the probabilities of each face and the entropy.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Maximum entropy gives $p_i = x^i/\sum_j x^j$. Requiring $\sum i\,p_i = 4.5$ and solving numerically gives $x = 1.449$, so the probabilities are <strong>0.054, 0.079, 0.114, 0.165, 0.240, 0.347</strong>. The entropy is <strong>2.33 bits</strong>, a little below the fair die’s 2.585: the known average is worth about a quarter of a bit. Check it with Figure 5.</p></details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Open questions: how physical is information?</div>
+              <p>Most physicists accept Landauer’s principle, and the experiments agree with it. But some philosophers of physics, notably John Norton, argue that the standard derivations are circular, assuming the second law in order to rescue it, and that the exorcism of the demon is less complete than textbooks claim. <span class="cite-group">[<a class="cite" href="#ref-14">14</a>]</span> At the other extreme, Jacob Bekenstein’s 1973 discovery that a black hole has an entropy proportional to the area of its horizon <span class="cite-group">[<a class="cite" href="#ref-15">15</a>]</span> led to the “black-hole information paradox”: does information that falls into a black hole survive when it evaporates? Whether information is as fundamental as energy is one of the deepest open questions in physics.</p>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Try it yourself: information</div>
+              <ol>
+                <li>In Figure 3, find the bias at which a coin gives exactly half a bit per flip.</li>
+                <li>In Figure 4, paste text in another language, or computer code. Which has the highest letter-by-letter entropy? Which becomes most predictable given the previous character?</li>
+                <li>In Figure 5, set the average to 3.5, then to 1.05. What happens to the entropy, and why?</li>
+                <li>In Figure 6, at which step does the box gain heat from the surroundings, and at which does it lose heat?</li>
+                <li>Play twenty questions with a friend, but only allow questions with equally likely answers. How close to 20 bits can you get?</li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Myth vs Reality: “measuring costs energy”</div>
+              <p><strong>The myth:</strong> Maxwell’s demon fails because finding out where a molecule is must cost energy, for example by shining light on it.</p>
+              <p><strong>The reality:</strong> this was the accepted explanation for decades, from Szilard and Brillouin onwards. Bennett showed that measurement can, in principle, be carried out reversibly with arbitrarily little dissipation. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> What cannot be done for free is erasing the record afterwards: resetting a memory to a standard state compresses many possible states into one, reducing entropy, and Landauer’s principle requires at least $k_\mathrm{B}T\ln 2$ of heat per bit to be released. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span></p>
+              <p><strong>Why it matters:</strong> it is forgetting, not knowing, that has a thermodynamic price, and that sets the ultimate limit on the energy cost of computing.</p>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Key takeaways</div>
+              <ul>
+                <li>Entropy measures missing information: $\log_2\Omega$ yes-or-no questions to identify one of $\Omega$ equally likely states.</li>
+                <li>Gibbs entropy $S = -k_\mathrm{B}\sum p_i\ln p_i$ generalises Boltzmann’s formula; Shannon’s $H = -\sum p_i\log_2 p_i$ is the same quantity in bits.</li>
+                <li>Shannon entropy is the limit of lossless compression; English carries about one bit per letter.</li>
+                <li>Maximising entropy subject to a known average energy gives the Boltzmann distribution (Jaynes).</li>
+                <li>Szilard’s engine converts one bit into at most $k_\mathrm{B}T\ln 2$ of work; erasing a bit costs at least $k_\mathrm{B}T\ln 2$ of heat (Landauer), which saves the second law (Bennett).</li>
+                <li>Cross-entropy and KL divergence, the workhorses of machine learning, are direct descendants of Gibbs’s formula.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">James Clerk Maxwell</td><td style="padding:0.6rem 0.8rem;">1831–1879<br>Scotland, England</td><td style="padding:0.6rem 0.8rem;">The demon (1867, published 1871)</td><td style="padding:0.6rem 0.8rem;">Posed the puzzle that linked entropy to information.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">J. Willard Gibbs</td><td style="padding:0.6rem 0.8rem;">1839–1903<br>USA</td><td style="padding:0.6rem 0.8rem;"><em>Elementary Principles in Statistical Mechanics</em> (1902)</td><td style="padding:0.6rem 0.8rem;">Wrote entropy in terms of probabilities.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Leo Szilard</td><td style="padding:0.6rem 0.8rem;">1898–1964<br>Hungary, Germany, USA</td><td style="padding:0.6rem 0.8rem;">One-molecule engine (1929)</td><td style="padding:0.6rem 0.8rem;">First connected one bit of information with $k_\mathrm{B}\ln 2$ of entropy.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Claude Shannon</td><td style="padding:0.6rem 0.8rem;">1916–2001<br>USA</td><td style="padding:0.6rem 0.8rem;">“A Mathematical Theory of Communication” (1948)</td><td style="padding:0.6rem 0.8rem;">Founded information theory and defined entropy in bits.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Léon Brillouin</td><td style="padding:0.6rem 0.8rem;">1889–1969<br>France, USA</td><td style="padding:0.6rem 0.8rem;">Information and measurement (1951)</td><td style="padding:0.6rem 0.8rem;">Popularised “negentropy” and the cost-of-measurement view.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Edwin T. Jaynes</td><td style="padding:0.6rem 0.8rem;">1922–1998<br>USA</td><td style="padding:0.6rem 0.8rem;">Maximum entropy (1957)</td><td style="padding:0.6rem 0.8rem;">Recast statistical mechanics as inference.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Rolf Landauer</td><td style="padding:0.6rem 0.8rem;">1927–1999<br>Germany, USA</td><td style="padding:0.6rem 0.8rem;">Irreversibility and heat in computing (1961)</td><td style="padding:0.6rem 0.8rem;">Showed that erasing information has a minimum heat cost.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Charles H. Bennett</td><td style="padding:0.6rem 0.8rem;">born 1943<br>USA</td><td style="padding:0.6rem 0.8rem;">Reversible computing; the demon’s exorcism (1982)</td><td style="padding:0.6rem 0.8rem;">Located the demon’s cost in erasure, not measurement.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on entropy and information.</p>
+            <figure class="fig" data-fig="fig-quiz-sm9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and quotations in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Maxwell, James Clerk.</strong> (1871). <em>Theory of Heat</em>. London: Longmans, Green and Co.</li>
+              <li id="ref-2"><strong>Szilard, Leo.</strong> (1929). "Über die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen." <em>Zeitschrift für Physik</em>, 53: 840–856.</li>
+              <li id="ref-3"><strong>Shannon, Claude E.</strong> (1948). "A mathematical theory of communication." <em>Bell System Technical Journal</em>, 27: 379–423 and 623–656.</li>
+              <li id="ref-4"><strong>Shannon, Claude E.</strong> (1951). "Prediction and entropy of printed English." <em>Bell System Technical Journal</em>, 30(1): 50–64.</li>
+              <li id="ref-5"><strong>Jaynes, E. T.</strong> (1957). "Information theory and statistical mechanics." <em>Physical Review</em>, 106(4): 620–630.</li>
+              <li id="ref-6"><strong>Landauer, Rolf.</strong> (1961). "Irreversibility and heat generation in the computing process." <em>IBM Journal of Research and Development</em>, 5(3): 183–191.</li>
+              <li id="ref-7"><strong>Bennett, Charles H.</strong> (1982). "The thermodynamics of computation: a review." <em>International Journal of Theoretical Physics</em>, 21(12): 905–940.</li>
+              <li id="ref-8"><strong>Bérut, A., Arakelyan, A., Petrosyan, A., Ciliberto, S., Dillenschneider, R. &amp; Lutz, E.</strong> (2012). "Experimental verification of Landauer’s principle linking information and thermodynamics." <em>Nature</em>, 483: 187–189.</li>
+              <li id="ref-9"><strong>Toyabe, S., Sagawa, T., Ueda, M., Muneyuki, E. &amp; Sano, M.</strong> (2010). "Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality." <em>Nature Physics</em>, 6: 988–992.</li>
+              <li id="ref-10"><strong>Brillouin, Léon.</strong> (1951). "Maxwell’s demon cannot operate: information and entropy. I." <em>Journal of Applied Physics</em>, 22(3): 334–337.</li>
+              <li id="ref-11"><strong>Hartley, R. V. L.</strong> (1928). "Transmission of information." <em>Bell System Technical Journal</em>, 7(3): 535–563.</li>
+              <li id="ref-12"><strong>Tribus, Myron &amp; McIrvine, Edward C.</strong> (1971). "Energy and information." <em>Scientific American</em>, 225(3): 179–188.</li>
+              <li id="ref-13"><strong>Cover, Thomas M. &amp; Thomas, Joy A.</strong> (2006). <em>Elements of Information Theory</em>, 2nd ed. Hoboken: Wiley.</li>
+              <li id="ref-14"><strong>Norton, John D.</strong> (2005). "Eaters of the lotus: Landauer’s principle and the return of Maxwell’s demon." <em>Studies in History and Philosophy of Modern Physics</em>, 36(2): 375–411.</li>
+              <li id="ref-15"><strong>Bekenstein, Jacob D.</strong> (1973). "Black holes and entropy." <em>Physical Review D</em>, 7(8): 2333–2346.</li>
+              <li id="ref-16"><strong>Leff, Harvey S. &amp; Rex, Andrew F.</strong> (eds.) (2003). <em>Maxwell’s Demon 2: Entropy, Classical and Quantum Information, Computing</em>. Bristol: Institute of Physics Publishing.</li>
+              <li id="ref-17"><strong>Kullback, S. &amp; Leibler, R. A.</strong> (1951). "On information and sufficiency." <em>Annals of Mathematical Statistics</em>, 22(1): 79–86.</li>
+              <li id="ref-18"><strong>Gibbs, J. Willard.</strong> (1902). <em>Elementary Principles in Statistical Mechanics</em>. New York: Charles Scribner’s Sons.</li>
+            </ol>
+          </section>
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy.” <em>RNLearn</em>, 07 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/entropy-as-information.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/entropy-as-information.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026entropy,
+  author = {Naik, Rakesh},
+  title  = {Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/entropy-as-information.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="phase-transitions-and-the-ising-model.html">← Part 8: Phase Transitions and the Ising Model: Magnets, Critical Points and Universality</a>
+    <a href="beyond-equilibrium-fluctuation-theorems-and-life.html">Part 10: Beyond Equilibrium: Fluctuation Theorems, Molecular Motors and Life →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/entropy-as-information.js"></script>
+</body>
+</html>
