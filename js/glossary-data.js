@@ -7712,5 +7712,313 @@ window.RNLEARN_GLOSSARY = [
   "Entropy production",
   "The rate at which irreversible processes create entropy, always positive.",
   []
+ ],
+ [
+  "Planck’s constant",
+  "The fundamental constant h = 6.626 × 10⁻³⁴ J s linking the energy of a quantum to its frequency, E = hf.",
+  [
+   "Planck's constant",
+   "Planck constant"
+  ]
+ ],
+ [
+  "Electronvolt",
+  "The energy an electron gains when accelerated through one volt, 1.602 × 10⁻¹⁹ J.",
+  [
+   "electronvolts",
+   "eV"
+  ]
+ ],
+ [
+  "Bohr model",
+  "Niels Bohr’s 1913 model of the hydrogen atom, with electrons in fixed orbits of energy −13.6 eV/n² and light emitted in jumps between them.",
+  [
+   "Bohr atom"
+  ]
+ ],
+ [
+  "Compton scattering",
+  "The scattering of X-rays or gamma rays by electrons, with an increase in wavelength that shows photons carry momentum.",
+  [
+   "Compton effect"
+  ]
+ ],
+ [
+  "Diffraction",
+  "The spreading and interference of waves passing through openings or scattering off regular structures such as crystals.",
+  []
+ ],
+ [
+  "Double-slit experiment",
+  "An experiment in which waves or particles pass through two slits and form an interference pattern, the classic demonstration of quantum behaviour.",
+  [
+   "double slit"
+  ]
+ ],
+ [
+  "Complementarity",
+  "Bohr’s principle that wave and particle descriptions are both needed but cannot be displayed in the same experiment.",
+  []
+ ],
+ [
+  "Schrödinger equation",
+  "The fundamental equation of quantum mechanics, iħ ∂ψ/∂t = Ĥψ, governing how wavefunctions evolve in time.",
+  [
+   "Schrodinger equation"
+  ]
+ ],
+ [
+  "Complex number",
+  "A number a + ib built from real numbers and i, where i² = −1; pictured as an arrow in a plane.",
+  [
+   "complex numbers"
+  ]
+ ],
+ [
+  "Stationary state",
+  "A quantum state of definite energy whose probability distribution does not change with time.",
+  [
+   "stationary states"
+  ]
+ ],
+ [
+  "Zero-point energy",
+  "The lowest possible energy of a confined quantum system, which is always above the classical minimum.",
+  []
+ ],
+ [
+  "Particle in a box",
+  "The model of a particle confined between impenetrable walls, with energies n²h²/8mL².",
+  []
+ ],
+ [
+  "Quantum dot",
+  "A semiconductor crystal a few nanometres across whose colour is set by its size through quantum confinement.",
+  [
+   "quantum dots"
+  ]
+ ],
+ [
+  "Hilbert space",
+  "The abstract vector space in which quantum states live.",
+  []
+ ],
+ [
+  "Wave packet",
+  "A localised wave made by adding many waves of different wavelengths; the quantum picture of a particle.",
+  [
+   "wave packets"
+  ]
+ ],
+ [
+  "Observable",
+  "A measurable quantity in quantum mechanics, represented by an operator whose eigenvalues are the possible results.",
+  [
+   "observables"
+  ]
+ ],
+ [
+  "Eigenstate",
+  "A state with a definite value of some observable; measuring that observable always gives the same result.",
+  [
+   "eigenstates"
+  ]
+ ],
+ [
+  "Wavefunction collapse",
+  "The sudden change of a quantum state to the eigenstate matching a measurement’s result.",
+  [
+   "collapse"
+  ]
+ ],
+ [
+  "Quantum tunnelling",
+  "The passage of a quantum particle through an energy barrier higher than its own energy.",
+  [
+   "tunnelling",
+   "tunneling"
+  ]
+ ],
+ [
+  "Potential barrier",
+  "A region where a particle’s potential energy exceeds its total energy, forbidden in classical physics.",
+  [
+   "barrier"
+  ]
+ ],
+ [
+  "Alpha decay",
+  "Radioactive decay in which a nucleus emits a helium nucleus by tunnelling through its electrical barrier.",
+  []
+ ],
+ [
+  "Harmonic oscillator",
+  "A system with a restoring force proportional to displacement; its quantum energy levels are (n + ½)ħω.",
+  [
+   "quantum harmonic oscillator"
+  ]
+ ],
+ [
+  "Correspondence principle",
+  "Bohr’s principle that quantum predictions approach classical ones for large quantum numbers.",
+  []
+ ],
+ [
+  "Orbital",
+  "The wavefunction of an electron in an atom or molecule; its square gives where the electron is likely to be found.",
+  [
+   "orbitals",
+   "atomic orbital"
+  ]
+ ],
+ [
+  "Quantum number",
+  "An integer or half-integer labelling a quantum state, such as n, l and m for hydrogen.",
+  [
+   "quantum numbers"
+  ]
+ ],
+ [
+  "Electron configuration",
+  "The arrangement of an atom’s electrons among its orbitals, such as 1s² 2s² 2p² for carbon.",
+  [
+   "electron configurations"
+  ]
+ ],
+ [
+  "Ionisation energy",
+  "The energy needed to remove an electron from an atom.",
+  [
+   "ionization energy",
+   "ionisation energies"
+  ]
+ ],
+ [
+  "Bohr radius",
+  "The most probable distance of the electron from the nucleus in hydrogen’s ground state, 0.0529 nm.",
+  []
+ ],
+ [
+  "Spin",
+  "An intrinsic angular momentum of particles; for an electron its component along any axis is +ħ/2 or −ħ/2.",
+  [
+   "electron spin"
+  ]
+ ],
+ [
+  "Stern–Gerlach experiment",
+  "The 1922 experiment in which silver atoms passing through an uneven magnetic field split into two beams.",
+  [
+   "Stern-Gerlach experiment"
+  ]
+ ],
+ [
+  "Bloch sphere",
+  "A sphere on which every state of a two-level quantum system is represented by a point.",
+  []
+ ],
+ [
+  "Larmor precession",
+  "The circling of a magnetic moment, such as a spin, about a magnetic field at a frequency proportional to the field.",
+  []
+ ],
+ [
+  "Nuclear magnetic resonance",
+  "The absorption of radio waves by nuclear spins precessing in a magnetic field, the basis of NMR spectroscopy and MRI.",
+  [
+   "NMR"
+  ]
+ ],
+ [
+  "EPR paradox",
+  "The 1935 argument by Einstein, Podolsky and Rosen that quantum mechanics is incomplete.",
+  [
+   "EPR"
+  ]
+ ],
+ [
+  "Bell’s theorem",
+  "John Bell’s 1964 proof that no local hidden-variable theory can reproduce all predictions of quantum mechanics.",
+  [
+   "Bell's theorem",
+   "Bell inequality"
+  ]
+ ],
+ [
+  "No-signalling theorem",
+  "The result that entanglement cannot be used to send information faster than light.",
+  []
+ ],
+ [
+  "Quantum teleportation",
+  "Transfer of an unknown quantum state using shared entanglement and an ordinary message.",
+  [
+   "teleportation"
+  ]
+ ],
+ [
+  "Measurement problem",
+  "The unresolved question of how and when quantum superpositions give way to single definite measurement outcomes.",
+  []
+ ],
+ [
+  "Many-worlds interpretation",
+  "Everett’s view that the wavefunction never collapses and every measurement outcome occurs in a separate branch.",
+  [
+   "many worlds"
+  ]
+ ],
+ [
+  "Pilot-wave theory",
+  "De Broglie and Bohm’s deterministic theory in which particles have definite positions guided by the wavefunction.",
+  [
+   "Bohmian mechanics"
+  ]
+ ],
+ [
+  "Schrödinger’s cat",
+  "Schrödinger’s 1935 thought experiment of a cat whose fate is tied to a single atom’s decay.",
+  [
+   "Schrödinger's cat"
+  ]
+ ],
+ [
+  "Quantum gate",
+  "An operation that rotates the state of one or more qubits, the building block of a quantum algorithm.",
+  [
+   "quantum gates"
+  ]
+ ],
+ [
+  "Shor’s algorithm",
+  "Peter Shor’s 1994 quantum algorithm for factoring large numbers efficiently.",
+  [
+   "Shor's algorithm"
+  ]
+ ],
+ [
+  "Grover’s algorithm",
+  "Lov Grover’s 1996 quantum algorithm for finding an item in an unsorted list in about √N steps.",
+  [
+   "Grover's algorithm"
+  ]
+ ],
+ [
+  "Quantum key distribution",
+  "Sharing a secret key using quantum states, so that any eavesdropping is revealed.",
+  [
+   "QKD",
+   "BB84"
+  ]
+ ],
+ [
+  "No-cloning theorem",
+  "The result that an unknown quantum state cannot be copied perfectly.",
+  []
+ ],
+ [
+  "Stimulated emission",
+  "Emission of a photon by an excited atom triggered by an identical passing photon, the principle of the laser.",
+  []
  ]
 ];

@@ -98,6 +98,12 @@ SERIES = {
         "label": "StatMech Part",
         "lede": "A ten-part series on statistical mechanics from first principles: how counting the ways atoms can be arranged explains entropy, temperature, the gas laws, free energy, noise, quantum gases, phase transitions and life far from equilibrium, with interactive simulations and worked problems in every part.",
     },
+    "waves-of-possibility": {
+        "title": "Waves of Possibility",
+        "parts": 10,
+        "label": "QM Part",
+        "lede": "A ten-part series on quantum mechanics from the ground up: light quanta and matter waves, the Schrödinger equation, uncertainty, tunnelling, atoms and spin, entanglement and Bell’s theorem, what it all means and the quantum technologies it powers, with interactive simulations and worked problems in every part.",
+    },
     "memory-from-synapse-to-silicon": {
         "title": "Memory, from Synapse to Silicon",
         "parts": 8,
@@ -451,6 +457,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Making Sense of Data: a nine-part series on the statistics used in real experiments."
             if any((x.get("series") or {}).get("id") == "counting-the-ways" for x in posts):
                 lede += " Counting the Ways: a ten-part series on statistical mechanics, from counting microstates to entropy, temperature, free energy, phase transitions, information and life far from equilibrium."
+            if any((x.get("series") or {}).get("id") == "waves-of-possibility" for x in posts):
+                lede += " Waves of Possibility: a ten-part series on quantum mechanics, from light quanta and matter waves to entanglement, interpretations and quantum computers."
             if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):
