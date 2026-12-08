@@ -162,6 +162,19 @@ A ten-part series on quantum mechanics, from the crisis of classical physics to 
 9. **Part 9**: *What Does Quantum Mechanics Mean? Measurement, Decoherence and Interpretations* (the measurement problem, a Mach–Zehnder interferometer with quantum eraser, Schrödinger’s cat and Wigner’s friend, decoherence, six interpretations compared, tests of collapse models)
 10. **Part 10**: *Quantum Technology: Lasers, Qubits, Quantum Computers and Cryptography* (lasers, transistors and atomic clocks, a two-qubit circuit playground, Shor and Grover with a live Grover search, BB84 with an eavesdropper, error correction and the state of the field in 2026)
 
+### New Series: *The Clockwork and the Field* (subject: Science)
+A ten-part series on classical physics, from Galileo’s falling bodies to Maxwell’s light and special relativity, with live simulations, worked problems, myths, open questions and quizzes in every part:
+1. **Part 1**: *Motion and Its Description: Galileo, Falling Bodies and Projectiles* (linked position, velocity and acceleration graphs, Galileo’s inclined plane with bells, a projectile launcher with and without air resistance)
+2. **Part 2**: *Newton’s Laws of Motion: Force, Mass and Momentum* (scales in an accelerating lift, a block on a slope with friction, cart collisions with adjustable bounciness, rockets and impulse)
+3. **Part 3**: *Energy and Work: From Living Force to the Conservation of Energy* (a roller coaster with live energy bars, a block and tackle, energies from a photon to the Sun, vis viva, Joule and Noether)
+4. **Part 4**: *Rotation and Angular Momentum: Torque, Spin and Precession* (a seesaw to balance, a rolling race, a spinning skater, Kepler’s equal areas, gyroscopes, pulsars)
+5. **Part 5**: *Gravity and Orbits: From Kepler’s Ellipses to Newton’s Cannon* (Kepler’s third law for the planets, Newton’s cannon, an orbit sweeping equal areas, Cavendish, Neptune and tides)
+6. **Part 6**: *Oscillations, Resonance and Chaos: Pendulums, Springs and the Butterfly Effect* (a pendulum with exact large-swing periods, a driven oscillator and resonance curves, two double pendulums parting ways, the Millennium Bridge)
+7. **Part 7**: *Waves and Sound: Strings, Beats and the Doppler Effect* (audible standing waves on a guitar string, beats between tuning forks, a moving source breaking the sound barrier)
+8. **Part 8**: *Electricity and Magnetism: Charges, Currents and Induction* (draggable charges with field lines, a charging capacitor, a magnet inducing voltage in a coil, Ørsted and Faraday)
+9. **Part 9**: *Maxwell’s Equations and Light: The Electromagnetic Wave* (an electromagnetic wave across the spectrum, refraction and total internal reflection, soap-film colours computed from interference)
+10. **Part 10**: *Beyond Newton: Least Action and Special Relativity* (the action of a thrown ball, light clocks and time dilation, a spacetime diagram showing the relativity of simultaneity, E = mc² and GPS)
+
 ### Standalone Tutorials
 - *Mulla Nasruddin: The Stories Osho Loved (मुल्ला नसरुद्दीन के किस्से)* (in Hindi: 23 traditional Mulla Nasruddin stories retold in new words, grouped by theme (searching and the mind, ego, knowledge, love and marriage, cleverness, death), each with the point Osho drew from such tales, and how he used jokes in his talks)
 - *Osho: His Life, His Controversies and the Philosophy of Zorba the Buddha* (essay, Philosophy & Ideas: childhood in Kuchwada, the professor and “sex guru”, neo-sannyas, the Pune ashram, Rajneeshpuram and the 1984 salmonella attack, the arrest and the name “Osho”; witnessing and no-mind, active meditations with a Dynamic/Kundalini Meditation explorer, Zorba the Buddha, love and sex, religion without belief, wealth and Gandhi, his influences, admirers and critics, Legend and Record, Philosophy Corner; interactive figures and quiz)

@@ -8020,5 +8020,212 @@ window.RNLEARN_GLOSSARY = [
   "Stimulated emission",
   "Emission of a photon by an excited atom triggered by an identical passing photon, the principle of the laser.",
   []
+ ],
+ [
+  "Velocity",
+  "Speed together with direction of motion; the rate of change of position.",
+  [
+   "velocities"
+  ]
+ ],
+ [
+  "Acceleration",
+  "The rate of change of velocity, in metres per second per second.",
+  [
+   "accelerations"
+  ]
+ ],
+ [
+  "Free fall",
+  "Motion under gravity alone, with no air resistance.",
+  []
+ ],
+ [
+  "Projectile",
+  "A body moving under gravity alone after being launched, following a parabola if air resistance is negligible.",
+  [
+   "projectiles"
+  ]
+ ],
+ [
+  "Net force",
+  "The vector sum of all the forces acting on a body.",
+  [
+   "net forces"
+  ]
+ ],
+ [
+  "Impulse",
+  "Force multiplied by the time it acts, equal to the change in momentum.",
+  [
+   "impulses"
+  ]
+ ],
+ [
+  "Coefficient of friction",
+  "The ratio of the friction force to the normal force pressing two surfaces together.",
+  [
+   "coefficients of friction"
+  ]
+ ],
+ [
+  "Work",
+  "Energy transferred by a force acting through a distance: force times distance moved along the force.",
+  []
+ ],
+ [
+  "Kinetic energy",
+  "The energy of motion, one half of mass times speed squared.",
+  []
+ ],
+ [
+  "Potential energy",
+  "Energy stored by position or configuration, such as height in a gravitational field.",
+  []
+ ],
+ [
+  "Power",
+  "The rate of transferring energy, measured in watts.",
+  []
+ ],
+ [
+  "Joule",
+  "The unit of energy: the work done by a force of one newton acting through one metre.",
+  [
+   "joules"
+  ]
+ ],
+ [
+  "Torque",
+  "The turning effect of a force: force multiplied by its perpendicular distance from the pivot.",
+  [
+   "torques"
+  ]
+ ],
+ [
+  "Moment of inertia",
+  "A body’s resistance to changes in its rotation, depending on how its mass is distributed about the axis.",
+  [
+   "moments of inertia"
+  ]
+ ],
+ [
+  "Angular momentum",
+  "The rotational counterpart of momentum, moment of inertia times angular velocity; conserved when no external torque acts.",
+  []
+ ],
+ [
+  "Precession",
+  "The slow turning of the axis of a spinning body under a torque.",
+  []
+ ],
+ [
+  "Kepler’s laws",
+  "Three laws of planetary motion: elliptical orbits, equal areas in equal times, and period squared proportional to distance cubed.",
+  []
+ ],
+ [
+  "Orbit",
+  "The path of a body falling continuously around another while moving sideways fast enough to keep missing it.",
+  [
+   "orbits"
+  ]
+ ],
+ [
+  "Escape velocity",
+  "The minimum speed needed to coast away from a body’s gravity for good.",
+  []
+ ],
+ [
+  "Tide",
+  "The rise and fall of the sea caused by differences in the Moon’s and Sun’s gravitational pull across the Earth.",
+  [
+   "tides"
+  ]
+ ],
+ [
+  "Simple harmonic motion",
+  "Oscillation in which the restoring force is proportional to the displacement, giving a sine-wave motion with fixed frequency.",
+  []
+ ],
+ [
+  "Resonance",
+  "A large response of a system driven at its natural frequency.",
+  []
+ ],
+ [
+  "Damping",
+  "The loss of energy from an oscillating system, making its motion die away.",
+  []
+ ],
+ [
+  "Chaos",
+  "Behaviour of a deterministic system in which tiny differences in starting conditions grow exponentially, making long-term prediction impossible.",
+  [
+   "chaotic"
+  ]
+ ],
+ [
+  "Wavelength",
+  "The distance between successive crests of a wave.",
+  [
+   "wavelengths"
+  ]
+ ],
+ [
+  "Harmonic",
+  "A whole-number multiple of the fundamental frequency of a vibrating system.",
+  [
+   "harmonics"
+  ]
+ ],
+ [
+  "Doppler effect",
+  "The change in observed frequency of a wave due to motion of its source or observer.",
+  []
+ ],
+ [
+  "Beats",
+  "The regular swelling and fading of sound when two notes of slightly different frequency are played together.",
+  []
+ ],
+ [
+  "Coulomb’s law",
+  "The force between two charges is proportional to the product of the charges and inversely proportional to the square of their distance.",
+  []
+ ],
+ [
+  "Capacitor",
+  "A device that stores electric charge and energy between two separated conductors.",
+  [
+   "capacitors"
+  ]
+ ],
+ [
+  "Maxwell’s equations",
+  "The four equations describing how electric and magnetic fields are produced by charges and currents and by each other.",
+  []
+ ],
+ [
+  "Refractive index",
+  "The factor by which light slows in a material compared with a vacuum.",
+  [
+   "refractive indices"
+  ]
+ ],
+ [
+  "Total internal reflection",
+  "Complete reflection of light at a boundary with a less dense material, beyond the critical angle.",
+  []
+ ],
+ [
+  "Principle of least action",
+  "The principle that a system follows the path for which the action, the time integral of kinetic minus potential energy, is stationary.",
+  []
+ ],
+ [
+  "Lagrangian",
+  "The difference between kinetic and potential energy, from which the equations of motion follow.",
+  []
  ]
 ];
