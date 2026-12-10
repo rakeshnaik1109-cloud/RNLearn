@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase Transitions and the Ising Model: Magnets, Critical Points and Universality — RNLearn</title>
+  <meta name="description" content="How many particles acting together produce sudden change: the Ising model of a magnet, Monte Carlo simulation, mean-field theory, Onsager’s exact solution and universality.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/phase-transitions-and-the-ising-model.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Phase Transitions and the Ising Model: Magnets, Critical Points and Universality — RNLearn">
+  <meta property="og:description" content="How many particles acting together produce sudden change: the Ising model of a magnet, Monte Carlo simulation, mean-field theory, Onsager’s exact solution and universality.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/phase-transitions-and-the-ising-model.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phase Transitions and the Ising Model: Magnets, Critical Points and Universality — RNLearn">
+  <meta name="twitter:description" content="How many particles acting together produce sudden change: the Ising model of a magnet, Monte Carlo simulation, mean-field theory, Onsager’s exact solution and universality.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Phase Transitions and the Ising Model: Magnets, Critical Points and Universality",
+    "description": "How many particles acting together produce sudden change: the Ising model of a magnet, Monte Carlo simulation, mean-field theory, Onsager’s exact solution and universality.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-07",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/phase-transitions-and-the-ising-model.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Phase Transitions and the Ising Model: Magnets, Critical Points and Universality</h1>
+        <p class="article-standfirst">
+          Heat a magnet past 770 °C and it suddenly stops being a magnet. Such abrupt changes emerge only when vast numbers of particles act together. A deceptively simple model of tiny up-or-down magnets explains them, and reveals that near a critical point a magnet and a boiling fluid obey the same laws.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-07">7 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>22 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="quantum-statistics-bosons-and-fermions.html">← Part 7: Quantum Statistics: Bosons, Fermions and the Glow of Hot Things</a>
+    <a href="entropy-as-information.html">Part 9: Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Magnet That Forgets</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Ising Model</a></li>
+              <li><a class="toc-link" href="#section-4">4. Simulating with Monte Carlo</a></li>
+              <li><a class="toc-link" href="#section-5">5. Mean-Field Theory</a></li>
+              <li><a class="toc-link" href="#section-6">6. Exact Results and Critical Exponents</a></li>
+              <li><a class="toc-link" href="#section-7">7. Universality and the Renormalization Group</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> phase transitions, where a small change in temperature produces a sudden change in behaviour. We build the simplest model that has one, the Ising model of a magnet, simulate it with the Monte Carlo method, and solve it approximately with mean-field theory. Then we compare with Onsager’s exact solution and discover that near the critical point the details of a system stop mattering: magnets and boiling fluids share the same numbers, an idea called universality, explained by the renormalization group.</p>
+            <p><strong>You need:</strong> <a href="temperature-and-the-boltzmann-distribution.html">Part 3</a> (the Boltzmann distribution), <a href="free-energy-and-equilibrium.html">Part 5</a> (free energy as energy against entropy) and, for the critical point of fluids, <a href="the-ideal-gas-from-scratch.html">Part 4</a>.</p>
+            <p><strong>Try:</strong> three interactive figures: a live simulation of ten thousand spins you can heat and cool, a graphical solution of mean-field theory against the exact answer, and a “zoom out” machine that shows why critical points look the same at every scale, plus five worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Magnet That Forgets</h2>
+            <p>Heat an iron magnet and at 770 °C it abruptly stops being a magnet. Cool it again (in a magnetic field) and the magnetism returns. In 1895 Pierre Curie measured this carefully and found that each ferromagnetic material has a sharp temperature, now called its <strong>Curie temperature</strong>, above which its spontaneous magnetisation vanishes: 770 °C for iron, 354 °C for nickel. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Water freezing, a liquid boiling, a metal becoming superconducting and an alloy ordering its atoms are all examples of the same phenomenon: a <strong>phase transition</strong>, where matter reorganises itself completely at a precise temperature.</p>
+            <p>Phase transitions are puzzling from the viewpoint of this series. The partition function of any finite system is a sum of smooth exponentials, so every thermodynamic quantity should change smoothly with temperature. Sharp transitions can appear only in the limit of infinitely many particles, through the cooperation of enormous numbers of them. Understanding how took most of the twentieth century and led, through a deceptively simple model of a magnet, to some of the deepest ideas in physics.</p>
+            <figure class="fig" data-fig="fig-sm-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 is about how many particles acting together produce sudden change. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sm8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Curie’s magnets to the renormalization group, 1895–1971.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Ising Model</h2>
+            <p>In 1920 Wilhelm Lenz proposed a stripped-down magnet: a lattice of sites, each holding a tiny magnet, or <em>spin</em>, $s_i$, that can point only up ($+1$) or down ($-1$). <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Neighbouring spins prefer to align, and an external field $h$ favours one direction, so the energy is</p>
+            <p>$$E = -J\sum_{\langle ij\rangle} s_i s_j - h\sum_i s_i,$$</p>
+            <p>where the first sum runs over neighbouring pairs and $J > 0$ measures the strength of the alignment. This is the <strong>Ising model</strong>, named after Lenz’s student Ernst Ising, who solved it for a one-dimensional chain in his 1924 thesis. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> He found no phase transition: the chain is disordered at every temperature above zero. The reason is a contest from Part 5. Breaking an aligned chain into two oppositely magnetised domains costs only the energy $2J$ of one misaligned pair, but the break can be placed in any of $N$ positions, gaining entropy $k_\mathrm{B}\ln N$. For a long chain the free energy $F = E - TS$ always favours breaks, so long-range order is destroyed (Problem 4). Ising concluded, wrongly, that his model could not explain ferromagnetism in any dimension, and left research physics. He learned only decades later that his model had become one of the most studied in science. <span class="cite-group">[<a class="cite" href="#ref-14">14</a>]</span></p>
+            <p>The model’s appeal is its generality. Read “up” and “down” as “occupied” and “empty” and it becomes a <em>lattice gas</em>, a model of liquid and vapour; read them as two kinds of atom and it describes an alloy. In 1982 John Hopfield used Ising-like spins as model neurons in a network that stores memories as low-energy states, <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span> work recognised by the 2024 Nobel Prize in Physics.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Simulating with Monte Carlo</h2>
+            <p>Even a small 10 × 10 Ising lattice has $2^{100} \approx 10^{30}$ microstates, far too many to list. In 1953 Nicholas Metropolis, Arianna and Marshall Rosenbluth, and Augusta and Edward Teller, working on one of the first electronic computers at Los Alamos, found a way round this. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Instead of summing over all states, generate a sequence of states by small random changes, accepting each change with a carefully chosen probability:</p>
+            <ul>
+              <li>pick a spin at random and consider flipping it;</li>
+              <li>if the flip lowers the energy, do it;</li>
+              <li>if it raises the energy by $\Delta E$, do it with probability $e^{-\Delta E/k_\mathrm{B}T}$.</li>
+            </ul>
+            <p>This <strong>Metropolis algorithm</strong> guarantees that, after enough steps, states turn up with exactly their Boltzmann probabilities, so averages over the sequence equal thermal averages. It is one of the most influential algorithms ever devised, used today for everything from protein folding to cosmology and machine learning. Figure 3 runs it on a 100 × 100 lattice.</p>
+            <figure class="fig" data-fig="fig-sm-ising">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The two-dimensional Ising model, simulated.</strong> Blue squares are up spins. Cool the lattice below kT ≈ 2.27 J and domains grow until one direction dominates; heat it above and only small clusters survive. Near the critical value, clusters of every size appear. The trace shows the magnetisation over time.
+              </figcaption>
+            </figure>
+            <p>Watch three regimes. At low temperature, energy wins: neighbouring spins align, domains grow and merge, and the lattice magnetises spontaneously in one direction or the other, chosen by chance. At high temperature, entropy wins: spins flip almost freely and the magnetisation averages to zero. In between lies the <strong>critical point</strong>, where the system cannot decide: patches of all sizes form and dissolve, the magnetisation swings wildly, and the relaxation becomes very slow.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Mean-Field Theory</h2>
+            <p>The first successful theory of ferromagnetism came from Pierre Weiss in 1907. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Its idea is to replace the jostling neighbours of each spin by their average. A spin with $z$ neighbours, each with average magnetisation $m$, feels an effective field $zJm + h$. A single spin in a field is a two-level system (Part 3), so its average is $\tanh((zJm + h)/k_\mathrm{B}T)$. Self-consistency requires this to equal $m$:</p>
+            <p>$$m = \tanh\!\left(\frac{zJm + h}{k_\mathrm{B}T}\right).$$</p>
+            <p>With $h = 0$, $m = 0$ is always a solution. But when the slope of the tanh curve at the origin, $zJ/k_\mathrm{B}T$, exceeds 1, two more solutions $\pm m_0$ appear, and they have lower free energy. So the system magnetises below $T_c = zJ/k_\mathrm{B}$, and just below it $m \propto (T_c - T)^{1/2}$. Figure 4 shows the graphical solution.</p>
+            <figure class="fig" data-fig="fig-sm-meanfield">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Mean-field theory.</strong> Left: solutions of m = tanh(mT<sub>c</sub>/T) are the crossings of the curve and the line; below T<sub>c</sub> two magnetised solutions appear. Right: the magnetisation predicted by mean-field theory compared with Onsager and Yang’s exact result for the two-dimensional model, each plotted against its own T<sub>c</sub>.
+              </figcaption>
+            </figure>
+            <p>In 1937 Lev Landau generalised the idea. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Every continuous transition has an <strong>order parameter</strong>, a quantity that is zero in the disordered phase and non-zero in the ordered one: the magnetisation of a magnet, the density difference between liquid and vapour, the condensate fraction of Part 7. The ordered phase has less symmetry than the laws that govern it. The Ising energy does not care whether spins point up or down, yet below $T_c$ the system picks one. This <strong>spontaneous symmetry breaking</strong> turned out to be one of the great organising ideas of physics, reaching from magnets to superconductors to the Higgs mechanism of particle physics.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Exact Results and Critical Exponents</h2>
+            <p>Mean-field theory ignores fluctuations, and near a critical point fluctuations are everything. In 1936 Rudolf Peierls showed by a clever counting of domain walls that the two-dimensional Ising model does order at low temperature, unlike Ising’s chain: in two dimensions the energy cost of a domain grows with its perimeter, which beats the entropy of its possible shapes. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Then in 1944 Lars Onsager astonished the physics world with an exact solution of the two-dimensional model in zero field, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> a feat of mathematics that is still hard going today. The critical temperature is</p>
+            <p>$$k_\mathrm{B}T_c = \frac{2J}{\ln(1 + \sqrt 2)} \approx 2.269\,J,$$</p>
+            <p>well below the mean-field value of $4J$. In 1952 Chen Ning Yang derived the exact magnetisation, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> which near $T_c$ behaves as $m \propto (T_c - T)^{1/8}$, not $(T_c - T)^{1/2}$. The heat capacity diverges logarithmically instead of jumping.</p>
+            <p>These powers are <strong>critical exponents</strong>. Near any continuous transition, quantities follow power laws in $T - T_c$: the order parameter with exponent $\beta$, the susceptibility with $\gamma$, the correlation length (the typical size of fluctuating patches) with $\nu$. Mean-field theory gives $\beta = 1/2$, $\gamma = 1$, $\nu = 1/2$ always. The exact two-dimensional values are $1/8$, $7/4$ and $1$. Experiments on real three-dimensional systems give yet another set, around $\beta \approx 0.33$, $\gamma \approx 1.24$, $\nu \approx 0.63$.</p>
+            <p>The diverging correlation length has a beautiful visible consequence. Near its critical point a fluid contains density fluctuations of all sizes, including sizes comparable to the wavelength of light, so it scatters light strongly and turns milky. Thomas Andrews saw this <em>critical opalescence</em> in carbon dioxide in 1869; Smoluchowski and Einstein explained it in 1908–1910. <span class="cite-group">[<a class="cite" href="#ref-17">17</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Universality and the Renormalization Group</h2>
+            <p>In 1945 Edward Guggenheim plotted the liquid and vapour densities of eight different substances, from neon to methane, near their critical points, in units scaled by each one’s critical values. All eight fell on a single curve, with the density difference vanishing as $(T_c - T)^{\beta}$ with $\beta \approx 1/3$. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Later measurements showed that this exponent is the same as for three-dimensional uniaxial magnets and the three-dimensional Ising model. Fluids and magnets, with entirely different forces and particles, share the same critical behaviour. This is <strong>universality</strong>: near a critical point, only a few features matter, chiefly the dimension of space and the symmetry of the order parameter. Systems sharing them belong to the same <em>universality class</em>.</p>
+            <p>The explanation began with Leo Kadanoff in 1966. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Near $T_c$ the correlation length is huge, so the microscopic details should not matter. Group the spins into blocks, replace each block by a single “block spin”, and the new lattice should look like an Ising model at a different temperature. Repeating this zooming-out defines a flow: below $T_c$ the picture flows towards perfect order, above $T_c$ towards complete disorder, and exactly at $T_c$ it looks the same at every scale. In 1971 Kenneth Wilson turned the idea into the <strong>renormalization group</strong>, a method for actually calculating critical exponents, <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> and won the 1982 Nobel Prize in Physics. Figure 5 lets you watch the flow.</p>
+            <figure class="fig" data-fig="fig-sm-blockspin">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Zooming out.</strong> An Ising configuration (left) and three successive block-spin coarse-grainings, each replacing 2 × 2 blocks by their majority spin. Below T<sub>c</sub> the pictures flow towards order, above towards randomness; at T<sub>c</sub> they look alike at every scale.
+              </figcaption>
+            </figure>
+            <p>Universality explains why a model as crude as Ising’s can give exact answers for real fluids: at the critical point, all the details that the model gets wrong are washed out by coarse-graining. It is perhaps the clearest example in physics of how simple laws emerge from complicated microscopic worlds, a theme that runs through this whole series. <span class="cite-group">[<a class="cite" href="#ref-18">18</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1 (easy): domain walls</div>
+              <p>An open chain of 10 Ising spins, all up, in zero field. What is its energy? What does it cost to flip the end spin, a middle spin, or the last four spins together?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>There are 9 neighbouring pairs, all aligned: $E = $ <strong>$-9J$</strong>. Flipping the end spin breaks one bond: <strong>$+2J$</strong>. A single middle spin breaks two: <strong>$+4J$</strong>. Flipping the last four together creates only one misaligned pair, a single domain wall: <strong>$+2J$</strong>. The energy cost is in the walls, not the size of the domain, which is why long chains break up so easily.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2 (easy): how good is mean field?</div>
+              <p>Compare the mean-field critical temperature $zJ/k_\mathrm{B}$ with the exact or best numerical values: $2.269J/k_\mathrm{B}$ for the square lattice ($z = 4$) and $4.512J/k_\mathrm{B}$ for the simple cubic lattice ($z = 6$).</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Square: $4/2.269 = 1.76$, <strong>76 % too high</strong>. Cubic: $6/4.512 = 1.33$, <strong>33 % too high</strong>. Mean field improves as each spin has more neighbours, because the average field fluctuates less. Above four dimensions it gives the critical exponents exactly.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3 (medium): a Metropolis step</div>
+              <p>On the square lattice at the critical temperature, $k_\mathrm{B}T = 2.269J$, a spin is aligned with all four neighbours. What is the probability that a Metropolis step flips it? What if two neighbours are up and two down?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Flipping it breaks four bonds: $\Delta E = 8J$, so $p = e^{-8/2.269} = e^{-3.53} \approx$ <strong>0.029</strong>. With two up and two down neighbours, $\Delta E = 0$ and the flip is <strong>always accepted</strong>. Spins on domain boundaries flip freely; spins deep inside domains rarely do.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4 (medium): why one dimension cannot order</div>
+              <p>In a ring or long chain of $N = 10^6$ Ising spins, one domain wall costs energy $2J$ and can sit in about $N$ places. Above what temperature does adding a wall lower the free energy? What happens as $N \to \infty$?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>$\Delta F = 2J - k_\mathrm{B}T\ln N < 0$ when $k_\mathrm{B}T > 2J/\ln N = 2J/13.8 \approx$ <strong>$0.145J$</strong>. As $N \to \infty$, $\ln N \to \infty$ and the threshold falls to zero: at any positive temperature an infinite chain breaks into domains and has no long-range order. In two dimensions a domain’s wall grows with its size, and the argument fails.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5 (harder): critical exponents matter</div>
+              <p>At $T = 0.99\,T_c$, compare the magnetisation of the two-dimensional Ising model from the exact formula $m = [1 - \sinh^{-4}(2J/k_\mathrm{B}T)]^{1/8}$ with the mean-field solution of $m = \tanh(m/0.99)$.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>Exact: $k_\mathrm{B}T = 0.99 \times 2.269J = 2.246J$, so $\sinh(2/2.246) = \sinh(0.890) = 1.013$, $\sinh^{-4} = 0.951$, and $m = (0.049)^{1/8} \approx$ <strong>0.69</strong>. Mean field: solving numerically (or using $m \approx \sqrt{3(1 - T/T_c)}$) gives <strong>0.17</strong>. Just 1 % below $T_c$, the real two-dimensional magnet is already 69 % magnetised, four times more than mean field predicts, because $(0.01)^{1/8} = 0.56$ while $(0.01)^{1/2} = 0.1$.</p></details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Open questions: the three-dimensional Ising model</div>
+              <p>Onsager solved the Ising model in two dimensions in 1944. Eighty years later, nobody has solved it exactly in three, and there are reasons to suspect that no closed-form solution exists. Its critical exponents are nevertheless known to extraordinary precision: Monte Carlo simulations and a modern method called the conformal bootstrap, which uses the scale invariance of the critical point to constrain what the exponents can be, give $\beta = 0.326419$ with uncertainty in the sixth decimal place. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> Why the bootstrap works so well, whether the exponents have any simple closed form, and how to extend these methods to transitions far from equilibrium remain active research questions.</p>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Try it yourself: phase transitions</div>
+              <ol>
+                <li>In Figure 3, start from “All up” at kT = 1.5 J, then slowly raise the temperature. At what temperature does the magnetisation collapse? Repeat cooling from a random start.</li>
+                <li>In Figure 3, set kT = 3 J and switch the field on and off. Then do the same at kT = 1.5 J. Which magnet remembers its last field?</li>
+                <li>In Figure 4, find the temperature at which mean-field magnetisation reaches 0.5. Compare the exact curve at the same T/T<sub>c</sub>.</li>
+                <li>In Figure 5, take several samples at T<sub>c</sub>. Do the coarse-grained pictures ever become uniform or random?</li>
+                <li>Heat a small steel paperclip in a flame (with pliers, safely) while holding a strong magnet near it, and watch it drop away when it gets hot enough; it is attracted again as it cools. You have crossed the Curie point of steel.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Myth vs Reality: “heat destroys the atomic magnets”</div>
+              <p><strong>The myth:</strong> a magnet loses its magnetism when heated because the heat destroys the tiny magnets inside its atoms.</p>
+              <p><strong>The reality:</strong> above the Curie temperature each iron atom remains just as magnetic as before. What is lost is the <em>alignment</em>: thermal agitation overwhelms the interaction that makes neighbouring atomic moments point the same way, so they point in random directions and cancel. The material becomes a paramagnet, still attracted weakly to a magnet, with a response that grows as the temperature falls towards $T_c$. <span class="cite-group">[<a class="cite" href="#ref-15">15</a>]</span> This is exactly the Ising model above its critical temperature: every spin is still $\pm 1$; only the order is gone.</p>
+              <p><strong>Why it matters:</strong> phase transitions are about collective organisation, not about changes in the individual parts.</p>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Key takeaways</div>
+              <ul>
+                <li>Phase transitions are sudden reorganisations that emerge only in very large systems, from the contest between energy and entropy.</li>
+                <li>The Ising model, $E = -J\sum s_is_j - h\sum s_i$, has no transition in one dimension but does in two and three.</li>
+                <li>The Metropolis Monte Carlo algorithm samples Boltzmann probabilities by random moves; it simulates systems far too large to count.</li>
+                <li>Mean-field theory replaces neighbours by an average, predicting $T_c = zJ/k_\mathrm{B}$ and exponent $\beta = 1/2$; it ignores fluctuations.</li>
+                <li>Onsager’s exact solution gives $k_\mathrm{B}T_c = 2.269J$ and $\beta = 1/8$ in two dimensions.</li>
+                <li>Near critical points quantities follow power laws whose exponents are universal, shared by fluids and magnets, as explained by the renormalization group.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre Curie</td><td style="padding:0.6rem 0.8rem;">1859–1906<br>France</td><td style="padding:0.6rem 0.8rem;">Magnetism and temperature (1895)</td><td style="padding:0.6rem 0.8rem;">Discovered the sharp loss of ferromagnetism on heating.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre Weiss</td><td style="padding:0.6rem 0.8rem;">1865–1940<br>France</td><td style="padding:0.6rem 0.8rem;">Molecular field theory (1907)</td><td style="padding:0.6rem 0.8rem;">Created the first mean-field theory.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Wilhelm Lenz &amp; Ernst Ising</td><td style="padding:0.6rem 0.8rem;">1888–1957 / 1900–1998<br>Germany, USA</td><td style="padding:0.6rem 0.8rem;">The Lenz–Ising model (1920–1925)</td><td style="padding:0.6rem 0.8rem;">Invented and first solved the most studied model in statistical physics.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Lars Onsager</td><td style="padding:0.6rem 0.8rem;">1903–1976<br>Norway, USA</td><td style="padding:0.6rem 0.8rem;">Exact 2D solution (1944); Nobel Prize in Chemistry 1968</td><td style="padding:0.6rem 0.8rem;">Proved that a phase transition emerges from a simple model, with non-mean-field exponents.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Nicholas Metropolis &amp; colleagues</td><td style="padding:0.6rem 0.8rem;">1915–1999<br>USA</td><td style="padding:0.6rem 0.8rem;">Metropolis algorithm (1953, with the Rosenbluths and Tellers)</td><td style="padding:0.6rem 0.8rem;">Made computer simulation of thermal systems possible.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Lev Landau</td><td style="padding:0.6rem 0.8rem;">1908–1968<br>Soviet Union</td><td style="padding:0.6rem 0.8rem;">Theory of phase transitions (1937); Nobel Prize 1962</td><td style="padding:0.6rem 0.8rem;">Introduced order parameters and symmetry breaking.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Leo Kadanoff</td><td style="padding:0.6rem 0.8rem;">1937–2015<br>USA</td><td style="padding:0.6rem 0.8rem;">Block spins and scaling (1966)</td><td style="padding:0.6rem 0.8rem;">Explained why critical points look the same at every scale.</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.6rem 0.8rem; font-weight:600;">Kenneth Wilson</td><td style="padding:0.6rem 0.8rem;">1936–2013<br>USA</td><td style="padding:0.6rem 0.8rem;">Renormalization group (1971); Nobel Prize 1982</td><td style="padding:0.6rem 0.8rem;">Explained universality and calculated critical exponents.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on phase transitions and the Ising model.</p>
+            <figure class="fig" data-fig="fig-quiz-sm8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and quotations in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Curie, Pierre.</strong> (1895). "Propriétés magnétiques des corps à diverses températures." <em>Annales de Chimie et de Physique</em>, 7th series, 5: 289–405.</li>
+              <li id="ref-2"><strong>Weiss, Pierre.</strong> (1907). "L’hypothèse du champ moléculaire et la propriété ferromagnétique." <em>Journal de Physique Théorique et Appliquée</em>, 6(1): 661–690.</li>
+              <li id="ref-3"><strong>Lenz, Wilhelm.</strong> (1920). "Beitrag zum Verständnis der magnetischen Erscheinungen in festen Körpern." <em>Physikalische Zeitschrift</em>, 21: 613–615.</li>
+              <li id="ref-4"><strong>Ising, Ernst.</strong> (1925). "Beitrag zur Theorie des Ferromagnetismus." <em>Zeitschrift für Physik</em>, 31: 253–258.</li>
+              <li id="ref-5"><strong>Peierls, Rudolf.</strong> (1936). "On Ising’s model of ferromagnetism." <em>Mathematical Proceedings of the Cambridge Philosophical Society</em>, 32(3): 477–481.</li>
+              <li id="ref-6"><strong>Onsager, Lars.</strong> (1944). "Crystal statistics. I. A two-dimensional model with an order-disorder transition." <em>Physical Review</em>, 65(3–4): 117–149.</li>
+              <li id="ref-7"><strong>Yang, C. N.</strong> (1952). "The spontaneous magnetization of a two-dimensional Ising model." <em>Physical Review</em>, 85(5): 808–816.</li>
+              <li id="ref-8"><strong>Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H. &amp; Teller, E.</strong> (1953). "Equation of state calculations by fast computing machines." <em>Journal of Chemical Physics</em>, 21(6): 1087–1092.</li>
+              <li id="ref-9"><strong>Landau, Lev.</strong> (1937). "On the theory of phase transitions." <em>Zhurnal Eksperimental’noi i Teoreticheskoi Fiziki</em>, 7: 19–32.</li>
+              <li id="ref-10"><strong>Guggenheim, E. A.</strong> (1945). "The principle of corresponding states." <em>Journal of Chemical Physics</em>, 13(7): 253–261.</li>
+              <li id="ref-11"><strong>Kadanoff, Leo P.</strong> (1966). "Scaling laws for Ising models near T<sub>c</sub>." <em>Physics Physique Fizika</em>, 2(6): 263–272.</li>
+              <li id="ref-12"><strong>Wilson, Kenneth G.</strong> (1971). "Renormalization group and critical phenomena. I. Renormalization group and the Kadanoff scaling picture." <em>Physical Review B</em>, 4(9): 3174–3183.</li>
+              <li id="ref-13"><strong>Kos, F., Poland, D., Simmons-Duffin, D. &amp; Vichi, A.</strong> (2016). "Precision islands in the Ising and O(N) models." <em>Journal of High Energy Physics</em>, 2016(8): 36.</li>
+              <li id="ref-14"><strong>Brush, Stephen G.</strong> (1967). "History of the Lenz–Ising model." <em>Reviews of Modern Physics</em>, 39(4): 883–893.</li>
+              <li id="ref-15"><strong>Blundell, Stephen.</strong> (2001). <em>Magnetism in Condensed Matter</em>. Oxford: Oxford University Press.</li>
+              <li id="ref-16"><strong>Hopfield, J. J.</strong> (1982). "Neural networks and physical systems with emergent collective computational abilities." <em>Proceedings of the National Academy of Sciences USA</em>, 79(8): 2554–2558.</li>
+              <li id="ref-17"><strong>Einstein, Albert.</strong> (1910). "Theorie der Opaleszenz von homogenen Flüssigkeiten und Flüssigkeitsgemischen in der Nähe des kritischen Zustandes." <em>Annalen der Physik</em>, 338(16): 1275–1298.</li>
+              <li id="ref-18"><strong>Sethna, James P.</strong> (2006). <em>Statistical Mechanics: Entropy, Order Parameters, and Complexity</em>. Oxford: Oxford University Press.</li>
+            </ol>
+          </section>
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Phase Transitions and the Ising Model: Magnets, Critical Points and Universality.” <em>RNLearn</em>, 07 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/phase-transitions-and-the-ising-model.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/phase-transitions-and-the-ising-model.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026phase,
+  author = {Naik, Rakesh},
+  title  = {Phase Transitions and the Ising Model: Magnets, Critical Points and Universality},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/phase-transitions-and-the-ising-model.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/counting-the-ways.html">Counting the Ways</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="quantum-statistics-bosons-and-fermions.html">← Part 7: Quantum Statistics: Bosons, Fermions and the Glow of Hot Things</a>
+    <a href="entropy-as-information.html">Part 9: Entropy as Information: Shannon, Maxwell’s Demon and Maximum Entropy →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/phase-transitions-and-the-ising-model.js"></script>
+</body>
+</html>

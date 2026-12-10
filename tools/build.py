@@ -92,6 +92,36 @@ SERIES = {
         "label": "Minds Part",
         "lede": "A twelve-part series on the scientists and philosophers who changed how we know, told in pairs and groups around one big question each, from Socrates, Plato and Aristotle to Popper, Kuhn and Turing.",
     },
+    "counting-the-ways": {
+        "title": "Counting the Ways",
+        "parts": 10,
+        "label": "StatMech Part",
+        "lede": "A ten-part series on statistical mechanics from first principles: how counting the ways atoms can be arranged explains entropy, temperature, the gas laws, free energy, noise, quantum gases, phase transitions and life far from equilibrium, with interactive simulations and worked problems in every part.",
+    },
+    "waves-of-possibility": {
+        "title": "Waves of Possibility",
+        "parts": 10,
+        "label": "QM Part",
+        "lede": "A ten-part series on quantum mechanics from the ground up: light quanta and matter waves, the Schrödinger equation, uncertainty, tunnelling, atoms and spin, entanglement and Bell’s theorem, what it all means and the quantum technologies it powers, with interactive simulations and worked problems in every part.",
+    },
+    "clockwork-and-the-field": {
+        "title": "The Clockwork and the Field",
+        "parts": 10,
+        "label": "CP Part",
+        "lede": "A ten-part series on classical physics: motion, Newton’s laws, energy, rotation, gravity and orbits, oscillations and chaos, waves and sound, electricity and magnetism, Maxwell and light, and what lies beyond Newton, with interactive simulations and worked problems in every part.",
+    },
+    "particles-of-light": {
+        "title": "Particles of Light",
+        "parts": 12,
+        "label": "Photonics Part",
+        "lede": "A twelve-part series on quantum photonics from the very basics to the research frontier: what photons are, polarisation qubits, single-photon interference, photon statistics, quantum states of light, light–matter interaction, sources and detectors of single photons, two-photon interference, entanglement, quantum communication and photonic quantum computing, with interactive simulations and worked problems in every part.",
+    },
+    "memory-from-synapse-to-silicon": {
+        "title": "Memory, from Synapse to Silicon",
+        "parts": 8,
+        "label": "Memory Part",
+        "lede": "An eight-part series on memory, from the physics every memory must obey, through how brains and synapses remember, to the materials and chips that store our data and the new memories that try to work like synapses, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -443,6 +473,18 @@ def build_site(root_dir, check_mode=False):
             lede = "How We Measured the Universe: a twelve-part series on how people measured the Earth, the Moon, the Sun, the stars, light, time and atoms, with experiments you can try yourself."
             if any((x.get("series") or {}).get("id") == "making-sense-of-data" for x in posts):
                 lede += " Making Sense of Data: a nine-part series on the statistics used in real experiments."
+            if any((x.get("series") or {}).get("id") == "counting-the-ways" for x in posts):
+                lede += " Counting the Ways: a ten-part series on statistical mechanics, from counting microstates to entropy, temperature, free energy, phase transitions, information and life far from equilibrium."
+            if any((x.get("series") or {}).get("id") == "waves-of-possibility" for x in posts):
+                lede += " Waves of Possibility: a ten-part series on quantum mechanics, from light quanta and matter waves to entanglement, interpretations and quantum computers."
+            if any((x.get("series") or {}).get("id") == "clockwork-and-the-field" for x in posts):
+                lede += " The Clockwork and the Field: a ten-part series on classical physics, from Galileo’s falling bodies and Newton’s laws to Maxwell’s light and special relativity."
+            if any((x.get("series") or {}).get("id") == "particles-of-light" for x in posts):
+                lede += " Particles of Light: a twelve-part series on quantum photonics, from what a photon is to single-photon sources and detectors, entanglement, quantum communication and photonic quantum computers."
+            if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
+                lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
+            if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
+                lede += " Ultrafast Optics: a twelve-part series on femtosecond and attosecond light pulses, from what a short pulse is to mode-locking, nonlinear optics, frequency combs and attosecond science."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "Minds That Changed How We Know: a twelve-part series on scientists and philosophers, from Socrates, Plato and Aristotle to Popper, Kuhn and Turing, with interactive figures that let you try their ideas."
