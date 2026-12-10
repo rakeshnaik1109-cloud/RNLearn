@@ -110,6 +110,12 @@ SERIES = {
         "label": "CP Part",
         "lede": "A ten-part series on classical physics: motion, Newton’s laws, energy, rotation, gravity and orbits, oscillations and chaos, waves and sound, electricity and magnetism, Maxwell and light, and what lies beyond Newton, with interactive simulations and worked problems in every part.",
     },
+    "particles-of-light": {
+        "title": "Particles of Light",
+        "parts": 12,
+        "label": "Photonics Part",
+        "lede": "A twelve-part series on quantum photonics from the very basics to the research frontier: what photons are, polarisation qubits, single-photon interference, photon statistics, quantum states of light, light–matter interaction, sources and detectors of single photons, two-photon interference, entanglement, quantum communication and photonic quantum computing, with interactive simulations and worked problems in every part.",
+    },
     "memory-from-synapse-to-silicon": {
         "title": "Memory, from Synapse to Silicon",
         "parts": 8,
@@ -467,6 +473,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Waves of Possibility: a ten-part series on quantum mechanics, from light quanta and matter waves to entanglement, interpretations and quantum computers."
             if any((x.get("series") or {}).get("id") == "clockwork-and-the-field" for x in posts):
                 lede += " The Clockwork and the Field: a ten-part series on classical physics, from Galileo’s falling bodies and Newton’s laws to Maxwell’s light and special relativity."
+            if any((x.get("series") or {}).get("id") == "particles-of-light" for x in posts):
+                lede += " Particles of Light: a twelve-part series on quantum photonics, from what a photon is to single-photon sources and detectors, entanglement, quantum communication and photonic quantum computers."
             if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):

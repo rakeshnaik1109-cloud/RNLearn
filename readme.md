@@ -175,6 +175,10 @@ A ten-part series on classical physics, from Galileo’s falling bodies to Maxwe
 9. **Part 9**: *Maxwell’s Equations and Light: The Electromagnetic Wave* (an electromagnetic wave across the spectrum, refraction and total internal reflection, soap-film colours computed from interference)
 10. **Part 10**: *Beyond Newton: Least Action and Special Relativity* (the action of a thrown ball, light clocks and time dilation, a spacetime diagram showing the relativity of simultaneity, E = mc² and GPS)
 
+### New Series: *Particles of Light* (subject: Science)
+A twelve-part series on quantum photonics, from the very basics to the research frontier, with interactive simulations, worked problems and quizzes in every part:
+1. **Part 1**: *What Is Light? From Waves to Photons, and the Test That Proved Them* (light as a wave, photon energy and momentum, a photon calculator, interference built one photon at a time, the eye and single photons, why clicks do not prove photons, the Grangier–Roger–Aspect beam splitter test with a laser/thermal/single-photon simulator, what a photon is, the four signatures of quantum light)
+
 ### Standalone Tutorials
 - *Mulla Nasruddin: The Stories Osho Loved (मुल्ला नसरुद्दीन के किस्से)* (in Hindi: 23 traditional Mulla Nasruddin stories retold in new words, grouped by theme (searching and the mind, ego, knowledge, love and marriage, cleverness, death), each with the point Osho drew from such tales, and how he used jokes in his talks)
 - *Osho: His Life, His Controversies and the Philosophy of Zorba the Buddha* (essay, Philosophy & Ideas: childhood in Kuchwada, the professor and “sex guru”, neo-sannyas, the Pune ashram, Rajneeshpuram and the 1984 salmonella attack, the arrest and the name “Osho”; witnessing and no-mind, active meditations with a Dynamic/Kundalini Meditation explorer, Zorba the Buddha, love and sex, religion without belief, wealth and Gandhi, his influences, admirers and critics, Legend and Record, Philosophy Corner; interactive figures and quiz)
