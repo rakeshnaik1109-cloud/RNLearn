@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers — RNLearn</title>
+  <meta name="description" content="How compressors undo dispersion: grating and prism pairs, matching third-order dispersion, chirped mirrors, programmable pulse shapers and hollow-fibre compression, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/compressing-ultrashort-pulses.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers — RNLearn">
+  <meta property="og:description" content="How compressors undo dispersion: grating and prism pairs, matching third-order dispersion, chirped mirrors, programmable pulse shapers and hollow-fibre compression, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/compressing-ultrashort-pulses.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers — RNLearn">
+  <meta name="twitter:description" content="How compressors undo dispersion: grating and prism pairs, matching third-order dispersion, chirped mirrors, programmable pulse shapers and hollow-fibre compression, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers",
+    "description": "How compressors undo dispersion: grating and prism pairs, matching third-order dispersion, chirped mirrors, programmable pulse shapers and hollow-fibre compression, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/compressing-ultrashort-pulses.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers</h1>
+        <p class="article-standfirst">
+          Glass delays blue light behind red. A pair of gratings, a pair of prisms or a cleverly layered mirror can do the opposite, and squeeze a stretched pulse back to a few femtoseconds.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>12 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 4 of 12)</div>
+  <div class="series-banner-links">
+    <a href="mode-locking.html">← Part 3: Mode-Locking: How Lasers Make Femtosecond Pulses</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Undoing the Stretch</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. What a Compressor Must Do</a></li>
+              <li><a class="toc-link" href="#section-4">4. Grating Compressors</a></li>
+              <li><a class="toc-link" href="#section-5">5. Prism Pairs</a></li>
+              <li><a class="toc-link" href="#section-6">6. Matching the Higher Orders</a></li>
+              <li><a class="toc-link" href="#section-7">7. Chirped Mirrors</a></li>
+              <li><a class="toc-link" href="#section-8">8. Pulse Shapers</a></li>
+              <li><a class="toc-link" href="#section-9">9. Going Shorter: Broaden, Then Compress</a></li>
+              <li><a class="toc-link" href="#section-10">10. A Practical Checklist</a></li>
+              <li><a class="toc-link" href="#section-11">11. Common Mistakes</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. Undoing the Stretch</h2>
+            <p>Part 2 showed that glass delays blue light more than red, chirping and stretching a short pulse. The remedy is to send the pulse through something that does the opposite: delays red more than blue. Such a <strong>pulse compressor</strong> can return a stretched pulse to its original length, cancel the dispersion of every lens and window in an experiment, or, combined with spectral broadening, make pulses far shorter than the laser produced.</p>
+            <p>This part describes the main tools: grating pairs, prism pairs, chirped mirrors and programmable pulse shapers, and the higher-order dispersion that makes the shortest pulses so hard to compress.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. Pulse compression and shaping, 1969–1997.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. What a Compressor Must Do</h2>
+            <p>A pulse is shortest when its spectral phase is flat (or linear): all its colours arrive together. Every optical element adds its own spectral phase, and the phases simply add. The goal of a compressor is therefore to make the total</p>
+            <div class="eq-box">
+              <div class="eq-name">Total spectral phase</div>
+              $$\varphi_{\text{total}}(\omega) = \varphi_{\text{laser}} + \varphi_{\text{glass}} + \varphi_{\text{compressor}} + \cdots \;\approx\; \text{constant} + \tau_0(\omega-\omega_0)$$
+            </div>
+            <p>In practice this means making the total GDD zero, and for pulses shorter than about 30 fs also the total TOD, and for the shortest pulses higher orders as well. Because ordinary materials add positive GDD at visible and near-infrared wavelengths, compressors must provide negative GDD. They do so by sending different colours along paths of different length, or by reflecting them at different depths.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Grating Compressors</h2>
+            <p>A diffraction grating sends each wavelength in a different direction. In the arrangement introduced by Edmond Treacy in 1969, <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> light hits one grating, the spread-out colours travel to a second, parallel grating that makes them parallel again, and a mirror usually sends them back through both gratings so that the colours recombine into one beam. Red light diffracts at a larger angle and travels further, so blue emerges first: negative GDD.</p>
+            <div class="eq-box">
+              <div class="eq-name">GDD of a grating pair (single pass)</div>
+              $$\varphi_2 = -\frac{\lambda^3\,G}{2\pi c^2 d^2 \cos^3\theta_d}, \qquad \sin\theta_d = \frac{\lambda}{d} - \sin\theta_i$$
+            </div>
+            <p>Here G is the perpendicular distance between the gratings, d the groove spacing and θ<sub>i</sub>, θ<sub>d</sub> the angles of incidence and diffraction. The dispersion is huge: a pair of 1200 lines/mm gratings at 800 nm gives about −3900 fs² for every millimetre of separation in a double pass. That makes grating compressors the natural choice for the enormous dispersions in chirped pulse amplifiers (Part 8). Their drawbacks are loss (each reflection costs a few per cent) and a third-order dispersion that adds to that of glass rather than cancelling it.</p>
+            <pre><code class="language-python">import numpy as np
+
+c = 0.299792458                                       # µm per fs
+
+def treacy(lam, lines_per_mm, theta_in_deg, G_mm, passes=2):
+    """GDD (fs²) and TOD (fs³) of a parallel grating pair (Treacy compressor).
+    G is the perpendicular separation; 'passes' = 2 for the usual folded double pass."""
+    d = 1000.0 / lines_per_mm                         # groove spacing, µm
+    ti = np.radians(theta_in_deg)
+    td = np.arcsin(lam / d - np.sin(ti))              # first-order diffraction angle
+    G = G_mm * 1000.0
+    gdd = -lam**3 * G / (2 * np.pi * c**2 * d**2 * np.cos(td) ** 3)
+    ratio = -(3 * lam / (2 * np.pi * c)) * (1 + lam / d * np.sin(ti) - np.sin(ti) ** 2) / (1 - (lam / d - np.sin(ti)) ** 2)
+    return passes * gdd, passes * gdd * ratio
+
+def treacy_check(lam, lines_per_mm, theta_in_deg, G_mm):
+    """Independent check: group delay = optical path / c, differentiated numerically."""
+    d, ti, G = 1000.0 / lines_per_mm, np.radians(theta_in_deg), G_mm * 1000.0
+    def tau(w):
+        l = 2 * np.pi * c / w
+        td = np.arcsin(l / d - np.sin(ti))
+        return G / np.cos(td) * (1 + np.cos(ti - td)) / c
+    w0, h = 2 * np.pi * c / lam, 1e-4
+    return 2 * (tau(w0 + h) - tau(w0 - h)) / (2 * h)
+
+for lpm, ang in [(1200, 28.7), (1480, 36.0), (600, 13.9)]:
+    gdd, tod = treacy(0.8, lpm, ang, G_mm=100)
+    print(f"{lpm} lines/mm, incidence {ang}°, 100 mm apart: GDD = {gdd:9.0f} fs², TOD = {tod:9.0f} fs³ "
+          f"(check: {treacy_check(0.8, lpm, ang, 100):9.0f} fs²)")</code></pre>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Prism Pairs</h2>
+            <p>A prism also spreads colours by angle. Richard Fork, Oscar Martinez and James Gordon showed in 1984 that a sequence of prisms gives negative dispersion: blue light, bent more by the first prism, takes a shorter route past the apex of the second. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The geometric contribution of a four-prism sequence (or a prism pair used in double pass) with apex separation L is approximately</p>
+            <div class="eq-box">
+              <div class="eq-name">Prism-pair GDD (approximate)</div>
+              $$\varphi_2 \approx \frac{\lambda^3}{2\pi c^2}\left[-8L\left(\frac{dn}{d\lambda}\right)^2 + L_{\text{glass}}\frac{d^2n}{d\lambda^2}\right]$$
+            </div>
+            <p>The second term is the ordinary positive dispersion of the glass the beam passes through. Pushing one prism further into the beam adds glass, so the total GDD can be tuned smoothly through zero without realigning anything. Used at Brewster’s angle, prisms reflect almost no light, which is why prism pairs became standard inside femtosecond laser cavities. High-dispersion glass such as SF10 needs shorter separations than fused silica, but adds more third-order dispersion.</p>
+            <pre><code class="language-python">import numpy as np
+
+c = 0.299792458
+GLASS = {"fused silica": ([0.6961663, 0.4079426, 0.8974794], [0.0684043**2, 0.1162414**2, 9.896161**2]),
+         "SF10": ([1.62153902, 0.256287842, 1.64447552], [0.0122241457, 0.0595736775, 147.468793])}
+
+def n(lam, B, C):
+    return np.sqrt(1 + sum(b * lam**2 / (lam**2 - cc) for b, cc in zip(B, C)))
+
+lam, h = 0.8, 1e-3
+for name, (B, C) in GLASS.items():
+    dn = (n(lam + h, B, C) - n(lam - h, B, C)) / (2 * h)
+    d2n = (n(lam + h, B, C) - 2 * n(lam, B, C) + n(lam - h, B, C)) / h**2
+    k = lam**3 / (2 * np.pi * c**2)
+    geom = -k * 8 * (dn**2) * 1000                    # fs² per mm of apex separation (four-prism sequence)
+    glass = k * d2n * 1000                            # fs² per mm of glass passed through
+    need = (4 * 58.0 + 10 * glass) / -geom            # cancel a 4 mm sapphire crystal + 10 mm of prism glass
+    print(f"{name:12s}: geometric GDD {geom:6.2f} fs²/mm, glass {glass:6.1f} fs²/mm; "
+          f"separation to cancel 4 mm sapphire + 10 mm prism glass ≈ {need:5.0f} mm")
+# High-dispersion glass (SF10) needs much shorter separations than fused silica,
+# but adds more third-order dispersion.</code></pre>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Matching the Higher Orders</h2>
+            <p>Cancelling GDD alone is enough for 100 fs pulses but not for 10 fs pulses. Each device has its own ratio of TOD to GDD. Glass has a positive ratio; grating pairs a negative one, so their TOD adds to the glass’s when their GDD cancels it; prism pairs fall in between. In 1987 Fork and colleagues combined prisms and gratings so that both GDD and TOD cancelled, compressing dye-laser pulses to 6 fs. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-compress">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Compressing a stretched pulse.</strong> A 20 fs pulse stretched by SF10 glass, then compressed by a grating pair or an ideal compressor. Find the best grating separation.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+from scipy.optimize import minimize_scalar
+
+c = 0.299792458
+N, T = 2**15, 40000.0
+t = (np.arange(N) - N / 2) * T / N
+w = 2 * np.pi * np.fft.fftfreq(N, T / N)
+E0 = np.exp(-2 * np.log(2) * t**2 / 20.0**2)          # 20 fs transform-limited pulse at 800 nm
+
+def propagate(E, gdd, tod):
+    return np.fft.ifft(np.fft.fft(E) * np.exp(-1j * (gdd / 2 * w**2 + tod / 6 * w**3)))
+
+def fwhm(I):
+    above = t[I &gt;= I.max() / 2]
+    return above[-1] - above[0]
+
+# Stretch the pulse with 50 mm of SF10 glass (GVD 156.5 fs²/mm, TOD 102.5 fs³/mm at 800 nm)
+gdd_glass, tod_glass = 50 * 156.5, 50 * 102.5
+E1 = propagate(E0, gdd_glass, tod_glass)
+print(f"after the glass: {fwhm(np.abs(E1)**2):.0f} fs")
+
+# Grating pair at 800 nm, 600 lines/mm, double pass: GDD and TOD per mm of separation (as in u4_grating.py)
+lam, d, ti = 0.8, 1000 / 600, np.radians(13.9)
+td = np.arcsin(lam / d - np.sin(ti))
+gdd_per_mm = -2 * lam**3 * 1000 / (2 * np.pi * c**2 * d**2 * np.cos(td) ** 3)
+ratio = -(3 * lam / (2 * np.pi * c)) * (1 + lam / d * np.sin(ti) - np.sin(ti) ** 2) / (1 - (lam / d - np.sin(ti)) ** 2)
+def out_duration(G):
+    return fwhm(np.abs(propagate(E1, gdd_per_mm * G, ratio * gdd_per_mm * G)) ** 2)
+best = minimize_scalar(out_duration, bounds=(1, 30), method="bounded")
+print(f"grating separation {best.x:.1f} mm -&gt; {best.fun:.1f} fs (TOD left over limits the result)")
+
+# For comparison: an ideal compressor that removes GDD only, or both GDD and TOD
+print(f"GDD removed, TOD left:  {fwhm(np.abs(propagate(E1, -gdd_glass, 0))**2):.1f} fs")
+print(f"GDD and TOD removed:    {fwhm(np.abs(propagate(E1, -gdd_glass, -tod_glass))**2):.1f} fs")</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Chirped Mirrors</h2>
+            <p>A dielectric mirror is a stack of alternating high- and low-index layers, each a quarter-wavelength thick, that reflects strongly near one wavelength. In a <strong>chirped mirror</strong>, introduced by Róbert Szipőcs, Kárpát Ferencz, Christian Spielmann and Ferenc Krausz in 1994, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> the layer thickness changes gradually through the stack. Blue light reflects from the thinner layers near the surface; red light penetrates deeper before reflecting. Red is therefore delayed: negative GDD.</p>
+            <p>The layer design can be optimised by computer to give almost any GDD and TOD over a wide bandwidth, with nearly 100% reflectivity and no beam displacement. A typical mirror gives −40 to −100 fs² per bounce, so a few bounces cancel a few millimetres of glass. The weakness is ripple: interference in the coating makes the group delay oscillate slightly with wavelength. Double-chirped designs <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> and complementary pairs, whose ripples cancel, made chirped mirrors good enough for pulses below 5 fs.</p>
+            <figure class="fig" data-fig="fig-mirrors">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Chirped mirrors.</strong> Cancel the dispersion of fused silica with mirror bounces, and compare single mirrors with complementary pairs. The input is a 7 fs pulse.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Pulse Shapers</h2>
+            <p>The most flexible compressor writes the phase directly. In a <strong>4f pulse shaper</strong>, a grating spreads the spectrum across a plane, a lens focuses each colour to its own spot, a mask changes the phase (and if wanted the amplitude) of each colour, and a second lens and grating recombine them. Andrew Weiner, Jonathan Heritage and Ernest Kirschner demonstrated high-resolution femtosecond shaping with fixed masks in 1988; <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> liquid-crystal arrays soon made the masks programmable. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-shaper">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A pulse shaper.</strong> Write a phase onto the spectrum and see the pulse that results.
+              </figcaption>
+            </figure>
+            <p>Shapers can compensate measured distortions exactly, create pulse trains, double pulses and tailored waveforms, and drive feedback loops that optimise an experiment’s signal automatically. In amplifiers, the <strong>acousto-optic programmable dispersive filter</strong> proposed by Pierre Tournois, <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> in which an acoustic wave in a crystal diffracts each colour at a chosen depth, does a similar job in a compact device.</p>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A pulse shaper writes any phase onto the spectrum (for example with a liquid-crystal mask)
+N, T = 2**13, 3000.0
+t = (np.arange(N) - N / 2) * T / N
+w = 2 * np.pi * np.fft.fftfreq(N, T / N)
+E0 = np.exp(-2 * np.log(2) * t**2 / 15.0**2)
+
+masks = {"no phase": 0 * w,
+         "quadratic (chirp)": 400 / 2 * w**2,
+         "cubic": 3000 / 6 * w**3,
+         "sinusoidal": 1.5 * np.sin(w * 120)}          # splits the pulse into a train
+fig, axes = plt.subplots(len(masks), 1, figsize=(7, 7), sharex=True)
+for ax, (name, phase) in zip(axes, masks.items()):
+    E = np.fft.ifft(np.fft.fft(E0) * np.exp(-1j * phase))
+    ax.plot(t, np.abs(E) ** 2)
+    ax.set_ylabel(name, fontsize=8)
+axes[-1].set_xlim(-400, 400)
+axes[-1].set_xlabel("time (fs)")
+plt.tight_layout()
+plt.show()</code></pre>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Going Shorter: Broaden, Then Compress</h2>
+            <p>A compressor can only make a pulse as short as its spectrum allows. To go shorter, the spectrum must first be broadened, using the nonlinear process of self-phase modulation described in Part 7. In 1996 Mauro Nisoli, Sandro De Silvestri and Orazio Svelto focused millijoule pulses into a hollow glass capillary filled with noble gas. The gas broadened the spectrum while the capillary guided the beam over a long distance, and chirped mirrors and prisms then compressed the pulses to 10 fs. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> With chirped mirrors, they reached 4.5 fs the following year. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Hollow-fibre compressors, and newer schemes using thin plates or multiple passes through gas cells, remain the standard way to make intense few-cycle pulses.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. A Practical Checklist</h2>
+            <ol>
+              <li><strong>Make a dispersion budget.</strong> List every element between the laser and the target: windows, lenses, crystals, beam-splitters, objectives. Add their GDD and TOD.</li>
+              <li><strong>Choose the compressor for the size of the problem.</strong> Hundreds of fs²: chirped mirrors or a prism pair. Tens of thousands to millions of fs²: gratings.</li>
+              <li><strong>Leave a fine adjustment.</strong> A pair of thin glass wedges lets you add a little glass smoothly.</li>
+              <li><strong>Measure, do not guess.</strong> Optimise the compressor while measuring the pulse (Part 5), or while watching a nonlinear signal such as second-harmonic intensity, which is highest for the shortest pulse.</li>
+              <li><strong>Watch the higher orders</strong> for pulses below about 30 fs.</li>
+            </ol>
+            <p>Diels and Rudolph’s textbook gives the full formulae for each type of compressor. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Common Mistakes</h2>
+            <ul>
+              <li><strong>Forgetting the return trip.</strong> Grating and prism formulae are often quoted for a single pass; folded compressors double them.</li>
+              <li><strong>Leaving spatial chirp.</strong> A misaligned compressor leaves different colours at different positions across the beam, which lengthens the pulse at the focus and cannot be fixed by adding glass.</li>
+              <li><strong>Ignoring TOD below 30 fs.</strong> Cancelling GDD with gratings alone can leave the pulse longer than expected, with satellites.</li>
+              <li><strong>Over-bouncing chirped mirrors.</strong> Ripples accumulate; use designed pairs and the number of bounces the design assumes.</li>
+              <li><strong>Assuming the shortest pulse gives the best experiment.</strong> Sometimes a chirped pulse is better, for example to avoid damage or to control a nonlinear process.</li>
+            </ul>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: was pulse compression invented for lasers?</div>
+              <p><strong>The legend:</strong> chirping and compressing pulses is an invention of laser physics.</p>
+              <p><strong>The record:</strong> radar engineers got there first. To detect distant targets a radar needs long, energetic pulses, but to locate them precisely it needs short ones. The solution, developed in the 1940s and 1950s and described in a classic 1960 paper by John Klauder and colleagues at Bell Laboratories, was to transmit a long chirped pulse and compress the echo with a dispersive filter. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> Treacy’s grating compressor, <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> and later chirped pulse amplification, brought the same idea to light.</p>
+              <p><strong>A second legend:</strong> with enough bandwidth, a pulse can always be compressed. <strong>The record:</strong> the spectrum must not only be broad but also coherent and its phase controllable across the whole range. Near a single optical cycle the spectrum spans more than an octave, wider than any one compressor handles well. Researchers have instead split such light into several colour channels, compressed each separately and recombined them with controlled delays, synthesising waveforms shorter than one cycle. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span></p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edmond Treacy</td>
+                <td style="padding:0.6rem 0.8rem;">USA</td>
+                <td style="padding:0.6rem 0.8rem;">Grating-pair compressor (1969)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to compress chirped optical pulses with gratings.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Oscar Martinez</td>
+                <td style="padding:0.6rem 0.8rem;">born 1952<br>Argentina</td>
+                <td style="padding:0.6rem 0.8rem;">Prism-pair dispersion (1984, with Fork and Gordon)</td>
+                <td style="padding:0.6rem 0.8rem;">Helped develop prism and grating dispersion theory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ferenc Krausz</td>
+                <td style="padding:0.6rem 0.8rem;">born 1962<br>Hungary, Austria and Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Chirped mirrors (1994, with Szipőcs, Ferencz and Spielmann)</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered few-cycle and attosecond pulses; Nobel Prize 2023.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrew Weiner</td>
+                <td style="padding:0.6rem 0.8rem;">Purdue University, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Femtosecond pulse shaping (from 1988)</td>
+                <td style="padding:0.6rem 0.8rem;">Made programmable control of pulse shape routine.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Mauro Nisoli, Sandro De Silvestri and Orazio Svelto</td>
+                <td style="padding:0.6rem 0.8rem;">Politecnico di Milano, Italy</td>
+                <td style="padding:0.6rem 0.8rem;">Hollow-fibre compression (1996)</td>
+                <td style="padding:0.6rem 0.8rem;">Made intense few-cycle pulses possible.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre Tournois</td>
+                <td style="padding:0.6rem 0.8rem;">France</td>
+                <td style="padding:0.6rem 0.8rem;">Acousto-optic programmable dispersive filter (1997)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented a compact programmable dispersion device for amplifiers.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about pulse compression.</p>
+            <figure class="fig" data-fig="fig-quiz-u4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Treacy, E. B.</strong> (1969). "Optical pulse compression with diffraction gratings." <em>IEEE Journal of Quantum Electronics</em>, 5(9): 454–458.</li>
+              <li id="ref-2"><strong>Fork, R. L., Martinez, O. E. &amp; Gordon, J. P.</strong> (1984). "Negative dispersion using pairs of prisms." <em>Optics Letters</em>, 9(5): 150–152.</li>
+              <li id="ref-3"><strong>Fork, R. L., Brito Cruz, C. H., Becker, P. C. &amp; Shank, C. V.</strong> (1987). "Compression of optical pulses to six femtoseconds by using cubic phase compensation." <em>Optics Letters</em>, 12(7): 483–485.</li>
+              <li id="ref-4"><strong>Szipőcs, R., Ferencz, K., Spielmann, Ch. &amp; Krausz, F.</strong> (1994). "Chirped multilayer coatings for broadband dispersion control in femtosecond lasers." <em>Optics Letters</em>, 19(3): 201–203.</li>
+              <li id="ref-5"><strong>Kärtner, F. X., Matuschek, N., Schibli, T., Keller, U., Haus, H. A., Heine, C., Morf, R., Scheuer, V., Tilsch, M. &amp; Tschudi, T.</strong> (1997). "Design and fabrication of double-chirped mirrors." <em>Optics Letters</em>, 22(11): 831–833.</li>
+              <li id="ref-6"><strong>Weiner, A. M., Heritage, J. P. &amp; Kirschner, E. M.</strong> (1988). "High-resolution femtosecond pulse shaping." <em>Journal of the Optical Society of America B</em>, 5(8): 1563–1572.</li>
+              <li id="ref-7"><strong>Weiner, A. M.</strong> (2000). "Femtosecond pulse shaping using spatial light modulators." <em>Review of Scientific Instruments</em>, 71(5): 1929–1960.</li>
+              <li id="ref-8"><strong>Tournois, P.</strong> (1997). "Acousto-optic programmable dispersive filter for adaptive compensation of group delay time dispersion in laser systems." <em>Optics Communications</em>, 140(4–6): 245–249.</li>
+              <li id="ref-9"><strong>Nisoli, M., De Silvestri, S. &amp; Svelto, O.</strong> (1996). "Generation of high energy 10 fs pulses by a new pulse compression technique." <em>Applied Physics Letters</em>, 68(20): 2793–2795.</li>
+              <li id="ref-10"><strong>Nisoli, M., De Silvestri, S., Svelto, O., Szipöcs, R., Ferencz, K., Spielmann, Ch., Sartania, S. &amp; Krausz, F.</strong> (1997). "Compression of high-energy laser pulses below 5 fs." <em>Optics Letters</em>, 22(8): 522–524.</li>
+              <li id="ref-11"><strong>Diels, Jean-Claude &amp; Rudolph, Wolfgang.</strong> (2006). <em>Ultrashort Laser Pulse Phenomena</em>, 2nd edition. Burlington, MA: Academic Press.</li>
+              <li id="ref-12"><strong>Klauder, J. R., Price, A. C., Darlington, S. &amp; Albersheim, W. J.</strong> (1960). "The theory and design of chirp radars." <em>Bell System Technical Journal</em>, 39(4): 745–808.</li>
+              <li id="ref-13"><strong>Wirth, A., Hassan, M. Th., Grguraš, I., Gagnon, J., Moulet, A., Luu, T. T., Pabst, S., Santra, R., Alahmed, Z. A., Azzeer, A. M., Yakovlev, V. S., Pervak, V., Krausz, F. &amp; Goulielmakis, E.</strong> (2011). "Synthesized light transients." <em>Science</em>, 334(6053): 195–200.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 4 of 12)</div>
+  <div class="series-banner-links">
+    <a href="mode-locking.html">← Part 3: Mode-Locking: How Lasers Make Femtosecond Pulses</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/compressing-ultrashort-pulses.js"></script>
+</body>
+</html>

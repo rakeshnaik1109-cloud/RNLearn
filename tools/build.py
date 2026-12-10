@@ -92,6 +92,12 @@ SERIES = {
         "label": "Minds Part",
         "lede": "A twelve-part series on the scientists and philosophers who changed how we know, told in pairs and groups around one big question each, from Socrates, Plato and Aristotle to Popper, Kuhn and Turing.",
     },
+    "ultrafast-optics": {
+        "title": "Ultrafast Optics",
+        "parts": 12,
+        "label": "Ultrafast Part",
+        "lede": "A twelve-part series on light pulses lasting femtoseconds and attoseconds: what an ultrashort pulse is, dispersion and chirp, mode-locking, compression and measurement, nonlinear optics, amplification, frequency combs, pump-probe spectroscopy, attosecond science and applications, with interactive figures and Python simulations in every part.",
+    },
 }
 
 def series_meta(s_id, n_posts=0):

@@ -7118,5 +7118,210 @@ window.RNLEARN_GLOSSARY = [
   [
    "SoC"
   ]
+ ],
+ [
+  "Femtosecond",
+  "One millionth of a billionth of a second, 10⁻¹⁵ s; light travels about 0.3 µm in one femtosecond.",
+  [
+   "femtoseconds"
+  ]
+ ],
+ [
+  "Attosecond",
+  "10⁻¹⁸ s, a thousandth of a femtosecond; the timescale of electron motion in atoms.",
+  [
+   "attoseconds"
+  ]
+ ],
+ [
+  "Mode-locking",
+  "Forcing the many frequencies (longitudinal modes) of a laser to keep fixed phases, so that they add up to a train of short pulses.",
+  [
+   "mode-locked"
+  ]
+ ],
+ [
+  "Transform-limited",
+  "Describes a pulse that is as short as its spectrum allows, because all its frequencies arrive at the same time.",
+  []
+ ],
+ [
+  "Time–bandwidth product",
+  "Pulse duration multiplied by spectral width (both FWHM); it has a minimum, 0.441 for a Gaussian pulse and 0.315 for a sech² pulse.",
+  []
+ ],
+ [
+  "Carrier–envelope phase",
+  "The offset between the crest of a pulse’s carrier wave and the peak of its envelope; it matters for pulses of only a few cycles.",
+  [
+   "CEP"
+  ]
+ ],
+ [
+  "Peak power",
+  "The power during a pulse, roughly its energy divided by its duration; it can exceed the average power by many orders of magnitude.",
+  []
+ ],
+ [
+  "FWHM",
+  "Full width at half maximum: the width of a peak measured between the points where it falls to half its highest value.",
+  [
+   "full width at half maximum"
+  ]
+ ],
+ [
+  "Ti:sapphire laser",
+  "A laser using titanium-doped sapphire, whose very broad gain (about 650–1100 nm) supports pulses of a few femtoseconds.",
+  [
+   "Ti:sapphire",
+   "titanium–sapphire"
+  ]
+ ],
+ [
+  "Group velocity",
+  "The speed of a pulse’s envelope and of the energy it carries, c divided by the group index.",
+  []
+ ],
+ [
+  "Phase velocity",
+  "The speed of the crests of a wave, c divided by the refractive index.",
+  []
+ ],
+ [
+  "Group velocity dispersion",
+  "How much a material’s group delay changes with frequency per unit length, usually in fs²/mm; positive values mean red travels ahead of blue.",
+  [
+   "GVD"
+  ]
+ ],
+ [
+  "Group delay dispersion",
+  "The total second-order spectral phase of an optical element, in fs²; it chirps and stretches a short pulse.",
+  [
+   "GDD"
+  ]
+ ],
+ [
+  "Third-order dispersion",
+  "The cubic term in a pulse’s spectral phase, in fs³; it makes pulses asymmetric with satellite pulses.",
+  [
+   "TOD"
+  ]
+ ],
+ [
+  "Chirp",
+  "A change of a pulse’s instantaneous frequency through its duration; an up-chirp rises in frequency, a down-chirp falls.",
+  [
+   "chirped",
+   "up-chirp",
+   "down-chirp"
+  ]
+ ],
+ [
+  "Refractive index",
+  "The factor n by which light’s phase velocity in a material is slower than in vacuum.",
+  []
+ ],
+ [
+  "Anomalous dispersion",
+  "A wavelength range where group velocity dispersion is negative, so blue light travels faster than red; in silica fibre, above about 1.3 µm.",
+  []
+ ],
+ [
+  "Sellmeier equation",
+  "A formula giving a transparent material’s refractive index as a sum of resonance terms in wavelength, used in glass catalogues.",
+  []
+ ],
+ [
+  "Saturable absorber",
+  "A material that absorbs weak light but becomes transparent to intense light; it favours short pulses over continuous light in a laser.",
+  [
+   "saturable absorbers"
+  ]
+ ],
+ [
+  "Kerr lens",
+  "The weak lens formed in a material by an intense beam, because the refractive index rises with intensity and the beam is brightest at its centre.",
+  [
+   "Kerr-lens mode-locking"
+  ]
+ ],
+ [
+  "Optical Kerr effect",
+  "The change of refractive index with light intensity, n = n₀ + n₂I; it causes self-focusing and self-phase modulation.",
+  [
+   "Kerr effect"
+  ]
+ ],
+ [
+  "SESAM",
+  "Semiconductor saturable absorber mirror: a mirror with a thin absorbing semiconductor layer, used to start and stabilise mode-locking.",
+  [
+   "SESAMs"
+  ]
+ ],
+ [
+  "Repetition rate",
+  "How many pulses a laser emits per second; for a mode-locked laser it equals the mode spacing, c/2L for a linear cavity.",
+  []
+ ],
+ [
+  "Longitudinal mode",
+  "One of the evenly spaced frequencies that fit a whole number of half-wavelengths in a laser cavity.",
+  [
+   "longitudinal modes"
+  ]
+ ],
+ [
+  "Fibre laser",
+  "A laser whose gain medium is an optical fibre doped with rare-earth ions such as ytterbium or erbium.",
+  [
+   "fibre lasers"
+  ]
+ ],
+ [
+  "Gain medium",
+  "The material in a laser that amplifies light by stimulated emission when it is pumped.",
+  []
+ ],
+ [
+  "Pulse compressor",
+  "An optical device with negative dispersion that cancels a pulse’s chirp and makes it shorter.",
+  [
+   "pulse compressors"
+  ]
+ ],
+ [
+  "Grating compressor",
+  "A pair of parallel diffraction gratings that delays red light more than blue, giving large negative GDD (Treacy, 1969).",
+  [
+   "grating pair"
+  ]
+ ],
+ [
+  "Prism pair",
+  "Two prisms (usually double-passed) that give small, adjustable negative dispersion with very low loss.",
+  [
+   "prism pairs"
+  ]
+ ],
+ [
+  "Chirped mirror",
+  "A multilayer mirror whose layer thickness varies with depth so that different colours reflect at different depths, giving designed dispersion.",
+  [
+   "chirped mirrors"
+  ]
+ ],
+ [
+  "Pulse shaper",
+  "A device that spreads a pulse’s spectrum in space so that a programmable mask can change the phase or amplitude of each colour.",
+  [
+   "pulse shapers"
+  ]
+ ],
+ [
+  "Spatial chirp",
+  "A defect in which different colours of a pulse are displaced across the beam, usually from a misaligned compressor.",
+  []
  ]
 ];
