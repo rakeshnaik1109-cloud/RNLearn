@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measuring Ultrashort Pulses: Autocorrelation, FROG, SPIDER and d-scan — RNLearn</title>
+  <meta name="description" content="How to measure a pulse shorter than any detector: intensity and interferometric autocorrelation, FROG spectrograms, SPIDER, dispersion scan and attosecond streaking, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/measuring-ultrashort-pulses.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Measuring Ultrashort Pulses: Autocorrelation, FROG, SPIDER and d-scan — RNLearn">
+  <meta property="og:description" content="How to measure a pulse shorter than any detector: intensity and interferometric autocorrelation, FROG spectrograms, SPIDER, dispersion scan and attosecond streaking, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/measuring-ultrashort-pulses.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Measuring Ultrashort Pulses: Autocorrelation, FROG, SPIDER and d-scan — RNLearn">
+  <meta name="twitter:description" content="How to measure a pulse shorter than any detector: intensity and interferometric autocorrelation, FROG spectrograms, SPIDER, dispersion scan and attosecond streaking, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Measuring Ultrashort Pulses: Autocorrelation, FROG, SPIDER and d-scan",
+    "description": "How to measure a pulse shorter than any detector: intensity and interferometric autocorrelation, FROG spectrograms, SPIDER, dispersion scan and attosecond streaking, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/measuring-ultrashort-pulses.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Measuring Ultrashort Pulses: Autocorrelation, FROG, SPIDER and d-scan</h1>
+        <p class="article-standfirst">
+          No detector is fast enough to see a 10 femtosecond pulse. The trick is to make the pulse measure itself, and to record enough information that its full electric field can be rebuilt.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 5 of 12)</div>
+  <div class="series-banner-links">
+    <a href="compressing-ultrashort-pulses.html">← Part 4: Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers</a>
+    <a href="second-order-nonlinear-optics.html">Part 6: Nonlinear Optics I: Second Harmonics, Phase Matching and Parametric Amplifiers →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Measurement Problem</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Letting the Pulse Measure Itself</a></li>
+              <li><a class="toc-link" href="#section-4">4. Intensity Autocorrelation</a></li>
+              <li><a class="toc-link" href="#section-5">5. Interferometric Autocorrelation</a></li>
+              <li><a class="toc-link" href="#section-6">6. Frequency-Resolved Optical Gating</a></li>
+              <li><a class="toc-link" href="#section-7">7. SPIDER and Spectral Interferometry</a></li>
+              <li><a class="toc-link" href="#section-8">8. Dispersion Scan</a></li>
+              <li><a class="toc-link" href="#section-9">9. Measuring Attosecond Pulses</a></li>
+              <li><a class="toc-link" href="#section-10">10. Choosing a Method</a></li>
+              <li><a class="toc-link" href="#section-11">11. Common Mistakes</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. The Measurement Problem</h2>
+            <p>How do you measure something shorter than anything else you have? The fastest photodiodes and oscilloscopes respond in a few picoseconds at best; a streak camera can reach a few hundred femtoseconds. A 10 fs pulse is far too short for any of them. To time an event you normally need a shorter event, and for the shortest pulses there is none.</p>
+            <p>The solution is to let the pulse measure itself, using a nonlinear optical effect in which two copies of the pulse interact only when they overlap in time. This part describes the methods in order of increasing power: intensity autocorrelation, interferometric autocorrelation, frequency-resolved optical gating (FROG), spectral interferometry (SPIDER) and dispersion scan (d-scan), and how attosecond pulses are measured.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. Measuring ultrashort pulses, 1967–2012.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Letting the Pulse Measure Itself</h2>
+            <p>All the methods share one idea. Split the pulse into two copies, delay one by a precisely controlled amount τ (moving a mirror by 1 µm changes the delay by 6.7 fs in a double pass), and recombine them in a nonlinear crystal. A <em>second-harmonic generation</em> crystal (Part 6) produces light at twice the frequency in proportion to the product of the two fields, so it gives a signal only when the copies overlap. Scanning τ maps out how the pulse overlaps with itself. Mechanical delay stages can be positioned to nanometres, so the time resolution is limited by the pulse itself, not by electronics.</p>
+            <p>What is recorded, and how much of the pulse can be recovered from it, distinguishes the methods. Rick Trebino’s book <em>Frequency-Resolved Optical Gating</em> gives a thorough account. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Intensity Autocorrelation</h2>
+            <p>Measuring the total second-harmonic energy at each delay gives the <strong>intensity autocorrelation</strong>, first used for picosecond pulses by J. A. Armstrong in 1967: <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Intensity autocorrelation</div>
+              $$A(\tau) = \int_{-\infty}^{\infty} I(t)\,I(t-\tau)\,dt$$
+            </div>
+            <p>A(τ) is wider than the pulse by a factor that depends on the pulse shape: 1.414 for a Gaussian, 1.543 for sech². To convert, you must assume the shape. Worse, the autocorrelation is always symmetric and contains no phase information: very different pulses, including chirped and asymmetric ones, can give nearly the same trace. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-autocorr">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. What an autocorrelation hides.</strong> Choose a pulse and compare it with its autocorrelation.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+
+def fwhm(x, y):
+    h = y.max() / 2
+    i = np.where(y &gt;= h)[0]
+    return (np.interp(h, [y[i[0] - 1], y[i[0]]], [x[i[0] - 1], x[i[0]]]),
+            np.interp(h, [y[i[-1] + 1], y[i[-1]]], [x[i[-1] + 1], x[i[-1]]]))
+
+t = np.linspace(-300, 300, 6001)                       # fs
+tau = 30.0
+shapes = {"Gaussian": np.exp(-4 * np.log(2) * t**2 / tau**2),
+          "sech²": 1 / np.cosh(t / (tau / 1.7627)) ** 2}
+
+for name, I in shapes.items():
+    # Background-free intensity autocorrelation: A(τ) = ∫ I(t) I(t - τ) dt
+    A = np.correlate(I, I, mode="same")
+    a, b = fwhm(t, A)
+    width = b - a
+    print(f"{name:8s}: pulse {tau:.1f} fs, autocorrelation {width:.2f} fs, ratio {width / tau:.3f}")
+# Gaussian: 1.414, sech²: 1.543. The ratio depends on a shape you must assume,
+# and the autocorrelation is the same for a pulse and its time-reversed copy.</code></pre>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Interferometric Autocorrelation</h2>
+            <p>If the two copies travel along the same axis, their fields interfere before frequency doubling and the signal oscillates with the optical cycle as the delay changes. The resulting <strong>interferometric</strong> or fringe-resolved autocorrelation has a peak eight times its background. Jean-Claude Diels and colleagues showed in 1985 that its fringe pattern reveals chirp and allows a shape and phase to be estimated, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> although, as with any autocorrelation, not uniquely.</p>
+            <figure class="fig" data-fig="fig-iac">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Interferometric autocorrelation.</strong> A 12 fs pulse at 800 nm. Add chirp and watch the fringes wash out in the wings.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+dt = 0.1
+t = np.arange(-150, 150, dt)
+w0 = 2 * np.pi * 0.299792458 / 0.8                     # 800 nm carrier, rad/fs
+
+def field(tau=12.0, b=0.0):
+    """Gaussian pulse with linear chirp b (rad/fs²), including the carrier."""
+    return np.exp(-2 * np.log(2) * t**2 / tau**2) * np.cos(w0 * t + b * t**2)
+
+def iac(E, delays):
+    out = []
+    for d in delays:
+        shift = int(round(d / dt))
+        total = E + np.roll(E, shift)                  # E(t) + E(t - τ)
+        out.append(np.sum(total**4))                   # second harmonic ∝ (field²)², averaged
+    out = np.array(out)
+    return out / out[-1]                               # normalise to the background far away
+
+delays = np.arange(-60, 60, 0.2)
+fig, axes = plt.subplots(2, 1, figsize=(8, 5), sharex=True)
+for ax, b, name in [(axes[0], 0.0, "unchirped"), (axes[1], 0.01, "chirped")]:
+    ax.plot(delays, iac(field(b=b), delays), lw=0.6)
+    ax.set_title(f"interferometric autocorrelation, {name} (peak : background = 8 : 1)")
+axes[1].set_xlabel("delay (fs)")
+plt.tight_layout()
+plt.show()</code></pre>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Frequency-Resolved Optical Gating</h2>
+            <p>In 1993 Daniel Kane and Rick Trebino had the key insight: instead of recording only the energy of the gated signal at each delay, record its <em>spectrum</em>. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The result is a two-dimensional spectrogram, the FROG trace:</p>
+            <div class="eq-box">
+              <div class="eq-name">SHG FROG trace</div>
+              $$I_{\text{FROG}}(\omega,\tau) = \left|\int E(t)\,E(t-\tau)\,e^{-i\omega t}\,dt\right|^2$$
+            </div>
+            <p>A trace with N delays and N frequencies holds N² numbers, far more than the 2N needed to describe the field, and an iterative phase-retrieval algorithm finds the one field consistent with all of them. FROG recovers the full intensity and phase in time and frequency, with only trivial ambiguities. Second-harmonic FROG cannot tell the direction of time, which is settled by a quick extra measurement. Modern retrieval algorithms are robust and fast, and some work for many methods at once. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-frog">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A FROG trace.</strong> Simulated SHG FROG traces of a 15 fs pulse with added dispersion.
+              </figcaption>
+            </figure>
+            <p>FROG has many variants: polarisation-gating FROG for amplified pulses, cross-correlation FROG (XFROG) with a known reference, and GRENOUILLE, a compact single-shot version with no moving parts. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+N, dt = 256, 1.0                                       # 256 points, 1 fs apart
+t = (np.arange(N) - N / 2) * dt
+w = 2 * np.pi * np.fft.fftfreq(N, dt)
+
+def pulse(gdd=0.0, tod=0.0, tau=15.0):
+    E = np.exp(-2 * np.log(2) * t**2 / tau**2)
+    return np.fft.ifft(np.fft.fft(E) * np.exp(-1j * (gdd / 2 * w**2 + tod / 6 * w**3)))
+
+def shg_frog(E):
+    """SHG FROG trace: spectrum of E(t) E(t - τ) for every delay τ."""
+    trace = np.empty((N, N))
+    for k in range(N):
+        gate = np.roll(E, k - N // 2)                  # E(t - τ)
+        trace[k] = np.abs(np.fft.fftshift(np.fft.fft(E * gate))) ** 2
+    return trace / trace.max()
+
+cases = {"transform-limited": pulse(), "chirped (GDD 200 fs²)": pulse(gdd=200), "TOD 2000 fs³": pulse(tod=2000)}
+f = np.fft.fftshift(np.fft.fftfreq(N, dt)) * 1000      # THz offset
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+for ax, (name, E) in zip(axes, cases.items()):
+    ax.imshow(shg_frog(E).T, extent=[t[0], t[-1], f[0], f[-1]], aspect="auto", origin="lower", cmap="magma")
+    ax.set_xlim(-80, 80)
+    ax.set_ylim(-60, 60)
+    ax.set_title(name)
+    ax.set_xlabel("delay (fs)")
+axes[0].set_ylabel("frequency offset of SHG (THz)")
+plt.tight_layout()
+plt.show()
+# SHG FROG traces are always symmetric in delay: chirp broadens the trace, third-order dispersion
+# gives it a characteristic waist. Retrieval algorithms recover the full field (amplitude and phase)
+# from such a trace, apart from the direction of time, which SHG FROG cannot tell.</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. SPIDER and Spectral Interferometry</h2>
+            <p>A different approach measures the spectral phase directly. In <strong>SPIDER</strong>, introduced by Chris Iaconis and Ian Walmsley in 1998, <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> two copies of the pulse, delayed relative to each other, are mixed in a crystal with a strongly chirped pulse. Each copy meets a different colour of the chirped pulse and so is shifted in frequency by a slightly different amount. The two shifted copies interfere in a spectrometer, and the fringe pattern encodes the difference in spectral phase between neighbouring frequencies, from which the phase is reconstructed by a direct, non-iterative calculation. SPIDER is fast and suits single-shot measurement and few-cycle pulses.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Dispersion Scan</h2>
+            <p>The <strong>dispersion scan</strong> (d-scan), introduced by Miguel Miranda, Helder Crespo and colleagues in 2012, <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> measures the second-harmonic spectrum while varying the amount of glass in the beam, usually with a pair of wedges that are already part of the compressor. The pulse is shortest, and the second harmonic strongest, where the glass cancels the residual chirp; the shape of the pattern reveals the higher-order phase.</p>
+            <figure class="fig" data-fig="fig-dscan">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A d-scan trace.</strong> An 8 fs pulse with hidden residual phase, scanned through fused-silica wedges.
+              </figcaption>
+            </figure>
+            <p>The method needs no beam-splitter or delay line, so it suits few-cycle pulses whose spectrum is too wide for beam-splitters to handle cleanly.</p>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Dispersion scan: record the second-harmonic spectrum while adding glass; the pattern reveals the phase
+N, dt = 512, 0.5
+t = (np.arange(N) - N / 2) * dt
+w = 2 * np.pi * np.fft.fftfreq(N, dt)
+E0 = np.exp(-2 * np.log(2) * t**2 / 8.0**2)            # 8 fs pulse
+residual = -150 / 2 * w**2 + 400 / 6 * w**3             # unknown phase left by the compressor
+E0 = np.fft.ifft(np.fft.fft(E0) * np.exp(-1j * residual))
+
+insertion = np.linspace(0, 8, 81)                       # mm of fused silica (GVD 36.2 fs²/mm, TOD 27.5 fs³/mm)
+trace = []
+for z in insertion:
+    E = np.fft.ifft(np.fft.fft(E0) * np.exp(-1j * (36.2 * z / 2 * w**2 + 27.5 * z / 6 * w**3)))
+    trace.append(np.abs(np.fft.fftshift(np.fft.fft(E**2))) ** 2)
+trace = np.array(trace)
+f = np.fft.fftshift(np.fft.fftfreq(N, dt)) * 1000
+best = insertion[np.argmax(trace.max(axis=1))]
+plt.imshow(trace.T / trace.max(), extent=[0, 8, f[0], f[-1]], aspect="auto", origin="lower", cmap="magma")
+plt.ylim(-150, 150)
+plt.xlabel("glass insertion (mm)")
+plt.ylabel("SHG frequency offset (THz)")
+plt.title(f"d-scan trace: shortest pulse near {best:.1f} mm")
+plt.show()</code></pre>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Measuring Attosecond Pulses</h2>
+            <p>Extreme-ultraviolet attosecond pulses are too weak and too short in wavelength for nonlinear crystals. Instead, they ionise atoms, and the photoelectrons are “streaked” by a synchronised infrared laser field, whose vector potential shifts each electron’s energy according to the moment it was born. Recording photoelectron spectra while scanning the delay produces a spectrogram rather like a FROG trace, which Yann Mairesse and Fabrice Quéré showed can be retrieved with FROG algorithms. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Part 11 returns to these methods.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Choosing a Method</h2>
+            <div class="table-container" style="overflow-x:auto; margin:1.5rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.93rem; line-height:1.5;">
+                <thead><tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;"><th style="padding:0.5rem;">Method</th><th style="padding:0.5rem;">Gives</th><th style="padding:0.5rem;">Good for</th></tr></thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem;">Intensity autocorrelation</td><td style="padding:0.5rem;">Approximate duration (shape assumed)</td><td style="padding:0.5rem;">Quick daily checks</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem;">Interferometric autocorrelation</td><td style="padding:0.5rem;">Duration and signs of chirp</td><td style="padding:0.5rem;">Oscillators, alignment</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem;">FROG and variants</td><td style="padding:0.5rem;">Full field, with a built-in consistency check</td><td style="padding:0.5rem;">Most pulses from fs to ps; complex pulses</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem;">SPIDER</td><td style="padding:0.5rem;">Spectral phase, directly and fast</td><td style="padding:0.5rem;">Few-cycle and single-shot measurement</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem;">d-scan</td><td style="padding:0.5rem;">Spectral phase, while compressing</td><td style="padding:0.5rem;">Few-cycle pulses</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem;">Photoelectron streaking</td><td style="padding:0.5rem;">Field of attosecond pulses</td><td style="padding:0.5rem;">Extreme ultraviolet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Common Mistakes</h2>
+            <ul>
+              <li><strong>Quoting an autocorrelation width as the pulse duration.</strong> Divide by the shape factor, and say which shape you assumed.</li>
+              <li><strong>Using a crystal that is too thick.</strong> The crystal must convert the whole spectrum equally (Part 6); a thick crystal narrows the second harmonic and makes the pulse seem longer.</li>
+              <li><strong>Measuring a different pulse from the one in the experiment.</strong> The beam-splitter, lenses and windows of the measuring device add their own dispersion.</li>
+              <li><strong>Averaging over unstable pulses.</strong> Multi-shot measurements of a fluctuating train can show a misleadingly short “coherent artefact” on a broad pedestal.</li>
+              <li><strong>Ignoring the retrieval error.</strong> In FROG, compare the measured and retrieved traces; a poor match means the result should not be trusted.</li>
+            </ul>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: does the autocorrelation give the pulse shape?</div>
+              <p><strong>The legend:</strong> an autocorrelation together with the spectrum is enough to know the pulse.</p>
+              <p><strong>The record:</strong> for decades many papers reported pulses this way, assuming a shape and checking that duration × bandwidth was near the transform limit. In 2001 Jung-Ho Chung and Andrew Weiner showed that quite different pulses can share both the same autocorrelation and the same spectrum, <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> so the combination does not determine the pulse. Full methods such as FROG and SPIDER are needed when the details matter.</p>
+              <p><strong>A second legend:</strong> to measure an event you always need a shorter one. <strong>The record:</strong> FROG showed that a pulse can be measured completely using only itself, because a two-dimensional trace contains far more information than the unknown field. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The pulse acts as both the object and the shutter, and mathematics untangles the two.</p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">J. A. Armstrong</td>
+                <td style="padding:0.6rem 0.8rem;">IBM, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Second-harmonic autocorrelation (1967)</td>
+                <td style="padding:0.6rem 0.8rem;">Measured picosecond pulses with their own delayed copies.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jean-Claude Diels</td>
+                <td style="padding:0.6rem 0.8rem;">University of New Mexico, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Interferometric autocorrelation (1985)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how fringes reveal a pulse’s phase.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Rick Trebino and Daniel Kane</td>
+                <td style="padding:0.6rem 0.8rem;">Sandia National Laboratories, USA</td>
+                <td style="padding:0.6rem 0.8rem;">FROG (1993)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented complete pulse measurement by spectrogram.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ian Walmsley and Chris Iaconis</td>
+                <td style="padding:0.6rem 0.8rem;">University of Rochester, USA</td>
+                <td style="padding:0.6rem 0.8rem;">SPIDER (1998)</td>
+                <td style="padding:0.6rem 0.8rem;">Measured spectral phase directly by spectral shearing interferometry.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Helder Crespo and Miguel Miranda</td>
+                <td style="padding:0.6rem 0.8rem;">Porto, Portugal, and Lund, Sweden</td>
+                <td style="padding:0.6rem 0.8rem;">Dispersion scan (2012)</td>
+                <td style="padding:0.6rem 0.8rem;">Combined pulse compression and measurement in one device.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about measuring ultrashort pulses.</p>
+            <figure class="fig" data-fig="fig-quiz-u5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Trebino, Rick.</strong> (2000). <em>Frequency-Resolved Optical Gating: The Measurement of Ultrashort Laser Pulses</em>. Boston: Kluwer Academic.</li>
+              <li id="ref-2"><strong>Armstrong, J. A.</strong> (1967). "Measurement of picosecond laser pulse widths." <em>Applied Physics Letters</em>, 10(1): 16–18.</li>
+              <li id="ref-3"><strong>Chung, Jung-Ho &amp; Weiner, A. M.</strong> (2001). "Ambiguity of ultrashort pulse shapes retrieved from the intensity autocorrelation and the power spectrum." <em>IEEE Journal of Selected Topics in Quantum Electronics</em>, 7(4): 656–666.</li>
+              <li id="ref-4"><strong>Diels, J.-C. M., Fontaine, J. J., McMichael, I. C. &amp; Simoni, F.</strong> (1985). "Control and measurement of ultrashort pulse shapes (in amplitude and phase) with femtosecond accuracy." <em>Applied Optics</em>, 24(9): 1270–1282.</li>
+              <li id="ref-5"><strong>Kane, D. J. &amp; Trebino, R.</strong> (1993). "Characterization of arbitrary femtosecond pulses using frequency-resolved optical gating." <em>IEEE Journal of Quantum Electronics</em>, 29(2): 571–579.</li>
+              <li id="ref-6"><strong>Trebino, R. &amp; Kane, D. J.</strong> (1993). "Using phase retrieval to measure the intensity and phase of ultrashort pulses: frequency-resolved optical gating." <em>Journal of the Optical Society of America A</em>, 10(5): 1101–1111.</li>
+              <li id="ref-7"><strong>Geib, N. C., Zilk, M., Pertsch, T. &amp; Eilenberger, F.</strong> (2019). "Common pulse retrieval algorithm: a fast and universal method to retrieve ultrashort pulses." <em>Optica</em>, 6(4): 495–505.</li>
+              <li id="ref-8"><strong>O’Shea, P., Kimmel, M., Gu, X. &amp; Trebino, R.</strong> (2001). "Highly simplified device for ultrashort-pulse measurement." <em>Optics Letters</em>, 26(12): 932–934.</li>
+              <li id="ref-9"><strong>Iaconis, C. &amp; Walmsley, I. A.</strong> (1998). "Spectral phase interferometry for direct electric-field reconstruction of ultrashort optical pulses." <em>Optics Letters</em>, 23(10): 792–794.</li>
+              <li id="ref-10"><strong>Miranda, M., Fordell, T., Arnold, C., L’Huillier, A. &amp; Crespo, H.</strong> (2012). "Simultaneous compression and characterization of ultrashort laser pulses using chirped mirrors and glass wedges." <em>Optics Express</em>, 20(1): 688–697.</li>
+              <li id="ref-11"><strong>Mairesse, Y. &amp; Quéré, F.</strong> (2005). "Frequency-resolved optical gating for complete reconstruction of attosecond bursts." <em>Physical Review A</em>, 71(1): 011401(R).</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 5 of 12)</div>
+  <div class="series-banner-links">
+    <a href="compressing-ultrashort-pulses.html">← Part 4: Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers</a>
+    <a href="second-order-nonlinear-optics.html">Part 6: Nonlinear Optics I: Second Harmonics, Phase Matching and Parametric Amplifiers →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/measuring-ultrashort-pulses.js"></script>
+</body>
+</html>
