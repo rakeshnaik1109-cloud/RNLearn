@@ -8227,5 +8227,138 @@ window.RNLEARN_GLOSSARY = [
   "Lagrangian",
   "The difference between kinetic and potential energy, from which the equations of motion follow.",
   []
+ ],
+ [
+  "Nanorod",
+  "An elongated nanoparticle, typically 5–50 nm wide and two to twenty times longer than it is wide, such as a gold rod grown in solution.",
+  [
+   "nanorods"
+  ]
+ ],
+ [
+  "Nanowire",
+  "A very thin, long crystal, typically 10–300 nm wide and micrometres long, often of a semiconductor such as silicon, GaN or ZnO.",
+  [
+   "nanowires"
+  ]
+ ],
+ [
+  "Nanocolumn",
+  "One of many closely spaced columns, tens to hundreds of nanometres wide, that together make up a porous thin film, often grown by glancing angle deposition.",
+  [
+   "nanocolumns"
+  ]
+ ],
+ [
+  "Nanopillar",
+  "A pillar tens to hundreds of nanometres wide, usually one of a regular array carved by lithography and etching.",
+  [
+   "nanopillars"
+  ]
+ ],
+ [
+  "Aspect ratio",
+  "The ratio of an object's longer dimension to its shorter one, such as a rod's length to its width (1 for a sphere) or a chart's width to its height.",
+  [
+   "aspect ratios"
+  ]
+ ],
+ [
+  "Localized surface plasmon resonance",
+  "A collective oscillation of the free electrons in a metal nanoparticle, driven by light, which makes the particle absorb and scatter strongly at particular wavelengths. Abbreviated LSPR.",
+  [
+   "localized surface plasmon",
+   "LSPR",
+   "localised surface plasmon resonance"
+  ]
+ ],
+ [
+  "Plasmon",
+  "A collective oscillation of the free electrons in a metal; at a surface or in a small particle it can be excited by light.",
+  [
+   "plasmons",
+   "plasmonic"
+  ]
+ ],
+ [
+  "Depolarisation factor",
+  "A number between 0 and 1 describing how the shape of a small particle reduces the field inside it along one axis; 1/3 for a sphere, small along the length of a rod.",
+  [
+   "depolarisation factors",
+   "depolarization factor"
+  ]
+ ],
+ [
+  "Polarisability",
+  "How strongly an applied electric field induces a dipole in an atom, molecule or particle.",
+  [
+   "polarizability"
+  ]
+ ],
+ [
+  "Permittivity",
+  "How strongly a material responds to an electric field, which sets the capacitance it gives and the speed of light in it; at optical frequencies it is the square of the complex refractive index, and for metals it is negative.",
+  [
+   "dielectric function"
+  ]
+ ],
+ [
+  "Drude model",
+  "A model of the free electrons in a metal as a gas of charges that accelerate in a field and are slowed by collisions; it explains why metals reflect and have negative permittivity.",
+  []
+ ],
+ [
+  "Glancing angle deposition",
+  "Evaporating or sputtering a material onto a substrate tilted so that the vapour arrives at a grazing angle, so that self-shadowing grows separate columns; rotating the substrate shapes them. Abbreviated GLAD.",
+  [
+   "oblique angle deposition"
+  ]
+ ],
+ [
+  "Self-shadowing",
+  "In glancing angle deposition, the blocking of incoming vapour by structures already on the surface, which leaves the regions behind them empty.",
+  [
+   "shadowing"
+  ]
+ ],
+ [
+  "Effective medium",
+  "A mixture of materials, structured on a scale much smaller than the wavelength, that light treats as a single uniform material with an averaged refractive index.",
+  [
+   "effective-medium",
+   "effective media"
+  ]
+ ],
+ [
+  "Porosity",
+  "The fraction of a material's volume that is empty space.",
+  []
+ ],
+ [
+  "Birefringence",
+  "The property of a material that has different refractive indices for light polarised in different directions.",
+  [
+   "birefringent"
+  ]
+ ],
+ [
+  "Sculptured thin film",
+  "A thin film made of nanocolumns whose direction changes as they grow, such as zigzags or helices, made by glancing angle deposition with a moving substrate.",
+  [
+   "sculptured thin films"
+  ]
+ ],
+ [
+  "Surface-enhanced Raman scattering",
+  "Raman scattering by molecules on or near a rough metal surface or metal nanostructures, amplified by many orders of magnitude by the strong local fields of plasmons. Abbreviated SERS.",
+  [
+   "SERS",
+   "surface-enhanced Raman spectroscopy"
+  ]
+ ],
+ [
+  "Black silicon",
+  "Silicon whose surface is covered in nanoscale needles or wires that trap light, so that it reflects very little and looks black.",
+  []
  ]
 ];

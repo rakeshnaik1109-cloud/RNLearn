@@ -110,6 +110,12 @@ SERIES = {
         "label": "CP Part",
         "lede": "A ten-part series on classical physics: motion, Newton’s laws, energy, rotation, gravity and orbits, oscillations and chaos, waves and sound, electricity and magnetism, Maxwell and light, and what lies beyond Newton, with interactive simulations and worked problems in every part.",
     },
+    "forests-of-light": {
+        "title": "Forests of Light",
+        "parts": 12,
+        "label": "Nano Part",
+        "lede": "A twelve-part series on nanorods, nanowires and nanocolumns: why their shape changes how they treat light, how they are grown in beakers, sculpted by glancing angle deposition and carved by lithography, and how they are used in coatings, polarisation optics, sensors, Raman spectroscopy, lasers and solar cells, with interactive figures and worked problems in every part.",
+    },
     "memory-from-synapse-to-silicon": {
         "title": "Memory, from Synapse to Silicon",
         "parts": 8,
@@ -469,6 +475,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Clockwork and the Field: a ten-part series on classical physics, from Galileo’s falling bodies and Newton’s laws to Maxwell’s light and special relativity."
             if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
+            if any((x.get("series") or {}).get("id") == "forests-of-light" for x in posts):
+                lede += " Forests of Light: a twelve-part series on nanorods, nanowires and nanocolumns, how they are made and how their shape lets them colour, guide, trap and sense light."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "Minds That Changed How We Know: a twelve-part series on scientists and philosophers, from Socrates, Plato and Aristotle to Popper, Kuhn and Turing, with interactive figures that let you try their ideas."
