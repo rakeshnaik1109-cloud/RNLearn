@@ -178,6 +178,7 @@ A ten-part series on classical physics, from Galileo’s falling bodies to Maxwe
 ### New Series: *Particles of Light* (subject: Science)
 A twelve-part series on quantum photonics, from the very basics to the research frontier, with interactive simulations, worked problems and quizzes in every part:
 1. **Part 1**: *What Is Light? From Waves to Photons, and the Test That Proved Them* (light as a wave, photon energy and momentum, a photon calculator, interference built one photon at a time, the eye and single photons, why clicks do not prove photons, the Grangier–Roger–Aspect beam splitter test with a laser/thermal/single-photon simulator, what a photon is, the four signatures of quantum light)
+2. **Part 2**: *Polarisation: The Photon as a Qubit* (polarised light and how to make it, Malus’s law and the three-polariser surprise on an interactive bench with classical and single-photon modes, waveplates and Jones vectors, the Poincaré sphere explorer, the photon as a qubit, why one photon cannot reveal its own state, a guess-the-polarisation game, unpolarised light versus superposition)
 
 ### Standalone Tutorials
 - *Mulla Nasruddin: The Stories Osho Loved (मुल्ला नसरुद्दीन के किस्से)* (in Hindi: 23 traditional Mulla Nasruddin stories retold in new words, grouped by theme (searching and the mind, ego, knowledge, love and marriage, cleverness, death), each with the point Osho drew from such tales, and how he used jokes in his talks)
