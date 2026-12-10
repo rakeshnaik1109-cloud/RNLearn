@@ -8427,5 +8427,52 @@ window.RNLEARN_GLOSSARY = [
   "Spatial chirp",
   "A defect in which different colours of a pulse are displaced across the beam, usually from a misaligned compressor.",
   []
+ ],
+ [
+  "Mach–Zehnder interferometer",
+  "An interferometer in which a beam splitter divides light into two arms that a second beam splitter recombines, sending it to two outputs whose share depends on the phase difference.",
+  [
+   "Mach–Zehnder interferometers"
+  ]
+ ],
+ [
+  "Beam splitter",
+  "An optical element, such as a half-silvered mirror, that transmits part of a light beam and reflects the rest.",
+  [
+   "beam splitters"
+  ]
+ ],
+ [
+  "Which-path information",
+  "Information, available even in principle, about which route a particle took through an interferometer; it reduces or destroys the interference.",
+  [
+   "which-way information"
+  ]
+ ],
+ [
+  "Quantum eraser",
+  "An experiment in which which-path information is removed after the fact, so that sorted subsets of detections show interference again.",
+  [
+   "quantum erasers"
+  ]
+ ],
+ [
+  "Fringe visibility",
+  "The contrast of interference fringes: the difference between maximum and minimum intensity divided by their sum, from 0 (no fringes) to 1.",
+  []
+ ],
+ [
+  "Interaction-free measurement",
+  "Detecting the presence of an object with a photon that, by interference, never touched it, as in the Elitzur–Vaidman bomb tester.",
+  [
+   "interaction-free measurements"
+  ]
+ ],
+ [
+  "Delayed-choice experiment",
+  "An experiment in which the choice between revealing path information and showing interference is made after the particle has entered the apparatus.",
+  [
+   "delayed-choice experiments"
+  ]
  ]
 ];
