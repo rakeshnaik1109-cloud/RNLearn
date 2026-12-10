@@ -8360,5 +8360,102 @@ window.RNLEARN_GLOSSARY = [
   "Black silicon",
   "Silicon whose surface is covered in nanoscale needles or wires that trap light, so that it reflects very little and looks black.",
   []
+ ],
+ [
+  "Plasma frequency",
+  "The natural frequency at which the free electrons of a metal oscillate together against the ions; below it the metal reflects light.",
+  [
+   "plasma wavelength"
+  ]
+ ],
+ [
+  "Interband transition",
+  "The absorption of a photon that lifts an electron from one energy band to another, such as from gold's filled d bands to its conduction band.",
+  [
+   "interband transitions"
+  ]
+ ],
+ [
+  "Extinction (optics)",
+  "The total light removed from a beam by a particle, by absorption plus scattering.",
+  [
+   "extinction spectrum",
+   "extinction cross-section"
+  ]
+ ],
+ [
+  "Optical cross-section",
+  "The effective area a particle presents to a beam for a given process, such as absorption or scattering.",
+  [
+   "scattering cross-section",
+   "absorption cross-section"
+  ]
+ ],
+ [
+  "Radiation damping",
+  "The loss of energy by an oscillating charge or particle through the light it radiates, which broadens resonances of larger particles.",
+  []
+ ],
+ [
+  "Hot spot",
+  "A region near a metal nanostructure, such as a tip or a narrow gap, where the electric field of light is concentrated many times.",
+  [
+   "hot spots"
+  ]
+ ],
+ [
+  "Optical antenna",
+  "A metal nanostructure, such as a nanorod, that converts freely propagating light into concentrated local fields and back, like a radio antenna for light.",
+  [
+   "optical antennas"
+  ]
+ ],
+ [
+  "Surface plasmon",
+  "A wave of electron oscillation and electromagnetic field travelling along the surface of a metal.",
+  [
+   "surface plasmons"
+  ]
+ ],
+ [
+  "V-number",
+  "The normalised frequency of an optical fibre or wire, V = (πd/λ)√(n₁² − n₂²); below 2.405 only one mode is guided.",
+  []
+ ],
+ [
+  "Guided mode",
+  "A pattern of electromagnetic field that travels along a waveguide without changing shape.",
+  [
+   "guided modes"
+  ]
+ ],
+ [
+  "Evanescent field",
+  "An electromagnetic field that decays exponentially away from a surface instead of travelling, such as the part of a guided mode outside a fibre.",
+  []
+ ],
+ [
+  "Finite-difference time domain",
+  "A numerical method that solves Maxwell's equations by stepping the fields forward in time on a grid. Abbreviated FDTD.",
+  [
+   "FDTD"
+  ]
+ ],
+ [
+  "Finite element method",
+  "A numerical method that solves equations such as Maxwell's on a mesh of small elements that can follow curved surfaces. Abbreviated FEM.",
+  [
+   "finite-element"
+  ]
+ ],
+ [
+  "Discrete dipole approximation",
+  "A method that computes how a particle scatters light by representing it as an array of interacting point dipoles. Abbreviated DDA.",
+  []
+ ],
+ [
+  "Retardation",
+  "In nanoparticle optics, the effect of the light's field varying across a particle that is not much smaller than the wavelength.",
+  []
  ]
 ];
