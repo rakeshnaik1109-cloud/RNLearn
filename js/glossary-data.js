@@ -9140,7 +9140,29 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Multiplexing",
-  "Combining many probabilistic sources, or time slots, with fast switches so that one output delivers a photon with high probability.",
+  "Combining several signals or channels into one. In quantum photonics, combining many probabilistic photon sources or time slots with fast switches so that one output delivers a photon with high probability.",
   []
+ ],
+ [
+  "Indistinguishability",
+  "The degree to which two photons are identical in every property (colour, polarisation, shape, timing); measured by the visibility of two-photon interference.",
+  [
+   "indistinguishable photons"
+  ]
+ ],
+ [
+  "Boson sampling",
+  "The task of sampling where identical photons emerge from a large random interferometer; believed hard for classical computers and used to demonstrate quantum advantage.",
+  [
+   "Gaussian boson sampling"
+  ]
+ ],
+ [
+  "Bell-state measurement",
+  "A joint measurement that projects two qubits onto one of the four maximally entangled Bell states; with linear optics it succeeds at most half the time.",
+  [
+   "Bell-state measurements",
+   "Bell state measurement"
+  ]
  ]
 ];
