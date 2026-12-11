@@ -9034,5 +9034,54 @@ window.RNLEARN_GLOSSARY = [
   [
    "intensity interferometer"
   ]
+ ],
+ [
+  "Fock state",
+  "A quantum state of a light mode with an exact number of photons and no definite phase; also called a number state.",
+  [
+   "Fock states",
+   "number state",
+   "number states"
+  ]
+ ],
+ [
+  "Coherent state",
+  "The quantum state of an ideal laser beam: a displaced vacuum state with Poisson photon statistics and the minimum uncertainty shared equally between the two quadratures.",
+  [
+   "coherent states"
+  ]
+ ],
+ [
+  "Vacuum fluctuations",
+  "The random fluctuations of the electromagnetic field in its lowest-energy state, responsible for spontaneous emission, the Lamb shift and the Casimir force.",
+  [
+   "vacuum fluctuation"
+  ]
+ ],
+ [
+  "Quadrature",
+  "One of two components of an oscillating field, the parts varying as cosine and as sine; the quantum versions cannot both be known exactly.",
+  [
+   "quadratures"
+  ]
+ ],
+ [
+  "Wigner function",
+  "A quasi-probability distribution that represents a quantum state in phase space; negative values show that a state is non-classical.",
+  [
+   "Wigner functions"
+  ]
+ ],
+ [
+  "Homodyne detection",
+  "Measuring one quadrature of a light field by mixing it on a beam splitter with a strong reference beam and subtracting the two photocurrents.",
+  [
+   "balanced homodyne detection"
+  ]
+ ],
+ [
+  "Standard quantum limit",
+  "The shot-noise limit on measurement precision with uncorrelated photons, scaling as one over the square root of the number of photons.",
+  []
  ]
 ];
