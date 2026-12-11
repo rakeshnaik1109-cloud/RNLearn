@@ -8656,5 +8656,67 @@ window.RNLEARN_GLOSSARY = [
   [
    "photonic crystals"
   ]
+ ],
+ [
+  "Resist (lithography)",
+  "A thin polymer layer whose solubility changes where it is exposed to light or electrons, used to carry a pattern.",
+  [
+   "photoresist"
+  ]
+ ],
+ [
+  "Electron-beam lithography",
+  "Drawing patterns in a resist with a focused, computer-steered electron beam; very fine but slow.",
+  [
+   "EBL"
+  ]
+ ],
+ [
+  "Nanoimprint lithography",
+  "Copying a nanoscale pattern by pressing a hard stamp into a soft or liquid resist.",
+  [
+   "nanoimprint"
+  ]
+ ],
+ [
+  "Nanosphere lithography",
+  "Using a self-assembled layer of spheres as a mask for deposition or etching.",
+  [
+   "colloidal lithography"
+  ]
+ ],
+ [
+  "Lift-off",
+  "Depositing a film over a patterned resist and dissolving the resist, so that the film remains only where it touched the substrate.",
+  []
+ ],
+ [
+  "Reactive-ion etching",
+  "Etching with a low-pressure plasma whose ions strike the surface vertically, giving anisotropic etching.",
+  []
+ ],
+ [
+  "Bosch process",
+  "Deep silicon etching that alternates short etch steps with polymer passivation steps, giving vertical walls with small scallops.",
+  []
+ ],
+ [
+  "Metal-assisted chemical etching",
+  "Etching silicon in HF and hydrogen peroxide beneath a noble-metal catalyst, which sinks in and leaves wires where there was no metal.",
+  [
+   "MACE"
+  ]
+ ],
+ [
+  "Focused ion beam",
+  "A finely focused beam of ions used to image and mill material directly.",
+  [
+   "FIB"
+  ]
+ ],
+ [
+  "Selectivity (etching)",
+  "In etching, the ratio of the etch rates of the material and of the mask.",
+  []
  ]
 ];
