@@ -8915,5 +8915,39 @@ window.RNLEARN_GLOSSARY = [
   [
    "aptamers"
   ]
+ ],
+ [
+  "Enhancement factor (SERS)",
+  "How many times stronger a Raman signal is on a SERS substrate than without it; several definitions are in use.",
+  [
+   "enhancement factor",
+   "enhancement factors",
+   "AEF",
+   "SSEF"
+  ]
+ ],
+ [
+  "Electromagnetic enhancement",
+  "The part of the SERS enhancement that comes from concentrated plasmonic fields, roughly the fourth power of the field enhancement.",
+  []
+ ],
+ [
+  "Chemical enhancement",
+  "The smaller part of the SERS enhancement that comes from charge transfer and bonding between molecule and metal.",
+  []
+ ],
+ [
+  "Relative standard deviation",
+  "The standard deviation divided by the mean, used to report how uniform a SERS substrate is.",
+  [
+   "RSD"
+  ]
+ ],
+ [
+  "Receptor-free sensing",
+  "Identifying a target from its own spectrum, without antibodies or other capture molecules.",
+  [
+   "receptor-free"
+  ]
  ]
 ];
