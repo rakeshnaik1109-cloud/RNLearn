@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse — RNLearn</title>
+  <meta name="description" content="Refractive index and Sellmeier equations, phase and group velocity, GDD and third-order dispersion, chirp, how much a pulse broadens in glass, fibres and negative dispersion, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dispersion-and-chirp.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse — RNLearn">
+  <meta property="og:description" content="Refractive index and Sellmeier equations, phase and group velocity, GDD and third-order dispersion, chirp, how much a pulse broadens in glass, fibres and negative dispersion, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dispersion-and-chirp.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse — RNLearn">
+  <meta name="twitter:description" content="Refractive index and Sellmeier equations, phase and group velocity, GDD and third-order dispersion, chirp, how much a pulse broadens in glass, fibres and negative dispersion, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse",
+    "description": "Refractive index and Sellmeier equations, phase and group velocity, GDD and third-order dispersion, chirp, how much a pulse broadens in glass, fibres and negative dispersion, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dispersion-and-chirp.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse</h1>
+        <p class="article-standfirst">
+          A 10 femtosecond pulse enters a centimetre of glass and leaves ten times longer, with not a single colour lost. The colours have simply stopped travelling together.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>12 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 2 of 12)</div>
+  <div class="series-banner-links">
+    <a href="what-is-an-ultrashort-pulse.html">← Part 1: What Is an Ultrashort Pulse? Femtoseconds, Bandwidth and the Time–Bandwidth Product</a>
+    <a href="mode-locking.html">Part 3: Mode-Locking: How Lasers Make Femtosecond Pulses →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Pulse Meets a Piece of Glass</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Refractive Index and Dispersion</a></li>
+              <li><a class="toc-link" href="#section-4">4. Phase Velocity and Group Velocity</a></li>
+              <li><a class="toc-link" href="#section-5">5. Expanding the Phase: GDD, TOD and Friends</a></li>
+              <li><a class="toc-link" href="#section-6">6. Chirp</a></li>
+              <li><a class="toc-link" href="#section-7">7. How Much Does a Pulse Broaden?</a></li>
+              <li><a class="toc-link" href="#section-8">8. Third-Order Dispersion</a></li>
+              <li><a class="toc-link" href="#section-9">9. Dispersion in Optical Fibres</a></li>
+              <li><a class="toc-link" href="#section-10">10. Positive and Negative Dispersion</a></li>
+              <li><a class="toc-link" href="#section-11">11. Common Mistakes</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. A Pulse Meets a Piece of Glass</h2>
+            <p>Send a 10 femtosecond pulse through a 1 cm thick glass window and it comes out about ten times longer. Nothing has been absorbed and the spectrum is exactly the same, yet the pulse has been smeared out in time. The culprit is <strong>dispersion</strong>: in glass, different colours travel at different speeds, so the many colours that make up a short pulse (Part 1) drift apart.</p>
+            <p>Dispersion is the first problem every ultrafast laboratory has to solve. Every lens, window, crystal and fibre adds it. Understanding it also opens the way to controlling pulses: by adding dispersion of the opposite sign, a stretched pulse can be squeezed back, or even made shorter than it started. This part explains refractive index and group velocity, the chirp that dispersion creates, and how to calculate how much a pulse will broaden.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. Dispersion, from Newton’s prism to pulse compressors.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Refractive Index and Dispersion</h2>
+            <p>Light slows down in a material by a factor called the <strong>refractive index</strong>, n: its crests move at the <em>phase velocity</em> c/n. Isaac Newton showed with a prism that n depends on colour: blue light bends more than red because the glass slows it more. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Physically, the light’s electric field drives the electrons in the material, which re-radiate; near the material’s ultraviolet and infrared absorption resonances this response changes rapidly with frequency.</p>
+            <p>Glass makers describe n(λ) with the <strong>Sellmeier equation</strong>, a sum of terms, one for each resonance:</p>
+            <div class="eq-box">
+              <div class="eq-name">Sellmeier equation</div>
+              $$n^2(\lambda) = 1 + \sum_i \frac{B_i\,\lambda^2}{\lambda^2 - C_i}$$
+            </div>
+            <p>The coefficients B<sub>i</sub> and C<sub>i</sub> are measured for each glass; those for fused silica, for example, come from Irving Malitson’s measurements of 1965. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Between the resonances, in the transparent window, n falls slowly as the wavelength grows: <em>normal dispersion</em>.</p>
+            <figure class="fig" data-fig="fig-index">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Refractive index and group index.</strong> Calculated from Sellmeier coefficients for five optical materials.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+
+# Sellmeier coefficients (wavelength in micrometres): n^2 = 1 + sum B_i λ² / (λ² - C_i)
+GLASS = {
+    "fused silica": ([0.6961663, 0.4079426, 0.8974794], [0.0684043**2, 0.1162414**2, 9.896161**2]),
+    "N-BK7":        ([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653]),
+    "sapphire (o)": ([1.4313493, 0.65054713, 5.3414021], [0.0726631**2, 0.1193242**2, 18.028251**2]),
+    "CaF2":         ([0.5675888, 0.4710914, 3.8484723], [0.050263605**2, 0.1003909**2, 34.649040**2]),
+    "SF10":         ([1.62153902, 0.256287842, 1.64447552], [0.0122241457, 0.0595736775, 147.468793]),
+}
+C_UM_PER_FS = 0.299792458
+
+def n(lam, B, C):
+    l2 = lam**2
+    return np.sqrt(1 + sum(b * l2 / (l2 - c) for b, c in zip(B, C)))
+
+def properties(lam, B, C, h=1e-3):
+    n0 = n(lam, B, C)
+    d1 = (n(lam + h, B, C) - n(lam - h, B, C)) / (2 * h)                 # dn/dλ
+    d2 = (n(lam + h, B, C) - 2 * n0 + n(lam - h, B, C)) / h**2           # d²n/dλ²
+    ng = n0 - lam * d1                                                   # group index
+    gvd = lam**3 / (2 * np.pi * C_UM_PER_FS**2) * d2 * 1000              # fs²/mm
+    return n0, ng, gvd
+
+for name, (B, C) in GLASS.items():
+    n0, ng, gvd = properties(0.8, B, C)
+    print(f"{name:13s} at 800 nm: n = {n0:.4f}, group index = {ng:.4f}, GVD = {gvd:6.1f} fs²/mm")</code></pre>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Phase Velocity and Group Velocity</h2>
+            <p>A pulse is a group of waves. Its envelope, and the energy it carries, moves not at the phase velocity but at the <strong>group velocity</strong>, an idea Lord Rayleigh explained for sound and water waves in 1877. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Phase and group velocity</div>
+              $$v_p = \frac{c}{n}, \qquad v_g = \frac{c}{n_g}, \qquad n_g = n - \lambda\frac{dn}{d\lambda}$$
+            </div>
+            <p>Because n falls with wavelength in glass, dn/dλ is negative and the group index n<sub>g</sub> is larger than n: the pulse travels more slowly than its crests. In fused silica at 800 nm, n = 1.453 but n<sub>g</sub> = 1.467. Over 1 mm, the envelope falls about 47 fs behind where the crests alone would place it.</p>
+            <figure class="fig" data-fig="fig-group">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A wave packet.</strong> Move the time slider to watch the crests slide through the envelope.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Expanding the Phase: GDD, TOD and Friends</h2>
+            <p>A cleaner way to describe dispersion is through the phase that each frequency accumulates. After passing through a length L of material, the frequency ω picks up a spectral phase φ(ω) = k(ω)L, where k = nω/c. Expanding about the centre frequency ω<sub>0</sub>:</p>
+            <div class="eq-box">
+              <div class="eq-name">Taylor expansion of the spectral phase</div>
+              $$\varphi(\omega) = \varphi_0 + \underbrace{\varphi_1(\omega-\omega_0)}_{\text{group delay}} + \underbrace{\tfrac{1}{2}\varphi_2(\omega-\omega_0)^2}_{\text{GDD}} + \underbrace{\tfrac{1}{6}\varphi_3(\omega-\omega_0)^3}_{\text{TOD}} + \cdots$$
+            </div>
+            <ul>
+              <li><strong>φ<sub>0</sub></strong> shifts the carrier under the envelope (the carrier–envelope phase).</li>
+              <li><strong>φ<sub>1</sub></strong>, the <em>group delay</em>, simply delays the whole pulse.</li>
+              <li><strong>φ<sub>2</sub></strong>, the <strong>group delay dispersion (GDD)</strong>, measured in fs², makes the delay depend on frequency: it chirps and stretches the pulse. Per unit length it is the <em>group velocity dispersion</em> (GVD), in fs²/mm.</li>
+              <li><strong>φ<sub>3</sub></strong>, the <strong>third-order dispersion (TOD)</strong>, in fs³, distorts the pulse shape.</li>
+            </ul>
+            <p>Typical GVD values at 800 nm are 36 fs²/mm for fused silica, 45 for BK7 glass, 58 for sapphire and about 157 for the dense flint glass SF10. Air adds about 0.02 fs²/mm, which matters only for few-cycle pulses travelling metres.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Chirp</h2>
+            <p>When red light travels faster than blue, the red part of a pulse leaves the glass first and the blue part last. The frequency of the light then rises through the pulse, like the rising pitch of a bird’s chirp: an <strong>up-chirp</strong> (positive chirp). Negative GDD produces a <strong>down-chirp</strong>. In both cases the spectrum is unchanged; only the timing of the colours has changed, and the pulse is longer than its transform limit.</p>
+            <figure class="fig" data-fig="fig-chirp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A chirped pulse.</strong> The field is coloured by its instantaneous wavelength. Change the GDD.
+              </figcaption>
+            </figure>
+            <p>Chirp is not always a nuisance. Chirped pulse amplification deliberately stretches pulses by a factor of thousands before amplifying them (Part 8), and controlled chirp is used to tune nonlinear processes and in spectroscopy.</p>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+N, T = 2**13, 1200.0
+t = (np.arange(N) - N / 2) * T / N
+w = 2 * np.pi * np.fft.fftfreq(N, T / N)
+w0 = 2 * np.pi * 0.299792458 / 0.8               # carrier at 800 nm, rad/fs
+E = np.exp(-2 * np.log(2) * t**2 / 15.0**2)      # 15 fs transform-limited envelope
+
+fig, axes = plt.subplots(2, 1, figsize=(8, 5), sharex=True)
+for ax, gdd in zip(axes, [0, 300]):
+    A = np.fft.ifft(np.fft.fft(E) * np.exp(-1j * gdd / 2 * w**2))
+    field = np.real(A * np.exp(1j * w0 * t))     # rebuild the oscillating field
+    phase = np.unwrap(np.angle(A))
+    inst_wl = 2 * np.pi * 0.299792458 / (w0 + np.gradient(phase, t)) * 1000   # nm
+    ax.plot(t, field, lw=0.6)
+    I = np.abs(A) ** 2
+    m = I &gt; 0.05 * I.max()
+    ax2 = ax.twinx()
+    ax2.plot(t[m], inst_wl[m], color="C3")
+    ax2.set_ylabel("instantaneous λ (nm)", color="C3")
+    ax.set_title(f"GDD = {gdd} fs²")
+    ax.set_ylabel("field")
+axes[1].set_xlabel("time (fs)")
+axes[1].set_xlim(-120, 120)
+plt.tight_layout()
+plt.show()
+# With positive GDD (normal dispersion) red light leads and blue trails: an up-chirp.</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. How Much Does a Pulse Broaden?</h2>
+            <p>For a Gaussian pulse that starts transform-limited with duration τ<sub>0</sub>, the duration after a GDD φ<sub>2</sub> is</p>
+            <div class="eq-box">
+              <div class="eq-name">Broadening of a Gaussian pulse</div>
+              $$\tau = \tau_0\sqrt{1 + \left(\frac{4\ln 2\;\varphi_2}{\tau_0^2}\right)^2}$$
+            </div>
+            <p>The important feature is the τ<sub>0</sub>² in the denominator. A 100 fs pulse passes through 1 cm of fused silica (362 fs²) almost unchanged; a 30 fs pulse grows to 45 fs; a 10 fs pulse grows to about 100 fs. Halving the pulse makes it four times more sensitive to dispersion. When the dispersion is large, the output duration is roughly 4 ln 2 · φ<sub>2</sub>/τ<sub>0</sub>, so <em>shorter input pulses come out longer</em>.</p>
+            <figure class="fig" data-fig="fig-broaden">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Broadening in glass.</strong> A transform-limited pulse at 800 nm through a chosen glass and thickness, including third-order dispersion.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+
+def broadened(tau_in, gdd):
+    """Output FWHM of a transform-limited Gaussian pulse after group-delay dispersion gdd (fs²)."""
+    return tau_in * np.sqrt(1 + (4 * np.log(2) * gdd / tau_in**2) ** 2)
+
+gvd = 36.2                                       # fused silica at 800 nm, fs²/mm
+for tau in [100, 30, 10]:
+    row = [f"{broadened(tau, gvd * L):7.1f}" for L in [1, 5, 10, 50]]
+    print(f"{tau:4d} fs in -&gt; after 1, 5, 10, 50 mm of glass: " + " ".join(row) + " fs")
+
+# Check the formula with a numerical propagation: multiply the spectrum by exp(-i GDD ω²/2)
+N, T = 2**14, 20000.0
+t = (np.arange(N) - N / 2) * T / N
+w = 2 * np.pi * np.fft.fftfreq(N, T / N)
+E = np.exp(-2 * np.log(2) * t**2 / 10.0**2)      # 10 fs pulse
+E_out = np.fft.ifft(np.fft.fft(E) * np.exp(-1j * (gvd * 10) / 2 * w**2))   # 10 mm of silica
+I = np.abs(E_out) ** 2
+above = t[I &gt;= I.max() / 2]
+print(f"numerical: {above[-1] - above[0]:.1f} fs, formula: {broadened(10, gvd * 10):.1f} fs")</code></pre>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Third-Order Dispersion</h2>
+            <p>GDD makes the delay grow linearly with frequency offset. TOD adds a part that grows with the square of the offset, so the red and blue wings of the spectrum are both delayed relative to the centre (or both advanced). The result is an asymmetric pulse with a train of weaker satellite pulses on one side. For pulses longer than about 50 fs, TOD rarely matters; below 20 fs it becomes the limiting factor, and below about 10 fs even fourth-order terms must be controlled. Fork and colleagues reached 6 fs in 1987 only by compensating the cubic phase. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-tod">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. GDD and TOD.</strong> The shape of a 10 fs pulse after adding second- and third-order spectral phase.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+N, T = 2**13, 2000.0
+t = (np.arange(N) - N / 2) * T / N
+w = 2 * np.pi * np.fft.fftfreq(N, T / N)
+E = np.exp(-2 * np.log(2) * t**2 / 10.0**2)      # 10 fs pulse
+
+plt.figure(figsize=(7, 4))
+for tod in [0, 500, 2000]:
+    A = np.fft.ifft(np.fft.fft(E) * np.exp(-1j * tod / 6 * w**3))   # third-order phase only
+    plt.plot(t, np.abs(A) ** 2, label=f"TOD = {tod} fs³")
+plt.xlim(-60, 150)
+plt.xlabel("time (fs)")
+plt.ylabel("intensity")
+plt.legend()
+plt.tight_layout()
+plt.show()
+# Third-order dispersion makes the pulse asymmetric, with a train of satellite pulses on one side.</code></pre>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Dispersion in Optical Fibres</h2>
+            <p>Glass fibres, proposed for communication by Charles Kao and George Hockham in 1966, <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> carry pulses over kilometres, so even small dispersion accumulates. In fused silica the material GVD crosses zero near 1.27 µm and becomes <em>anomalous</em> (negative) at longer wavelengths. A fibre’s waveguide structure adds its own dispersion, shifting the zero of standard single-mode fibre to about 1.31 µm. At the telecom wavelength of 1.55 µm, dispersion is anomalous, about −20 ps²/km.</p>
+            <p>Anomalous dispersion has a remarkable consequence. Combined with the intensity-dependent refractive index of glass, it can exactly balance the spreading of a pulse, producing an <em>optical soliton</em> that travels without changing shape (Part 7). The standard reference is Govind Agrawal’s <em>Nonlinear Fiber Optics</em>. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Positive and Negative Dispersion</h2>
+            <p>Almost every transparent material adds positive GDD in the visible and near-infrared. To recompress a pulse, ultrafast optics needs devices that give negative GDD, where blue travels ahead of red. There are four main families, all explored in Part 4:</p>
+            <ul>
+              <li><strong>Grating pairs</strong>, introduced by Edmond Treacy in 1969, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> give large negative GDD by sending each colour along a different path length.</li>
+              <li><strong>Prism pairs</strong>, from Fork, Martinez and Gordon in 1984, <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> give smaller, adjustable negative GDD with low loss, ideal inside lasers.</li>
+              <li><strong>Chirped mirrors</strong>, multilayer coatings in which different colours penetrate to different depths.</li>
+              <li><strong>Fibres and waveguides</strong> with anomalous dispersion.</li>
+            </ul>
+            <p>Getting the total dispersion right, from the laser to the experiment, is called <em>dispersion management</em>, and it is a daily task in ultrafast laboratories. The textbooks by Diels and Rudolph <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> and by Weiner <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> treat it in detail.</p>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Common Mistakes</h2>
+            <ul>
+              <li><strong>Confusing GVD and GDD.</strong> GVD is per unit length (fs²/mm); GDD is the total (fs²) for a given thickness.</li>
+              <li><strong>Forgetting hidden glass.</strong> Lenses, windows, beam-splitters, polarisers, crystals and the substrate of a filter all add GDD. A microscope objective can add several thousand fs².</li>
+              <li><strong>Mixing duration conventions.</strong> The broadening formula above is for intensity FWHM of Gaussian pulses; other shapes and definitions give different factors.</li>
+              <li><strong>Assuming a broad spectrum means a short pulse.</strong> A chirped pulse can have a 100 nm spectrum and last picoseconds.</li>
+              <li><strong>Getting the sign of chirp wrong.</strong> Sign conventions for spectral phase differ between textbooks; check whether “positive chirp” means rising frequency in the source you use.</li>
+            </ul>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: can light outrun light?</div>
+              <p><strong>The legend:</strong> nothing, not even the peak of a light pulse, can travel faster than c.</p>
+              <p><strong>The record:</strong> near an absorption or gain resonance, dispersion becomes anomalous so strongly that the group velocity can exceed c, or even become negative. In 2000 Lijun Wang, Alexander Kuzmich and Arthur Dogariu sent a pulse through a specially prepared caesium vapour and saw its peak emerge before it would have in vacuum. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> No information travelled faster than light: the medium reshapes the pulse so that the peak forms early from its smooth leading edge, while the true front of any signal never exceeds c. Group velocity is the speed of the envelope, not necessarily of information.</p>
+              <p><strong>A second legend:</strong> Newton proved that the colour fringes of lenses could never be removed. <strong>The record:</strong> Newton concluded that refraction always comes with the same dispersion, and so turned to mirrors for his telescope. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> He was wrong: different glasses have different ratios of refraction to dispersion. Chester Moor Hall built achromatic lenses from crown and flint glass around 1730, and John Dollond patented the design in 1758. Pulse compressors apply the same idea, cancelling one dispersion with another.</p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Isaac Newton</td>
+                <td style="padding:0.6rem 0.8rem;">1643–1727<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Prism experiments; <em>Opticks</em> (1704)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that white light is a mixture of colours refracted by different amounts.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Augustin-Louis Cauchy</td>
+                <td style="padding:0.6rem 0.8rem;">1789–1857<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Dispersion formula (1836)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the first widely used formula for n(λ).</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lord Rayleigh (John William Strutt)</td>
+                <td style="padding:0.6rem 0.8rem;">1842–1919<br>England</td>
+                <td style="padding:0.6rem 0.8rem;"><em>The Theory of Sound</em> (1877)</td>
+                <td style="padding:0.6rem 0.8rem;">Explained group velocity.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Kao</td>
+                <td style="padding:0.6rem 0.8rem;">1933–2018<br>Hong Kong and England</td>
+                <td style="padding:0.6rem 0.8rem;">Low-loss optical fibres (1966)</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed glass fibres for communication; Nobel Prize 2009.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edmond Treacy</td>
+                <td style="padding:0.6rem 0.8rem;">USA</td>
+                <td style="padding:0.6rem 0.8rem;">Grating pulse compressor (1969)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to make negative dispersion with gratings.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Fork, Oscar Martinez and James Gordon</td>
+                <td style="padding:0.6rem 0.8rem;">Bell Laboratories, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Prism-pair compressor (1984)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave lasers adjustable negative dispersion.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about dispersion and chirp.</p>
+            <figure class="fig" data-fig="fig-quiz-u2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Newton, Isaac.</strong> (1704). <em>Opticks: or, a Treatise of the Reflexions, Refractions, Inflexions and Colours of Light</em>. London: Sam. Smith and Benj. Walford.</li>
+              <li id="ref-2"><strong>Malitson, I. H.</strong> (1965). "Interspecimen comparison of the refractive index of fused silica." <em>Journal of the Optical Society of America</em>, 55(10): 1205–1209.</li>
+              <li id="ref-3"><strong>Rayleigh, Lord (Strutt, J. W.).</strong> (1877). <em>The Theory of Sound</em>, vol. 1. London: Macmillan.</li>
+              <li id="ref-4"><strong>Fork, R. L., Brito Cruz, C. H., Becker, P. C. &amp; Shank, C. V.</strong> (1987). "Compression of optical pulses to six femtoseconds by using cubic phase compensation." <em>Optics Letters</em>, 12(7): 483–485.</li>
+              <li id="ref-5"><strong>Kao, K. C. &amp; Hockham, G. A.</strong> (1966). "Dielectric-fibre surface waveguides for optical frequencies." <em>Proceedings of the Institution of Electrical Engineers</em>, 113(7): 1151–1158.</li>
+              <li id="ref-6"><strong>Agrawal, Govind P.</strong> (2019). <em>Nonlinear Fiber Optics</em>, 6th edition. London: Academic Press.</li>
+              <li id="ref-7"><strong>Treacy, E. B.</strong> (1969). "Optical pulse compression with diffraction gratings." <em>IEEE Journal of Quantum Electronics</em>, 5(9): 454–458.</li>
+              <li id="ref-8"><strong>Fork, R. L., Martinez, O. E. &amp; Gordon, J. P.</strong> (1984). "Negative dispersion using pairs of prisms." <em>Optics Letters</em>, 9(5): 150–152.</li>
+              <li id="ref-9"><strong>Diels, Jean-Claude &amp; Rudolph, Wolfgang.</strong> (2006). <em>Ultrashort Laser Pulse Phenomena</em>, 2nd edition. Burlington, MA: Academic Press.</li>
+              <li id="ref-10"><strong>Weiner, Andrew M.</strong> (2009). <em>Ultrafast Optics</em>. Hoboken, NJ: Wiley.</li>
+              <li id="ref-11"><strong>Wang, L. J., Kuzmich, A. &amp; Dogariu, A.</strong> (2000). "Gain-assisted superluminal light propagation." <em>Nature</em>, 406(6793): 277–279.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 2 of 12)</div>
+  <div class="series-banner-links">
+    <a href="what-is-an-ultrashort-pulse.html">← Part 1: What Is an Ultrashort Pulse? Femtoseconds, Bandwidth and the Time–Bandwidth Product</a>
+    <a href="mode-locking.html">Part 3: Mode-Locking: How Lasers Make Femtosecond Pulses →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/dispersion-and-chirp.js"></script>
+</body>
+</html>

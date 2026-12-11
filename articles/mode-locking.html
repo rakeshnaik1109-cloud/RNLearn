@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mode-Locking: How Lasers Make Femtosecond Pulses — RNLearn</title>
+  <meta name="description" content="Cavity modes and repetition rate, active and passive mode-locking, saturable absorbers, a pulse forming from noise, Kerr-lens mode-locking, SESAMs and fibre lasers, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/mode-locking.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mode-Locking: How Lasers Make Femtosecond Pulses — RNLearn">
+  <meta property="og:description" content="Cavity modes and repetition rate, active and passive mode-locking, saturable absorbers, a pulse forming from noise, Kerr-lens mode-locking, SESAMs and fibre lasers, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/mode-locking.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mode-Locking: How Lasers Make Femtosecond Pulses — RNLearn">
+  <meta name="twitter:description" content="Cavity modes and repetition rate, active and passive mode-locking, saturable absorbers, a pulse forming from noise, Kerr-lens mode-locking, SESAMs and fibre lasers, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Mode-Locking: How Lasers Make Femtosecond Pulses",
+    "description": "Cavity modes and repetition rate, active and passive mode-locking, saturable absorbers, a pulse forming from noise, Kerr-lens mode-locking, SESAMs and fibre lasers, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/mode-locking.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Mode-Locking: How Lasers Make Femtosecond Pulses</h1>
+        <p class="article-standfirst">
+          Switch on the right laser and, within a fraction of a millisecond, random flickering light organises itself into a single femtosecond pulse racing between the mirrors.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 3 of 12)</div>
+  <div class="series-banner-links">
+    <a href="dispersion-and-chirp.html">← Part 2: Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse</a>
+    <a href="compressing-ultrashort-pulses.html">Part 4: Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From Flicker to Pulse Train</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Laser Basics: Gain, Cavity and Modes</a></li>
+              <li><a class="toc-link" href="#section-4">4. Locking the Modes</a></li>
+              <li><a class="toc-link" href="#section-5">5. Active Mode-Locking</a></li>
+              <li><a class="toc-link" href="#section-6">6. Passive Mode-Locking with Saturable Absorbers</a></li>
+              <li><a class="toc-link" href="#section-7">7. Kerr-Lens Mode-Locking</a></li>
+              <li><a class="toc-link" href="#section-8">8. SESAMs and Fibre Lasers</a></li>
+              <li><a class="toc-link" href="#section-9">9. Inside a Real Ti:sapphire Oscillator</a></li>
+              <li><a class="toc-link" href="#section-10">10. Pulse Trains and the Frequency Comb</a></li>
+              <li><a class="toc-link" href="#section-11">11. When Mode-Locking Goes Wrong</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. From Flicker to Pulse Train</h2>
+            <p>Part 1 showed that adding many evenly spaced frequencies with locked phases produces a regular train of short, bright pulses. A laser happens to be a natural source of evenly spaced frequencies: its cavity supports only light that fits a whole number of half-wavelengths between its mirrors. Left alone, these <em>longitudinal modes</em> oscillate with random, drifting phases and the output flickers. Persuade them to keep fixed phases, and the laser emits one short pulse every time light completes a round trip of the cavity.</p>
+            <p>This is <strong>mode-locking</strong>, the technique behind almost every femtosecond laser. This part explains the cavity modes, the two ways of locking them (actively with a modulator, or passively with a saturable absorber), the Kerr-lens trick that made titanium–sapphire lasers so successful, and the semiconductor and fibre lasers that dominate industry today.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. Mode-locked lasers, 1964–1996.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Laser Basics: Gain, Cavity and Modes</h2>
+            <p>A laser has three parts: a <strong>gain medium</strong> that amplifies light by stimulated emission, a <strong>pump</strong> (usually another laser or a lamp) that supplies the energy, and a <strong>cavity</strong> of mirrors that sends light back and forth through the gain. Only frequencies that fit the cavity build up. For a cavity of optical length L, they are spaced by</p>
+            <div class="eq-box">
+              <div class="eq-name">Mode spacing and repetition rate</div>
+              $$\Delta\nu = f_{\text{rep}} = \frac{c}{2L}\ \text{(linear cavity)}, \qquad \frac{c}{L}\ \text{(ring cavity)}$$
+            </div>
+            <p>A 1.5 m cavity gives modes every 100 MHz. How many modes lase depends on the bandwidth of the gain medium: a helium–neon laser has room for only two or three, while titanium-doped sapphire, with gain spanning about 650 to 1100 nm, <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> could in principle support around a million.</p>
+            <figure class="fig" data-fig="fig-cavity">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Cavity modes under the gain curve.</strong> Change the cavity length and the gain bandwidth.
+              </figcaption>
+            </figure>
+            <p>The two numbers that describe a mode-locked laser come straight from this picture: the <em>repetition rate</em>, set by the cavity length, and the <em>shortest possible pulse</em>, set by the bandwidth through the time–bandwidth product.</p>
+            <pre><code class="language-python"># Mode spacing, number of modes and the shortest pulse a laser cavity can support
+c = 299_792_458.0
+
+def cavity(length_m, gain_bw_nm, centre_nm, tbp=0.315):
+    f_rep = c / (2 * length_m)                       # linear cavity: round trip 2L
+    dnu = c * gain_bw_nm * 1e-9 / (centre_nm * 1e-9) ** 2
+    n_modes = dnu / f_rep
+    tau_min = tbp / dnu                              # sech² transform limit
+    return f_rep, n_modes, tau_min
+
+for name, L, bw, lam in [("He-Ne laser", 0.3, 0.002, 633), ("Nd:YAG", 1.0, 0.6, 1064),
+                         ("Yb:fibre", 3.0, 40, 1030), ("Ti:sapphire", 1.9, 300, 800)]:
+    f, n, tau = cavity(L, bw, lam)
+    print(f"{name:12s} L = {L} m: modes every {f / 1e6:6.1f} MHz, about {n:9.3g} modes, "
+          f"shortest pulse ≈ {tau * 1e15:8.1f} fs")</code></pre>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Locking the Modes</h2>
+            <p>There are two ways to see what mode-locking does, and both are correct. In frequency, it fixes the phase relationship between the modes so they add up coherently. In time, it forces the light in the cavity to bunch into a single pulse that bounces between the mirrors, leaking a copy through the partly transmitting output mirror on every round trip. What is needed is something in the cavity that makes a pulse <em>more profitable</em> than continuous light: lower loss, or higher gain, for light concentrated in a short burst.</p>
+            <p>The pioneering theory of this “pulse shaping per round trip” view was developed by Hermann Haus, whose review remains a classic. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Active Mode-Locking</h2>
+            <p>The first approach places a fast optical modulator in the cavity and drives it at exactly the round-trip frequency. The modulator opens a window of low loss once per round trip; light that passes when the window is open survives, light that arrives at other times is attenuated. After many round trips the light has collected into a pulse that always passes through the open window. Lowell Hargrove, Richard Fork and Martin Pollack demonstrated this in a helium–neon laser in 1964. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <p>Active mode-locking is limited by how fast electronics can modulate the loss, and the shaping becomes weaker as the pulse gets shorter. It typically gives picosecond pulses. It is still used where pulses must be synchronised precisely to an external clock, for example in some telecommunication sources.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Passive Mode-Locking with Saturable Absorbers</h2>
+            <p>Much shorter pulses come from letting the light modulate itself. A <strong>saturable absorber</strong> absorbs weak light but becomes transparent when the light is intense enough to excite all its absorbing atoms or molecules. A short, bright pulse bleaches it and passes with little loss; the weak light around it is absorbed. Because the pulse itself opens the window, the window is always exactly as short as the pulse.</p>
+            <figure class="fig" data-fig="fig-sa">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A saturable absorber.</strong> Left: transmission against intensity. Right: one pass trims the wings of a pulse.
+              </figcaption>
+            </figure>
+            <p>Passive mode-locking was observed in a ruby laser by Hans Mocker and Robert Collins in 1965 <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> and used by Anthony DeMaria’s group to make picosecond pulses from neodymium glass in 1966. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In 1972 Erich Ippen, Charles Shank and Alfred Dienes achieved continuous passive mode-locking of a dye laser, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> and dye lasers with colliding pulses reached 90 fs in 1981. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-ml-sim">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A pulse forms from noise.</strong> A simple model of a passively mode-locked laser. Move through the round trips, and change the absorber strength.
+              </figcaption>
+            </figure>
+            <p>The simulation shows how a pulse forms. The laser starts from spontaneous emission noise. Each round trip, the absorber gives a slight advantage to the strongest fluctuation, which grows fastest; the gain saturates on the total energy, so as the leader grows its rivals lose. A few hundred round trips later, just a fraction of a millisecond in a real laser, one pulse remains.</p>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A toy passively mode-locked laser: one round trip of the cavity is the time window.
+# Each pass applies saturating gain (with a finite bandwidth), a saturable absorber and fixed loss.
+N = 512
+t = np.arange(N) / N                                  # time, in units of the round-trip time
+w = 2 * np.pi * np.fft.fftfreq(N, 1 / N)
+rng = np.random.default_rng(3)
+a = (rng.normal(size=N) + 1j * rng.normal(size=N)) * 1e-3   # start from weak noise
+
+g0, E_sat = 1.0, 1.0                                  # small-signal gain and gain saturation energy
+q0, P_sat = 0.3, 1.0                                  # absorber modulation depth and saturation power
+loss, w_gain = 0.2, 2 * np.pi * 60                    # other losses; gain bandwidth
+
+snapshots = {}
+for rt in range(1, 501):
+    energy = np.sum(np.abs(a) ** 2) / N
+    g = g0 / (1 + energy / E_sat)                     # gain saturates on the average energy
+    A = np.fft.fft(a) * np.exp((g / 2) / (1 + (w / w_gain) ** 2))   # gain is strongest at line centre
+    a = np.fft.ifft(A)
+    a *= np.exp(-(q0 / 2) / (1 + np.abs(a) ** 2 / P_sat))           # absorber: weak light loses more
+    a *= np.exp(-loss / 2)
+    if rt in (1, 30, 80, 150, 500):
+        snapshots[rt] = np.abs(a) ** 2
+
+fig, axes = plt.subplots(len(snapshots), 1, figsize=(7, 7), sharex=True)
+for ax, (rt, I) in zip(axes, snapshots.items()):
+    ax.plot(t, I / I.max())
+    ax.set_ylabel(f"pass {rt}")
+axes[-1].set_xlabel("time within one round trip")
+plt.tight_layout()
+plt.show()
+# The strongest noise spike bleaches the absorber, grows fastest, and becomes a single short pulse.</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Kerr-Lens Mode-Locking</h2>
+            <p>In 1991 Wilson Sibbett’s group at St Andrews reported something surprising: their titanium–sapphire laser produced 60 fs pulses with no saturable absorber at all. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> It had been nicknamed “magic mode-locking”. The explanation, worked out by several groups, is the <strong>optical Kerr effect</strong>: the refractive index of the crystal rises slightly with intensity, n = n<sub>0</sub> + n<sub>2</sub>I. A laser beam is brightest at its centre, so the crystal becomes a weak positive lens for intense light, a <em>Kerr lens</em>. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Strength of a Kerr lens (Gaussian beam)</div>
+              $$\frac{1}{f_{\text{Kerr}}} \approx \frac{8\,n_2\,P\,L}{\pi w^4}$$
+            </div>
+            <p>A short pulse has a high peak power P and is focused more strongly than continuous light. If the cavity is aligned so that this extra focusing reduces loss, for example by passing the beam through a narrow aperture or by improving its overlap with the pump beam in the crystal, the cavity behaves as an ultrafast saturable absorber that responds in femtoseconds. Optimised Kerr-lens mode-locked Ti:sapphire lasers produce pulses of about 5 fs directly from the oscillator.</p>
+            <pre><code class="language-python">import math
+
+# Kerr lensing: the refractive index n = n0 + n2*I is higher in the bright centre of the beam,
+# so an intense beam focuses itself. Thin-lens focal length for a Gaussian beam of peak power P:
+#   1/f = 8 n2 P L / (pi w^4)
+n2 = 3e-20             # Ti:sapphire nonlinear index, m²/W
+L = 2e-3               # crystal length, m
+w = 30e-6              # beam radius in the crystal, m
+for energy, tau in [(5e-9, 1e-12), (5e-9, 100e-15), (5e-9, 15e-15)]:
+    P = 0.88 * energy / tau                          # sech² peak power
+    f = math.pi * w**4 / (8 * n2 * P * L)
+    print(f"5 nJ in {tau * 1e15:6.0f} fs: peak power {P / 1e3:7.1f} kW, Kerr lens focal length {f * 100:8.1f} cm")
+# Only short, intense pulses feel a strong lens. A cavity aligned so that this extra focusing
+# reduces loss (for example through an aperture) favours pulses over continuous light.
+P_crit = (800e-9) ** 2 / (2 * math.pi * 1.76 * n2)    # critical power for self-focusing collapse
+print(f"critical power for self-focusing: {P_crit / 1e6:.1f} MW")</code></pre>
+          </section>
+
+          <section id="section-8">
+            <h2>8. SESAMs and Fibre Lasers</h2>
+            <p>Kerr-lens mode-locking needs careful alignment and usually a mechanical nudge to start. Ursula Keller and colleagues developed the <strong>semiconductor saturable absorber mirror (SESAM)</strong>: a mirror with a thin semiconductor absorbing layer whose properties can be engineered. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> SESAMs start and stabilise mode-locking reliably in many solid-state lasers, especially ytterbium-doped lasers at about 1 µm that are pumped directly by diode lasers and now dominate industrial ultrafast machining. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+            <p><strong>Fibre lasers</strong> use rare-earth-doped glass fibre as the gain medium: erbium at 1.55 µm, ytterbium at 1 µm, thulium near 2 µm. The light is confined in the fibre core, so the laser is compact, robust and efficient. Fibre dispersion and nonlinearity shape the pulse strongly; Tamura, Ippen, Haus and Nelson’s 1993 “stretched-pulse” design gave 77 fs pulses from an all-fibre ring. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> Mode-locked fibre lasers now underpin most frequency combs and many biomedical and industrial systems. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Inside a Real Ti:sapphire Oscillator</h2>
+            <p>A typical research oscillator has these parts and numbers:</p>
+            <ul>
+              <li><strong>Pump:</strong> a continuous green laser at 532 nm, around 5 W, focused into a few-millimetre Ti:sapphire crystal.</li>
+              <li><strong>Cavity:</strong> curved mirrors focus the beam tightly in the crystal, where the Kerr lens forms; the total path is about 1.9 m, giving about 80 MHz.</li>
+              <li><strong>Dispersion control:</strong> the crystal and air add positive GDD, cancelled by a prism pair or chirped mirrors (Part 4). Without this, the pulse would spread every round trip.</li>
+              <li><strong>Output:</strong> a few hundred milliwatts to a watt on average, a few nanojoules per pulse, durations from about 100 fs down to below 10 fs, and spectra tens to hundreds of nanometres wide.</li>
+            </ul>
+            <p>In the shortest-pulse lasers, the balance is subtle: the Kerr effect also adds self-phase modulation (Part 7), which the negative dispersion must balance, so the pulse inside the cavity behaves rather like a soliton.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Pulse Trains and the Frequency Comb</h2>
+            <p>Looked at in frequency, a mode-locked laser does not emit a continuous rainbow but a comb of sharp lines spaced by exactly the repetition rate. The lines under the gain envelope are the locked longitudinal modes. This picture leads directly to the optical frequency comb, a ruler for light measured in Part 9.</p>
+            <figure class="fig" data-fig="fig-train">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Time and frequency.</strong> A pulse train (left) and the comb of frequencies it contains (right).
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-11">
+            <h2>11. When Mode-Locking Goes Wrong</h2>
+            <ul>
+              <li><strong>Q-switched mode-locking.</strong> The pulse energy rises and falls in large, slow bursts on top of the pulse train, a common instability with slow gain media and strong absorbers.</li>
+              <li><strong>Continuous-wave breakthrough.</strong> A narrow continuous line appears in the spectrum alongside the pulse, stealing energy.</li>
+              <li><strong>Multiple pulsing.</strong> Too much pump power splits the circulating energy into two or more pulses per round trip.</li>
+              <li><strong>Failing to start.</strong> Kerr-lens lasers often need a disturbance, such as tapping a prism, to begin pulsing.</li>
+              <li><strong>Mistaking a spectrum for a pulse.</strong> A broad spectrum alone does not prove mode-locking; check the pulse train on a fast photodiode and measure the pulse (Part 5).</li>
+            </ul>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: “magic mode-locking”</div>
+              <p><strong>The legend:</strong> Kerr-lens mode-locking was discovered by accident and for a while nobody knew how it worked.</p>
+              <p><strong>The record:</strong> there is truth in it. Spence, Kean and Sibbett reported in 1991 that their titanium–sapphire laser produced 60 fs pulses without the saturable absorber everyone expected; they described it as self-mode-locking. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The informal name “magic mode-locking” stuck for a while. Within a year or two the Kerr-lens mechanism had been worked out and modelled, <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> and it was soon designed in deliberately. Similar self-focusing effects had been considered before, but the Ti:sapphire result made them the basis of a whole generation of lasers.</p>
+              <p><strong>A second legend:</strong> a mode-locked laser emits a continuous spread of colours. <strong>The record:</strong> its spectrum looks continuous on an ordinary spectrometer, but at high resolution it is a comb of discrete lines spaced by the repetition rate, often 80 MHz apart. Recognising that these lines can be counted and locked turned mode-locked lasers into the most precise frequency rulers ever made (Part 9).</p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lowell Hargrove, Richard Fork and Martin Pollack</td>
+                <td style="padding:0.6rem 0.8rem;">Bell Laboratories, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Active mode-locking (1964)</td>
+                <td style="padding:0.6rem 0.8rem;">Locked the modes of a laser for the first time.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Anthony DeMaria</td>
+                <td style="padding:0.6rem 0.8rem;">USA</td>
+                <td style="padding:0.6rem 0.8rem;">Passively mode-locked Nd:glass laser (1966)</td>
+                <td style="padding:0.6rem 0.8rem;">Produced picosecond pulses with a saturable dye.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Erich Ippen and Charles Shank</td>
+                <td style="padding:0.6rem 0.8rem;">Bell Laboratories, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Continuous mode-locked dye lasers (1972)</td>
+                <td style="padding:0.6rem 0.8rem;">Made sub-picosecond pulse trains practical.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hermann Haus</td>
+                <td style="padding:0.6rem 0.8rem;">1925–2003<br>MIT, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Theory of mode-locking</td>
+                <td style="padding:0.6rem 0.8rem;">Developed the theory used to understand how pulses form in lasers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Wilson Sibbett</td>
+                <td style="padding:0.6rem 0.8rem;">born 1948<br>St Andrews, Scotland</td>
+                <td style="padding:0.6rem 0.8rem;">Kerr-lens mode-locking (1991)</td>
+                <td style="padding:0.6rem 0.8rem;">Led the group that found self-mode-locking in Ti:sapphire.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ursula Keller</td>
+                <td style="padding:0.6rem 0.8rem;">born 1959<br>ETH Zurich, Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">SESAMs</td>
+                <td style="padding:0.6rem 0.8rem;">Developed semiconductor saturable absorber mirrors.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about mode-locking.</p>
+            <figure class="fig" data-fig="fig-quiz-u3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Moulton, P. F.</strong> (1986). "Spectroscopic and laser characteristics of Ti:Al<sub>2</sub>O<sub>3</sub>." <em>Journal of the Optical Society of America B</em>, 3(1): 125–133.</li>
+              <li id="ref-2"><strong>Haus, Hermann A.</strong> (2000). "Mode-locking of lasers." <em>IEEE Journal of Selected Topics in Quantum Electronics</em>, 6(6): 1173–1185.</li>
+              <li id="ref-3"><strong>Hargrove, L. E., Fork, R. L. &amp; Pollack, M. A.</strong> (1964). "Locking of He–Ne laser modes induced by synchronous intracavity modulation." <em>Applied Physics Letters</em>, 5(1): 4–5.</li>
+              <li id="ref-4"><strong>Mocker, Hans W. &amp; Collins, R. J.</strong> (1965). "Mode competition and self-locking effects in a Q-switched ruby laser." <em>Applied Physics Letters</em>, 7(10): 270–273.</li>
+              <li id="ref-5"><strong>DeMaria, A. J., Stetser, D. A. &amp; Heynau, H.</strong> (1966). "Self mode-locking of lasers with saturable absorbers." <em>Applied Physics Letters</em>, 8(7): 174–176.</li>
+              <li id="ref-6"><strong>Ippen, E. P., Shank, C. V. &amp; Dienes, A.</strong> (1972). "Passive mode locking of the cw dye laser." <em>Applied Physics Letters</em>, 21(8): 348–350.</li>
+              <li id="ref-7"><strong>Fork, R. L., Greene, B. I. &amp; Shank, C. V.</strong> (1981). "Generation of optical pulses shorter than 0.1 psec by colliding pulse mode locking." <em>Applied Physics Letters</em>, 38(9): 671–672.</li>
+              <li id="ref-8"><strong>Spence, D. E., Kean, P. N. &amp; Sibbett, W.</strong> (1991). "60-fsec pulse generation from a self-mode-locked Ti:sapphire laser." <em>Optics Letters</em>, 16(1): 42–44.</li>
+              <li id="ref-9"><strong>Brabec, T., Spielmann, Ch., Curley, P. F. &amp; Krausz, F.</strong> (1992). "Kerr lens mode locking." <em>Optics Letters</em>, 17(18): 1292–1294.</li>
+              <li id="ref-10"><strong>Keller, U., Weingarten, K. J., Kärtner, F. X., Kopf, D., Braun, B., Jung, I. D., Fluck, R., Hönninger, C., Matuschek, N. &amp; Aus der Au, J.</strong> (1996). "Semiconductor saturable absorber mirrors (SESAM’s) for femtosecond to nanosecond pulse generation in solid-state lasers." <em>IEEE Journal of Selected Topics in Quantum Electronics</em>, 2(3): 435–453.</li>
+              <li id="ref-11"><strong>Keller, Ursula.</strong> (2003). "Recent developments in compact ultrafast lasers." <em>Nature</em>, 424(6950): 831–838.</li>
+              <li id="ref-12"><strong>Tamura, K., Ippen, E. P., Haus, H. A. &amp; Nelson, L. E.</strong> (1993). "77-fs pulse generation from a stretched-pulse mode-locked all-fiber ring laser." <em>Optics Letters</em>, 18(13): 1080–1082.</li>
+              <li id="ref-13"><strong>Fermann, Martin E. &amp; Hartl, Ingmar.</strong> (2013). "Ultrafast fibre lasers." <em>Nature Photonics</em>, 7(11): 868–874.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 3 of 12)</div>
+  <div class="series-banner-links">
+    <a href="dispersion-and-chirp.html">← Part 2: Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse</a>
+    <a href="compressing-ultrashort-pulses.html">Part 4: Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/mode-locking.js"></script>
+</body>
+</html>

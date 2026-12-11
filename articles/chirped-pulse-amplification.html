@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chirped Pulse Amplification: From Nanojoules to Petawatts — RNLearn</title>
+  <meta name="description" content="Why short pulses cannot simply be amplified, how stretching, amplifying and compressing works, amplifier designs, gain narrowing, saturation, OPCPA and what petawatt lasers do, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/chirped-pulse-amplification.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chirped Pulse Amplification: From Nanojoules to Petawatts — RNLearn">
+  <meta property="og:description" content="Why short pulses cannot simply be amplified, how stretching, amplifying and compressing works, amplifier designs, gain narrowing, saturation, OPCPA and what petawatt lasers do, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/chirped-pulse-amplification.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chirped Pulse Amplification: From Nanojoules to Petawatts — RNLearn">
+  <meta name="twitter:description" content="Why short pulses cannot simply be amplified, how stretching, amplifying and compressing works, amplifier designs, gain narrowing, saturation, OPCPA and what petawatt lasers do, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Chirped Pulse Amplification: From Nanojoules to Petawatts",
+    "description": "Why short pulses cannot simply be amplified, how stretching, amplifying and compressing works, amplifier designs, gain narrowing, saturation, OPCPA and what petawatt lasers do, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/chirped-pulse-amplification.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Chirped Pulse Amplification: From Nanojoules to Petawatts</h1>
+        <p class="article-standfirst">
+          For twenty years, compact lasers could not get more powerful without destroying themselves. A two-page paper from a graduate student showed how: stretch the pulse, amplify it, then squeeze it back.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 8 of 12)</div>
+  <div class="series-banner-links">
+    <a href="kerr-effect-and-supercontinuum.html">← Part 7: Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum</a>
+    <a href="optical-frequency-combs.html">Part 9: Optical Frequency Combs and the Carrier–Envelope Phase →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Amplification Problem</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Why You Can’t Just Amplify</a></li>
+              <li><a class="toc-link" href="#section-4">4. Stretch, Amplify, Compress</a></li>
+              <li><a class="toc-link" href="#section-5">5. Stretchers and Compressors</a></li>
+              <li><a class="toc-link" href="#section-6">6. Gain Media and Amplifier Designs</a></li>
+              <li><a class="toc-link" href="#section-7">7. Energy Extraction and Saturation</a></li>
+              <li><a class="toc-link" href="#section-8">8. Peak Power Through the Decades</a></li>
+              <li><a class="toc-link" href="#section-9">9. Optical Parametric CPA</a></li>
+              <li><a class="toc-link" href="#section-10">10. What Petawatt Lasers Do</a></li>
+              <li><a class="toc-link" href="#section-11">11. Common Mistakes</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. The Amplification Problem</h2>
+            <p>A femtosecond oscillator produces pulses of a few nanojoules. Many experiments need millijoules; the most ambitious need joules or more, a billion times as much. The obvious idea is to pass the pulses through a laser amplifier. The trouble is that a femtosecond pulse of even a millijoule has a peak power of tens of gigawatts, and in a centimetre-sized beam its intensity would make the amplifier crystal self-focus and shatter (Part 7). For about twenty years, from the late 1960s, the peak power of compact lasers barely grew.</p>
+            <p>In 1985 Donna Strickland, a graduate student, and her supervisor Gérard Mourou at the University of Rochester found a way round the problem: <strong>chirped pulse amplification (CPA)</strong>. Stretch the pulse in time so that its peak power is low, amplify it safely, then compress it again. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> CPA turned peak powers of gigawatts into petawatts and won the 2018 Nobel Prize in Physics.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. High-power lasers, 1962–2021.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Why You Can’t Just Amplify</h2>
+            <p>Three limits stand in the way of amplifying short pulses directly.</p>
+            <ul>
+              <li><strong>Nonlinear phase.</strong> The B-integral (Part 7) grows with intensity. Above a few radians, small ripples in the beam grow into hot spots, the beam breaks up and optics are damaged.</li>
+              <li><strong>Damage threshold.</strong> Coatings and crystals survive only a certain fluence and intensity; for femtosecond pulses the intensity limit is reached long before the energy limit.</li>
+              <li><strong>Efficient extraction.</strong> To take most of the energy stored in a gain medium, the pulse fluence must approach the <em>saturation fluence</em>, about 1 J/cm² for Ti:sapphire. A 30 fs pulse at that fluence has an intensity of over 10<sup>13</sup> W/cm², far beyond what the crystal tolerates.</li>
+            </ul>
+            <p>Making the beam bigger helps, which is why the giant fusion lasers of the 1970s and 1980s had beams tens of centimetres across, but it makes lasers enormous and expensive.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Stretch, Amplify, Compress</h2>
+            <p>CPA separates the problem in time. A dispersive <strong>stretcher</strong> chirps the pulse, lengthening it by a factor of thousands to tens of thousands: 30 fs becomes hundreds of picoseconds. The peak power falls by the same factor. The long pulse is amplified to high energy, and a <strong>compressor</strong> with the opposite dispersion squeezes it back to femtoseconds, outside the amplifier, where it can be expanded to a large beam in vacuum. The first CPA system used a long fibre as the stretcher and a grating pair as the compressor, <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> and within three years table-top lasers reached terawatt peak powers. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-cpa">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Chirped pulse amplification.</strong> Change the stretch factor and the amplified energy, and watch the peak power and B-integral in the amplifier.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+
+# How much GDD stretches a pulse by a given factor? For large stretching, τ_out ≈ 4 ln2 · GDD / τ_in
+for tau_in in [30, 100]:
+    for factor in [1e3, 1e4]:
+        tau_out = tau_in * factor
+        gdd = tau_out * tau_in / (4 * np.log(2))           # fs²
+        print(f"{tau_in} fs stretched {factor:.0e}×  -&gt;  {tau_out / 1000:8.0f} ps, needs GDD ≈ {gdd:9.3g} fs²")
+
+# Peak power and the B-integral fall by the same factor
+E, tau = 1.0, 30e-15                                        # 1 J, 30 fs
+for f in [1, 1e4]:
+    print(f"stretch {f:.0e}: peak power {0.94 * E / (tau * f):.3g} W")</code></pre>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Stretchers and Compressors</h2>
+            <p>For a pulse to be compressed perfectly, the compressor must cancel not only the stretcher’s GDD but its higher orders too, plus the dispersion of everything in between. In 1987 Oscar Martinez designed a grating stretcher with a telescope between the gratings that produces positive dispersion exactly mirroring that of a Treacy compressor. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Stretcher–compressor pairs of this kind, with fine-tuning by programmable dispersive filters (Part 4), are standard. Because the compressed pulse is so intense, the compressor’s final gratings are often a metre across and sit in vacuum.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Gain Media and Amplifier Designs</h2>
+            <p>Ti:sapphire dominates femtosecond amplifiers at 800 nm, pumped by frequency-doubled nanosecond lasers. Ytterbium-doped crystals and fibres at about 1 µm, pumped directly by diode lasers, give much higher average power and efficiency, though with narrower bandwidth. Two designs are common, reviewed by Sterling Backus and colleagues: <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <ul>
+              <li><strong>Regenerative amplifiers</strong> trap a single pulse in a laser cavity with an electro-optic switch (a Pockels cell), let it pass through the gain medium ten to twenty times until it has extracted the stored energy, then switch it out. They give excellent beam quality and stability.</li>
+              <li><strong>Multipass amplifiers</strong> send the beam through the crystal a few times along different paths, with fewer optics in the beam.</li>
+            </ul>
+            <p>High gain has a side effect: <strong>gain narrowing</strong>. Wavelengths near the gain peak are amplified a little more on every pass, and over a total gain of a million the spectrum narrows, limiting pulse durations.</p>
+            <figure class="fig" data-fig="fig-gainnarrow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Gain narrowing.</strong> A seed spectrum after amplification by a simplified Gaussian gain profile.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+
+# Gain narrowing: after total gain G, a Gaussian gain line of FWHM Δg narrows the spectrum
+lam = np.linspace(700, 900, 4001)                         # nm
+gain_fwhm, centre = 100.0, 790.0                          # broad Ti:sapphire-like gain (simplified)
+g_shape = np.exp(-4 * np.log(2) * (lam - centre) ** 2 / gain_fwhm ** 2)
+seed = np.exp(-4 * np.log(2) * (lam - 800) ** 2 / 60.0 ** 2)   # 60 nm seed spectrum
+
+for total_gain_dB in [0, 30, 60, 90]:
+    lnG = total_gain_dB / 10 * np.log(10)                 # ln of the peak power gain
+    out = seed * np.exp(lnG * g_shape)
+    out /= out.max()
+    above = lam[out &gt;= 0.5]
+    width = above[-1] - above[0]
+    tau = 0.441 * 800**2 / (299.792458 * width)           # transform-limited duration, fs
+    print(f"gain {total_gain_dB:3d} dB: spectrum {width:5.1f} nm wide, centred {lam[np.argmax(out)]:.0f} nm, "
+          f"supports {tau:5.1f} fs")</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Energy Extraction and Saturation</h2>
+            <p>As a pulse grows, it depletes the population inversion that provides the gain, so the gain falls. Lee Frantz and Jerald Nodvik derived the output of a saturating amplifier in 1963: <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Frantz–Nodvik equation</div>
+              $$F_{\text{out}} = F_{\text{sat}}\,\ln\!\Big[1 + G_0\big(e^{F_{\text{in}}/F_{\text{sat}}}-1\big)\Big]$$
+            </div>
+            <p>Here F is fluence (energy per area), F<sub>sat</sub> the saturation fluence and G<sub>0</sub> the small-signal gain. A well-designed amplifier saturates on its last passes, extracting most of the stored energy and producing an output that varies little when the input fluctuates.</p>
+            <figure class="fig" data-fig="fig-frantz">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Saturation.</strong> Output against input fluence for a Ti:sapphire-like amplifier.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+
+def frantz_nodvik(F_in, F_stored, F_sat, G0=None):
+    """Output fluence of a saturating amplifier (Frantz–Nodvik), with small-signal gain G0 = exp(F_stored/F_sat)."""
+    G0 = np.exp(F_stored / F_sat) if G0 is None else G0
+    return F_sat * np.log(1 + G0 * (np.exp(F_in / F_sat) - 1))
+
+F_sat = 0.9           # J/cm², Ti:sapphire saturation fluence near 800 nm (approximate)
+F_st = 1.5            # J/cm² of stored energy available for extraction
+for F_in in [0.001, 0.01, 0.1, 0.5, 1.0]:
+    F_out = frantz_nodvik(F_in, F_st, F_sat)
+    extracted = (F_out - F_in) / F_st
+    print(f"input {F_in:6.3f} J/cm² -&gt; output {F_out:5.3f} J/cm², gain {F_out / F_in:7.1f}, "
+          f"extracts {100 * extracted:4.0f}% of the stored energy")
+# Weak inputs see the full small-signal gain; strong inputs saturate the amplifier and extract most of the energy.</code></pre>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Peak Power Through the Decades</h2>
+            <p>Q-switching, demonstrated by Fred McClung and Robert Hellwarth in 1962, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> gave nanosecond pulses of hundreds of kilowatts; mode-locking soon reached gigawatts. Then progress for compact lasers stalled until CPA. Terawatt table-top systems followed in 1988, <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> the first petawatt pulses at Lawrence Livermore National Laboratory in the late 1990s, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> and 10 petawatts at the Extreme Light Infrastructure in Romania in 2020. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Colin Danson and colleagues survey the world’s petawatt-class lasers. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <figure class="fig" data-fig="fig-peakpower">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Peak power milestones.</strong> Approximate peak power of landmark lasers. Step through the milestones.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Optical Parametric CPA</h2>
+            <p>Replacing the laser amplifier with a parametric amplifier (Part 6) gives <strong>OPCPA</strong>. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Parametric gain is very broad and the crystal stores no energy, so OPCPA avoids gain narrowing and heating and can amplify spectra wide enough for few-cycle pulses. The pump and the stretched seed must overlap precisely in time, which requires careful synchronisation. Many of the newest high-power and high-repetition-rate systems combine OPCPA front ends with laser amplifiers.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. What Petawatt Lasers Do</h2>
+            <p>Focused to a few micrometres, a petawatt pulse reaches 10<sup>21</sup>–10<sup>22</sup> W/cm²; in 2021 the CoReLS laser in Korea exceeded 10<sup>23</sup> W/cm². <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> At such intensities electrons oscillate at nearly the speed of light and matter becomes plasma within a fraction of a cycle.</p>
+            <ul>
+              <li><strong>Laser–plasma acceleration.</strong> Toshiki Tajima and John Dawson proposed in 1979 that the plasma wave behind an intense pulse could accelerate electrons with fields a thousand times stronger than conventional accelerators. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> In 2006 Wim Leemans and colleagues produced 1 GeV electrons in a 3.3 cm plasma channel. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span></li>
+              <li><strong>Ion acceleration</strong> from thin foils, studied for cancer therapy and imaging.</li>
+              <li><strong>Bright X-ray and gamma-ray sources</strong>, laboratory astrophysics and studies of matter at extreme pressure.</li>
+              <li><strong>Strong-field quantum electrodynamics</strong>, approaching conditions where light itself can create electron–positron pairs.</li>
+            </ul>
+            <p>Less dramatically but more widely, CPA amplifiers at millijoule levels and kilohertz rates are the workhorses of femtosecond spectroscopy and attosecond science, and CPA fibre and disk lasers drive industrial micromachining and eye surgery (Part 12).</p>
+            <pre><code class="language-python">import math
+
+# How intense is a focused petawatt pulse, and when do electrons become relativistic?
+P = 1e15                                                  # 1 PW
+for w0_um in [10, 3, 1.5]:
+    I = 2 * P / (math.pi * (w0_um * 1e-4) ** 2)           # W/cm², Gaussian focus
+    a0 = 0.855 * 0.8 * math.sqrt(I / 1e18)                # normalised vector potential at 800 nm (linear pol.)
+    print(f"focus radius {w0_um:4.1f} µm: I = {I:8.2e} W/cm², a0 = {a0:5.1f}")
+# a0 &gt; 1 means electrons oscillate at nearly the speed of light in the laser field.
+E_field = math.sqrt(2 * 1e22 * 1e4 / (3e8 * 8.854e-12))   # peak field at 1e22 W/cm², V/m
+print(f"peak electric field at 1e22 W/cm²: {E_field:.2e} V/m (atomic unit of field: 5.1e11 V/m)")</code></pre>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Common Mistakes</h2>
+            <ul>
+              <li><strong>Mismatched stretcher and compressor.</strong> Residual higher-order dispersion leaves pedestals and satellites that waste energy and reduce peak intensity.</li>
+              <li><strong>Ignoring temporal contrast.</strong> Weak light arriving picoseconds before the main pulse, from amplified spontaneous emission or imperfect compression, can destroy a target before the pulse arrives. High-intensity experiments need contrast of 10<sup>10</sup> or better.</li>
+              <li><strong>Forgetting the B-integral in the compressed beam.</strong> After compression, even the vacuum window and a little air add nonlinear phase.</li>
+              <li><strong>Overlooking gain narrowing.</strong> A broad oscillator spectrum does not guarantee a short amplified pulse.</li>
+              <li><strong>Confusing peak and average power.</strong> A 1 PW laser firing once a minute has an average power of tens of milliwatts.</li>
+            </ul>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: a Nobel Prize for a first paper</div>
+              <p><strong>The legend:</strong> chirped pulse amplification was Donna Strickland’s first scientific paper, written as a PhD student.</p>
+              <p><strong>The record:</strong> true. The 1985 paper in <em>Optics Communications</em>, two pages long, was Strickland’s first publication, from her doctoral work with Mourou at Rochester’s Laboratory for Laser Energetics. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> When the 2018 Nobel Prize was announced she became only the third woman to win the physics prize, after Marie Curie and Maria Goeppert Mayer.</p>
+              <p><strong>A second legend:</strong> CPA was an idea without precedent. <strong>The record:</strong> stretching a signal before amplifying it and compressing it afterwards was already standard in radar, where chirped pulses had been used since the 1950s to combine high energy with fine range resolution (Part 4). Strickland and Mourou credited the radar analogy; their achievement was to make it work for light, with fibres and gratings, and to show that it would scale to enormous powers.</p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Donna Strickland</td>
+                <td style="padding:0.6rem 0.8rem;">born 1959<br>Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Chirped pulse amplification (1985)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-invented CPA as a PhD student; Nobel Prize 2018.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gérard Mourou</td>
+                <td style="padding:0.6rem 0.8rem;">born 1944<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Chirped pulse amplification (1985)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-invented CPA; championed extreme-light facilities; Nobel Prize 2018.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Oscar Martinez</td>
+                <td style="padding:0.6rem 0.8rem;">born 1952<br>Argentina</td>
+                <td style="padding:0.6rem 0.8rem;">Matched grating stretcher (1987)</td>
+                <td style="padding:0.6rem 0.8rem;">Made perfect stretching and recompression possible.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Hellwarth</td>
+                <td style="padding:0.6rem 0.8rem;">1930–2021<br>USA</td>
+                <td style="padding:0.6rem 0.8rem;">Q-switching (1962, with McClung)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to release a laser’s energy as a giant pulse.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Michael Perry</td>
+                <td style="padding:0.6rem 0.8rem;">Lawrence Livermore National Laboratory, USA</td>
+                <td style="padding:0.6rem 0.8rem;">The first petawatt laser (1990s)</td>
+                <td style="padding:0.6rem 0.8rem;">Led the first petawatt laser project.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Toshiki Tajima</td>
+                <td style="padding:0.6rem 0.8rem;">born 1948<br>Japan and USA</td>
+                <td style="padding:0.6rem 0.8rem;">Laser wakefield acceleration (1979, with Dawson)</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed accelerating particles with laser-driven plasma waves.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about chirped pulse amplification.</p>
+            <figure class="fig" data-fig="fig-quiz-u8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strickland, Donna &amp; Mourou, Gérard.</strong> (1985). "Compression of amplified chirped optical pulses." <em>Optics Communications</em>, 56(3): 219–221.</li>
+              <li id="ref-2"><strong>Maine, P., Strickland, D., Bado, P., Pessot, M. &amp; Mourou, G.</strong> (1988). "Generation of ultrahigh peak power pulses by chirped pulse amplification." <em>IEEE Journal of Quantum Electronics</em>, 24(2): 398–403.</li>
+              <li id="ref-3"><strong>Martinez, O. E.</strong> (1987). "3000 times grating compressor with positive group velocity dispersion: application to fiber compensation in 1.3–1.6 µm region." <em>IEEE Journal of Quantum Electronics</em>, 23(1): 59–64.</li>
+              <li id="ref-4"><strong>Backus, S., Durfee, C. G., Murnane, M. M. &amp; Kapteyn, H. C.</strong> (1998). "High power ultrafast lasers." <em>Review of Scientific Instruments</em>, 69(3): 1207–1223.</li>
+              <li id="ref-5"><strong>Frantz, Lee M. &amp; Nodvik, John S.</strong> (1963). "Theory of pulse propagation in a laser amplifier." <em>Journal of Applied Physics</em>, 34(8): 2346–2349.</li>
+              <li id="ref-6"><strong>McClung, F. J. &amp; Hellwarth, R. W.</strong> (1962). "Giant optical pulsations from ruby." <em>Journal of Applied Physics</em>, 33(3): 828–829.</li>
+              <li id="ref-7"><strong>Perry, M. D., Pennington, D., Stuart, B. C., Tietbohl, G., Britten, J. A., Brown, C., Herman, S., Golick, B., Kartz, M., Miller, J., Powell, H. T., Vergino, M. &amp; Yanovsky, V.</strong> (1999). "Petawatt laser pulses." <em>Optics Letters</em>, 24(3): 160–162.</li>
+              <li id="ref-8"><strong>Lureau, F., et al.</strong> (2020). "High-energy hybrid femtosecond laser system demonstrating 2 × 10 PW capability." <em>High Power Laser Science and Engineering</em>, 8: e43.</li>
+              <li id="ref-9"><strong>Danson, C. N., et al.</strong> (2019). "Petawatt and exawatt class lasers worldwide." <em>High Power Laser Science and Engineering</em>, 7: e54.</li>
+              <li id="ref-10"><strong>Dubietis, A., Jonušauskas, G. &amp; Piskarskas, A.</strong> (1992). "Powerful femtosecond pulse generation by chirped and stretched pulse parametric amplification in BBO crystal." <em>Optics Communications</em>, 88(4–6): 437–440.</li>
+              <li id="ref-11"><strong>Yoon, J. W., Kim, Y. G., Choi, I. W., Sung, J. H., Lee, H. W., Lee, S. K. &amp; Nam, C. H.</strong> (2021). "Realization of laser intensity over 10<sup>23</sup> W/cm<sup>2</sup>." <em>Optica</em>, 8(5): 630–635.</li>
+              <li id="ref-12"><strong>Tajima, T. &amp; Dawson, J. M.</strong> (1979). "Laser electron accelerator." <em>Physical Review Letters</em>, 43(4): 267–270.</li>
+              <li id="ref-13"><strong>Leemans, W. P., Nagler, B., Gonsalves, A. J., Tóth, Cs., Nakamura, K., Geddes, C. G. R., Esarey, E., Schroeder, C. B. &amp; Hooker, S. M.</strong> (2006). "GeV electron beams from a centimetre-scale accelerator." <em>Nature Physics</em>, 2(10): 696–699.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 8 of 12)</div>
+  <div class="series-banner-links">
+    <a href="kerr-effect-and-supercontinuum.html">← Part 7: Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum</a>
+    <a href="optical-frequency-combs.html">Part 9: Optical Frequency Combs and the Carrier–Envelope Phase →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/chirped-pulse-amplification.js"></script>
+</body>
+</html>

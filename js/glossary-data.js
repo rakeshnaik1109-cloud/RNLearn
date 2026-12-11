@@ -2714,7 +2714,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Coherence length",
-  "The largest path difference over which two parts of a light beam can still interfere; roughly the wavelength squared divided by the spectral width.",
+  "The largest path difference over which two parts of a light beam can still interfere; roughly the wavelength squared divided by the spectral width. In nonlinear optics, also the distance over which generated light drifts half a cycle out of step with the wave driving it.",
   [
    "coherence lengths"
   ]
@@ -8229,6 +8229,813 @@ window.RNLEARN_GLOSSARY = [
   []
  ],
  [
+  "Femtosecond",
+  "One millionth of a billionth of a second, 10⁻¹⁵ s; light travels about 0.3 µm in one femtosecond.",
+  [
+   "femtoseconds"
+  ]
+ ],
+ [
+  "Attosecond",
+  "10⁻¹⁸ s, a thousandth of a femtosecond; the timescale of electron motion in atoms.",
+  [
+   "attoseconds"
+  ]
+ ],
+ [
+  "Mode-locking",
+  "Forcing the many frequencies (longitudinal modes) of a laser to keep fixed phases, so that they add up to a train of short pulses.",
+  [
+   "mode-locked"
+  ]
+ ],
+ [
+  "Transform-limited",
+  "Describes a pulse that is as short as its spectrum allows, because all its frequencies arrive at the same time.",
+  []
+ ],
+ [
+  "Time–bandwidth product",
+  "Pulse duration multiplied by spectral width (both FWHM); it has a minimum, 0.441 for a Gaussian pulse and 0.315 for a sech² pulse.",
+  []
+ ],
+ [
+  "Carrier–envelope phase",
+  "The offset between the crest of a pulse’s carrier wave and the peak of its envelope; it matters for pulses of only a few cycles.",
+  [
+   "CEP"
+  ]
+ ],
+ [
+  "Peak power",
+  "The power during a pulse, roughly its energy divided by its duration; it can exceed the average power by many orders of magnitude.",
+  []
+ ],
+ [
+  "FWHM",
+  "Full width at half maximum: the width of a peak measured between the points where it falls to half its highest value.",
+  [
+   "full width at half maximum"
+  ]
+ ],
+ [
+  "Ti:sapphire laser",
+  "A laser using titanium-doped sapphire, whose very broad gain (about 650–1100 nm) supports pulses of a few femtoseconds.",
+  [
+   "Ti:sapphire",
+   "titanium–sapphire"
+  ]
+ ],
+ [
+  "Group velocity",
+  "The speed of a pulse’s envelope and of the energy it carries, c divided by the group index.",
+  []
+ ],
+ [
+  "Phase velocity",
+  "The speed of the crests of a wave, c divided by the refractive index.",
+  []
+ ],
+ [
+  "Group velocity dispersion",
+  "How much a material’s group delay changes with frequency per unit length, usually in fs²/mm; positive values mean red travels ahead of blue.",
+  [
+   "GVD"
+  ]
+ ],
+ [
+  "Group delay dispersion",
+  "The total second-order spectral phase of an optical element, in fs²; it chirps and stretches a short pulse.",
+  [
+   "GDD"
+  ]
+ ],
+ [
+  "Third-order dispersion",
+  "The cubic term in a pulse’s spectral phase, in fs³; it makes pulses asymmetric with satellite pulses.",
+  [
+   "TOD"
+  ]
+ ],
+ [
+  "Chirp",
+  "A change of a pulse’s instantaneous frequency through its duration; an up-chirp rises in frequency, a down-chirp falls.",
+  [
+   "chirped",
+   "up-chirp",
+   "down-chirp"
+  ]
+ ],
+ [
+  "Anomalous dispersion",
+  "A wavelength range where group velocity dispersion is negative, so blue light travels faster than red; in silica fibre, above about 1.3 µm.",
+  []
+ ],
+ [
+  "Sellmeier equation",
+  "A formula giving a transparent material’s refractive index as a sum of resonance terms in wavelength, used in glass catalogues.",
+  []
+ ],
+ [
+  "Saturable absorber",
+  "A material that absorbs weak light but becomes transparent to intense light; it favours short pulses over continuous light in a laser.",
+  [
+   "saturable absorbers"
+  ]
+ ],
+ [
+  "Kerr lens",
+  "The weak lens formed in a material by an intense beam, because the refractive index rises with intensity and the beam is brightest at its centre.",
+  [
+   "Kerr-lens mode-locking"
+  ]
+ ],
+ [
+  "Optical Kerr effect",
+  "The change of refractive index with light intensity, n = n₀ + n₂I; it causes self-focusing and self-phase modulation.",
+  [
+   "Kerr effect"
+  ]
+ ],
+ [
+  "SESAM",
+  "Semiconductor saturable absorber mirror: a mirror with a thin absorbing semiconductor layer, used to start and stabilise mode-locking.",
+  [
+   "SESAMs"
+  ]
+ ],
+ [
+  "Repetition rate",
+  "How many pulses a laser emits per second; for a mode-locked laser it equals the mode spacing, c/2L for a linear cavity.",
+  []
+ ],
+ [
+  "Longitudinal mode",
+  "One of the evenly spaced frequencies that fit a whole number of half-wavelengths in a laser cavity.",
+  [
+   "longitudinal modes"
+  ]
+ ],
+ [
+  "Fibre laser",
+  "A laser whose gain medium is an optical fibre doped with rare-earth ions such as ytterbium or erbium.",
+  [
+   "fibre lasers"
+  ]
+ ],
+ [
+  "Gain medium",
+  "The material in a laser that amplifies light by stimulated emission when it is pumped.",
+  []
+ ],
+ [
+  "Pulse compressor",
+  "An optical device with negative dispersion that cancels a pulse’s chirp and makes it shorter.",
+  [
+   "pulse compressors"
+  ]
+ ],
+ [
+  "Grating compressor",
+  "A pair of parallel diffraction gratings that delays red light more than blue, giving large negative GDD (Treacy, 1969).",
+  [
+   "grating pair"
+  ]
+ ],
+ [
+  "Prism pair",
+  "Two prisms (usually double-passed) that give small, adjustable negative dispersion with very low loss.",
+  [
+   "prism pairs"
+  ]
+ ],
+ [
+  "Chirped mirror",
+  "A multilayer mirror whose layer thickness varies with depth so that different colours reflect at different depths, giving designed dispersion.",
+  [
+   "chirped mirrors"
+  ]
+ ],
+ [
+  "Pulse shaper",
+  "A device that spreads a pulse’s spectrum in space so that a programmable mask can change the phase or amplitude of each colour.",
+  [
+   "pulse shapers"
+  ]
+ ],
+ [
+  "Spatial chirp",
+  "A defect in which different colours of a pulse are displaced across the beam, usually from a misaligned compressor.",
+  []
+ ],
+ [
+  "Intensity autocorrelation",
+  "The overlap of a pulse’s intensity with a delayed copy of itself, measured against delay; it gives an approximate duration but no phase.",
+  [
+   "autocorrelator"
+  ]
+ ],
+ [
+  "Dispersion scan",
+  "A pulse measurement that records the second-harmonic spectrum while varying the glass in the beam (d-scan).",
+  [
+   "d-scan"
+  ]
+ ],
+ [
+  "Frequency-resolved optical gating",
+  "FROG: recording the spectrum of a self-gated pulse at each delay, from which the full field is retrieved.",
+  []
+ ],
+ [
+  "Spectral phase interferometry",
+  "The basis of SPIDER (spectral phase interferometry for direct electric-field reconstruction), which measures a pulse’s spectral phase by interfering two frequency-shifted copies.",
+  []
+ ],
+ [
+  "Nonlinear optics",
+  "Optics of intense light, where a material’s response is no longer proportional to the field, creating new frequencies and intensity-dependent effects.",
+  [
+   "nonlinear optical"
+  ]
+ ],
+ [
+  "Second-harmonic generation",
+  "Conversion of light at frequency ω into light at 2ω (half the wavelength) in a crystal without a centre of symmetry.",
+  [
+   "second harmonic"
+  ]
+ ],
+ [
+  "Phase matching",
+  "Arranging for interacting light waves to stay in step through a nonlinear crystal, usually by choosing its angle, so that converted light adds up.",
+  [
+   "phase-matched",
+   "phase-matching"
+  ]
+ ],
+ [
+  "Optical parametric amplifier",
+  "An amplifier in which pump photons split into signal and idler photons in a nonlinear crystal, giving tunable, high-gain amplification.",
+  [
+   "OPA",
+   "OPAs"
+  ]
+ ],
+ [
+  "Quasi-phase matching",
+  "Reversing the sign of a crystal’s nonlinearity every coherence length so that converted light keeps growing.",
+  [
+   "quasi-phase-matched"
+  ]
+ ],
+ [
+  "Group-velocity mismatch",
+  "The difference in group velocity between two pulses at different wavelengths, which makes them separate in time as they travel through a crystal.",
+  []
+ ],
+ [
+  "Self-phase modulation",
+  "The change of a pulse’s phase by its own intensity through the Kerr effect, which broadens its spectrum.",
+  [
+   "SPM"
+  ]
+ ],
+ [
+  "Self-focusing",
+  "Focusing of an intense beam by the Kerr lens it creates in a material; above a critical power it overcomes diffraction.",
+  []
+ ],
+ [
+  "Optical soliton",
+  "A pulse whose dispersion and self-phase modulation balance, so that it travels without changing shape.",
+  [
+   "optical solitons",
+   "soliton",
+   "solitons"
+  ]
+ ],
+ [
+  "Supercontinuum",
+  "Light with an extremely broad spectrum, often spanning an octave or more, generated by nonlinear effects of an intense pulse in a fibre or bulk material.",
+  [
+   "supercontinua"
+  ]
+ ],
+ [
+  "Photonic-crystal fibre",
+  "An optical fibre with a pattern of air holes along its length, which allows its dispersion and confinement to be engineered.",
+  [
+   "photonic-crystal fibres"
+  ]
+ ],
+ [
+  "Filamentation",
+  "Self-guided propagation of an intense pulse in a thin channel, sustained by a balance of self-focusing and plasma defocusing.",
+  []
+ ],
+ [
+  "B-integral",
+  "The total nonlinear phase a pulse accumulates through the Kerr effect; it must stay small (a few radians) in amplifiers.",
+  []
+ ],
+ [
+  "Nonlinear Schrödinger equation",
+  "The basic equation for pulse propagation with dispersion and the Kerr effect, which has soliton solutions.",
+  []
+ ],
+ [
+  "Chirped pulse amplification",
+  "Amplifying a short pulse after stretching it in time with a chirp, then compressing it, so the amplifier never sees damaging peak intensities.",
+  [
+   "CPA"
+  ]
+ ],
+ [
+  "Regenerative amplifier",
+  "An amplifier that traps a single pulse in a laser cavity for many passes through the gain medium, then switches it out.",
+  [
+   "regenerative amplifiers"
+  ]
+ ],
+ [
+  "Gain narrowing",
+  "Narrowing of a pulse’s spectrum during high-gain amplification, because wavelengths at the gain peak grow fastest.",
+  []
+ ],
+ [
+  "Saturation fluence",
+  "The fluence (energy per area) at which a pulse starts to deplete an amplifier’s gain; about 1 J/cm² for Ti:sapphire.",
+  []
+ ],
+ [
+  "Laser wakefield acceleration",
+  "Accelerating electrons in the plasma wave that trails an intense laser pulse, with fields far stronger than in conventional accelerators.",
+  []
+ ],
+ [
+  "Temporal contrast",
+  "The ratio of a pulse’s peak intensity to the weak light before it, important for high-intensity experiments.",
+  []
+ ],
+ [
+  "Mach–Zehnder interferometer",
+  "An interferometer in which a beam splitter divides light into two arms that a second beam splitter recombines, sending it to two outputs whose share depends on the phase difference.",
+  [
+   "Mach–Zehnder interferometers"
+  ]
+ ],
+ [
+  "Beam splitter",
+  "An optical element, such as a half-silvered mirror, that transmits part of a light beam and reflects the rest.",
+  [
+   "beam splitters"
+  ]
+ ],
+ [
+  "Which-path information",
+  "Information, available even in principle, about which route a particle took through an interferometer; it reduces or destroys the interference.",
+  [
+   "which-way information"
+  ]
+ ],
+ [
+  "Quantum eraser",
+  "An experiment in which which-path information is removed after the fact, so that sorted subsets of detections show interference again.",
+  [
+   "quantum erasers"
+  ]
+ ],
+ [
+  "Fringe visibility",
+  "The contrast of interference fringes: the difference between maximum and minimum intensity divided by their sum, from 0 (no fringes) to 1.",
+  []
+ ],
+ [
+  "Interaction-free measurement",
+  "Detecting the presence of an object with a photon that, by interference, never touched it, as in the Elitzur–Vaidman bomb tester.",
+  [
+   "interaction-free measurements"
+  ]
+ ],
+ [
+  "Delayed-choice experiment",
+  "An experiment in which the choice between revealing path information and showing interference is made after the particle has entered the apparatus.",
+  [
+   "delayed-choice experiments"
+  ]
+ ],
+ [
+  "Polarization (of a material)",
+  "The electric dipole moment per unit volume induced in a material by an electric field.",
+  []
+ ],
+ [
+  "Electric susceptibility",
+  "The constant of proportionality between a material’s polarization and the applied electric field; it sets the refractive index.",
+  [
+   "susceptibility"
+  ]
+ ],
+ [
+  "Nonlinear susceptibility",
+  "A coefficient such as χ⁽²⁾ or χ⁽³⁾ giving the part of a material’s polarization that grows as the square, cube or higher power of the electric field.",
+  [
+   "nonlinear susceptibilities"
+  ]
+ ],
+ [
+  "Centrosymmetric",
+  "Describes a crystal or material that looks the same when every point is inverted through a centre; such materials have no second-order nonlinearity.",
+  [
+   "centrosymmetry"
+  ]
+ ],
+ [
+  "Pockels effect",
+  "A change in refractive index proportional to an applied electric field, found only in non-centrosymmetric crystals.",
+  []
+ ],
+ [
+  "Optical rectification",
+  "The generation of a steady or slowly varying polarization by an intense light wave in a second-order nonlinear material.",
+  []
+ ],
+ [
+  "Birefringence",
+  "The property of a crystal having different refractive indices for light of different polarizations.",
+  [
+   "birefringent"
+  ]
+ ],
+ [
+  "Walk-off",
+  "The angular separation between the energy flow of an extraordinary wave and its direction of travel in a birefringent crystal.",
+  []
+ ],
+ [
+  "Periodic poling",
+  "Reversing the ferroelectric domains of a crystal in a regular pattern so that its nonlinear coefficient flips sign periodically.",
+  [
+   "periodically poled"
+  ]
+ ],
+ [
+  "Sum-frequency generation",
+  "A second-order process in which two light waves combine to give light at the sum of their frequencies.",
+  []
+ ],
+ [
+  "Difference-frequency generation",
+  "A second-order process in which two light waves give light at the difference of their frequencies.",
+  []
+ ],
+ [
+  "Manley–Rowe relations",
+  "Rules stating that in three-wave mixing photons are created and destroyed in matched numbers, so energy is shared in fixed proportions.",
+  []
+ ],
+ [
+  "Optical parametric amplification",
+  "Amplification of a weak signal wave by a strong pump in a second-order nonlinear crystal, which also creates an idler wave.",
+  [
+   "parametric amplification",
+   "OPA"
+  ]
+ ],
+ [
+  "Optical parametric oscillator",
+  "A light source in which a nonlinear crystal in an optical cavity, driven by a pump laser, generates tunable signal and idler beams.",
+  [
+   "OPO",
+   "parametric oscillator"
+  ]
+ ],
+ [
+  "Signal and idler",
+  "The two beams created when a pump photon splits in parametric generation; their frequencies add up to the pump’s.",
+  [
+   "idler"
+  ]
+ ],
+ [
+  "Terahertz radiation",
+  "Electromagnetic waves with frequencies around 10¹² hertz, between microwaves and infrared.",
+  [
+   "terahertz"
+  ]
+ ],
+ [
+  "Critical power",
+  "The beam power above which self-focusing overcomes diffraction, causing a beam to collapse.",
+  []
+ ],
+ [
+  "Mode locking",
+  "Making the many modes of a laser oscillate in step so that it emits a train of very short pulses.",
+  [
+   "mode-locked"
+  ]
+ ],
+ [
+  "Group-velocity dispersion",
+  "The dependence of the speed of a pulse envelope on wavelength, which spreads short pulses in time.",
+  [
+   "dispersion"
+  ]
+ ],
+ [
+  "Frequency comb",
+  "A spectrum of evenly spaced, sharp lines produced by a mode-locked laser, used as a ruler for frequency.",
+  [
+   "frequency combs"
+  ]
+ ],
+ [
+  "Four-wave mixing",
+  "A third-order process in which three waves interact to produce a fourth, or two pump photons convert into a signal and an idler.",
+  []
+ ],
+ [
+  "Phase conjugation",
+  "Producing a wave that is the time-reverse of an incoming wave, so that it retraces its path and undoes distortions.",
+  [
+   "phase-conjugate mirror"
+  ]
+ ],
+ [
+  "Optical bistability",
+  "A system with two stable output states for the same input, enabling optical memory and switching.",
+  []
+ ],
+ [
+  "Microresonator",
+  "A tiny optical cavity, such as a ring or disk, in which light circulates many times.",
+  [
+   "microresonators",
+   "microring",
+   "microrings"
+  ]
+ ],
+ [
+  "Microcomb",
+  "A frequency comb generated in a microresonator by four-wave mixing, often as a dissipative Kerr soliton.",
+  [
+   "microcombs"
+  ]
+ ],
+ [
+  "Stokes and anti-Stokes",
+  "Scattered light shifted to lower (Stokes) or higher (anti-Stokes) frequency by giving energy to or taking energy from the material.",
+  [
+   "Stokes",
+   "anti-Stokes"
+  ]
+ ],
+ [
+  "Brillouin scattering",
+  "Scattering of light by sound waves in a material, which shifts its frequency by gigahertz.",
+  []
+ ],
+ [
+  "Two-photon absorption",
+  "Simultaneous absorption of two photons whose energies add up to an electronic transition; its rate grows as the square of intensity.",
+  []
+ ],
+ [
+  "Two-photon microscopy",
+  "Fluorescence microscopy in which excitation occurs only at the focus by two-photon absorption, allowing deep imaging.",
+  []
+ ],
+ [
+  "Chirped-pulse amplification",
+  "Amplifying a laser pulse after stretching it in time, then compressing it back, to reach very high peak power safely.",
+  [
+   "CPA"
+  ]
+ ],
+ [
+  "High-harmonic generation",
+  "Generation of many odd harmonics of an intense laser, extending into the extreme ultraviolet or soft X-rays.",
+  [
+   "high harmonics",
+   "HHG"
+  ]
+ ],
+ [
+  "Three-step model",
+  "The picture of high-harmonic generation in which an electron tunnels out, is driven by the laser field and recombines with its parent ion.",
+  []
+ ],
+ [
+  "Ponderomotive energy",
+  "The average kinetic energy of an electron oscillating in a laser field.",
+  []
+ ],
+ [
+  "Spontaneous parametric down-conversion",
+  "A second-order process in which a pump photon spontaneously splits into two lower-energy photons, often entangled.",
+  [
+   "SPDC",
+   "down-conversion"
+  ]
+ ],
+ [
+  "Squeezed light",
+  "Light whose quantum noise in one property is reduced below the vacuum level at the expense of increased noise in another.",
+  [
+   "squeezing"
+  ]
+ ],
+ [
+  "Hong–Ou–Mandel effect",
+  "Two identical photons arriving together at a beam splitter always leave by the same port, showing quantum interference.",
+  [
+   "HOM dip"
+  ]
+ ],
+ [
+  "Thin-film lithium niobate",
+  "A layer of lithium niobate less than a micrometre thick on an insulating substrate, used to make low-loss nonlinear and electro-optic waveguides.",
+  [
+   "TFLN",
+   "lithium niobate on insulator"
+  ]
+ ],
+ [
+  "Metasurface",
+  "A surface patterned with structures smaller than the wavelength that control the phase, amplitude or polarization of light.",
+  [
+   "metasurfaces"
+  ]
+ ],
+ [
+  "Epsilon-near-zero material",
+  "A material whose permittivity is close to zero at some wavelength, where its optical nonlinearity can become very large.",
+  [
+   "ENZ"
+  ]
+ ],
+ [
+  "Time reflection",
+  "The partial reversal of a wave caused by a sudden, uniform change of a medium’s properties in time.",
+  []
+ ],
+ [
+  "Photonic time crystal",
+  "A medium whose optical properties are modulated periodically in time, giving bands and gaps in momentum rather than frequency.",
+  [
+   "photonic time crystals"
+  ]
+ ],
+ [
+  "Self-referencing",
+  "Measuring a comb’s offset frequency by comparing its own red and blue ends, usually by f–2f interferometry.",
+  [
+   "self-referenced"
+  ]
+ ],
+ [
+  "Optical clock",
+  "An atomic clock based on an optical transition; the best reach uncertainties near 10⁻¹⁸.",
+  [
+   "optical clocks"
+  ]
+ ],
+ [
+  "Beat note",
+  "The slow oscillation produced when two waves of slightly different frequency are combined; its frequency is their difference.",
+  [
+   "beat notes"
+  ]
+ ],
+ [
+  "Dual-comb spectroscopy",
+  "Spectroscopy using two frequency combs with slightly different line spacings, giving fast broadband spectra with no moving parts.",
+  []
+ ],
+ [
+  "Pump–probe spectroscopy",
+  "Starting a process with one short pulse and measuring it with a second pulse after a controlled delay, repeated over many delays.",
+  [
+   "pump–probe"
+  ]
+ ],
+ [
+  "Transient absorption",
+  "The change in a sample’s absorbance caused by a pump pulse, measured against probe wavelength and delay.",
+  []
+ ],
+ [
+  "Instrument response function",
+  "The signal a measurement would give for an instantaneous event; in pump–probe work, the cross-correlation of the two pulses.",
+  []
+ ],
+ [
+  "Femtochemistry",
+  "The study of chemical reactions on femtosecond timescales, resolving the motion of atoms as bonds form and break.",
+  []
+ ],
+ [
+  "Coherent phonon",
+  "A collective lattice vibration launched in step across a crystal by a short pulse, seen as oscillations in its optical properties.",
+  [
+   "coherent phonons"
+  ]
+ ],
+ [
+  "Magic angle",
+  "The angle of 54.7° between pump and probe polarisations at which molecular rotation does not affect the signal.",
+  []
+ ],
+ [
+  "Attosecond pulse train",
+  "A series of attosecond bursts, two per laser cycle, formed by phase-locked high harmonics.",
+  []
+ ],
+ [
+  "Streaking",
+  "Measuring an attosecond pulse by ionising atoms in a laser field, which shifts each photoelectron’s energy according to the moment it was freed.",
+  []
+ ],
+ [
+  "Free-electron laser",
+  "A source of intense, coherent light, up to X-rays, produced by bunches of fast electrons wiggling through alternating magnets.",
+  [
+   "free-electron lasers",
+   "X-ray free-electron laser",
+   "XFEL"
+  ]
+ ],
+ [
+  "Laser ablation",
+  "Removal of material by a laser pulse; with femtosecond pulses, energy is deposited before heat spreads, giving clean edges.",
+  [
+   "ablation"
+  ]
+ ],
+ [
+  "Two-photon polymerisation",
+  "Hardening a light-sensitive resin only at the focus of a femtosecond beam, to build 3D micro- and nanostructures.",
+  []
+ ],
+ [
+  "Ultrafast electron diffraction",
+  "Recording diffraction patterns with femtosecond electron bunches to film atomic motion after a laser pulse.",
+  []
+ ],
+ [
+  "Lightwave electronics",
+  "Controlling electron motion and currents with the oscillating electric field of light itself, potentially at petahertz rates.",
+  []
+ ],
+ [
+  "Photon bunching",
+  "The tendency of photons from thermal light to be detected close together in time, so that g⁽²⁾(0) is greater than 1.",
+  []
+ ],
+ [
+  "Photon antibunching",
+  "The tendency of photons from a single emitter to arrive one at a time, so that g⁽²⁾(0) is less than 1; it cannot occur for classical light.",
+  [
+   "antibunching",
+   "antibunched"
+  ]
+ ],
+ [
+  "Hanbury Brown–Twiss effect",
+  "The correlation between intensity fluctuations, or photon detections, at two detectors that see the same thermal light; discovered in 1956.",
+  [
+   "Hanbury Brown–Twiss experiment"
+  ]
+ ],
+ [
+  "Second-order correlation function",
+  "g⁽²⁾(τ): the rate of detecting two photons separated by a delay τ, compared with the rate for independent photons. It is 1 for laser light, 2 at zero delay for thermal light and near 0 for a single-photon source.",
+  []
+ ],
+ [
+  "Sub-Poissonian light",
+  "Light whose photon counts fluctuate less than the Poisson distribution allows (Mandel Q below zero); a sign of non-classical light.",
+  [
+   "sub-Poissonian"
+  ]
+ ],
+ [
+  "Coherence time",
+  "The time over which a light wave keeps a predictable phase, roughly one over its spread of frequencies; intensity fluctuations of thermal light happen on this timescale.",
+  [
+   "coherence times"
+  ]
+ ],
+ [
+  "Intensity interferometry",
+  "Measuring the size of a light source, such as a star, from the correlation of intensity fluctuations at two separated detectors.",
+  [
+   "intensity interferometer"
+  ]
+ ],
+ [
   "Nanorod",
   "An elongated nanoparticle, typically 5–50 nm wide and two to twenty times longer than it is wide, such as a gold rod grown in solution.",
   [
@@ -8333,13 +9140,6 @@ window.RNLEARN_GLOSSARY = [
   "Porosity",
   "The fraction of a material's volume that is empty space.",
   []
- ],
- [
-  "Birefringence",
-  "The property of a material that has different refractive indices for light polarised in different directions.",
-  [
-   "birefringent"
-  ]
  ],
  [
   "Sculptured thin film",

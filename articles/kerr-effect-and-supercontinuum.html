@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum — RNLearn</title>
+  <meta name="description" content="Third-order nonlinear optics: the intensity-dependent index, self-phase modulation, self-focusing, fibre solitons, supercontinuum white light, filaments in air and the B-integral, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/kerr-effect-and-supercontinuum.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum — RNLearn">
+  <meta property="og:description" content="Third-order nonlinear optics: the intensity-dependent index, self-phase modulation, self-focusing, fibre solitons, supercontinuum white light, filaments in air and the B-integral, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/kerr-effect-and-supercontinuum.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum — RNLearn">
+  <meta name="twitter:description" content="Third-order nonlinear optics: the intensity-dependent index, self-phase modulation, self-focusing, fibre solitons, supercontinuum white light, filaments in air and the B-integral, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum",
+    "description": "Third-order nonlinear optics: the intensity-dependent index, self-phase modulation, self-focusing, fibre solitons, supercontinuum white light, filaments in air and the B-integral, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/kerr-effect-and-supercontinuum.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum</h1>
+        <p class="article-standfirst">
+          Intense light raises the refractive index of whatever it passes through. A pulse can then broaden its own spectrum into white light, focus itself into a filament, or travel for kilometres unchanged.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 7 of 12)</div>
+  <div class="series-banner-links">
+    <a href="second-order-nonlinear-optics.html">← Part 6: Nonlinear Optics I: Second Harmonics, Phase Matching and Parametric Amplifiers</a>
+    <a href="chirped-pulse-amplification.html">Part 8: Chirped Pulse Amplification: From Nanojoules to Petawatts →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Light That Changes Its Own Path</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Intensity-Dependent Refractive Index</a></li>
+              <li><a class="toc-link" href="#section-4">4. Self-Phase Modulation</a></li>
+              <li><a class="toc-link" href="#section-5">5. Self-Focusing</a></li>
+              <li><a class="toc-link" href="#section-6">6. Solitons in Fibres</a></li>
+              <li><a class="toc-link" href="#section-7">7. Supercontinuum Generation</a></li>
+              <li><a class="toc-link" href="#section-8">8. Filamentation in Air</a></li>
+              <li><a class="toc-link" href="#section-9">9. Putting the Kerr Effect to Work</a></li>
+              <li><a class="toc-link" href="#section-10">10. The B-Integral and Damage</a></li>
+              <li><a class="toc-link" href="#section-11">11. Common Mistakes</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. Light That Changes Its Own Path</h2>
+            <p>Second-order effects (Part 6) need special crystals. Third-order effects happen in every material: glass, water, air. The most important is the <strong>optical Kerr effect</strong>, in which intense light raises the refractive index of whatever it passes through. A pulse therefore changes the medium it travels in, and the changed medium acts back on the pulse. It can broaden its own spectrum into white light, focus itself into a narrow filament, or, in an optical fibre, travel for kilometres without changing shape as a <strong>soliton</strong>.</p>
+            <p>These effects are both the most useful and the most dangerous in ultrafast optics. They make few-cycle pulses and frequency combs possible; they also break up beams and destroy optics. This part explains self-phase modulation, self-focusing, solitons, supercontinuum generation and filamentation. For a fuller, twelve-part treatment of nonlinear optics, see the series <a href="../series/when-light-meets-light.html">When Light Meets Light</a>.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The Kerr effect, solitons and white light, 1834–2000.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Intensity-Dependent Refractive Index</h2>
+            <p>In 1875 John Kerr found that a strong static electric field makes glass birefringent. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The optical Kerr effect is the same physics driven by light’s own field: the χ<sup>(3)</sup> term of the polarisation makes the refractive index depend on intensity,</p>
+            <div class="eq-box">
+              <div class="eq-name">Optical Kerr effect</div>
+              $$n(I) = n_0 + n_2 I, \qquad \varphi_{\text{NL}} = \frac{2\pi}{\lambda}\,n_2\,I\,L$$
+            </div>
+            <p>The coefficient n<sub>2</sub> is tiny: about 2.7 × 10<sup>−20</sup> m²/W in fused silica and about 3 × 10<sup>−23</sup> m²/W in air. But a focused femtosecond pulse can reach 10<sup>13</sup> W/cm² (10<sup>17</sup> W/m²) and more, enough to change the index of glass by a few thousandths and to add several radians of phase within a millimetre. The total nonlinear phase a pulse accumulates is called the <strong>B-integral</strong>.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Self-Phase Modulation</h2>
+            <p>Because a pulse’s intensity varies in time, so does the extra phase it acquires. A phase that changes in time is a change of frequency: on the leading edge, where the intensity rises, the light is shifted to lower frequencies; on the trailing edge, to higher ones. New colours appear and the spectrum broadens, while the pulse duration, at first, stays the same. Fujio Shimizu observed this <strong>self-phase modulation</strong> (SPM) in 1967. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-spm">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Self-phase modulation.</strong> Left: the frequency shift across a 50 fs pulse. Right: its spectrum. Increase the nonlinear phase.
+              </figcaption>
+            </figure>
+            <p>SPM is the engine of pulse compression to the few-cycle regime: broaden the spectrum in a fibre or gas, then remove the chirp with a compressor (Part 4). It also shapes pulses inside every femtosecond oscillator.</p>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Self-phase modulation: the Kerr effect adds a phase proportional to the pulse's own intensity
+N, T = 2**12, 2000.0
+t = (np.arange(N) - N / 2) * T / N
+f = np.fft.fftshift(np.fft.fftfreq(N, T / N)) * 1000    # THz offset from the carrier
+E0 = np.exp(-2 * np.log(2) * t**2 / 50.0**2)            # 50 fs transform-limited pulse
+
+plt.figure(figsize=(7, 4))
+for B in [0, np.pi, 2.5 * np.pi, 4.5 * np.pi]:          # B = peak nonlinear phase = k n2 I L
+    E = E0 * np.exp(1j * B * np.abs(E0) ** 2)
+    S = np.abs(np.fft.fftshift(np.fft.fft(E))) ** 2
+    plt.plot(f, S / S.max(), label=f"B = {B / np.pi:.1f}π")
+plt.xlim(-80, 80)
+plt.xlabel("frequency offset (THz)")
+plt.ylabel("spectrum (normalised)")
+plt.legend()
+plt.tight_layout()
+plt.show()
+# The spectrum broadens and develops peaks, roughly one more peak for each extra π of phase.
+# The pulse itself is unchanged in duration: the new colours come out chirped.</code></pre>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Self-Focusing</h2>
+            <p>A laser beam is brightest at its centre, so the Kerr effect makes the centre of the medium optically denser than the edges: the medium becomes a lens that focuses the beam. Raymond Chiao, Elsa Garmire and Charles Townes predicted in 1964 that above a <strong>critical power</strong> this self-focusing overcomes diffraction and the beam traps itself. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Critical power for self-focusing (approximate)</div>
+              $$P_{\text{cr}} \approx \frac{\lambda^2}{2\pi n_0 n_2}$$
+            </div>
+            <p>At 800 nm, P<sub>cr</sub> is about 2–3 MW in glass and a few gigawatts in air. A 1 mJ, 30 fs pulse has a peak power of about 30 GW, so it self-focuses even in air. In glass, uncontrolled self-focusing leads to damage tracks; in a laser oscillator, controlled self-focusing is the Kerr lens behind Kerr-lens mode-locking (Part 3).</p>
+            <figure class="fig" data-fig="fig-selffocus">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Self-focusing.</strong> Beam width along its path for powers below and above the critical power.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import math
+
+# Critical power for self-focusing: P_cr ≈ λ² / (2π n0 n2). Above it, a beam focuses itself.
+materials = {                       # n0, n2 (m²/W), approximate values near 800 nm
+    "fused silica": (1.45, 2.7e-20),
+    "sapphire": (1.76, 3.0e-20),
+    "water": (1.33, 4.1e-20),
+    "air (1 atm)": (1.0003, 3.0e-23),
+    "argon (1 atm)": (1.0003, 1.0e-23),
+}
+lam = 800e-9
+for name, (n0, n2) in materials.items():
+    p_cr = lam**2 / (2 * math.pi * n0 * n2)
+    unit, val = ("GW", p_cr / 1e9) if p_cr &gt; 1e9 else ("MW", p_cr / 1e6)
+    print(f"{name:14s}: P_cr ≈ {val:6.1f} {unit}")
+# A 1 mJ, 30 fs pulse (about 30 GW peak) self-focuses even in air.</code></pre>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Solitons in Fibres</h2>
+            <p>In a fibre, the light is guided and cannot self-focus, but self-phase modulation and dispersion act together over long distances. SPM chirps a pulse with red at the front. In <em>normal</em> dispersion, red also travels faster, so the pulse spreads even faster. In <em>anomalous</em> dispersion, blue travels faster, and the two effects can exactly cancel. Akira Hasegawa and Frederick Tappert predicted in 1973 that the result would be a pulse that propagates without changing shape, an optical soliton; <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Linn Mollenauer, Roger Stolen and James Gordon observed solitons in fibre in 1980. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Nonlinear Schrödinger equation (soliton units)</div>
+              $$i\frac{\partial u}{\partial \xi} = \frac{s}{2}\frac{\partial^2 u}{\partial \tau^2} - N^2|u|^2u, \qquad u(0,\tau) = \text{sech}\,\tau$$
+            </div>
+            <p>Here s = −1 for anomalous dispersion and N, the <em>soliton order</em>, measures the pulse’s strength relative to dispersion. For N = 1 the sech pulse is an exact, unchanging solution. Higher-order solitons compress, split and recombine periodically. The standard reference is Agrawal’s <em>Nonlinear Fiber Optics</em>. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-soliton">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Solitons.</strong> A numerical solution of the nonlinear Schrödinger equation: a pulse travelling down a fibre (left) and its output spectrum (right).
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Nonlinear Schrödinger equation in soliton units:  i ∂u/∂ξ = (s/2) ∂²u/∂τ² − N² |u|² u
+# s = −1: anomalous dispersion (solitons possible); s = +1: normal dispersion.
+M = 1024
+tau = np.linspace(-20, 20, M, endpoint=False)
+w = 2 * np.pi * np.fft.fftfreq(M, tau[1] - tau[0])
+
+def propagate(N, s, xi_max=np.pi, steps=2000, snaps=60):
+    u = 1 / np.cosh(tau) + 0j                          # sech input pulse
+    dxi = xi_max / steps
+    lin = np.exp(1j * (s / 2) * w**2 * dxi)            # dispersion step, done in frequency
+    out = []
+    for k in range(steps):
+        u = np.fft.ifft(np.fft.fft(u) * lin)
+        u = u * np.exp(1j * N**2 * np.abs(u) ** 2 * dxi)   # Kerr step, done in time
+        if k % (steps // snaps) == 0:
+            out.append(np.abs(u) ** 2)
+    return np.array(out), u
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+for ax, (N, s, name) in zip(axes, [(1, -1, "N = 1, anomalous: fundamental soliton"),
+                                   (2, -1, "N = 2, anomalous: breathing soliton"),
+                                   (1, +1, "N = 1, normal dispersion: spreads")]):
+    I, u = propagate(N, s)
+    ax.imshow(I, extent=[tau[0], tau[-1], np.pi, 0], aspect="auto", cmap="magma")
+    ax.set_xlim(-6, 6)
+    ax.set_title(name, fontsize=9)
+    ax.set_xlabel("time τ")
+    print(f"{name}: final peak = {np.max(np.abs(u)**2):.3f}")
+axes[0].set_ylabel("distance ξ (soliton period = π/2)")
+plt.tight_layout()
+plt.show()</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Supercontinuum Generation</h2>
+            <p>In 1970 Robert Alfano and Stanley Shapiro focused intense picosecond pulses into glass and saw the output spread across the whole visible spectrum, a <strong>supercontinuum</strong>. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Self-phase modulation started the broadening; other third-order processes extended it. Thirty years later, Jinendra Ranka, Robert Windeler and Andrew Stentz sent ordinary oscillator pulses through a <em>photonic-crystal fibre</em>, a glass fibre with a pattern of air holes that confines light tightly and moves the zero of dispersion into the visible. The output spanned more than an octave, from violet to infrared. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <p>In such fibres a high-order soliton breaks up into fundamental solitons, which shift to longer wavelengths through Raman scattering (the soliton self-frequency shift <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span>), while shedding dispersive waves at shorter wavelengths. John Dudley, Goëry Genty and Stéphane Coen’s review explains the processes in detail. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Supercontinuum sources are now used in microscopy, spectroscopy and optical coherence tomography, and the octave span made the self-referenced frequency comb possible (Part 9).</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Filamentation in Air</h2>
+            <p>A powerful femtosecond pulse in air self-focuses until the intensity ionises the air. The free electrons lower the refractive index and defocus the beam, which then self-focuses again. The balance produces a thin, intense <strong>filament</strong> that can persist for tens of metres or more, far beyond the normal diffraction length. Arnold Braun, Gérard Mourou and colleagues reported such self-channelling in 1995. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Filaments emit white light and terahertz radiation, leave plasma channels that are being studied for guiding electrical discharges, and are reviewed by Arnaud Couairon and André Mysyrowicz. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Putting the Kerr Effect to Work</h2>
+            <ul>
+              <li><strong>Kerr-lens mode-locking</strong> in Ti:sapphire lasers (Part 3).</li>
+              <li><strong>Spectral broadening and compression</strong> in fibres, gas-filled hollow fibres and multi-pass cells, producing few-cycle pulses (Part 4).</li>
+              <li><strong>Supercontinuum sources</strong> and octave-spanning combs (Part 9).</li>
+              <li><strong>Kerr gating</strong>, using intensity-induced birefringence as an ultrafast shutter for fluorescence and pulse measurement.</li>
+              <li><strong>Soliton transmission</strong> in fibre communication, and soliton microcombs in tiny ring resonators.</li>
+            </ul>
+          </section>
+
+          <section id="section-10">
+            <h2>10. The B-Integral and Damage</h2>
+            <p>In an amplifier, the same effects are a hazard. Small intensity ripples across the beam grow by self-focusing into hot spots that break up the beam and damage optics. As a rule of thumb, the B-integral through an amplifier should stay below about 3–5 radians. For a 10 mJ, 30 fs pulse in a 5 mm beam, a couple of centimetres of Ti:sapphire would give a B-integral of over a hundred radians. Stretching the pulse ten-thousand-fold before amplification reduces it ten-thousand-fold: the idea behind chirped pulse amplification, the subject of Part 8.</p>
+            <pre><code class="language-python">import math
+
+# B-integral: the nonlinear phase a pulse accumulates, B = (2π/λ) ∫ n2 I dz.
+# Above about B = 3–5 the beam breaks up and optics may be damaged.
+lam, n2 = 800e-9, 3.0e-20                          # Ti:sapphire
+L = 0.02                                           # 2 cm of crystal (all passes combined)
+for energy, tau in [(10e-3, 30e-15), (10e-3, 300e-12)]:
+    for diam in [5e-3]:
+        peak = 0.94 * energy / tau
+        I = 2 * peak / (math.pi * (diam / 2) ** 2)
+        B = 2 * math.pi / lam * n2 * I * L
+        print(f"{energy * 1e3:.0f} mJ, {tau * 1e15:9.0f} fs, {diam * 1e3:.0f} mm beam: "
+              f"I = {I / 1e4:9.3g} W/cm², B = {B:8.3g} rad")
+# Stretching the pulse ten-thousand-fold reduces B ten-thousand-fold: the idea behind CPA (Part 8).</code></pre>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Common Mistakes</h2>
+            <ul>
+              <li><strong>Forgetting air.</strong> Intense pulses accumulate nonlinear phase even in air over metres, and few-cycle pulses are often sent through vacuum or helium.</li>
+              <li><strong>Assuming broadening means shortening.</strong> SPM broadens the spectrum but leaves the pulse chirped; only a compressor shortens it.</li>
+              <li><strong>Exceeding the critical power in glass.</strong> A lens or window near a focus can be destroyed by self-focusing even when the average power is low.</li>
+              <li><strong>Mixing up dispersion regimes.</strong> Solitons need anomalous dispersion; in normal dispersion SPM produces smooth, compressible spectra instead.</li>
+              <li><strong>Ignoring noise.</strong> Supercontinua from long pulses can be very noisy from shot to shot; coherent, comb-quality continua need short pulses and short fibres.</li>
+            </ul>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: the wave that rode away</div>
+              <p><strong>The legend:</strong> solitons were discovered by a man on horseback chasing a wave.</p>
+              <p><strong>The record:</strong> true. In August 1834 the engineer John Scott Russell watched a boat on the Union Canal near Edinburgh stop suddenly, releasing a smooth, rounded heap of water that rolled forward without changing shape. He followed it on horseback for a mile or two until he lost it in the windings of the canal, and later reproduced such “waves of translation” in tanks, reporting them to the British Association. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> Leading scientists of the day doubted his conclusions; the mathematics was settled by Korteweg and de Vries in 1895, and the general importance of solitons recognised only in the 1960s.</p>
+              <p><strong>A second legend:</strong> a soliton never changes. <strong>The record:</strong> an ideal soliton of the nonlinear Schrödinger equation keeps its shape, but real fibres add loss and Raman scattering. In 1986 Fedor Mitschke and Linn Mollenauer discovered that solitons steadily shift to longer wavelengths as they travel, the soliton self-frequency shift, <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> an effect now used to build tunable fibre sources.</p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Scott Russell</td>
+                <td style="padding:0.6rem 0.8rem;">1808–1882<br>Scotland</td>
+                <td style="padding:0.6rem 0.8rem;">“Report on waves” (1844)</td>
+                <td style="padding:0.6rem 0.8rem;">Observed and studied the first recorded soliton.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Kerr</td>
+                <td style="padding:0.6rem 0.8rem;">1824–1907<br>Glasgow, Scotland</td>
+                <td style="padding:0.6rem 0.8rem;">Electro-optic Kerr effect (1875)</td>
+                <td style="padding:0.6rem 0.8rem;">Found that electric fields change a material’s refractive index.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Townes</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2015<br>USA</td>
+                <td style="padding:0.6rem 0.8rem;">Self-trapping of optical beams (1964, with Chiao and Garmire)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-inventor of the maser and laser; predicted self-focusing.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Akira Hasegawa</td>
+                <td style="padding:0.6rem 0.8rem;">born 1934<br>Japan and USA</td>
+                <td style="padding:0.6rem 0.8rem;">Optical solitons in fibres (1973, with Tappert)</td>
+                <td style="padding:0.6rem 0.8rem;">Predicted fibre solitons.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Linn Mollenauer</td>
+                <td style="padding:0.6rem 0.8rem;">Bell Laboratories, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Observation of fibre solitons (1980); soliton self-frequency shift (1986)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that solitons are real and practical.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Alfano</td>
+                <td style="padding:0.6rem 0.8rem;">born 1941<br>City College of New York, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Supercontinuum generation (1970, with Shapiro)</td>
+                <td style="padding:0.6rem 0.8rem;">Discovered white-light continuum generation.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about third-order nonlinear optics.</p>
+            <figure class="fig" data-fig="fig-quiz-u7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Kerr, John.</strong> (1875). "A new relation between electricity and light: dielectrified media birefringent." <em>Philosophical Magazine</em>, 4th series, 50(332): 337–348.</li>
+              <li id="ref-2"><strong>Shimizu, F.</strong> (1967). "Frequency broadening in liquids by a short light pulse." <em>Physical Review Letters</em>, 19(19): 1097–1100.</li>
+              <li id="ref-3"><strong>Chiao, R. Y., Garmire, E. &amp; Townes, C. H.</strong> (1964). "Self-trapping of optical beams." <em>Physical Review Letters</em>, 13(15): 479–482.</li>
+              <li id="ref-4"><strong>Hasegawa, A. &amp; Tappert, F.</strong> (1973). "Transmission of stationary nonlinear optical pulses in dispersive dielectric fibers. I. Anomalous dispersion." <em>Applied Physics Letters</em>, 23(3): 142–144.</li>
+              <li id="ref-5"><strong>Mollenauer, L. F., Stolen, R. H. &amp; Gordon, J. P.</strong> (1980). "Experimental observation of picosecond pulse narrowing and solitons in optical fibers." <em>Physical Review Letters</em>, 45(13): 1095–1098.</li>
+              <li id="ref-6"><strong>Agrawal, Govind P.</strong> (2019). <em>Nonlinear Fiber Optics</em>, 6th edition. London: Academic Press.</li>
+              <li id="ref-7"><strong>Alfano, R. R. &amp; Shapiro, S. L.</strong> (1970). "Emission in the region 4000 to 7000 Å via four-photon coupling in glass." <em>Physical Review Letters</em>, 24(11): 584–587.</li>
+              <li id="ref-8"><strong>Ranka, J. K., Windeler, R. S. &amp; Stentz, A. J.</strong> (2000). "Visible continuum generation in air–silica microstructure optical fibers with anomalous dispersion at 800 nm." <em>Optics Letters</em>, 25(1): 25–27.</li>
+              <li id="ref-9"><strong>Mitschke, F. M. &amp; Mollenauer, L. F.</strong> (1986). "Discovery of the soliton self-frequency shift." <em>Optics Letters</em>, 11(10): 659–661.</li>
+              <li id="ref-10"><strong>Dudley, J. M., Genty, G. &amp; Coen, S.</strong> (2006). "Supercontinuum generation in photonic crystal fiber." <em>Reviews of Modern Physics</em>, 78(4): 1135–1184.</li>
+              <li id="ref-11"><strong>Braun, A., Korn, G., Liu, X., Du, D., Squier, J. &amp; Mourou, G.</strong> (1995). "Self-channeling of high-peak-power femtosecond laser pulses in air." <em>Optics Letters</em>, 20(1): 73–75.</li>
+              <li id="ref-12"><strong>Couairon, A. &amp; Mysyrowicz, A.</strong> (2007). "Femtosecond filamentation in transparent media." <em>Physics Reports</em>, 441(2–4): 47–189.</li>
+              <li id="ref-13"><strong>Russell, J. Scott.</strong> (1845). "Report on waves." <em>Report of the Fourteenth Meeting of the British Association for the Advancement of Science</em> (York, 1844), 311–390. London: John Murray.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 7 of 12)</div>
+  <div class="series-banner-links">
+    <a href="second-order-nonlinear-optics.html">← Part 6: Nonlinear Optics I: Second Harmonics, Phase Matching and Parametric Amplifiers</a>
+    <a href="chirped-pulse-amplification.html">Part 8: Chirped Pulse Amplification: From Nanojoules to Petawatts →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/kerr-effect-and-supercontinuum.js"></script>
+</body>
+</html>
