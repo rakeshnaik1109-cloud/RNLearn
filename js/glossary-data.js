@@ -8624,5 +8624,268 @@ window.RNLEARN_GLOSSARY = [
   [
    "delayed-choice experiments"
   ]
+ ],
+ [
+  "Polarization (of a material)",
+  "The electric dipole moment per unit volume induced in a material by an electric field.",
+  []
+ ],
+ [
+  "Electric susceptibility",
+  "The constant of proportionality between a material’s polarization and the applied electric field; it sets the refractive index.",
+  [
+   "susceptibility"
+  ]
+ ],
+ [
+  "Nonlinear susceptibility",
+  "A coefficient such as χ⁽²⁾ or χ⁽³⁾ giving the part of a material’s polarization that grows as the square, cube or higher power of the electric field.",
+  [
+   "nonlinear susceptibilities"
+  ]
+ ],
+ [
+  "Centrosymmetric",
+  "Describes a crystal or material that looks the same when every point is inverted through a centre; such materials have no second-order nonlinearity.",
+  [
+   "centrosymmetry"
+  ]
+ ],
+ [
+  "Pockels effect",
+  "A change in refractive index proportional to an applied electric field, found only in non-centrosymmetric crystals.",
+  []
+ ],
+ [
+  "Optical rectification",
+  "The generation of a steady or slowly varying polarization by an intense light wave in a second-order nonlinear material.",
+  []
+ ],
+ [
+  "Birefringence",
+  "The property of a crystal having different refractive indices for light of different polarizations.",
+  [
+   "birefringent"
+  ]
+ ],
+ [
+  "Walk-off",
+  "The angular separation between the energy flow of an extraordinary wave and its direction of travel in a birefringent crystal.",
+  []
+ ],
+ [
+  "Periodic poling",
+  "Reversing the ferroelectric domains of a crystal in a regular pattern so that its nonlinear coefficient flips sign periodically.",
+  [
+   "periodically poled"
+  ]
+ ],
+ [
+  "Sum-frequency generation",
+  "A second-order process in which two light waves combine to give light at the sum of their frequencies.",
+  []
+ ],
+ [
+  "Difference-frequency generation",
+  "A second-order process in which two light waves give light at the difference of their frequencies.",
+  []
+ ],
+ [
+  "Manley–Rowe relations",
+  "Rules stating that in three-wave mixing photons are created and destroyed in matched numbers, so energy is shared in fixed proportions.",
+  []
+ ],
+ [
+  "Optical parametric amplification",
+  "Amplification of a weak signal wave by a strong pump in a second-order nonlinear crystal, which also creates an idler wave.",
+  [
+   "parametric amplification",
+   "OPA"
+  ]
+ ],
+ [
+  "Optical parametric oscillator",
+  "A light source in which a nonlinear crystal in an optical cavity, driven by a pump laser, generates tunable signal and idler beams.",
+  [
+   "OPO",
+   "parametric oscillator"
+  ]
+ ],
+ [
+  "Signal and idler",
+  "The two beams created when a pump photon splits in parametric generation; their frequencies add up to the pump’s.",
+  [
+   "idler"
+  ]
+ ],
+ [
+  "Terahertz radiation",
+  "Electromagnetic waves with frequencies around 10¹² hertz, between microwaves and infrared.",
+  [
+   "terahertz"
+  ]
+ ],
+ [
+  "Critical power",
+  "The beam power above which self-focusing overcomes diffraction, causing a beam to collapse.",
+  []
+ ],
+ [
+  "Mode locking",
+  "Making the many modes of a laser oscillate in step so that it emits a train of very short pulses.",
+  [
+   "mode-locked"
+  ]
+ ],
+ [
+  "Group-velocity dispersion",
+  "The dependence of the speed of a pulse envelope on wavelength, which spreads short pulses in time.",
+  [
+   "dispersion"
+  ]
+ ],
+ [
+  "Frequency comb",
+  "A spectrum of evenly spaced, sharp lines produced by a mode-locked laser, used as a ruler for frequency.",
+  [
+   "frequency combs"
+  ]
+ ],
+ [
+  "Four-wave mixing",
+  "A third-order process in which three waves interact to produce a fourth, or two pump photons convert into a signal and an idler.",
+  []
+ ],
+ [
+  "Phase conjugation",
+  "Producing a wave that is the time-reverse of an incoming wave, so that it retraces its path and undoes distortions.",
+  [
+   "phase-conjugate mirror"
+  ]
+ ],
+ [
+  "Optical bistability",
+  "A system with two stable output states for the same input, enabling optical memory and switching.",
+  []
+ ],
+ [
+  "Microresonator",
+  "A tiny optical cavity, such as a ring or disk, in which light circulates many times.",
+  [
+   "microresonators",
+   "microring",
+   "microrings"
+  ]
+ ],
+ [
+  "Microcomb",
+  "A frequency comb generated in a microresonator by four-wave mixing, often as a dissipative Kerr soliton.",
+  [
+   "microcombs"
+  ]
+ ],
+ [
+  "Stokes and anti-Stokes",
+  "Scattered light shifted to lower (Stokes) or higher (anti-Stokes) frequency by giving energy to or taking energy from the material.",
+  [
+   "Stokes",
+   "anti-Stokes"
+  ]
+ ],
+ [
+  "Brillouin scattering",
+  "Scattering of light by sound waves in a material, which shifts its frequency by gigahertz.",
+  []
+ ],
+ [
+  "Two-photon absorption",
+  "Simultaneous absorption of two photons whose energies add up to an electronic transition; its rate grows as the square of intensity.",
+  []
+ ],
+ [
+  "Two-photon microscopy",
+  "Fluorescence microscopy in which excitation occurs only at the focus by two-photon absorption, allowing deep imaging.",
+  []
+ ],
+ [
+  "Chirped-pulse amplification",
+  "Amplifying a laser pulse after stretching it in time, then compressing it back, to reach very high peak power safely.",
+  [
+   "CPA"
+  ]
+ ],
+ [
+  "High-harmonic generation",
+  "Generation of many odd harmonics of an intense laser, extending into the extreme ultraviolet or soft X-rays.",
+  [
+   "high harmonics",
+   "HHG"
+  ]
+ ],
+ [
+  "Three-step model",
+  "The picture of high-harmonic generation in which an electron tunnels out, is driven by the laser field and recombines with its parent ion.",
+  []
+ ],
+ [
+  "Ponderomotive energy",
+  "The average kinetic energy of an electron oscillating in a laser field.",
+  []
+ ],
+ [
+  "Spontaneous parametric down-conversion",
+  "A second-order process in which a pump photon spontaneously splits into two lower-energy photons, often entangled.",
+  [
+   "SPDC",
+   "down-conversion"
+  ]
+ ],
+ [
+  "Squeezed light",
+  "Light whose quantum noise in one property is reduced below the vacuum level at the expense of increased noise in another.",
+  [
+   "squeezing"
+  ]
+ ],
+ [
+  "Hong–Ou–Mandel effect",
+  "Two identical photons arriving together at a beam splitter always leave by the same port, showing quantum interference.",
+  [
+   "HOM dip"
+  ]
+ ],
+ [
+  "Thin-film lithium niobate",
+  "A layer of lithium niobate less than a micrometre thick on an insulating substrate, used to make low-loss nonlinear and electro-optic waveguides.",
+  [
+   "TFLN",
+   "lithium niobate on insulator"
+  ]
+ ],
+ [
+  "Metasurface",
+  "A surface patterned with structures smaller than the wavelength that control the phase, amplitude or polarization of light.",
+  [
+   "metasurfaces"
+  ]
+ ],
+ [
+  "Epsilon-near-zero material",
+  "A material whose permittivity is close to zero at some wavelength, where its optical nonlinearity can become very large.",
+  [
+   "ENZ"
+  ]
+ ],
+ [
+  "Time reflection",
+  "The partial reversal of a wave caused by a sudden, uniform change of a medium’s properties in time.",
+  []
+ ],
+ [
+  "Photonic time crystal",
+  "A medium whose optical properties are modulated periodically in time, giving bands and gaps in momentum rather than frequency.",
+  [
+   "photonic time crystals"
+  ]
  ]
 ];
