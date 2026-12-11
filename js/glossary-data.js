@@ -9282,5 +9282,66 @@ window.RNLEARN_GLOSSARY = [
   [
    "twin-field quantum key distribution"
   ]
+ ],
+ [
+  "Linear optical quantum computing",
+  "Quantum computing with single photons, beam splitters, phase shifters, detectors and feed-forward, where measurement supplies the effective interaction between photons.",
+  [
+   "KLM scheme",
+   "linear optics quantum computing"
+  ]
+ ],
+ [
+  "Cluster state",
+  "A highly entangled multi-qubit state that serves as the resource for measurement-based quantum computing.",
+  [
+   "cluster states"
+  ]
+ ],
+ [
+  "Measurement-based quantum computing",
+  "Quantum computing carried out by measuring qubits of a pre-prepared cluster state one at a time, with settings chosen from earlier results.",
+  [
+   "one-way quantum computing",
+   "one-way quantum computer"
+  ]
+ ],
+ [
+  "Fusion measurement",
+  "In photonic quantum computing, a probabilistic joint measurement that joins small entangled states into larger ones.",
+  [
+   "fusion-based quantum computing"
+  ]
+ ],
+ [
+  "GKP code",
+  "The Gottesman–Kitaev–Preskill code, which encodes a qubit in a grid-like state of an oscillator such as a light mode, protecting it against small displacement errors.",
+  [
+   "Gottesman–Kitaev–Preskill code",
+   "GKP states",
+   "GKP qubits"
+  ]
+ ],
+ [
+  "Heisenberg limit",
+  "The ultimate scaling of measurement precision allowed by quantum mechanics, 1/N for N particles.",
+  []
+ ],
+ [
+  "NOON state",
+  "An entangled state (|N,0⟩ + |0,N⟩)/√2 with all N photons in one of two modes, whose phase changes N times faster than a single photon’s.",
+  [
+   "NOON states"
+  ]
+ ],
+ [
+  "Quantum illumination",
+  "A protocol that uses entangled light to detect a weakly reflecting object in bright noise.",
+  []
+ ],
+ [
+  "Ghost imaging",
+  "Forming an image from correlations between a detector that sees the object without spatial resolution and a camera that never sees it.",
+  []
  ]
 ];
