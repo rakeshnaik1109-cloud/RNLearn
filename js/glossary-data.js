@@ -8887,5 +8887,51 @@ window.RNLEARN_GLOSSARY = [
   [
    "photonic time crystals"
   ]
+ ],
+ [
+  "Photon bunching",
+  "The tendency of photons from thermal light to be detected close together in time, so that g⁽²⁾(0) is greater than 1.",
+  []
+ ],
+ [
+  "Photon antibunching",
+  "The tendency of photons from a single emitter to arrive one at a time, so that g⁽²⁾(0) is less than 1; it cannot occur for classical light.",
+  [
+   "antibunching",
+   "antibunched"
+  ]
+ ],
+ [
+  "Hanbury Brown–Twiss effect",
+  "The correlation between intensity fluctuations, or photon detections, at two detectors that see the same thermal light; discovered in 1956.",
+  [
+   "Hanbury Brown–Twiss experiment"
+  ]
+ ],
+ [
+  "Second-order correlation function",
+  "g⁽²⁾(τ): the rate of detecting two photons separated by a delay τ, compared with the rate for independent photons. It is 1 for laser light, 2 at zero delay for thermal light and near 0 for a single-photon source.",
+  []
+ ],
+ [
+  "Sub-Poissonian light",
+  "Light whose photon counts fluctuate less than the Poisson distribution allows (Mandel Q below zero); a sign of non-classical light.",
+  [
+   "sub-Poissonian"
+  ]
+ ],
+ [
+  "Coherence time",
+  "The time over which a light wave keeps a predictable phase, roughly one over its spread of frequencies; intensity fluctuations of thermal light happen on this timescale.",
+  [
+   "coherence times"
+  ]
+ ],
+ [
+  "Intensity interferometry",
+  "Measuring the size of a light source, such as a star, from the correlation of intensity fluctuations at two separated detectors.",
+  [
+   "intensity interferometer"
+  ]
  ]
 ];
