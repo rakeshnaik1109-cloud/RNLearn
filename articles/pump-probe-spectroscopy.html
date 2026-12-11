@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pump–Probe Spectroscopy and Femtochemistry: Filming Molecules — RNLearn</title>
+  <meta name="description" content="How two delayed pulses film fast processes: time resolution, transient absorption, vibrational wavepackets, bond breaking, vision, photosynthesis, electrons and spins in solids, with Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pump-probe-spectroscopy.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pump–Probe Spectroscopy and Femtochemistry: Filming Molecules — RNLearn">
+  <meta property="og:description" content="How two delayed pulses film fast processes: time resolution, transient absorption, vibrational wavepackets, bond breaking, vision, photosynthesis, electrons and spins in solids, with Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pump-probe-spectroscopy.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pump–Probe Spectroscopy and Femtochemistry: Filming Molecules — RNLearn">
+  <meta name="twitter:description" content="How two delayed pulses film fast processes: time resolution, transient absorption, vibrational wavepackets, bond breaking, vision, photosynthesis, electrons and spins in solids, with Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Pump–Probe Spectroscopy and Femtochemistry: Filming Molecules",
+    "description": "How two delayed pulses film fast processes: time resolution, transient absorption, vibrational wavepackets, bond breaking, vision, photosynthesis, electrons and spins in solids, with Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pump-probe-spectroscopy.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Pump–Probe Spectroscopy and Femtochemistry: Filming Molecules</h1>
+        <p class="article-standfirst">
+          Start a reaction with one flash and photograph it with a second, a few femtoseconds later. Repeat at many delays and you have a film of atoms moving.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 10 of 12)</div>
+  <div class="series-banner-links">
+    <a href="optical-frequency-combs.html">← Part 9: Optical Frequency Combs and the Carrier–Envelope Phase</a>
+    <a href="attosecond-science.html">Part 11: Attosecond Science: High Harmonics and the Fastest Flashes →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Filming Molecules</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Pump–Probe Idea</a></li>
+              <li><a class="toc-link" href="#section-4">4. Time Resolution and the Instrument Response</a></li>
+              <li><a class="toc-link" href="#section-5">5. Transient Absorption</a></li>
+              <li><a class="toc-link" href="#section-6">6. Wavepackets and Coherent Vibrations</a></li>
+              <li><a class="toc-link" href="#section-7">7. Femtochemistry: Watching Bonds Break</a></li>
+              <li><a class="toc-link" href="#section-8">8. Biology: Vision and Photosynthesis</a></li>
+              <li><a class="toc-link" href="#section-9">9. Solids: Electrons, Phonons and Spins</a></li>
+              <li><a class="toc-link" href="#section-10">10. Beyond Simple Pump–Probe</a></li>
+              <li><a class="toc-link" href="#section-11">11. Common Mistakes</a></li>
+              <li><a class="toc-link" href="#section-12">12. Legend and Record</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <section id="section-1">
+            <h2>1. Filming Molecules</h2>
+            <p>In 1878 Eadweard Muybridge used a row of cameras to settle how a galloping horse moves its legs. A chemical reaction poses the same problem on a far smaller scale: atoms rearrange in tens to hundreds of femtoseconds, and no camera shutter can follow them. Femtosecond pulses can. The method, <strong>pump–probe spectroscopy</strong>, starts a process with one pulse and takes a snapshot with a second, delayed pulse; repeating the measurement at many delays builds a film.</p>
+            <p>This is the most widespread use of ultrafast lasers in science. It revealed how chemical bonds break, how vision begins, how plants move energy from light, and how electrons, atoms and magnetic order respond in solids. This part explains the method, what its signals mean, and some of the discoveries it made possible.</p>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-u10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. Watching fast processes, 1949–2007.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Pump–Probe Idea</h2>
+            <p>The idea predates lasers. In 1949 Ronald Norrish and George Porter used an intense flash lamp to start reactions and a second, delayed flash to record absorption spectra of short-lived species, on timescales of microseconds. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Lasers shortened the flashes to nanoseconds, picoseconds and finally femtoseconds.</p>
+            <p>In a femtosecond experiment, one laser pulse is split in two. The <strong>pump</strong> excites the sample. The <strong>probe</strong> travels a slightly longer path set by a motorised mirror and arrives a controlled delay later, measuring something that changes with the sample’s state: absorption, reflectivity, fluorescence, or the energy of electrons it ejects. The time resolution comes not from the detector, which can be slow, but from the pulses and the delay line.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Time Resolution and the Instrument Response</h2>
+            <p>The pulses have finite duration, so the measured signal is the sample’s true response convolved with the cross-correlation of pump and probe, the <em>instrument response function</em>. Processes much faster than the pulses are smeared out; processes much slower are recorded faithfully.</p>
+            <figure class="fig" data-fig="fig-pp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Pump–probe signal.</strong> A true exponential decay and what is measured with pulses of finite length.
+              </figcaption>
+            </figure>
+            <p>For an exponential decay convolved with a Gaussian response, the measured signal has a closed form involving the complementary error function, explained in <a href="special-functions-and-their-uses.html">Special Functions and Their Uses</a>. Fitting this model to data gives lifetimes and the time-zero, as the code shows.</p>
+            <pre><code class="language-python">import numpy as np
+from scipy.optimize import curve_fit
+from scipy.special import erfc
+
+def model(t, a1, tau1, a2, tau2, t0, sigma):
+    """Sum of exponential decays convolved with a Gaussian instrument response (width sigma)."""
+    out = np.zeros_like(t)
+    for a, tau in [(a1, tau1), (a2, tau2)]:
+        out += a / 2 * np.exp(sigma**2 / (2 * tau**2) - (t - t0) / tau) * erfc((sigma**2 / tau - (t - t0)) / (np.sqrt(2) * sigma))
+    return out
+
+# Synthetic pump-probe data: a 150 fs and a 3 ps decay, 60 fs (FWHM) instrument response, noise
+rng = np.random.default_rng(0)
+t = np.concatenate([np.arange(-500, 1000, 20), np.arange(1000, 10000, 200)]).astype(float)   # fs
+truth = (0.7, 150.0, 0.3, 3000.0, 0.0, 60 / 2.355)
+data = model(t, *truth) + rng.normal(0, 0.01, t.size)
+
+p0 = (0.5, 100, 0.5, 2000, 10, 30)
+popt, pcov = curve_fit(model, t, data, p0=p0)
+err = np.sqrt(np.diag(pcov))
+for name, v, e, tr in zip(["a1", "tau1 (fs)", "a2", "tau2 (fs)", "t0 (fs)", "sigma (fs)"], popt, err, truth):
+    print(f"{name:10s} = {v:9.2f} ± {e:6.2f}   (true {tr:.2f})")</code></pre>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Transient Absorption</h2>
+            <p>The most common measurement is <strong>transient absorption</strong>: the change in the sample’s absorbance ΔA, recorded with a broadband probe such as a white-light continuum (Part 7) across many wavelengths at once. Three kinds of feature appear, as described in a practical review by Rudi Berera, Rienk van Grondelle and John Kennis: <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <ul>
+              <li><strong>Ground-state bleach</strong> (ΔA &lt; 0): the pump has removed molecules from the ground state, so they no longer absorb where they normally would.</li>
+              <li><strong>Stimulated emission</strong> (ΔA &lt; 0): the probe stimulates excited molecules to emit, adding light at their fluorescence wavelengths.</li>
+              <li><strong>Excited-state and product absorption</strong> (ΔA &gt; 0): excited molecules or new species absorb at new wavelengths.</li>
+            </ul>
+            <figure class="fig" data-fig="fig-ta">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A transient absorption map.</strong> Synthetic data with a bleach, a decaying excited-state absorption and a growing product band. Choose a wavelength to see its kinetics.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Synthetic transient absorption map: ground-state bleach (negative), excited-state absorption
+# (positive) that decays, and a product band that grows in.
+lam = np.linspace(450, 750, 300)                  # probe wavelength, nm
+t = np.linspace(-0.5, 10, 400)                    # delay, ps
+L, T = np.meshgrid(lam, t)
+step = 0.5 * (1 + np.tanh(T / 0.05))              # instrument-limited rise at time zero
+band = lambda c, w: np.exp(-((L - c) / w) ** 2)
+bleach = -1.0 * band(520, 25) * step * (0.3 + 0.7 * np.exp(-T.clip(0) / 3.0))
+esa = 0.8 * band(620, 40) * step * np.exp(-T.clip(0) / 1.0)
+product = 0.4 * band(690, 30) * step * (1 - np.exp(-T.clip(0) / 1.0))
+dA = bleach + esa + product
+plt.figure(figsize=(7, 4))
+plt.pcolormesh(lam, t, dA, cmap="RdBu_r", vmin=-1, vmax=1, shading="auto")
+plt.colorbar(label="ΔA (arb.)")
+plt.xlabel("probe wavelength (nm)")
+plt.ylabel("delay (ps)")
+plt.title("Transient absorption: bleach (blue), absorption (red)")
+plt.tight_layout()
+plt.show()</code></pre>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Wavepackets and Coherent Vibrations</h2>
+            <p>A pump pulse shorter than a vibrational period excites several vibrational levels coherently, launching a <strong>wavepacket</strong> that oscillates like a classical vibration. The probe signal then oscillates at the vibrational frequency. In sodium iodide, Zewail’s group watched a wavepacket swing back and forth between covalent and ionic character, with some molecules escaping as separate atoms on every swing. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> In solids, the same physics produces <strong>coherent phonons</strong>, collective lattice vibrations visible as oscillations in reflectivity. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-wavepacket">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A vibrational wavepacket.</strong> Change the anharmonicity of the potential and the pump duration.
+              </figcaption>
+            </figure>
+            <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A short pump pulse excites several vibrational levels at once. Their superposition is a wavepacket
+# that oscillates in the potential. With anharmonic level spacing it dephases, then revives.
+hbar_w = 1.0                                      # vibrational quantum (sets the period, T = 2π here)
+x_e = 0.02                                        # anharmonicity: E_n = n - x_e n(n+1)
+levels = np.arange(0, 12)
+weights = np.exp(-((levels - 4) ** 2) / 4)        # populations excited by the short pump
+E = hbar_w * levels - x_e * levels * (levels + 1)
+t = np.linspace(0, 160, 6000)
+# a signal sensitive to position oscillates as the interference of neighbouring levels
+signal = np.zeros_like(t)
+for n in levels[:-1]:
+    signal += np.sqrt(weights[n] * weights[n + 1]) * np.cos((E[n + 1] - E[n]) * t)
+plt.figure(figsize=(8, 3.5))
+plt.plot(t / (2 * np.pi), signal / signal.max())
+plt.xlabel("time (vibrational periods)")
+plt.ylabel("probe signal")
+plt.title("Wavepacket oscillation, dephasing and revival")
+plt.tight_layout()
+plt.show()
+print(f"revival expected after about 1/(2 x_e) = {1 / (2 * x_e):.0f} periods")</code></pre>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Femtochemistry: Watching Bonds Break</h2>
+            <p>In 1987 Marcos Dantus, Mark Rosker and Ahmed Zewail split the molecule ICN with a femtosecond pump and probed the CN fragment, catching the molecule in the act of coming apart, the <em>transition state</em> that chemists had previously only inferred. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The field of <strong>femtochemistry</strong> that followed, summarised in Zewail’s review, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> showed that reactions proceed through coherent nuclear motion on femtosecond timescales and that this motion can be observed and, increasingly, controlled with shaped pulses. Zewail received the 1999 Nobel Prize in Chemistry.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Biology: Vision and Photosynthesis</h2>
+            <p>The first step of vision is the change of shape (isomerisation) of the molecule retinal inside the protein rhodopsin when it absorbs light. Robert Schoenlein, Richard Mathies, Charles Shank and colleagues showed in 1991 that it happens in about 200 fs, among the fastest chemical reactions known, which explains its high efficiency. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <p>In photosynthesis, light-harvesting proteins pass absorbed energy to reaction centres in a few picoseconds with near-perfect efficiency. In 2007 Gregory Engel, Graham Fleming and colleagues used two-dimensional electronic spectroscopy and reported long-lived oscillations in a photosynthetic complex, interpreted as quantum coherence aiding energy transfer. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The idea attracted enormous interest; later work, discussed below, has largely revised it.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Solids: Electrons, Phonons and Spins</h2>
+            <p>In semiconductors, pump–probe measurements follow how excited electrons cool, scatter and recombine, knowledge essential to lasers, solar cells and fast transistors; Jagdeep Shah’s book is a standard reference. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> In metals, electrons heat to thousands of degrees within femtoseconds while the lattice stays cold. In 1996 Eric Beaurepaire, Jean-Yves Bigot and colleagues found that a femtosecond pulse demagnetises nickel in less than a picosecond, much faster than anyone expected, <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> launching the field of ultrafast magnetism, with possible uses in faster data storage.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Beyond Simple Pump–Probe</h2>
+            <ul>
+              <li><strong>Two-dimensional spectroscopy</strong> uses sequences of three pulses to map how excitation at one frequency affects absorption at another, revealing couplings and energy-transfer pathways, the optical analogue of 2D nuclear magnetic resonance. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></li>
+              <li><strong>Ultrafast X-ray and electron diffraction</strong> probe atomic positions directly rather than through spectra (Part 12).</li>
+              <li><strong>Time-resolved photoelectron spectroscopy</strong> measures the energies of electrons ejected by the probe, mapping electronic structure as it changes.</li>
+              <li><strong>Attosecond pump–probe</strong> experiments follow electrons themselves (Part 11).</li>
+            </ul>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Common Mistakes</h2>
+            <ul>
+              <li><strong>Misreading the signals near zero delay.</strong> When pump and probe overlap, cross-phase modulation and other “coherent artefacts” in the solvent or window produce signals that are not dynamics of the sample.</li>
+              <li><strong>Ignoring probe chirp.</strong> A white-light probe is chirped, so time zero differs across wavelengths and must be corrected.</li>
+              <li><strong>Pumping too hard.</strong> High fluence causes multiphoton excitation, heating or annihilation, changing the kinetics; check that the signal scales linearly with pump energy.</li>
+              <li><strong>Forgetting polarisation.</strong> Molecular rotation changes the signal unless pump and probe polarisations are set at the magic angle of 54.7°.</li>
+              <li><strong>Over-fitting.</strong> Many exponentials can fit any curve; global analysis across all wavelengths gives more reliable lifetimes.</li>
+            </ul>
+            <pre><code class="language-python">import numpy as np
+
+# Polarisation in pump-probe: signals parallel and perpendicular to the pump polarisation
+# differ while molecules remember their orientation. r(t) = (S_par - S_perp) / (S_par + 2 S_perp)
+t = np.array([0.0, 50, 100, 200, 500])           # ps
+pop = np.exp(-t / 1000)                          # population decay, 1 ns
+r = 0.4 * np.exp(-t / 100)                       # rotational diffusion, 100 ps
+S_par = pop * (1 + 2 * r)
+S_perp = pop * (1 - r)
+for ti, a, b in zip(t, S_par, S_perp):
+    print(f"t = {ti:5.0f} ps: parallel {a:.3f}, perpendicular {b:.3f}, anisotropy {(a - b) / (a + 2 * b):.3f}")
+# At the "magic angle" the signal follows the population alone, free of rotation
+magic = np.degrees(np.arccos(1 / np.sqrt(3)))
+print(f"magic angle: {magic:.1f}°")</code></pre>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Legend and Record</h2>
+            <div class="callout callout-history">
+              <div class="callout-header">Legend and Record: who first watched fast chemistry?</div>
+              <p><strong>The legend:</strong> femtochemistry was the first time anyone watched a chemical reaction as it happened.</p>
+              <p><strong>The record:</strong> Norrish and Porter watched short-lived chemical intermediates with flash photolysis from 1949, <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> and shared the 1967 Nobel Prize in Chemistry with Manfred Eigen for studying fast reactions. Picosecond and sub-picosecond spectroscopy followed in the 1970s and 1980s. What femtochemistry added was resolution faster than a molecular vibration, so that the transition state, the fleeting arrangement between reactants and products, could be observed directly. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+              <p><strong>A second legend:</strong> plants use quantum coherence to harvest light efficiently. <strong>The record:</strong> the 2007 observation of long-lived oscillations in a photosynthetic complex <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> was widely reported as quantum biology in action. Later experiments and analyses found that the long-lived oscillations are mostly vibrational, and that electronic coherence decays too quickly to play the proposed role; one study was titled “Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer”. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> The debate shows how hard it is to interpret ultrafast signals, and the value of independent tests.</p>
+            </div>
+          </section>
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Porter</td>
+                <td style="padding:0.6rem 0.8rem;">1920–2002<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Flash photolysis (1949, with Norrish)</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered the study of fast reactions; Nobel Prize 1967.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ronald Norrish</td>
+                <td style="padding:0.6rem 0.8rem;">1897–1978<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Flash photolysis (1949, with Porter)</td>
+                <td style="padding:0.6rem 0.8rem;">Shared the 1967 Nobel Prize in Chemistry.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ahmed Zewail</td>
+                <td style="padding:0.6rem 0.8rem;">1946–2016<br>Egypt and USA</td>
+                <td style="padding:0.6rem 0.8rem;">Femtochemistry (from 1987)</td>
+                <td style="padding:0.6rem 0.8rem;">Observed transition states in real time; Nobel Prize 1999.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Shank</td>
+                <td style="padding:0.6rem 0.8rem;">born 1943<br>USA</td>
+                <td style="padding:0.6rem 0.8rem;">Femtosecond spectroscopy; the first step of vision (1991)</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered femtosecond lasers and their use in chemistry and biology.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Graham Fleming</td>
+                <td style="padding:0.6rem 0.8rem;">born 1949<br>England and USA</td>
+                <td style="padding:0.6rem 0.8rem;">Two-dimensional electronic spectroscopy of photosynthesis</td>
+                <td style="padding:0.6rem 0.8rem;">Led studies of energy transfer in light-harvesting proteins.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jean-Yves Bigot and Eric Beaurepaire</td>
+                <td style="padding:0.6rem 0.8rem;">Strasbourg, France</td>
+                <td style="padding:0.6rem 0.8rem;">Ultrafast demagnetisation (1996)</td>
+                <td style="padding:0.6rem 0.8rem;">Founded the field of femtosecond magnetism.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about pump–probe spectroscopy.</p>
+            <figure class="fig" data-fig="fig-quiz-u10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Norrish, R. G. W. &amp; Porter, G.</strong> (1949). "Chemical reactions produced by very high light intensities." <em>Nature</em>, 164(4172): 658.</li>
+              <li id="ref-2"><strong>Berera, R., van Grondelle, R. &amp; Kennis, J. T. M.</strong> (2009). "Ultrafast transient absorption spectroscopy: principles and application to photosynthetic systems." <em>Photosynthesis Research</em>, 101(2–3): 105–118.</li>
+              <li id="ref-3"><strong>Rose, T. S., Rosker, M. J. &amp; Zewail, A. H.</strong> (1988). "Femtosecond real-time observation of wave packet oscillations (resonance) in dissociation reactions." <em>Journal of Chemical Physics</em>, 88(10): 6672–6673.</li>
+              <li id="ref-4"><strong>Zeiger, H. J., Vidal, J., Cheng, T. K., Ippen, E. P., Dresselhaus, G. &amp; Dresselhaus, M. S.</strong> (1992). "Theory for displacive excitation of coherent phonons." <em>Physical Review B</em>, 45(2): 768–778.</li>
+              <li id="ref-5"><strong>Dantus, M., Rosker, M. J. &amp; Zewail, A. H.</strong> (1987). "Real-time femtosecond probing of “transition states” in chemical reactions." <em>Journal of Chemical Physics</em>, 87(4): 2395–2397.</li>
+              <li id="ref-6"><strong>Zewail, Ahmed H.</strong> (2000). "Femtochemistry: atomic-scale dynamics of the chemical bond." <em>Journal of Physical Chemistry A</em>, 104(24): 5660–5694.</li>
+              <li id="ref-7"><strong>Schoenlein, R. W., Peteanu, L. A., Mathies, R. A. &amp; Shank, C. V.</strong> (1991). "The first step in vision: femtosecond isomerization of rhodopsin." <em>Science</em>, 254(5030): 412–415.</li>
+              <li id="ref-8"><strong>Engel, G. S., Calhoun, T. R., Read, E. L., Ahn, T.-K., Mančal, T., Cheng, Y.-C., Blankenship, R. E. &amp; Fleming, G. R.</strong> (2007). "Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems." <em>Nature</em>, 446(7137): 782–786.</li>
+              <li id="ref-9"><strong>Shah, Jagdeep.</strong> (1999). <em>Ultrafast Spectroscopy of Semiconductors and Semiconductor Nanostructures</em>, 2nd edition. Berlin: Springer.</li>
+              <li id="ref-10"><strong>Beaurepaire, E., Merle, J.-C., Daunois, A. &amp; Bigot, J.-Y.</strong> (1996). "Ultrafast spin dynamics in ferromagnetic nickel." <em>Physical Review Letters</em>, 76(22): 4250–4253.</li>
+              <li id="ref-11"><strong>Jonas, David M.</strong> (2003). "Two-dimensional femtosecond spectroscopy." <em>Annual Review of Physical Chemistry</em>, 54: 425–463.</li>
+              <li id="ref-12"><strong>Duan, H.-G., Prokhorenko, V. I., Cogdell, R. J., Ashraf, K., Stevens, A. L., Thorwart, M. &amp; Miller, R. J. D.</strong> (2017). "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer." <em>Proceedings of the National Academy of Sciences</em>, 114(32): 8493–8498.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title">Series: <a href="../series/ultrafast-optics.html">Ultrafast Optics</a> (Part 10 of 12)</div>
+  <div class="series-banner-links">
+    <a href="optical-frequency-combs.html">← Part 9: Optical Frequency Combs and the Carrier–Envelope Phase</a>
+    <a href="attosecond-science.html">Part 11: Attosecond Science: High Harmonics and the Fastest Flashes →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/pump-probe-spectroscopy.js"></script>
+</body>
+</html>

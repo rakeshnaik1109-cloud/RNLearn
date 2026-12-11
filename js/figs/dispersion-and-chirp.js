@@ -431,7 +431,7 @@
       uoPath(svg, P, ts, a, c.muted, 1.4, '4 3'); uoPath(svg, P, ts, b, OI[3], 1.8, null, 0);
       legend(svg, c, fs, W, 'dashed: input pulse    red: after the glass (same energy)', 'dashed in · red out');
       var Ld = tau * tau / (4 * Math.LN2 * p.gvd);
-      out.innerHTML = 'After ' + (L < 1 ? fmt(L, 2) : fmt(L, 1)) + ' mm of ' + GL[gi].n + ' (GVD ' + fmt(p.gvd, 1) + ' fs²/mm, GDD ' + fmt(p.gvd * L, 0) + ' fs²), the ' + tau + ' fs pulse lasts <strong>' + fmt(tout, tout < 100 ? 1 : 0) + ' fs</strong>, ×' + fmt(tout / tau, 1) + ' longer; its peak falls to ' + fmt(Math.max.apply(null, I) / m0, 2) + '.' + NOTE + 'A pulse doubles in length roughly after the <em>dispersion length</em>, τ²/(4 ln 2 × GVD), here ' + (Ld < 1 ? fmt(Ld, 2) : fmt(Ld, 1)) + ' mm. Because this grows as τ², a 100 fs pulse barely notices a lens while a 10 fs pulse is ruined by a few millimetres of glass. Third-order dispersion is included.</span>';
+      out.innerHTML = 'After ' + (L < 1 ? fmt(L, 2) : fmt(L, 1)) + ' mm of ' + GL[gi].n + ' (GVD ' + fmt(p.gvd, 1) + ' fs²/mm, GDD ' + fmt(p.gvd * L, 0) + ' fs²), the ' + tau + ' fs pulse lasts <strong>' + fmt(tout, tout < 100 ? 1 : 0) + ' fs</strong>, ×' + fmt(tout / tau, 1) + ' longer; its peak falls to ' + fmt(Math.max.apply(null, I) / m0, 2) + '.' + NOTE + 'After one <em>dispersion length</em>, τ²/(4 ln 2 × GVD), here ' + (Ld < 1 ? fmt(Ld, 2) : fmt(Ld, 1)) + ' mm, the pulse is √2 longer; after √3 dispersion lengths it has doubled. Because this grows as τ², a 100 fs pulse barely notices a lens while a 10 fs pulse is ruined by a few millimetres of glass. Third-order dispersion is included.</span>';
     }
     draw();
     window.addEventListener('resize', draw);
