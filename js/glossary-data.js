@@ -8457,5 +8457,110 @@ window.RNLEARN_GLOSSARY = [
   "Retardation",
   "In nanoparticle optics, the effect of the light's field varying across a particle that is not much smaller than the wavelength.",
   []
+ ],
+ [
+  "Supersaturation",
+  "A state in which a solution holds more dissolved material than it can at equilibrium; the driving force for nucleation and crystal growth.",
+  [
+   "supersaturated"
+  ]
+ ],
+ [
+  "Nucleation",
+  "The birth of a new particle or crystal: a cluster of atoms large enough to keep growing rather than dissolve again.",
+  [
+   "burst nucleation"
+  ]
+ ],
+ [
+  "Seed-mediated growth",
+  "Making nanoparticles in two steps: small seed particles are made first, then grown in a separate, mildly supersaturated solution where no new particles form.",
+  [
+   "seed-mediated"
+  ]
+ ],
+ [
+  "Surfactant",
+  "A molecule with a water-loving head and an oily tail, like soap, that gathers at surfaces and can coat particles.",
+  [
+   "surfactants"
+  ]
+ ],
+ [
+  "CTAB",
+  "Cetyltrimethylammonium bromide, a surfactant that coats gold surfaces and, with silver, directs the growth of gold nanorods.",
+  []
+ ],
+ [
+  "Micelle",
+  "A small cluster of surfactant molecules in water, with their oily tails inside and charged heads outside.",
+  [
+   "micelles"
+  ]
+ ],
+ [
+  "Reducing agent",
+  "A substance that gives electrons to another, for example turning gold ions into gold metal.",
+  [
+   "reducing agents"
+  ]
+ ],
+ [
+  "Krafft temperature",
+  "The temperature below which a surfactant crystallises out of solution instead of forming micelles; about 25 °C for CTAB.",
+  []
+ ],
+ [
+  "Underpotential deposition",
+  "Deposition of a single layer of one metal on another at a gentler electrical potential than the bulk metal needs, because it binds more strongly to the other metal.",
+  []
+ ],
+ [
+  "Wurtzite",
+  "A hexagonal crystal structure with a polar axis, found in zinc oxide, gallium nitride and other semiconductors.",
+  []
+ ],
+ [
+  "Hydrothermal synthesis",
+  "Growing crystals from hot water solutions, often below 100 °C for zinc oxide nanorods.",
+  [
+   "hydrothermal growth"
+  ]
+ ],
+ [
+  "Vapour–liquid–solid growth",
+  "Growing a nanowire from a liquid catalyst droplet that absorbs material from a gas and deposits it as a crystal beneath itself.",
+  [
+   "VLS",
+   "VLS growth",
+   "vapour–liquid–solid"
+  ]
+ ],
+ [
+  "Eutectic",
+  "The composition of a mixture with the lowest melting point, lower than that of either pure component.",
+  [
+   "eutectic point"
+  ]
+ ],
+ [
+  "Anodic aluminium oxide",
+  "Porous alumina made by anodising aluminium in acid, with straight pores whose spacing is set by the voltage.",
+  [
+   "AAO",
+   "anodic alumina"
+  ]
+ ],
+ [
+  "Template synthesis",
+  "Making nanostructures by filling or coating the pores of a mould, such as a porous membrane.",
+  []
+ ],
+ [
+  "Electrodeposition",
+  "Depositing a metal from a solution of its ions onto an electrode by passing an electric current; electroplating.",
+  [
+   "electroplating"
+  ]
  ]
 ];
