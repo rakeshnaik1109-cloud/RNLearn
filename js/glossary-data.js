@@ -8865,5 +8865,55 @@ window.RNLEARN_GLOSSARY = [
    "spectral hole",
    "spectral-hole filters"
   ]
+ ],
+ [
+  "Bulk sensitivity",
+  "The shift of a plasmon resonance per unit change in the surrounding refractive index, in nm per refractive index unit (nm/RIU).",
+  []
+ ],
+ [
+  "Figure of merit (sensing)",
+  "A plasmonic sensor’s bulk sensitivity divided by the width of its resonance peak.",
+  [
+   "figure of merit"
+  ]
+ ],
+ [
+  "Decay length",
+  "The distance over which a plasmonic near field falls off away from the metal surface.",
+  []
+ ],
+ [
+  "Hyperbolic metamaterial",
+  "An artificial material whose permittivity is negative in one direction and positive in the others.",
+  [
+   "hyperbolic metamaterials"
+  ]
+ ],
+ [
+  "Epsilon-near-zero",
+  "A material or wavelength range where the real part of the permittivity is close to zero.",
+  [
+   "ENZ"
+  ]
+ ],
+ [
+  "Near-infrared window",
+  "The range of wavelengths, roughly 650–950 nm and 1000–1350 nm, where light penetrates tissue most deeply.",
+  [
+   "NIR window"
+  ]
+ ],
+ [
+  "Photothermal therapy",
+  "Destroying cells by heating them with light absorbed by nanoparticles such as gold nanorods.",
+  []
+ ],
+ [
+  "Aptamer",
+  "A short strand of DNA or RNA that folds into a shape that binds a particular target.",
+  [
+   "aptamers"
+  ]
  ]
 ];
