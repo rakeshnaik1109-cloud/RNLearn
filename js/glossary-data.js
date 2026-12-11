@@ -9222,5 +9222,31 @@ window.RNLEARN_GLOSSARY = [
   "Afterpulsing",
   "False counts in avalanche detectors caused by charge trapped during an earlier avalanche and released later.",
   []
+ ],
+ [
+  "Bell states",
+  "The four maximally entangled states of two qubits, such as (|HH⟩ + |VV⟩)/√2 for photon polarisation.",
+  [
+   "Bell state"
+  ]
+ ],
+ [
+  "CHSH inequality",
+  "A form of Bell’s inequality: for local hidden-variable theories a combination S of four correlations satisfies |S| ≤ 2, while quantum mechanics allows up to 2√2.",
+  [
+   "CHSH"
+  ]
+ ],
+ [
+  "Bell-test loophole",
+  "In a Bell test, a gap between the ideal experiment and the real one, such as detector inefficiency or insufficient separation, that could allow a local explanation.",
+  [
+   "loophole-free"
+  ]
+ ],
+ [
+  "Entanglement swapping",
+  "Entangling two particles that never interacted by making a Bell-state measurement on their partners from two entangled pairs.",
+  []
  ]
 ];
