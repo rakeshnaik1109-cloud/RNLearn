@@ -9007,5 +9007,22 @@ window.RNLEARN_GLOSSARY = [
   "Diffusion length",
   "The average distance a minority charge carrier travels before it recombines.",
   []
+ ],
+ [
+  "Scherrer equation",
+  "A formula that estimates the size of crystalline domains from the width of an X-ray diffraction peak, after the broadening due to the instrument is removed.",
+  []
+ ],
+ [
+  "BET method",
+  "A way of measuring the surface area of a porous material from how much gas it adsorbs at different pressures, named after Brunauer, Emmett and Teller.",
+  []
+ ],
+ [
+  "Supercell",
+  "A simulation cell containing many repeated or randomly placed structures, used with periodic boundaries to model a disordered material.",
+  [
+   "Supercells"
+  ]
  ]
 ];
