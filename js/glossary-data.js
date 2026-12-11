@@ -8949,5 +8949,63 @@ window.RNLEARN_GLOSSARY = [
   [
    "receptor-free"
   ]
+ ],
+ [
+  "Group index",
+  "The ratio of the speed of light in vacuum to the speed at which a pulse travels in a material or waveguide.",
+  []
+ ],
+ [
+  "Threshold gain",
+  "The gain at which amplification of light in a laser cavity just balances all its losses, so that lasing begins.",
+  []
+ ],
+ [
+  "Selective-area growth",
+  "Growing nanowires or columns only through openings in a patterned mask, so that each one is placed where designed.",
+  []
+ ],
+ [
+  "Micro-LED",
+  "A light-emitting diode a few micrometres to tens of micrometres across, used as a single pixel in a display.",
+  [
+   "micro-LEDs"
+  ]
+ ],
+ [
+  "Surface recombination velocity",
+  "A measure of how fast electrons and holes recombine without emitting light at a surface or sidewall.",
+  [
+   "surface recombination"
+  ]
+ ],
+ [
+  "Internal quantum efficiency",
+  "The fraction of electron–hole pairs in a light-emitting device that recombine by emitting a photon.",
+  []
+ ],
+ [
+  "Photoconductive gain",
+  "The number of electrons that flow through a photodetector for each photon absorbed.",
+  []
+ ],
+ [
+  "Yablonovitch limit",
+  "The maximum path-length enhancement, 4n², that random light trapping can give in a weakly absorbing layer of refractive index n.",
+  [
+   "4n² limit"
+  ]
+ ],
+ [
+  "Radial junction",
+  "A p–n junction wrapped around a rod, so that charges only need to travel across the rod’s radius to be collected.",
+  [
+   "radial junctions"
+  ]
+ ],
+ [
+  "Diffusion length",
+  "The average distance a minority charge carrier travels before it recombines.",
+  []
  ]
 ];
