@@ -9248,5 +9248,39 @@ window.RNLEARN_GLOSSARY = [
   "Entanglement swapping",
   "Entangling two particles that never interacted by making a Bell-state measurement on their partners from two entangled pairs.",
   []
+ ],
+ [
+  "Quantum bit error rate",
+  "The fraction of errors in the sifted key of a QKD system; above a threshold (about 11% for BB84) no secret key can be extracted.",
+  [
+   "QBER"
+  ]
+ ],
+ [
+  "Decoy state",
+  "In quantum key distribution, pulses of randomly varied intensity used to detect photon-number-splitting attacks on laser-based systems.",
+  [
+   "decoy states",
+   "decoy-state"
+  ]
+ ],
+ [
+  "Quantum repeater",
+  "A device chain that extends entanglement over long distances by creating it over short segments, storing it in quantum memories and joining segments by entanglement swapping.",
+  [
+   "quantum repeaters"
+  ]
+ ],
+ [
+  "Quantum internet",
+  "A proposed network that distributes entanglement between distant nodes for secure communication, distributed quantum computing and sensing.",
+  []
+ ],
+ [
+  "Twin-field QKD",
+  "A quantum key distribution protocol in which both parties send weak pulses to a central station; its key rate scales with the square root of the channel transmission.",
+  [
+   "twin-field quantum key distribution"
+  ]
  ]
 ];
