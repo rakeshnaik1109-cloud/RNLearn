@@ -9164,5 +9164,63 @@ window.RNLEARN_GLOSSARY = [
    "Bell-state measurements",
    "Bell state measurement"
   ]
+ ],
+ [
+  "Single-photon avalanche diode",
+  "A semiconductor photodiode biased above breakdown so that one absorbed photon triggers a self-sustaining avalanche current; a compact single-photon detector.",
+  [
+   "SPAD",
+   "SPADs",
+   "single-photon avalanche diodes"
+  ]
+ ],
+ [
+  "Superconducting nanowire single-photon detector",
+  "A detector made from a narrow superconducting wire biased near its critical current; an absorbed photon creates a resistive hotspot and a voltage pulse. Very efficient, fast and quiet, but needs cooling to a few kelvin.",
+  [
+   "SNSPD",
+   "SNSPDs",
+   "superconducting nanowire detector",
+   "superconducting nanowire detectors"
+  ]
+ ],
+ [
+  "Transition-edge sensor",
+  "A superconducting thermometer held at its transition temperature; an absorbed photon’s energy raises its resistance, so it can count photons.",
+  [
+   "transition-edge sensors",
+   "TES"
+  ]
+ ],
+ [
+  "Dark count",
+  "A detector count produced with no photon present, caused by thermal or electronic noise or stray light.",
+  [
+   "dark counts",
+   "dark count rate"
+  ]
+ ],
+ [
+  "Timing jitter",
+  "The random spread in delay between a photon’s arrival and the detector’s output pulse.",
+  []
+ ],
+ [
+  "Dead time",
+  "The period after a detection during which a detector cannot register another event.",
+  []
+ ],
+ [
+  "Photon-number resolution",
+  "The ability of a detector to tell how many photons arrived together, rather than only whether any arrived.",
+  [
+   "photon-number-resolving",
+   "photon-number resolving"
+  ]
+ ],
+ [
+  "Afterpulsing",
+  "False counts in avalanche detectors caused by charge trapped during an earlier avalanche and released later.",
+  []
  ]
 ];
