@@ -9118,5 +9118,29 @@ window.RNLEARN_GLOSSARY = [
   "Vacuum Rabi splitting",
   "The splitting of a cavity resonance into two peaks, separated by twice the coupling, when a single emitter is strongly coupled to it.",
   []
+ ],
+ [
+  "Heralded single photon",
+  "A photon whose presence is announced by detecting its partner from a photon pair.",
+  [
+   "heralding",
+   "heralded photons",
+   "heralded source",
+   "heralded sources"
+  ]
+ ],
+ [
+  "Nitrogen-vacancy centre",
+  "A defect in diamond made of a nitrogen atom next to a missing carbon atom; emits single photons at room temperature and has an electron spin used as a qubit.",
+  [
+   "NV centre",
+   "NV centres",
+   "nitrogen-vacancy center"
+  ]
+ ],
+ [
+  "Multiplexing",
+  "Combining many probabilistic sources, or time slots, with fast switches so that one output delivers a photon with high probability.",
+  []
  ]
 ];
