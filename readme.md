@@ -197,6 +197,21 @@ A twelve-part series on nonlinear optics, from Franken’s first frequency-doubl
 11. **Part 11**: *Quantum Nonlinear Optics: Entangled Photons, Squeezed Light and Single-Photon Switches* (down-conversion rings, the Hong–Ou–Mandel dip, squeezing and loss)
 12. **Part 12**: *Frontiers of Nonlinear Optics: Chips, Metasurfaces, Time Reflection and Optical Computing* (phase matching in thin layers, a time-reflection simulation, results from 2016–2026)
 
+### New Series: *Ultrafast Optics* (subject: Science)
+A 12-part series on femtosecond and attosecond light pulses, from the very basics to the research frontier, with interactive figures, tested Python simulations (FFT pulse propagation, split-step NLSE, FROG traces, three-step model) and verified references in every part:
+1. **Part 1**: *What Is an Ultrashort Pulse? Femtoseconds, Bandwidth and the Time–Bandwidth Product* (pulses from many modes, transform limit, carrier and envelope, timescales, peak power)
+2. **Part 2**: *Dispersion and Chirp: Why Glass Stretches an Ultrashort Pulse* (Sellmeier equations, group velocity, GDD and TOD, chirp, broadening in glass, fibres)
+3. **Part 3**: *Mode-Locking: How Lasers Make Femtosecond Pulses* (cavity modes, active and passive mode-locking, a pulse forming from noise, Kerr-lens mode-locking, SESAMs, fibre lasers)
+4. **Part 4**: *Compressing Ultrashort Pulses: Gratings, Prisms, Chirped Mirrors and Pulse Shapers* (Treacy and prism compressors, matching TOD, chirped mirrors, pulse shaping, hollow-fibre compression)
+5. **Part 5**: *Measuring Ultrashort Pulses: Autocorrelation, FROG, SPIDER and d-scan* (autocorrelation and its ambiguity, interferometric autocorrelation, FROG traces, SPIDER, d-scan, streaking)
+6. **Part 6**: *Nonlinear Optics I: Second Harmonics, Phase Matching and Parametric Amplifiers* (SHG, phase matching in BBO, crystal bandwidth, OPAs, quasi-phase matching)
+7. **Part 7**: *Nonlinear Optics II: The Kerr Effect, Self-Phase Modulation, Solitons and Supercontinuum* (SPM, self-focusing, fibre solitons, supercontinuum, filamentation, B-integral)
+8. **Part 8**: *Chirped Pulse Amplification: From Nanojoules to Petawatts* (stretch–amplify–compress, gain narrowing, saturation, OPCPA, petawatt lasers)
+9. **Part 9**: *Optical Frequency Combs and the Carrier–Envelope Phase* (comb equation, CEP slip, f–2f self-referencing, optical clocks, comb applications)
+10. **Part 10**: *Pump–Probe Spectroscopy and Femtochemistry: Filming Molecules* (time resolution, transient absorption, wavepackets, femtochemistry, vision, photosynthesis, solids)
+11. **Part 11**: *Attosecond Science: High Harmonics and the Fastest Flashes* (strong fields, HHG, three-step model and cutoff, pulse trains, isolated pulses, streaking)
+12. **Part 12**: *Ultrafast Optics at Work: Machining, Medicine, Microscopy and the Frontier* (cold ablation, writing in glass, eye surgery, two-photon microscopy, terahertz, X-ray lasers, lightwave electronics, choosing a laser)
+
 ### Standalone Tutorials
 - *Mulla Nasruddin: The Stories Osho Loved (मुल्ला नसरुद्दीन के किस्से)* (in Hindi: 23 traditional Mulla Nasruddin stories retold in new words, grouped by theme (searching and the mind, ego, knowledge, love and marriage, cleverness, death), each with the point Osho drew from such tales, and how he used jokes in his talks)
 - *Osho: His Life, His Controversies and the Philosophy of Zorba the Buddha* (essay, Philosophy & Ideas: childhood in Kuchwada, the professor and “sex guru”, neo-sannyas, the Pune ashram, Rajneeshpuram and the 1984 salmonella attack, the arrest and the name “Osho”; witnessing and no-mind, active meditations with a Dynamic/Kundalini Meditation explorer, Zorba the Buddha, love and sex, religion without belief, wealth and Gandhi, his influences, admirers and critics, Legend and Record, Philosophy Corner; interactive figures and quiz)

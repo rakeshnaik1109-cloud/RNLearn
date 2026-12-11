@@ -8889,6 +8889,107 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Self-referencing",
+  "Measuring a comb’s offset frequency by comparing its own red and blue ends, usually by f–2f interferometry.",
+  [
+   "self-referenced"
+  ]
+ ],
+ [
+  "Optical clock",
+  "An atomic clock based on an optical transition; the best reach uncertainties near 10⁻¹⁸.",
+  [
+   "optical clocks"
+  ]
+ ],
+ [
+  "Beat note",
+  "The slow oscillation produced when two waves of slightly different frequency are combined; its frequency is their difference.",
+  [
+   "beat notes"
+  ]
+ ],
+ [
+  "Dual-comb spectroscopy",
+  "Spectroscopy using two frequency combs with slightly different line spacings, giving fast broadband spectra with no moving parts.",
+  []
+ ],
+ [
+  "Pump–probe spectroscopy",
+  "Starting a process with one short pulse and measuring it with a second pulse after a controlled delay, repeated over many delays.",
+  [
+   "pump–probe"
+  ]
+ ],
+ [
+  "Transient absorption",
+  "The change in a sample’s absorbance caused by a pump pulse, measured against probe wavelength and delay.",
+  []
+ ],
+ [
+  "Instrument response function",
+  "The signal a measurement would give for an instantaneous event; in pump–probe work, the cross-correlation of the two pulses.",
+  []
+ ],
+ [
+  "Femtochemistry",
+  "The study of chemical reactions on femtosecond timescales, resolving the motion of atoms as bonds form and break.",
+  []
+ ],
+ [
+  "Coherent phonon",
+  "A collective lattice vibration launched in step across a crystal by a short pulse, seen as oscillations in its optical properties.",
+  [
+   "coherent phonons"
+  ]
+ ],
+ [
+  "Magic angle",
+  "The angle of 54.7° between pump and probe polarisations at which molecular rotation does not affect the signal.",
+  []
+ ],
+ [
+  "Attosecond pulse train",
+  "A series of attosecond bursts, two per laser cycle, formed by phase-locked high harmonics.",
+  []
+ ],
+ [
+  "Streaking",
+  "Measuring an attosecond pulse by ionising atoms in a laser field, which shifts each photoelectron’s energy according to the moment it was freed.",
+  []
+ ],
+ [
+  "Free-electron laser",
+  "A source of intense, coherent light, up to X-rays, produced by bunches of fast electrons wiggling through alternating magnets.",
+  [
+   "free-electron lasers",
+   "X-ray free-electron laser",
+   "XFEL"
+  ]
+ ],
+ [
+  "Laser ablation",
+  "Removal of material by a laser pulse; with femtosecond pulses, energy is deposited before heat spreads, giving clean edges.",
+  [
+   "ablation"
+  ]
+ ],
+ [
+  "Two-photon polymerisation",
+  "Hardening a light-sensitive resin only at the focus of a femtosecond beam, to build 3D micro- and nanostructures.",
+  []
+ ],
+ [
+  "Ultrafast electron diffraction",
+  "Recording diffraction patterns with femtosecond electron bunches to film atomic motion after a laser pulse.",
+  []
+ ],
+ [
+  "Lightwave electronics",
+  "Controlling electron motion and currents with the oscillating electric field of light itself, potentially at petahertz rates.",
+  []
+ ],
+ [
   "Photon bunching",
   "The tendency of photons from thermal light to be detected close together in time, so that g⁽²⁾(0) is greater than 1.",
   []
