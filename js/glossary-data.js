@@ -9036,6 +9036,315 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Fock state",
+  "A quantum state of a light mode with an exact number of photons and no definite phase; also called a number state.",
+  [
+   "Fock states",
+   "number state",
+   "number states"
+  ]
+ ],
+ [
+  "Coherent state",
+  "The quantum state of an ideal laser beam: a displaced vacuum state with Poisson photon statistics and the minimum uncertainty shared equally between the two quadratures.",
+  [
+   "coherent states"
+  ]
+ ],
+ [
+  "Vacuum fluctuations",
+  "The random fluctuations of the electromagnetic field in its lowest-energy state, responsible for spontaneous emission, the Lamb shift and the Casimir force.",
+  [
+   "vacuum fluctuation"
+  ]
+ ],
+ [
+  "Quadrature",
+  "One of two components of an oscillating field, the parts varying as cosine and as sine; the quantum versions cannot both be known exactly.",
+  [
+   "quadratures"
+  ]
+ ],
+ [
+  "Wigner function",
+  "A quasi-probability distribution that represents a quantum state in phase space; negative values show that a state is non-classical.",
+  [
+   "Wigner functions"
+  ]
+ ],
+ [
+  "Homodyne detection",
+  "Measuring one quadrature of a light field by mixing it on a beam splitter with a strong reference beam and subtracting the two photocurrents.",
+  [
+   "balanced homodyne detection"
+  ]
+ ],
+ [
+  "Standard quantum limit",
+  "The shot-noise limit on measurement precision with uncorrelated photons, scaling as one over the square root of the number of photons.",
+  []
+ ],
+ [
+  "Two-level atom",
+  "An idealised quantum system with just a ground state and an excited state, used to model atoms, molecules, quantum dots and qubits near a single transition.",
+  [
+   "two-level system",
+   "two-level systems",
+   "two-level atoms"
+  ]
+ ],
+ [
+  "Rabi oscillations",
+  "The periodic swing of a driven two-level system between its ground and excited states, at the Rabi frequency.",
+  [
+   "Rabi oscillation",
+   "Rabi frequency"
+  ]
+ ],
+ [
+  "Purcell effect",
+  "The change in an emitter’s spontaneous emission rate caused by its surroundings, especially enhancement by a resonant cavity.",
+  [
+   "Purcell factor",
+   "Purcell enhancement"
+  ]
+ ],
+ [
+  "Strong coupling",
+  "The regime of cavity quantum electrodynamics in which an emitter and a cavity mode exchange energy faster than either loses it.",
+  []
+ ],
+ [
+  "Vacuum Rabi splitting",
+  "The splitting of a cavity resonance into two peaks, separated by twice the coupling, when a single emitter is strongly coupled to it.",
+  []
+ ],
+ [
+  "Heralded single photon",
+  "A photon whose presence is announced by detecting its partner from a photon pair.",
+  [
+   "heralding",
+   "heralded photons",
+   "heralded source",
+   "heralded sources"
+  ]
+ ],
+ [
+  "Nitrogen-vacancy centre",
+  "A defect in diamond made of a nitrogen atom next to a missing carbon atom; emits single photons at room temperature and has an electron spin used as a qubit.",
+  [
+   "NV centre",
+   "NV centres",
+   "nitrogen-vacancy center"
+  ]
+ ],
+ [
+  "Multiplexing",
+  "Combining several signals or channels into one. In quantum photonics, combining many probabilistic photon sources or time slots with fast switches so that one output delivers a photon with high probability.",
+  []
+ ],
+ [
+  "Indistinguishability",
+  "The degree to which two photons are identical in every property (colour, polarisation, shape, timing); measured by the visibility of two-photon interference.",
+  [
+   "indistinguishable photons"
+  ]
+ ],
+ [
+  "Boson sampling",
+  "The task of sampling where identical photons emerge from a large random interferometer; believed hard for classical computers and used to demonstrate quantum advantage.",
+  [
+   "Gaussian boson sampling"
+  ]
+ ],
+ [
+  "Bell-state measurement",
+  "A joint measurement that projects two qubits onto one of the four maximally entangled Bell states; with linear optics it succeeds at most half the time.",
+  [
+   "Bell-state measurements",
+   "Bell state measurement"
+  ]
+ ],
+ [
+  "Single-photon avalanche diode",
+  "A semiconductor photodiode biased above breakdown so that one absorbed photon triggers a self-sustaining avalanche current; a compact single-photon detector.",
+  [
+   "SPAD",
+   "SPADs",
+   "single-photon avalanche diodes"
+  ]
+ ],
+ [
+  "Superconducting nanowire single-photon detector",
+  "A detector made from a narrow superconducting wire biased near its critical current; an absorbed photon creates a resistive hotspot and a voltage pulse. Very efficient, fast and quiet, but needs cooling to a few kelvin.",
+  [
+   "SNSPD",
+   "SNSPDs",
+   "superconducting nanowire detector",
+   "superconducting nanowire detectors"
+  ]
+ ],
+ [
+  "Transition-edge sensor",
+  "A superconducting thermometer held at its transition temperature; an absorbed photon’s energy raises its resistance, so it can count photons.",
+  [
+   "transition-edge sensors",
+   "TES"
+  ]
+ ],
+ [
+  "Dark count",
+  "A detector count produced with no photon present, caused by thermal or electronic noise or stray light.",
+  [
+   "dark counts",
+   "dark count rate"
+  ]
+ ],
+ [
+  "Timing jitter",
+  "The random spread in delay between a photon’s arrival and the detector’s output pulse.",
+  []
+ ],
+ [
+  "Dead time",
+  "The period after a detection during which a detector cannot register another event.",
+  []
+ ],
+ [
+  "Photon-number resolution",
+  "The ability of a detector to tell how many photons arrived together, rather than only whether any arrived.",
+  [
+   "photon-number-resolving",
+   "photon-number resolving"
+  ]
+ ],
+ [
+  "Afterpulsing",
+  "False counts in avalanche detectors caused by charge trapped during an earlier avalanche and released later.",
+  []
+ ],
+ [
+  "Bell states",
+  "The four maximally entangled states of two qubits, such as (|HH⟩ + |VV⟩)/√2 for photon polarisation.",
+  [
+   "Bell state"
+  ]
+ ],
+ [
+  "CHSH inequality",
+  "A form of Bell’s inequality: for local hidden-variable theories a combination S of four correlations satisfies |S| ≤ 2, while quantum mechanics allows up to 2√2.",
+  [
+   "CHSH"
+  ]
+ ],
+ [
+  "Bell-test loophole",
+  "In a Bell test, a gap between the ideal experiment and the real one, such as detector inefficiency or insufficient separation, that could allow a local explanation.",
+  [
+   "loophole-free"
+  ]
+ ],
+ [
+  "Entanglement swapping",
+  "Entangling two particles that never interacted by making a Bell-state measurement on their partners from two entangled pairs.",
+  []
+ ],
+ [
+  "Quantum bit error rate",
+  "The fraction of errors in the sifted key of a QKD system; above a threshold (about 11% for BB84) no secret key can be extracted.",
+  [
+   "QBER"
+  ]
+ ],
+ [
+  "Decoy state",
+  "In quantum key distribution, pulses of randomly varied intensity used to detect photon-number-splitting attacks on laser-based systems.",
+  [
+   "decoy states",
+   "decoy-state"
+  ]
+ ],
+ [
+  "Quantum repeater",
+  "A device chain that extends entanglement over long distances by creating it over short segments, storing it in quantum memories and joining segments by entanglement swapping.",
+  [
+   "quantum repeaters"
+  ]
+ ],
+ [
+  "Quantum internet",
+  "A proposed network that distributes entanglement between distant nodes for secure communication, distributed quantum computing and sensing.",
+  []
+ ],
+ [
+  "Twin-field QKD",
+  "A quantum key distribution protocol in which both parties send weak pulses to a central station; its key rate scales with the square root of the channel transmission.",
+  [
+   "twin-field quantum key distribution"
+  ]
+ ],
+ [
+  "Linear optical quantum computing",
+  "Quantum computing with single photons, beam splitters, phase shifters, detectors and feed-forward, where measurement supplies the effective interaction between photons.",
+  [
+   "KLM scheme",
+   "linear optics quantum computing"
+  ]
+ ],
+ [
+  "Cluster state",
+  "A highly entangled multi-qubit state that serves as the resource for measurement-based quantum computing.",
+  [
+   "cluster states"
+  ]
+ ],
+ [
+  "Measurement-based quantum computing",
+  "Quantum computing carried out by measuring qubits of a pre-prepared cluster state one at a time, with settings chosen from earlier results.",
+  [
+   "one-way quantum computing",
+   "one-way quantum computer"
+  ]
+ ],
+ [
+  "Fusion measurement",
+  "In photonic quantum computing, a probabilistic joint measurement that joins small entangled states into larger ones.",
+  [
+   "fusion-based quantum computing"
+  ]
+ ],
+ [
+  "GKP code",
+  "The Gottesman–Kitaev–Preskill code, which encodes a qubit in a grid-like state of an oscillator such as a light mode, protecting it against small displacement errors.",
+  [
+   "Gottesman–Kitaev–Preskill code",
+   "GKP states",
+   "GKP qubits"
+  ]
+ ],
+ [
+  "Heisenberg limit",
+  "The ultimate scaling of measurement precision allowed by quantum mechanics, 1/N for N particles.",
+  []
+ ],
+ [
+  "NOON state",
+  "An entangled state (|N,0⟩ + |0,N⟩)/√2 with all N photons in one of two modes, whose phase changes N times faster than a single photon’s.",
+  [
+   "NOON states"
+  ]
+ ],
+ [
+  "Quantum illumination",
+  "A protocol that uses entangled light to detect a weakly reflecting object in bright noise.",
+  []
+ ],
+ [
+  "Ghost imaging",
+  "Forming an image from correlations between a detector that sees the object without spatial resolution and a camera that never sees it.",
+  []
+ ],
+ [
   "Nanorod",
   "An elongated nanoparticle, typically 5–50 nm wide and two to twenty times longer than it is wide, such as a gold rod grown in solution.",
   [
