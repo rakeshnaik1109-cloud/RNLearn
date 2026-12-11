@@ -9083,5 +9083,40 @@ window.RNLEARN_GLOSSARY = [
   "Standard quantum limit",
   "The shot-noise limit on measurement precision with uncorrelated photons, scaling as one over the square root of the number of photons.",
   []
+ ],
+ [
+  "Two-level atom",
+  "An idealised quantum system with just a ground state and an excited state, used to model atoms, molecules, quantum dots and qubits near a single transition.",
+  [
+   "two-level system",
+   "two-level systems",
+   "two-level atoms"
+  ]
+ ],
+ [
+  "Rabi oscillations",
+  "The periodic swing of a driven two-level system between its ground and excited states, at the Rabi frequency.",
+  [
+   "Rabi oscillation",
+   "Rabi frequency"
+  ]
+ ],
+ [
+  "Purcell effect",
+  "The change in an emitter’s spontaneous emission rate caused by its surroundings, especially enhancement by a resonant cavity.",
+  [
+   "Purcell factor",
+   "Purcell enhancement"
+  ]
+ ],
+ [
+  "Strong coupling",
+  "The regime of cavity quantum electrodynamics in which an emitter and a cavity mode exchange energy faster than either loses it.",
+  []
+ ],
+ [
+  "Vacuum Rabi splitting",
+  "The splitting of a cavity resonance into two peaks, separated by twice the coupling, when a single emitter is strongly coupled to it.",
+  []
  ]
 ];
