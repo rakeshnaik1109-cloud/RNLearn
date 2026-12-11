@@ -8807,5 +8807,63 @@ window.RNLEARN_GLOSSARY = [
   [
    "rugate"
   ]
+ ],
+ [
+  "Chirality",
+  "The property of an object that cannot be superimposed on its mirror image, like a hand or a helix.",
+  [
+   "chiral"
+  ]
+ ],
+ [
+  "Circular polarisation",
+  "Light whose electric field rotates as it travels, tracing a helix in space; it can be left- or right-handed.",
+  [
+   "circularly polarised",
+   "circular polarization",
+   "circularly polarized"
+  ]
+ ],
+ [
+  "Optical activity",
+  "Rotation of the plane of linearly polarised light by a chiral material.",
+  [
+   "optical rotation",
+   "optically active"
+  ]
+ ],
+ [
+  "Circular dichroism",
+  "The difference in absorption or reflection of left- and right-circularly polarised light.",
+  []
+ ],
+ [
+  "Circular Bragg phenomenon",
+  "Strong reflection, by a helical medium, of circularly polarised light of the same handedness in a band centred near the average index times the pitch.",
+  [
+   "circular Bragg"
+  ]
+ ],
+ [
+  "Cholesteric liquid crystal",
+  "A liquid crystal whose molecules twist into a helix, reflecting circularly polarised light of one handedness.",
+  [
+   "cholesteric"
+  ]
+ ],
+ [
+  "Chiral sculptured thin film",
+  "A film of helical columns grown by glancing angle deposition on a rotating substrate.",
+  [
+   "chiral sculptured thin films"
+  ]
+ ],
+ [
+  "Spectral-hole filter",
+  "A chiral film with a twist defect that opens a narrow transmission line inside its reflection band.",
+  [
+   "spectral hole",
+   "spectral-hole filters"
+  ]
  ]
 ];
