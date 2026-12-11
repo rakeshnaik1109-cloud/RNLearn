@@ -179,6 +179,22 @@ A ten-part series on classical physics, from Galileo’s falling bodies to Maxwe
 A twelve-part series on quantum photonics, from the very basics to the research frontier, with interactive simulations, worked problems and quizzes in every part:
 1. **Part 1**: *What Is Light? From Waves to Photons, and the Test That Proved Them* (light as a wave, photon energy and momentum, a photon calculator, interference built one photon at a time, the eye and single photons, why clicks do not prove photons, the Grangier–Roger–Aspect beam splitter test with a laser/thermal/single-photon simulator, what a photon is, the four signatures of quantum light)
 2. **Part 2**: *Polarisation: The Photon as a Qubit* (polarised light and how to make it, Malus’s law and the three-polariser surprise on an interactive bench with classical and single-photon modes, waveplates and Jones vectors, the Poincaré sphere explorer, the photon as a qubit, why one photon cannot reveal its own state, a guess-the-polarisation game, unpolarised light versus superposition)
+3. **Part 3**: *Single-Photon Interference: Which Path, Complementarity and the Quantum Eraser* (the Mach–Zehnder interferometer with light or single photons, adding amplitudes, the Elitzur–Vaidman bomb tester, which-path marking and D² + V² ≤ 1, Bohr’s complementarity and Einstein’s recoiling slit, a quantum eraser simulator, Wheeler’s delayed choice with a random late decision, interferometers in telecoms and photonic chips)
+
+### New Series: *When Light Meets Light* (subject: Science)
+A twelve-part series on nonlinear optics, from Franken’s first frequency-doubled laser beam to attosecond pulses, quantum light and photonic time crystals, with live simulations, worked problems, myths, open questions and quizzes in every part:
+1. **Part 1**: *Why Light Ignores Light: Linear Optics, Electrons on Springs and the First Harmonic* (an anharmonic electron spring, the intensity ladder, Franken’s 1961 experiment)
+2. **Part 2**: *The Nonlinear Susceptibility: χ⁽²⁾, χ⁽³⁾ and the Role of Symmetry* (polarization as a power series, sum and difference frequencies, an inversion-symmetry explorer)
+3. **Part 3**: *Frequency Doubling and Phase Matching: Keeping Light Waves in Step* (harmonic build-up phasors, the sinc² curve, birefringent phase matching in BBO and KDP)
+4. **Part 4**: *Quasi-Phase Matching and Three-Wave Mixing: Sum and Difference Frequencies* (poled domains, coupled-wave equations, PPLN tuning)
+5. **Part 5**: *Parametric Amplifiers and Oscillators: Tunable Light from a Single Laser* (parametric gain, OPO thresholds, signal and idler tuning)
+6. **Part 6**: *The Kerr Effect and Self-Focusing: When Light Changes the Refractive Index* (critical power, filaments in air, the B-integral)
+7. **Part 7**: *Self-Phase Modulation, Solitons and Supercontinuum: Light Pulses in Fibres* (SPM spectra, a split-step soliton simulation, f-to-2f comb locking)
+8. **Part 8**: *Four-Wave Mixing and Microcombs: Phase Conjugation, Bistability and Combs on a Chip* (modulation instability, a bistable cavity, a live Lugiato–Lefever microcomb)
+9. **Part 9**: *Raman, Brillouin and Two-Photon Absorption: Light That Shakes Molecules* (a Raman cascade, the Brillouin limit, multiphoton focal sectioning)
+10. **Part 10**: *Extreme Nonlinear Optics: Chirped Pulses, High Harmonics and Attosecond Light* (stretch–amplify–compress, three-step electron trajectories, the harmonic cutoff)
+11. **Part 11**: *Quantum Nonlinear Optics: Entangled Photons, Squeezed Light and Single-Photon Switches* (down-conversion rings, the Hong–Ou–Mandel dip, squeezing and loss)
+12. **Part 12**: *Frontiers of Nonlinear Optics: Chips, Metasurfaces, Time Reflection and Optical Computing* (phase matching in thin layers, a time-reflection simulation, results from 2016–2026)
 
 ### New Series: *Ultrafast Optics* (subject: Science)
 A 12-part series on femtosecond and attosecond light pulses, from the very basics to the research frontier, with interactive figures, tested Python simulations (FFT pulse propagation, split-step NLSE, FROG traces, three-step model) and verified references in every part:
