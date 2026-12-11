@@ -8614,5 +8614,47 @@ window.RNLEARN_GLOSSARY = [
   "Tooling factor",
   "The calibration factor relating a deposition monitor's reading to the thickness actually grown on the substrate.",
   []
+ ],
+ [
+  "PhiSweep",
+  "A GLAD technique in which the substrate is swung back and forth about the flux direction to grow straighter, thinner slanted columns.",
+  []
+ ],
+ [
+  "Serial bideposition",
+  "Depositing alternately from two opposite azimuths in thin steps, giving upright columns and strong in-plane birefringence.",
+  []
+ ],
+ [
+  "Janus particle",
+  "A particle with two faces of different material or chemistry, such as a rod coated on one side only.",
+  [
+   "Janus rods",
+   "Janus rod"
+  ]
+ ],
+ [
+  "Dynamic shadowing growth",
+  "Growing multi-material nanostructures by combining shadowing with changes of material, angle and rotation.",
+  []
+ ],
+ [
+  "Atomic layer deposition",
+  "A coating method in which gas-phase reactions add material one atomic layer at a time, coating even deep pores evenly.",
+  [
+   "ALD"
+  ]
+ ],
+ [
+  "Dewetting",
+  "The break-up of a thin film into droplets or islands when heated, to lower its surface energy.",
+  []
+ ],
+ [
+  "Photonic crystal",
+  "A material whose refractive index varies periodically on the scale of the wavelength, so that some colours cannot travel through it.",
+  [
+   "photonic crystals"
+  ]
  ]
 ];
