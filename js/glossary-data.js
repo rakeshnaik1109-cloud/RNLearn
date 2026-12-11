@@ -8562,5 +8562,57 @@ window.RNLEARN_GLOSSARY = [
   [
    "electroplating"
   ]
+ ],
+ [
+  "Adatom",
+  "An atom that has landed on a surface but is not yet bound into the crystal, and can hop from site to site.",
+  [
+   "adatoms"
+  ]
+ ],
+ [
+  "Shadowing",
+  "In thin-film growth at oblique angles, the blocking of incoming atoms by taller features, so that shadowed regions stop growing.",
+  [
+   "self-shadowing",
+   "ballistic shadowing"
+  ]
+ ],
+ [
+  "Structure zone model",
+  "A classification of the microstructure of deposited films by the ratio of substrate temperature to melting point.",
+  []
+ ],
+ [
+  "Tangent rule",
+  "An empirical rule for the tilt β of columns in obliquely deposited films: tan β = ½ tan α, where α is the deposition angle.",
+  []
+ ],
+ [
+  "Cosine rule",
+  "In thin-film growth, a geometric rule for column tilt: β = α − arcsin[(1 − cos α)/2]; more accurate than the tangent rule at glancing angles.",
+  []
+ ],
+ [
+  "Quartz crystal monitor",
+  "A thickness gauge in a deposition chamber: a quartz crystal whose resonant frequency drops as mass lands on it.",
+  [
+   "quartz crystal microbalance"
+  ]
+ ],
+ [
+  "Electron-beam evaporation",
+  "Evaporating a material in vacuum by heating a spot on it with a focused beam of electrons; suits refractory metals and oxides.",
+  []
+ ],
+ [
+  "Sputtering",
+  "Depositing a film by knocking atoms off a target with ions from a low-pressure plasma.",
+  []
+ ],
+ [
+  "Tooling factor",
+  "The calibration factor relating a deposition monitor's reading to the thickness actually grown on the substrate.",
+  []
  ]
 ];
