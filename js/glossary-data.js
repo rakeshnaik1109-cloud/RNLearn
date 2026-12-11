@@ -8718,5 +8718,94 @@ window.RNLEARN_GLOSSARY = [
   "Selectivity (etching)",
   "In etching, the ratio of the etch rates of the material and of the mask.",
   []
+ ],
+ [
+  "Maxwell Garnett approximation",
+  "An effective-medium rule for small, separate inclusions in a host material.",
+  [
+   "Maxwell Garnett"
+  ]
+ ],
+ [
+  "Bruggeman approximation",
+  "A symmetric effective-medium rule that treats all components of a mixture alike; the usual model for porous films.",
+  [
+   "Bruggeman"
+  ]
+ ],
+ [
+  "Wiener bounds",
+  "The highest and lowest permittivities a two-component mixture of given proportions can have, for layers parallel and perpendicular to the field.",
+  []
+ ],
+ [
+  "Form birefringence",
+  "Birefringence that comes from the shape and arrangement of sub-wavelength structures rather than from the material itself.",
+  []
+ ],
+ [
+  "Biaxial",
+  "Having three different principal refractive indices, as obliquely deposited columnar films usually do.",
+  []
+ ],
+ [
+  "Retardance",
+  "The phase delay between light polarised along the slow and fast axes of a birefringent element.",
+  []
+ ],
+ [
+  "Wave plate",
+  "A birefringent element whose retardance changes the polarisation state of light, such as a quarter- or half-wave plate.",
+  [
+   "quarter-wave plate",
+   "half-wave plate",
+   "wave plates"
+  ]
+ ],
+ [
+  "Ellipsometry",
+  "Measuring the change in polarisation of light reflected from a sample, and fitting a model to find thicknesses and optical constants.",
+  [
+   "generalised ellipsometry",
+   "ellipsometer"
+  ]
+ ],
+ [
+  "Transfer-matrix method",
+  "Calculating the reflection and transmission of a stack of layers by multiplying a 2×2 matrix for each layer.",
+  [
+   "transfer matrix"
+  ]
+ ],
+ [
+  "Graded-index coating",
+  "An anti-reflection coating whose refractive index changes gradually from that of air to that of the substrate.",
+  [
+   "graded-index",
+   "graded index"
+  ]
+ ],
+ [
+  "Moth-eye structure",
+  "A sub-wavelength array of bumps or cones that suppresses reflection by grading the effective index.",
+  [
+   "moth-eye",
+   "moth eye"
+  ]
+ ],
+ [
+  "Bragg reflector",
+  "A stack of alternating high- and low-index layers, each a quarter-wave thick, that strongly reflects a band of wavelengths.",
+  [
+   "Bragg mirror",
+   "Bragg stack"
+  ]
+ ],
+ [
+  "Rugate filter",
+  "A filter with a smoothly varying, often sinusoidal, refractive index profile.",
+  [
+   "rugate"
+  ]
  ]
 ];
