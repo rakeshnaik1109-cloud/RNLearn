@@ -595,6 +595,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
                 lede += " Ultrafast Optics: a twelve-part series on femtosecond and attosecond light pulses, from what a short pulse is to mode-locking, nonlinear optics, frequency combs and attosecond science."
+            if any((x.get("series") or {}).get("id") == "reading-the-picture" for x in posts):
+                lede += " Reading the Picture: a twelve-part field guide to plots and charts, from the basics to advanced diagnostic and machine-learning plots, with interactive figures and Python code for every plot."
             if any((x.get("series") or {}).get("id") == "forests-of-light" for x in posts):
                 lede += " Forests of Light: a twelve-part series on nanorods, nanowires and nanocolumns, how they are made and how their shape lets them colour, guide, trap and sense light."
         elif subj == "Philosophy & Ideas" and any((x.get("series") or {}).get("id") == "minds-that-changed-how-we-know" for x in posts):
@@ -607,9 +609,6 @@ def build_site(root_dir, check_mode=False):
                 lede += " Inside the Machine: a ten-part series on how machine learning works, with interactive playgrounds."
             if any((x.get("series") or {}).get("id") == "one-word-at-a-time" for x in posts):
                 lede += " One Word at a Time: a six-part series on how large language models work and why they are accurate."
-        elif subj == "Research" and any((x.get("series") or {}).get("id") == "reading-the-picture" for x in posts):
-            eyebrow = "Subject Archive • Series"
-            lede = "Reading the Picture: a twelve-part field guide to plots and charts, from the basics to advanced diagnostic and machine-learning plots, with interactive figures and Python code for every plot."
         elif subj == "Electronics & Computing" and any((x.get("series") or {}).get("id") == "from-switch-to-supercomputer" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "From Switch to Supercomputer: a fourteen-part series on electronics, from logic gates and Boolean algebra through semiconductor physics, diodes and transistors to CMOS chips, processors and GPUs, with interactive figures and worked problems."
