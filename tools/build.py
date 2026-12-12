@@ -256,8 +256,98 @@ def render_featured_card(post, rel_prefix=""):
   <p class="post-summary">{summary}</p>
 </div>"""
 
-def generate_listing_page(title, eyebrow, lede, posts, canonical_rel, rel_prefix="../"):
-    if posts:
+def html_attr(text):
+    """Plain text suitable for an HTML attribute (tags stripped, quotes escaped)."""
+    text = re.sub(r"<[^>]+>", "", text or "")
+    return text.replace("&", "&amp;").replace("&amp;amp;", "&amp;").replace('"', "&quot;")
+
+def render_breadcrumb(items, rel_prefix="../"):
+    """items: list of (label, href or None). The last item is the current page."""
+    parts = []
+    for label, href in items:
+        if href:
+            parts.append(f'<a href="{rel_prefix}{href}">{label}</a>')
+        else:
+            parts.append(f'<span aria-current="page">{label}</span>')
+    return '<nav class="breadcrumb" aria-label="Breadcrumb">' + '<span class="breadcrumb-sep" aria-hidden="true">›</span>'.join(parts) + '</nav>\n        '
+
+def series_subject(s_posts):
+    """The subject most of a series' parts belong to."""
+    counts = {}
+    for p in s_posts:
+        counts[p.get("subject", "")] = counts.get(p.get("subject", ""), 0) + 1
+    return max(counts, key=lambda k: (counts[k], k)) if counts else ""
+
+def render_series_card(s_id, pub_posts, rel_prefix="../"):
+    meta = series_meta(s_id, len(pub_posts))
+    pub_posts = sorted(pub_posts, key=lambda x: (x.get("series") or {}).get("part", 999))
+    n_pub, total = len(pub_posts), meta["parts"]
+    status = f"{total} parts · complete" if n_pub >= total else f"{n_pub} of {total} parts published"
+    first = pub_posts[0]
+    latest = max(p.get("date", "") for p in pub_posts)
+    minutes = sum(p.get("readingMinutes", 0) for p in pub_posts)
+    return f"""<article class="post-card series-card">
+  <div class="post-meta">
+    <span class="card-part-badge">Series</span>
+    <span>{status} · about {max(1, round(minutes / 60))} h of reading</span>
+  </div>
+  <h3 class="post-title"><a href="{rel_prefix}series/{s_id}.html">{meta["title"]}</a></h3>
+  <p class="post-summary">{meta["lede"]}</p>
+  <div class="post-footer">
+    <a href="{rel_prefix}articles/{first['slug']}.html" class="series-start-link">Start: Part 1, {first['title'].split(':')[0]}</a>
+    <a href="{rel_prefix}series/{s_id}.html" class="read-more-btn">All {n_pub} parts →</a>
+  </div>
+  <div class="series-card-updated">Latest part {format_date(latest)}</div>
+</article>"""
+
+def render_subject_shelves(subj, posts, series_map, rel_prefix="../"):
+    """Subject page body: a shelf of series cards and a shelf of standalone articles, with filter chips."""
+    series_ids = []
+    for p in posts:
+        sid = (p.get("series") or {}).get("id")
+        if sid and sid not in series_ids:
+            series_ids.append(sid)
+    cards = []
+    for sid in series_ids:
+        pub = [p for p in series_map.get(sid, []) if not p.get("draft", False)]
+        if pub:
+            cards.append((max(p.get("date", "") for p in pub), sid, render_series_card(sid, pub, rel_prefix)))
+    cards.sort(key=lambda c: (c[0], c[1]), reverse=True)
+    standalone = sorted([p for p in posts if not p.get("series")], key=lambda p: (p.get("date", ""), p.get("title", "")), reverse=True)
+    n_ser, n_std = len(cards), len(standalone)
+    chips = (f'<div class="shelf-filter" role="group" aria-label="Show">'
+             f'<button type="button" class="shelf-chip is-active" data-show="all" aria-pressed="true">All</button>'
+             f'<button type="button" class="shelf-chip" data-show="series" aria-pressed="false">Series ({n_ser})</button>'
+             f'<button type="button" class="shelf-chip" data-show="standalone" aria-pressed="false">Standalone ({n_std})</button></div>')
+    blocks = [chips]
+    if cards:
+        blocks.append('<section class="shelf" data-shelf="series" aria-labelledby="shelf-series"><h2 class="section-title" id="shelf-series">Series</h2>'
+                      '<p class="shelf-note">Each series is read in order, part by part. Open one to see only its parts.</p>'
+                      '<div class="post-grid">\n' + "\n".join(c[2] for c in cards) + '\n</div></section>')
+    if standalone:
+        blocks.append('<section class="shelf" data-shelf="standalone" aria-labelledby="shelf-standalone"><h2 class="section-title" id="shelf-standalone">Standalone articles</h2>'
+                      '<div class="post-grid">\n' + "\n".join(render_post_card(p, rel_prefix=rel_prefix) for p in standalone) + '\n</div></section>')
+    if not cards and not standalone:
+        return None, ""
+    script = """<script>
+(function () {
+  var chips = document.querySelectorAll('.shelf-chip'), shelves = document.querySelectorAll('.shelf');
+  function show(which) {
+    shelves.forEach(function (s) { s.hidden = which !== 'all' && s.getAttribute('data-shelf') !== which; });
+    chips.forEach(function (c) { var on = c.getAttribute('data-show') === which; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-show')); if (history.replaceState) history.replaceState(null, '', c.getAttribute('data-show') === 'all' ? location.pathname : '#' + c.getAttribute('data-show')); }); });
+  function fromHash() { var h = location.hash.replace('#', ''); show(h === 'series' || h === 'standalone' ? h : 'all'); }
+  window.addEventListener('hashchange', fromHash); fromHash();
+})();
+</script>"""
+    summary = " and ".join(x for x in [f"{n_ser} series" if n_ser else "", f"{n_std} standalone article{'s' if n_std != 1 else ''}" if n_std else ""] if x)
+    return "\n".join(blocks) + "\n" + script, summary
+
+def generate_listing_page(title, eyebrow, lede, posts, canonical_rel, rel_prefix="../", content_html=None, breadcrumb="", description=None):
+    if content_html is not None:
+        content = content_html
+    elif posts:
         cards = "\n".join(render_post_card(p, rel_prefix=rel_prefix) for p in posts)
         content = f'<div class="post-grid">\n{cards}\n</div>'
     else:
@@ -272,7 +362,7 @@ def generate_listing_page(title, eyebrow, lede, posts, canonical_rel, rel_prefix
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} — {SITE_NAME}</title>
-  <meta name="description" content="{lede}">
+  <meta name="description" content="{html_attr(description or lede)}">
   <link rel="canonical" href="{BASE_URL}/{canonical_rel}">
   <link rel="stylesheet" href="{rel_prefix}css/site.css">
   <link rel="stylesheet" href="{rel_prefix}css/print.css" media="print">
@@ -313,7 +403,7 @@ def generate_listing_page(title, eyebrow, lede, posts, canonical_rel, rel_prefix
   <main id="main-content">
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">{eyebrow}</div>
+        {breadcrumb}<div class="hero-eyebrow">{eyebrow}</div>
         <h1 class="hero-title">{title}</h1>
         <p class="hero-lede">{lede}</p>
       </div>
@@ -463,6 +553,12 @@ def build_site(root_dir, check_mode=False):
 
     files_to_write = {}
 
+    series_map_all = {}
+    for p in manifest:
+        sid = (p.get("series") or {}).get("id")
+        if sid:
+            series_map_all.setdefault(sid, []).append(p)
+
     # 1. Subject Pages
     subjects_map = {s: [] for s in CANONICAL_SUBJECTS}
     for p in public_posts:
@@ -518,7 +614,13 @@ def build_site(root_dir, check_mode=False):
             eyebrow = "Subject Archive • Series"
             lede = "From Switch to Supercomputer: a fourteen-part series on electronics, from logic gates and Boolean algebra through semiconductor physics, diodes and transistors to CMOS chips, processors and GPUs, with interactive figures and worked problems."
         posts.sort(key=reading_order)
-        html = generate_listing_page(title, eyebrow, lede, posts, f"subjects/{s_slug}.html")
+        shelves, summary = render_subject_shelves(subj, posts, series_map_all)
+        if shelves is None:
+            html = generate_listing_page(title, eyebrow, lede, posts, f"subjects/{s_slug}.html")
+        else:
+            crumb = render_breadcrumb([("Home", "index.html"), (subj, None)])
+            html = generate_listing_page(title, "Subject", f"{summary.capitalize()}. Choose a series to read it in order, or pick a standalone article.",
+                                         posts, f"subjects/{s_slug}.html", content_html=shelves, breadcrumb=crumb, description=lede)
         files_to_write[os.path.join("subjects", f"{s_slug}.html")] = html
 
     # 2. Tag Pages
@@ -552,7 +654,9 @@ def build_site(root_dir, check_mode=False):
         title = meta["title"]
         eyebrow = "Reading Path Series"
         lede = meta["lede"]
-        html = generate_listing_page(title, eyebrow, lede, pub_s_posts, f"series/{s_id}.html")
+        s_subj = series_subject(pub_s_posts or s_posts)
+        crumb = render_breadcrumb([("Home", "index.html"), (s_subj, f"subjects/{slugify(s_subj)}.html"), (title, None)])
+        html = generate_listing_page(title, f"Series · {meta['parts']} parts · read in order", lede, pub_s_posts, f"series/{s_id}.html", breadcrumb=crumb)
         files_to_write[os.path.join("series", f"{s_id}.html")] = html
 
         # Update each article's series banner
@@ -583,7 +687,7 @@ def build_site(root_dir, check_mode=False):
                     next_link = '<span>Final part</span>'
 
                 banner_content = f"""<div class="series-banner">
-  <div class="series-banner-title">Series: <a href="../series/{s_id}.html">{title}</a> (Part {part_num} of {total_parts})</div>
+  <div class="series-banner-title"><a href="../subjects/{slugify(s_subj)}.html">{s_subj}</a> › Series: <a href="../series/{s_id}.html">{title}</a> (Part {part_num} of {total_parts})</div>
   <div class="series-banner-links">
     {prev_link}
     {next_link}
@@ -692,8 +796,11 @@ def build_site(root_dir, check_mode=False):
         subjects_html = []
         for s in CANONICAL_SUBJECTS:
             s_slug = slugify(s)
-            count = len(subjects_map.get(s, []))
-            subjects_html.append(f'<a href="subjects/{s_slug}.html" class="subject-chip" data-subject="{s_slug}"><span class="subject-chip-dot"></span>{s} <span style="opacity:0.6;font-size:0.75rem;">({count})</span></a>')
+            s_posts_all = subjects_map.get(s, [])
+            n_series = len({(p.get("series") or {}).get("id") for p in s_posts_all if p.get("series")})
+            n_std = len([p for p in s_posts_all if not p.get("series")])
+            bits = ([f"{n_series} series"] if n_series else []) + ([f"{n_std} article{'s' if n_std != 1 else ''}"] if n_std or not n_series else [])
+            subjects_html.append(f'<a href="subjects/{s_slug}.html" class="subject-chip" data-subject="{s_slug}"><span class="subject-chip-dot"></span>{s} <span style="opacity:0.6;font-size:0.75rem;">({" · ".join(bits)})</span></a>')
         index_html = replace_region(index_html, "subjects-list", "\n".join(subjects_html))
 
         # Series List
