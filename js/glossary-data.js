@@ -10133,5 +10133,94 @@ window.RNLEARN_GLOSSARY = [
   [
    "Supercells"
   ]
+ ],
+ [
+  "Hippocampus",
+  "A curved structure deep in each temporal lobe of the brain, needed to form new memories of facts and events and to map places.",
+  [
+   "hippocampi",
+   "hippocampal"
+  ]
+ ],
+ [
+  "Working memory",
+  "The small, short-lived store that holds and manipulates the few items you are thinking about right now, such as a phone number being dialled.",
+  []
+ ],
+ [
+  "Episodic memory",
+  "Memory for personal experiences set in a time and place, such as your last birthday.",
+  []
+ ],
+ [
+  "Semantic memory",
+  "Memory for facts and meanings, such as the capital of France, without recalling when you learned them.",
+  []
+ ],
+ [
+  "Procedural memory",
+  "Memory for skills and habits, such as riding a bicycle, shown by performance rather than recalled consciously.",
+  []
+ ],
+ [
+  "Declarative memory",
+  "Memory that can be consciously recalled and put into words: episodic and semantic memory together.",
+  []
+ ],
+ [
+  "Anterograde amnesia",
+  "Inability to form new lasting memories after a brain injury, while older memories may survive.",
+  []
+ ],
+ [
+  "Retrograde amnesia",
+  "Loss of memories formed before a brain injury, usually worst for the most recent ones.",
+  []
+ ],
+ [
+  "Systems consolidation",
+  "The slow process, over weeks to years, by which memories that first depend on the hippocampus come to rely on the neocortex.",
+  []
+ ],
+ [
+  "Place cell",
+  "A neuron in the hippocampus that fires when an animal is in one particular part of its surroundings.",
+  [
+   "place cells"
+  ]
+ ],
+ [
+  "Grid cell",
+  "A neuron in the entorhinal cortex that fires at many places forming a triangular grid across the floor of an environment.",
+  [
+   "grid cells"
+  ]
+ ],
+ [
+  "Hopfield network",
+  "A network of connected binary units whose connection weights store patterns; started from a partial or noisy pattern, it settles into the nearest stored one.",
+  [
+   "Hopfield networks"
+  ]
+ ],
+ [
+  "Content-addressable memory",
+  "A memory that is searched by what is stored rather than by where it is stored: part of an item retrieves the whole.",
+  []
+ ],
+ [
+  "Spacing effect",
+  "The finding that study spread out over time is remembered far better than the same amount of study crammed together.",
+  []
+ ],
+ [
+  "Serial position effect",
+  "In recalling a list, the first items (primacy) and last items (recency) are remembered better than those in the middle.",
+  []
+ ],
+ [
+  "Entorhinal cortex",
+  "The region of cortex that is the main gateway between the hippocampus and the rest of the cortex; it contains grid cells.",
+  []
  ]
 ];
