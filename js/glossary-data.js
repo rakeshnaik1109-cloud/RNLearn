@@ -10222,5 +10222,109 @@ window.RNLEARN_GLOSSARY = [
   "Entorhinal cortex",
   "The region of cortex that is the main gateway between the hippocampus and the rest of the cortex; it contains grid cells.",
   []
+ ],
+ [
+  "Resting potential",
+  "The steady voltage across a neuron’s membrane when it is not signalling, about −70 mV inside relative to outside.",
+  [
+   "resting membrane potential"
+  ]
+ ],
+ [
+  "Nernst equation",
+  "Gives the voltage at which an ion’s tendency to flow down its concentration gradient is exactly balanced by the electric field: E = (RT/zF) ln(c_out/c_in).",
+  []
+ ],
+ [
+  "Action potential",
+  "The brief, all-or-none electrical pulse, about 100 mV high and 1 ms long, that a neuron sends along its axon.",
+  [
+   "action potentials"
+  ]
+ ],
+ [
+  "Hodgkin–Huxley model",
+  "The 1952 set of equations describing how voltage-gated sodium and potassium currents produce the action potential.",
+  []
+ ],
+ [
+  "Myelin",
+  "A fatty insulating sheath wrapped around many axons that makes action potentials jump between gaps and travel much faster.",
+  [
+   "myelinated"
+  ]
+ ],
+ [
+  "Neurotransmitter",
+  "A chemical released by a neuron at a synapse that binds to receptors on the next cell, such as glutamate, GABA or acetylcholine.",
+  [
+   "neurotransmitters"
+  ]
+ ],
+ [
+  "EPSP",
+  "Excitatory postsynaptic potential: a small, brief depolarisation of a neuron caused by transmitter at an excitatory synapse.",
+  [
+   "EPSPs"
+  ]
+ ],
+ [
+  "Hebb’s rule",
+  "The idea, put forward by Donald Hebb in 1949, that a connection strengthens when the sending cell repeatedly helps to fire the receiving cell.",
+  [
+   "Hebbian"
+  ]
+ ],
+ [
+  "Long-term potentiation",
+  "A lasting increase in the strength of a synapse after strong or well-timed activity; a leading cellular model of memory. Abbreviated LTP.",
+  [
+   "LTP"
+  ]
+ ],
+ [
+  "Long-term depression",
+  "A lasting decrease in the strength of a synapse, often caused by prolonged low-frequency activity. Abbreviated LTD.",
+  [
+   "LTD"
+  ]
+ ],
+ [
+  "NMDA receptor",
+  "A glutamate receptor whose channel is blocked by magnesium at rest and opens only when glutamate is bound and the cell is depolarised, letting calcium in.",
+  [
+   "NMDA receptors"
+  ]
+ ],
+ [
+  "AMPA receptor",
+  "The main fast glutamate receptor; LTP often works by adding more of them to a synapse.",
+  [
+   "AMPA receptors"
+  ]
+ ],
+ [
+  "Spike-timing-dependent plasticity",
+  "A learning rule in which a synapse strengthens if its input arrives just before the cell fires and weakens if it arrives just after. Abbreviated STDP.",
+  [
+   "STDP"
+  ]
+ ],
+ [
+  "Dendritic spine",
+  "A tiny protrusion on a dendrite that receives one excitatory synapse; it enlarges when the synapse is strengthened.",
+  [
+   "dendritic spines"
+  ]
+ ],
+ [
+  "CaMKII",
+  "Calcium/calmodulin-dependent protein kinase II, a 12-part enzyme at synapses that can keep itself switched on and is needed to induce LTP.",
+  []
+ ],
+ [
+  "Synaptic tagging",
+  "The finding that a synapse given weak stimulation is ‘tagged’ so that proteins made in response to strong stimulation elsewhere in the cell can make its change last.",
+  []
  ]
 ];
