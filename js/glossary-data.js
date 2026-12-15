@@ -10566,5 +10566,83 @@ window.RNLEARN_GLOSSARY = [
    "SSD",
    "SSDs"
   ]
+ ],
+ [
+  "Address decoder",
+  "A circuit that takes an n-bit address and switches on exactly one of 2ⁿ output lines, such as the word line of the selected row.",
+  [
+   "address decoders",
+   "row decoder",
+   "row decoders"
+  ]
+ ],
+ [
+  "Subarray",
+  "One of the many small tiles into which a memory array is divided, each with its own short word lines, bit lines and sense amplifiers.",
+  [
+   "subarrays"
+  ]
+ ],
+ [
+  "RC delay",
+  "The time a signal takes to travel along a wire with resistance R and capacitance C. For a uniform wire it grows with the square of its length.",
+  []
+ ],
+ [
+  "Chip yield",
+  "The fraction of chips on a wafer that work. With randomly scattered defects it falls exponentially with chip area.",
+  [
+   "manufacturing yield"
+  ]
+ ],
+ [
+  "Memory redundancy",
+  "Spare rows and columns built into a memory chip; after testing, fuses reroute the addresses of faulty rows or columns to the spares.",
+  [
+   "spare rows",
+   "spare columns"
+  ]
+ ],
+ [
+  "Stacked capacitor",
+  "A DRAM capacitor built upwards above the access transistor, now a tall cylinder many times higher than it is wide.",
+  [
+   "stacked capacitors"
+  ]
+ ],
+ [
+  "Trench capacitor",
+  "A DRAM capacitor etched downwards into the silicon beside the transistor.",
+  [
+   "trench capacitors"
+  ]
+ ],
+ [
+  "Memory hierarchy",
+  "The ladder of memories in a computer, from small fast registers and caches to large slow DRAM, flash, disk and tape.",
+  []
+ ],
+ [
+  "Cache line",
+  "The block of memory, usually 64 bytes, that a cache copies in or out as a unit.",
+  [
+   "cache lines"
+  ]
+ ],
+ [
+  "Locality of reference",
+  "The tendency of programs to reuse recently used data (temporal locality) and data stored nearby (spatial locality).",
+  [
+   "temporal locality",
+   "spatial locality"
+  ]
+ ],
+ [
+  "Hit rate",
+  "The fraction of memory accesses that find their data already in a cache.",
+  [
+   "hit rates",
+   "miss rate"
+  ]
  ]
 ];

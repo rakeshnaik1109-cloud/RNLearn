@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a Memory Chip: Arrays, Decoders, Redundancy, 3D Capacitors and the Memory Hierarchy — RNLearn</title>
+  <meta name="description" content="How billions of cells become a working chip: arrays and decoders, wires too slow to cross, spare rows that rescue faulty chips, capacitors built upwards, stacked dies, and the hierarchy of memories.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/building-a-memory-chip.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building a Memory Chip: Arrays, Decoders, Redundancy, 3D Capacitors and the Memory Hierarchy — RNLearn">
+  <meta property="og:description" content="How billions of cells become a working chip: arrays and decoders, wires too slow to cross, spare rows that rescue faulty chips, capacitors built upwards, stacked dies, and the hierarchy of memories.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/building-a-memory-chip.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building a Memory Chip: Arrays, Decoders, Redundancy, 3D Capacitors and the Memory Hierarchy — RNLearn">
+  <meta name="twitter:description" content="How billions of cells become a working chip: arrays and decoders, wires too slow to cross, spare rows that rescue faulty chips, capacitors built upwards, stacked dies, and the hierarchy of memories.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Building a Memory Chip: Arrays, Decoders, Redundancy, 3D Capacitors and the Memory Hierarchy",
+    "description": "How billions of cells become a working chip: arrays and decoders, wires too slow to cross, spare rows that rescue faulty chips, capacitors built upwards, stacked dies, and the hierarchy of memories.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-15",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/building-a-memory-chip.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Building a Memory Chip: Arrays, Decoders, Redundancy, 3D Capacitors and the Memory Hierarchy</h1>
+        <p class="article-standfirst">
+          A memory chip holds billions of cells, and some of them are always faulty. The chip still works because of a few ideas that every memory shares: grids addressed by rows and columns, arrays cut into small tiles, spare rows wired in to replace bad ones, and a ladder of faster and smaller memories above it.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>19 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/memory-from-synapse-to-silicon.html">Memory, from Synapse to Silicon</a> (Part 7 of 8)</div>
+  <div class="series-banner-links">
+    <a href="flash-and-storage.html">← Part 6: Flash and Storage: Floating Gates, Multi-Level Cells, 3D NAND and the Hard Disk</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Chip Made of Grids</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Rows, Columns and Decoders</a></li>
+              <li><a class="toc-link" href="#section-4">4. Wires That Are Too Long</a></li>
+              <li><a class="toc-link" href="#section-5">5. Spare Rows and Yield</a></li>
+              <li><a class="toc-link" href="#section-6">6. Capacitors That Grow Upwards</a></li>
+              <li><a class="toc-link" href="#section-7">7. Stacking Chips</a></li>
+              <li><a class="toc-link" href="#section-8">8. The Memory Hierarchy</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how billions of memory cells are organised into a chip that works, and how chips are organised into a computer’s memory. We look at the ideas every memory chip shares: a grid addressed by rows and columns, arrays cut into small tiles because long wires are slow, spare rows and columns that rescue chips with defects, capacitors built upwards into tall cylinders, dies stacked on top of one another, and the ladder of memories from registers to tape.</p>
+            <p><strong>You need:</strong> Part 5, <a href="dram-and-sram-inside-the-cell.html">DRAM and SRAM, Inside the Cell</a>, and Part 6, <a href="flash-and-storage.html">Flash and Storage</a>. Some familiarity with logic gates helps: see <a href="cmos-logic-and-memory.html">CMOS Logic and Memory</a>.</p>
+            <p><strong>Try:</strong> six interactive figures: an address decoder selecting one cell of 256, an array cut into more and more subarrays, a chip with defects and spare rows, a cylinder capacitor, a cache faced with different access patterns, and the memory hierarchy on a human time scale, plus five worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Chip Made of Grids</h2>
+            <p>A 16-gigabit DRAM chip holds more than seventeen billion memory cells on a piece of silicon smaller than a fingernail. Parts 5 and 6 looked closely at single cells. But a cell on its own is useless. It has to be found among billions of others, its faint signal has to be carried to an amplifier and out of the chip, it has to be replaced if it was made faulty, and the whole chip has to fit into a computer alongside faster and slower memories.</p>
+            <p>The solutions to these problems are remarkably similar for SRAM, DRAM and flash, and for the newer memories of Part 8. Cells sit in a grid. Long wires are cut short. Spare parts are built in. And no single memory does everything, so computers use several, arranged in a hierarchy. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> This part follows those ideas from the layout of a single array up to the organisation of a whole computer’s memory.</p>
+            <figure class="fig" data-fig="fig-mem-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 steps back from the cell to the chip and the computer. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mem7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the idea of a memory hierarchy to stacked chips, 1946–2013.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Rows, Columns and Decoders</h2>
+            <p>Imagine wiring each of a million cells to the outside world on its own: a million wires. Arrange them instead in a square grid of 1,024 rows and 1,024 columns, as Parts 5 and 6 did. Every cell in a row shares a <strong>word line</strong>, and every cell in a column shares a <strong>bit line</strong>. To reach a cell, you raise one word line and use one bit line: about two thousand wires in all.</p>
+            <p>Choosing the word line is the job of the <strong>row decoder</strong>. It takes a binary address, ten bits for 1,024 rows, and raises exactly one of its outputs. Each output is essentially an AND gate that fires only for its own pattern of address bits. To save area, real decoders work in two stages: a <em>predecoder</em> splits the address into small groups and decodes each, and a final gate at each row combines one output from each group. At the bottom of the columns, a <em>column multiplexer</em> uses the remaining address bits to choose which bit lines’ data to pass on. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <figure class="fig" data-fig="fig-mem7-decoder">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Finding one cell in 256.</strong> Toggle the address bits. The top four choose a row, the bottom four a column. Eight bits and two sets of sixteen lines reach every cell.
+              </figcaption>
+            </figure>
+            <p>Every memory chip is organised like this, with more levels. A DRAM chip is divided into banks (Part 5), each bank into thousands of arrays, and the address bits are split between bank, row and column. The row is opened as a whole: all the cells on the raised word line are connected to their bit lines at once. In DRAM, that means a whole row is sensed, and in flash, a whole page is read or programmed. Grids make access by rows natural, and much of memory design follows from that.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Wires That Are Too Long</h2>
+            <p>A word line running across a whole chip would be several millimetres long and connected to tens of thousands of transistor gates. Every piece of it has resistance, and every piece has capacitance to its surroundings. A signal entering one end charges the capacitance through the resistance, like water filling a long, leaky hose. In 1948 William Elmore gave a simple way to estimate how long this takes. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> For a uniform wire of total resistance $R$ and capacitance $C$, the delay to reach half the final voltage is about</p>
+            <p>$$t \approx 0.38\,RC.$$</p>
+            <p>Both $R$ and $C$ grow in proportion to the length, so the delay grows with the <em>square</em> of the length. Double the wire and it takes four times as long. Shrinking transistors makes them faster, but shrinking wires makes them more resistive, so wires have become a growing share of the delay in every chip. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+            <figure class="fig" data-fig="fig-mem7-rc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Cutting a long word line.</strong> Split one long array into more and more subarrays. Each segment is faster, by the square of the length, but each new subarray needs its own drivers and sense amplifiers, which take space.
+              </figcaption>
+            </figure>
+            <p>The answer is to cut the array into small tiles, called <strong>subarrays</strong> or mats, each with its own short word lines and bit lines. A long global word line, made of a thick, low-resistance metal and connected to few gates, carries the decoded address across the chip; local drivers in each subarray then raise the short local word line. Bit lines are kept short for a different reason, seen in Part 5: a long bit line has a large capacitance, and that shrinks the signal from a DRAM cell. A DRAM chip therefore contains thousands of subarrays, typically of several hundred to a thousand rows each. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Strips of sense amplifiers and drivers run between them, taking a significant fraction of the chip area.</p>
+            <p>The same trade-off appears in every memory. Flash strings are limited in length because each cell adds resistance in series. SRAM caches are split into banks so that each is small and fast. Large caches are slower than small ones mainly because their wires are longer.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Spare Rows and Yield</h2>
+            <p>Chip factories are among the cleanest places on Earth, yet every wafer still has defects: a speck of dust, a scratch, a flaw in a crystal, a bubble in a layer. A defect in the wrong place can break a cell, a whole word line or a whole bit line. If defects fall at random with an average of $\lambda$ per chip, the chance that a chip has none at all follows the Poisson distribution:</p>
+            <p>$$Y = e^{-\lambda}.$$</p>
+            <p>This fraction of working chips is the <strong>yield</strong>. With one defect per chip on average, only 37% of chips are perfect; with three, only 5%. A memory chip with billions of cells will almost never be perfect. Charles Stapper and colleagues at IBM developed models of how defects are actually distributed, including the fact that they cluster on wafers, which in turn raises the yield somewhat above the simple Poisson estimate. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+            <p>Memories have an advantage over other chips: they are regular. If one row is bad, another identical row can take its place. From the late 1970s, DRAM chips were built with spare rows and columns. In 1979 a group at Bell Laboratories described a 64-kilobit DRAM in which, after testing, a laser blew fuses on the chip to reroute the addresses of faulty rows and columns to spares. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> Every memory chip since has used this <strong>redundancy</strong>, now usually with electrically programmed fuses and thousands of spares spread among the subarrays.</p>
+            <figure class="fig" data-fig="fig-mem7-yield">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Repairing a chip.</strong> Defects (orange) fall at random; some break a whole row or column. Add spare rows and columns and watch the yield rise. Choosing which spares to use is itself a puzzle: one spare row can repair several faulty cells in the same row.
+              </figcaption>
+            </figure>
+            <p>Repair goes beyond the factory. Flash drives retire failing blocks throughout their life (Part 6), and server DRAM modules can map out failing rows while running. Combined with error-correcting codes, redundancy turns a component that is never perfect into one that behaves as if it were.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Capacitors That Grow Upwards</h2>
+            <p>A DRAM cell needs about 10 femtofarads to give a readable signal (Part 5). The capacitance of a parallel-plate capacitor is</p>
+            <p>$$C = \frac{\varepsilon_0 k A}{t},$$</p>
+            <p>where $A$ is the plate area, $t$ the thickness of the insulator and $k$ its dielectric constant. As cells shrank, the footprint available for each capacitor shrank with them, to a few thousandths of a square micrometre. A flat capacitor that small would give a fraction of a femtofarad. There were three ways to get the capacitance back, and DRAM makers used all three.</p>
+            <p>The first was to make the plates go vertically. In 1982 Hideo Sunami and colleagues at Hitachi etched the capacitor down into the silicon as a deep <strong>trench</strong>. <span class="cite-group">[<a class="cite" href="#ref-15">15</a>]</span> Four years earlier, Mitsumasa Koyanagi and colleagues, also at Hitachi, had built it upwards instead, <strong>stacked</strong> above the transistor. <span class="cite-group">[<a class="cite" href="#ref-14">14</a>]</span> Both approaches were used in production for decades, but stacked capacitors won in mainstream DRAM. Today they are cylinders some tens of nanometres across and more than a micrometre tall, standing in dense forests and braced against each other so they do not topple.</p>
+            <p>The second was to thin the insulator. But below a few nanometres, as Part 4 showed, electrons tunnel straight through, and the cell drains. The third was to raise $k$. Silicon dioxide has $k = 3.9$. From the 2000s, DRAM makers moved to <strong>high-k dielectrics</strong> such as zirconium oxide, with values of several tens, often in layered stacks with aluminium oxide to reduce leakage. <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span> A high-k film can be physically thick enough to block tunnelling yet give the capacitance of a far thinner layer of silicon dioxide.</p>
+            <figure class="fig" data-fig="fig-mem7-cap">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A DRAM capacitor.</strong> Change the cylinder’s width and height and the insulator’s thickness and dielectric constant. Find combinations that reach 10 fF without an impossible aspect ratio or a leaky insulator.
+              </figcaption>
+            </figure>
+            <p>The rest of the cell has changed too. The access transistor’s word line is now buried in a trench in the silicon, which lengthens its channel and reduces leakage without taking more area, and the layout packs cells into an area of about six times the square of the smallest feature size. Every one of these changes was driven by the same need: keep enough charge, and lose it slowly enough, in an ever smaller space.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Stacking Chips</h2>
+            <p>When a single layer of silicon cannot hold enough, put chips on top of one another. For many years, memory chips have been stacked in one package and connected by fine gold wires bonded to their edges. That gives capacity, but the edge wires are few and long. <strong>Through-silicon vias</strong> go further: holes etched right through each thinned chip and filled with copper, so that signals pass vertically through the stack at thousands of points. High-bandwidth memory (Part 5) stacks DRAM dies this way. <span class="cite-group">[<a class="cite" href="#ref-17">17</a>]</span></p>
+            <p>3D NAND (Part 6) stacks layers of cells within a single chip, and its makers increasingly put the circuits that drive the array underneath it, or build the array and the circuits on separate wafers and bond the two together face to face. In this <em>hybrid bonding</em>, millions of tiny copper pads on one wafer meet matching pads on the other and fuse into direct connections. The same technique is used to stack image sensors on their processing chips, and it is starting to appear in processors that carry extra cache stacked on top.</p>
+            <p>Stacking has costs. Each step must be extremely reliable, because one bad die can spoil a stack. Heat must escape through every layer, and DRAM, as Part 5 showed, leaks faster when hot. Testing becomes harder too. But stacking shortens wires, and shorter wires mean more bandwidth and less energy per bit, so the trend is firmly upwards.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. The Memory Hierarchy</h2>
+            <p>In 1946, before any stored-program computer had run, Arthur Burks, Herman Goldstine and John von Neumann wrote: “We are therefore forced to recognize the possibility of constructing a hierarchy of memories, each of which has greater capacity than the preceding but which is less quickly accessible.” <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Eighty years later, every computer is built exactly that way. Registers inside the processor hold a few hundred values and answer in a fraction of a nanosecond. Several levels of SRAM cache hold megabytes. DRAM holds gigabytes. Flash holds terabytes, and disks and tape hold the rest.</p>
+            <figure class="fig" data-fig="fig-mem7-ladder">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 7. The memory hierarchy.</strong> Typical access times and sizes, on a logarithmic scale. Switch to the human scale to feel the differences.
+              </figcaption>
+            </figure>
+            <p>A hierarchy works only if most accesses can be served by the fast levels. They can, because of <strong>locality</strong>: programs tend to reuse data they used recently (temporal locality) and to use data stored next to data they just used (spatial locality). <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In 1965 Maurice Wilkes proposed a small fast “slave memory” that would automatically keep copies of recently used words. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> IBM’s System/360 Model 85 shipped with one in 1968 and gave it the name that stuck: the <strong>cache</strong>. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <p>A cache does not hold single bytes. It holds <strong>cache lines</strong>, usually 64 bytes, copied in from the next level as a unit. When the processor asks for an address, the cache checks whether it holds the line (a hit) or not (a miss), in which case it fetches the line and evicts another, usually one not used for a while. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The average time per access is</p>
+            <p>$$t_\mathrm{avg} = t_\mathrm{hit} + (\text{miss rate}) \times t_\mathrm{miss\ penalty},$$</p>
+            <p>so even a small miss rate matters when the penalty is a trip to DRAM. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-mem7-cache">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 8. How well does a cache work?</strong> The same cache can be almost perfect or nearly useless, depending on how a program walks through its data. Try each pattern and change the cache and data sizes.
+              </figcaption>
+            </figure>
+            <p>The hierarchy is why the memory wall of Part 5 has not stopped computers. It also means that a program’s speed often depends more on how it arranges and walks through its data than on how many calculations it does. For more on how processors use their caches, see <a href="the-processor.html">The Processor</a> and <a href="cpus-and-gpus-generation-by-generation.html">CPUs and GPUs, Generation by Generation</a>; for the latches and registers at the top of the hierarchy, <a href="memory-and-time.html">Memory and Time</a>. Part 8 asks whether the hierarchy itself can be changed: by new kinds of memory that blur the line between fast and permanent, and by doing the computing inside the memory.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1 (easy): addressing a million cells</div>
+              <p>An array holds $2^{20}$ cells arranged as 1,024 rows and 1,024 columns. (a) How many address bits are needed? How are they split? (b) How many word lines and bit lines are there? (c) Compare with wiring each cell separately.</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) <strong>20 bits</strong>: 10 choose the row, 10 the column. (b) <strong>1,024 word lines and 1,024 bit lines</strong>, plus 20 address inputs. (c) About 2,000 lines instead of 1,048,576: some five hundred times fewer. The price is that cells share lines, so only one row can be active at a time in each array.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2 (easy): the square law</div>
+              <p>A word line has a resistance of 1 Ω and a capacitance of 0.2 fF per micrometre. (a) What is the delay $0.38RC$ for a 1 mm line? (b) For a 4 mm line? (c) If the 4 mm line is cut into 8 segments with their own drivers, what is the delay of each segment?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $R = 1000$ Ω, $C = 200$ fF, $t = 0.38 \times 1000 \times 2 \times 10^{-13} =$ <strong>76 ps</strong>. (b) Four times longer gives 16 times the delay: <strong>1.2 ns</strong>. (c) Each 0.5 mm segment: $76/4 =$ <strong>19 ps</strong>, sixty-four times faster than the whole line. The global line that feeds the segments must still cross the chip, but it can be made of thick, low-resistance metal and loaded only by the drivers.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3 (medium): yield and repair</div>
+              <p>Defects occur at 0.5 per cm². (a) What fraction of 1 cm² chips are perfect? Of 2 cm² chips? (b) A 2 cm² memory chip has enough spares to repair any three defects. What fraction can be sold? (c) Why is repair so much more valuable for large chips?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $e^{-0.5} =$ <strong>61%</strong>; $e^{-1} =$ <strong>37%</strong>. (b) With $\lambda = 1$, $P(\leq 3) = e^{-1}(1 + 1 + \tfrac12 + \tfrac16) \approx$ <strong>98%</strong>. (c) Without repair, yield falls exponentially with area, and a large chip is almost never perfect. With repair, a chip fails only if it has more defects than its spares can handle, which stays unlikely until the average number of defects approaches the number of spares.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4 (medium): a cylinder capacitor</div>
+              <p>A cylindrical capacitor is 40 nm across and 1.5 µm tall, with a 6 nm insulator of $k = 40$. Use only its side wall. (a) What is its capacitance? (b) What would a flat capacitor on its 40 nm circular footprint give? (c) With $k = 25$ instead, how tall must it be to reach 10 fF?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $A = \pi d h = \pi \times 40 \times 10^{-9} \times 1.5 \times 10^{-6} = 1.88 \times 10^{-13}$ m². $C = 8.85 \times 10^{-12} \times 40 \times 1.88 \times 10^{-13}/6 \times 10^{-9} \approx$ <strong>11 fF</strong>. (b) $A = \pi (20\ \mathrm{nm})^2 = 1.26 \times 10^{-15}$ m², giving about <strong>0.07 fF</strong>, some 150 times less. (c) $C$ is proportional to $kh$, so $h = 1.5 \times (10/11) \times (40/25) \approx$ <strong>2.2 µm</strong>, an aspect ratio of 55. This is why better dielectrics matter so much.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5 (medium): two levels of cache</div>
+              <p>An L1 cache answers in 1 ns and hits 95% of the time. Misses go to an L2 cache that answers in 4 ns and hits 80% of the accesses that reach it. L2 misses go to DRAM, which takes 90 ns. (a) What is the average access time? (b) What is it without the L2? (c) What L1 hit rate, without L2, would give the same average as (a)?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $t = 1 + 0.05 \times (4 + 0.2 \times 90) = 1 + 0.05 \times 22 =$ <strong>2.1 ns</strong>. (b) $1 + 0.05 \times 90 =$ <strong>5.5 ns</strong>. (c) $1 + m \times 90 = 2.1$ gives $m = 1.2\%$, a hit rate of <strong>98.8%</strong>. An L1 large enough for that would be too slow to answer in 1 ns, which is why processors use several levels.</p></details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Open questions: building up instead of shrinking down</div>
+              <p>DRAM has not followed flash into three dimensions yet. Stacking DRAM cells in layers would need a capacitor that lies on its side, an access transistor made in thin deposited layers, and a way to keep leakage as low as in crystalline silicon. Several research groups and manufacturers are working on 3D DRAM, sometimes with transistors made of oxide semiconductors that leak extremely little. Whether it can be made cheaply is not yet known.</p>
+              <p>Meanwhile, SRAM has nearly stopped shrinking in recent generations of manufacturing, while logic has kept shrinking. That makes cache relatively more expensive, and it is one reason why chips now stack extra cache on separate dies. The hierarchy itself may change too: new memories that are almost as fast as DRAM but keep their data could merge levels that have been separate for decades. Part 8 looks at the candidates.</p>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Try it yourself: building a chip</div>
+              <ol>
+                <li>In Figure 3, set the address to 1111 1111 and then add one. What happens to the row and the column?</li>
+                <li>In Figure 4, find the number of subarrays that keeps the word-line delay below 2 ns with the least overhead.</li>
+                <li>In Figure 5, set 5 defects per chip. How many spare rows and columns do you need for a yield above 90%? Are spare rows or spare columns more useful when whole lines break?</li>
+                <li>In Figure 6, use silicon dioxide (k = 3.9). How tall would the cylinder need to be for 10 fF? Is that buildable?</li>
+                <li>In Figure 8, choose random lookups and make the data four times the cache size. What is the hit rate? Now try the small loop.</li>
+                <li>Write a short program that adds up a large two-dimensional array first row by row, then column by column, and time both. Which is faster, and why?</li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Myth vs Reality: every chip you buy is perfect</div>
+              <p><strong>The myth:</strong> a memory chip that passes its tests is flawless: every one of its billions of cells was made correctly.</p>
+              <p><strong>The reality:</strong> almost no large memory chip is perfect. Faulty rows and columns are found during testing and replaced by spares, and flash drives keep retiring bad blocks throughout their life. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> What you buy is a chip that has been repaired until it behaves perfectly, protected by error-correcting codes against the faults that appear later.</p>
+              <p><strong>A second myth:</strong> faster memory chips make a computer proportionally faster. Most accesses are served by the caches, so the speed of DRAM matters mainly for programs whose data does not fit in them. For those, the access pattern matters as much as the chips.</p>
+              <p><strong>Why it matters:</strong> reliability and speed are properties of the whole system, not just of a cell. Clever organisation makes imperfect parts behave like perfect ones and slow memories look fast.</p>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Key takeaways</div>
+              <ul>
+                <li>Memory cells sit in grids of word lines and bit lines; row decoders and column multiplexers select one cell with about 2√N lines instead of N.</li>
+                <li>The delay of a wire grows with the square of its length (about 0.38RC), so arrays are cut into many small subarrays at a cost in area.</li>
+                <li>Random defects give a yield of about e<sup>−λ</sup>; spare rows and columns, selected by fuses after testing, rescue most memory chips.</li>
+                <li>DRAM capacitors became trenches and then tall stacked cylinders, with high-k dielectrics, to keep about 10 fF on a shrinking footprint.</li>
+                <li>Through-silicon vias and wafer bonding stack dies and arrays, shortening wires and raising bandwidth.</li>
+                <li>Computers use a hierarchy of memories, from registers to tape, each larger, cheaper and slower than the last (Burks, Goldstine and von Neumann, 1946).</li>
+                <li>Caches work because of temporal and spatial locality; the average access time is the hit time plus the miss rate times the miss penalty.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Burks, Herman Goldstine and John von Neumann</td>
+                <td style="padding:0.6rem 0.8rem;">Institute for Advanced Study, USA</td>
+                <td style="padding:0.6rem 0.8rem;">The memory hierarchy (1946)</td>
+                <td style="padding:0.6rem 0.8rem;">Wrote that a computer would need “a hierarchy of memories”, each larger and slower than the last.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Maurice Wilkes</td>
+                <td style="padding:0.6rem 0.8rem;">1913–2010<br>University of Cambridge, UK</td>
+                <td style="padding:0.6rem 0.8rem;">“Slave memories” (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed the cache: a small fast memory that automatically keeps copies of recently used data.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Mitsumasa Koyanagi</td>
+                <td style="padding:0.6rem 0.8rem;">Hitachi, Japan</td>
+                <td style="padding:0.6rem 0.8rem;">The stacked capacitor (1978)</td>
+                <td style="padding:0.6rem 0.8rem;">Built the DRAM capacitor on top of the transistor, the approach most DRAM uses today.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hideo Sunami</td>
+                <td style="padding:0.6rem 0.8rem;">Hitachi, Japan</td>
+                <td style="padding:0.6rem 0.8rem;">The trench capacitor (1982)</td>
+                <td style="padding:0.6rem 0.8rem;">Etched the capacitor down into the silicon, the other route to dense DRAM.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Stapper</td>
+                <td style="padding:0.6rem 0.8rem;">IBM, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Yield statistics (1983)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how defects are distributed on wafers and how spare circuits raise yield.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Denning</td>
+                <td style="padding:0.6rem 0.8rem;">USA</td>
+                <td style="padding:0.6rem 0.8rem;">The locality principle</td>
+                <td style="padding:0.6rem 0.8rem;">Explained why programs reuse a small working set of data, which is why caches work.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about how memory chips are built.</p>
+            <figure class="fig" data-fig="fig-quiz-mem7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Burks, A. W., Goldstine, H. H. &amp; von Neumann, J.</strong> (1946). <em>Preliminary Discussion of the Logical Design of an Electronic Computing Instrument</em>. Princeton, NJ: Institute for Advanced Study.</li>
+              <li id="ref-2"><strong>Wilkes, M. V.</strong> (1965). "Slave memories and dynamic storage allocation." <em>IEEE Transactions on Electronic Computers</em>, EC-14(2): 270–271.</li>
+              <li id="ref-3"><strong>Liptay, J. S.</strong> (1968). "Structural aspects of the System/360 Model 85, II: the cache." <em>IBM Systems Journal</em>, 7(1): 15–21.</li>
+              <li id="ref-4"><strong>Smith, A. J.</strong> (1982). "Cache memories." <em>ACM Computing Surveys</em>, 14(3): 473–530.</li>
+              <li id="ref-5"><strong>Denning, P. J.</strong> (2005). "The locality principle." <em>Communications of the ACM</em>, 48(7): 19–24.</li>
+              <li id="ref-6"><strong>Hennessy, J. L. &amp; Patterson, D. A.</strong> (2017). <em>Computer Architecture: A Quantitative Approach</em>, 6th edition. Cambridge, MA: Morgan Kaufmann.</li>
+              <li id="ref-7"><strong>Itoh, Kiyoo.</strong> (2001). <em>VLSI Memory Chip Design</em>. Berlin: Springer.</li>
+              <li id="ref-8"><strong>Jacob, Bruce, Ng, Spencer W. &amp; Wang, David T.</strong> (2008). <em>Memory Systems: Cache, DRAM, Disk</em>. Burlington, MA: Morgan Kaufmann.</li>
+              <li id="ref-9"><strong>Rabaey, J. M., Chandrakasan, A. &amp; Nikolić, B.</strong> (2003). <em>Digital Integrated Circuits: A Design Perspective</em>, 2nd edition. Upper Saddle River, NJ: Prentice Hall.</li>
+              <li id="ref-10"><strong>Elmore, W. C.</strong> (1948). "The transient response of damped linear networks with particular regard to wideband amplifiers." <em>Journal of Applied Physics</em>, 19(1): 55–63.</li>
+              <li id="ref-11"><strong>Ho, R., Mai, K. W. &amp; Horowitz, M. A.</strong> (2001). "The future of wires." <em>Proceedings of the IEEE</em>, 89(4): 490–504.</li>
+              <li id="ref-12"><strong>Stapper, C. H., Armstrong, F. M. &amp; Saji, K.</strong> (1983). "Integrated circuit yield statistics." <em>Proceedings of the IEEE</em>, 71(4): 453–470.</li>
+              <li id="ref-13"><strong>Cenker, R. P. et al.</strong> (1979). "A fault-tolerant 64K dynamic random-access memory." <em>IEEE Transactions on Electron Devices</em>, 26(6): 853–860.</li>
+              <li id="ref-14"><strong>Koyanagi, M. et al.</strong> (1978). "Novel high density, stacked capacitor MOS RAM." <em>International Electron Devices Meeting (IEDM), Technical Digest</em>, pp. 348–351.</li>
+              <li id="ref-15"><strong>Sunami, H. et al.</strong> (1982). "A corrugated capacitor cell (CCC) for megabit dynamic MOS memories." <em>International Electron Devices Meeting (IEDM), Technical Digest</em>, pp. 806–808.</li>
+              <li id="ref-16"><strong>Kim, Kinam.</strong> (2005). "Technology for sub-50nm DRAM and NAND flash manufacturing." <em>International Electron Devices Meeting (IEDM), Technical Digest</em>, pp. 323–326.</li>
+              <li id="ref-17"><strong>JEDEC Solid State Technology Association.</strong> (2013). <em>High Bandwidth Memory (HBM) DRAM</em>, standard JESD235. Arlington, VA: JEDEC.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/memory-from-synapse-to-silicon.html">Memory, from Synapse to Silicon</a> (Part 7 of 8)</div>
+  <div class="series-banner-links">
+    <a href="flash-and-storage.html">← Part 6: Flash and Storage: Floating Gates, Multi-Level Cells, 3D NAND and the Hard Disk</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/building-a-memory-chip.js"></script>
+</body>
+</html>
