@@ -11049,5 +11049,64 @@ window.RNLEARN_GLOSSARY = [
   "Fried parameter",
   "The diameter over which an atmospheric wavefront stays nearly flat, written r₀; telescopes larger than r₀ are limited by seeing, not diffraction.",
   []
+ ],
+ [
+  "Wavenumber",
+  "The number of radians of phase per unit length of a wave, k = 2π/λ; sometimes also used for 1/λ.",
+  []
+ ],
+ [
+  "Superposition principle",
+  "The rule that when waves overlap, the total disturbance is the sum of the individual disturbances.",
+  [
+   "principle of superposition"
+  ]
+ ],
+ [
+  "Phasor",
+  "An arrow, or complex number, whose length is a wave’s amplitude and whose angle is its phase; waves of one frequency add by adding phasors.",
+  [
+   "phasors"
+  ]
+ ],
+ [
+  "Constructive interference",
+  "Reinforcement of overlapping waves that arrive in phase, giving more than the sum of their separate intensities.",
+  []
+ ],
+ [
+  "Destructive interference",
+  "Cancellation of overlapping waves that arrive out of phase, giving less than the sum of their separate intensities.",
+  []
+ ],
+ [
+  "Huygens’ principle",
+  "The idea that every point on a wavefront acts as a source of secondary wavelets whose envelope forms the later wavefront; Fresnel added that the wavelets interfere.",
+  [
+   "Huygens' principle",
+   "Huygens–Fresnel principle"
+  ]
+ ],
+ [
+  "Transverse wave",
+  "A wave whose oscillation is perpendicular to its direction of travel, as for light; sound in air is longitudinal instead.",
+  [
+   "transverse waves"
+  ]
+ ],
+ [
+  "Radiation pressure",
+  "The pressure exerted by light on a surface, I/c for full absorption and 2I/c for full reflection.",
+  []
+ ],
+ [
+  "Poynting vector",
+  "The vector E × B/μ₀ giving the direction and rate of energy flow per unit area in an electromagnetic field.",
+  []
+ ],
+ [
+  "Eikonal equation",
+  "The equation for the phase of a wave in the short-wavelength limit, from which the rays of geometrical optics follow.",
+  []
  ]
 ];

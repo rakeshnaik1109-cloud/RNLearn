@@ -138,6 +138,7 @@ A twelve-part series on classical optics, from rays, mirrors and lenses through 
 2. **Part 2**: *Reflection and Refraction: Mirrors, Snell’s Law, Prisms and Rainbows* (the law of reflection, Fermat’s principle, Snell’s law, total internal reflection, dispersion and prisms, rainbows and mirages)
 3. **Part 3**: *Lenses and Mirrors: Focal Length, Images, Aberrations and the Achromat* (how a lens focuses, the thin-lens equation, curved mirrors, ray matrices and principal planes, chromatic aberration and the achromat, Fresnel lenses)
 4. **Part 4**: *Optical Instruments: The Eye, Cameras, Microscopes and Telescopes* (the eye and its glasses, the camera’s f-number and depth of field, magnifiers and microscopes, telescopes, the Seidel aberrations, seeing and adaptive optics)
+5. **Part 5**: *Light as a Wave: Phase, Superposition, Huygens and Maxwell* (describing a wave, superposition and phasors, Huygens’ principle, light as an electromagnetic wave, intensity and radiation pressure, from waves to rays)
 
 ### New Series: *Memory, from Synapse to Silicon* (subject: Science)
 An eight-part series on memory, from the physics that every memory must obey, through brains and synapses, to the materials and chips that store our data, with interactive figures and worked problems in every part:
