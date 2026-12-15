@@ -227,8 +227,7 @@
     onResize(draw);
     onTheme(draw);
   };
-
-  /* shared plotting helpers for this part */
+  /* shared plotting helpers (Parts 3 onwards) */
   function axes(svg, c, fs, o) {
     // o: L,R,T,B, x0,x1,y0,y1, xt:[[v,label]], yt:[[v,label]], xl, yl
     function X(v) { return o.L + (v - o.x0) / (o.x1 - o.x0) * (o.R - o.L); }
@@ -245,7 +244,8 @@
     el('line', { x1: o.L, y1: o.T, x2: o.L, y2: o.B, stroke: c.muted }, svg);
     if (o.xl) txt(svg, (o.L + o.R) / 2, o.B + 32, o.xl, { size: fs(10), fill: c.ink2 });
     if (o.yl) {
-      var t = el('text', { x: 11, y: (o.T + o.B) / 2, 'text-anchor': 'middle', 'font-size': fs(10), fill: c.ink2, 'font-family': FIG.getCSSVar('--font-sans'), transform: 'rotate(-90 11 ' + ((o.T + o.B) / 2) + ')' }, svg);
+      var yx = Math.max(11, o.L - 38);
+      var t = el('text', { x: yx, y: (o.T + o.B) / 2, 'text-anchor': 'middle', 'font-size': fs(10), fill: c.ink2, 'font-family': FIG.getCSSVar('--font-sans'), transform: 'rotate(-90 ' + yx + ' ' + ((o.T + o.B) / 2) + ')' }, svg);
       t.textContent = o.yl;
     }
     return { X: X, Y: Y };
@@ -255,6 +255,7 @@
     for (var k in attrs) a[k] = attrs[k];
     return el('polyline', a, svg);
   }
+
 
   /* -----------------------------------------------------------------------
      Figure: Nernst potentials and the resting potential

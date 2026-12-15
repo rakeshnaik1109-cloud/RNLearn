@@ -10326,5 +10326,97 @@ window.RNLEARN_GLOSSARY = [
   "Synaptic tagging",
   "The finding that a synapse given weak stimulation is ‘tagged’ so that proteins made in response to strong stimulation elsewhere in the cell can make its change last.",
   []
+ ],
+ [
+  "Hysteresis",
+  "Dependence of a system’s state on its history: the output follows different paths as the input rises and falls, so the system remembers.",
+  []
+ ],
+ [
+  "Coercive field",
+  "The reverse field needed to flip a magnet’s (or ferroelectric’s) state back to zero; a measure of how hard it is to erase.",
+  [
+   "coercivity"
+  ]
+ ],
+ [
+  "Remanence",
+  "The magnetisation (or polarisation) left in a material after the field that produced it is removed.",
+  [
+   "remanent"
+  ]
+ ],
+ [
+  "Ferromagnet",
+  "A material, such as iron, in which neighbouring atomic magnets line up spontaneously below the Curie temperature.",
+  [
+   "ferromagnetic",
+   "ferromagnetism"
+  ]
+ ],
+ [
+  "Magnetic domain",
+  "A region inside a magnet in which all the atomic moments point the same way; neighbouring domains point in different directions.",
+  [
+   "magnetic domains"
+  ]
+ ],
+ [
+  "Exchange interaction",
+  "A quantum effect, arising from the Pauli principle and electric repulsion, that makes neighbouring electron spins prefer to be parallel (or antiparallel).",
+  []
+ ],
+ [
+  "Magnetic anisotropy",
+  "The preference of a magnet’s magnetisation for particular directions (easy axes); its energy density K sets the barrier between ‘up’ and ‘down’.",
+  []
+ ],
+ [
+  "Core memory",
+  "Computer memory, used from the 1950s to the 1970s, that stored each bit as the direction of magnetisation in a tiny ferrite ring.",
+  [
+   "magnetic-core memory"
+  ]
+ ],
+ [
+  "Giant magnetoresistance",
+  "A large change in electrical resistance of a stack of thin magnetic layers depending on whether their magnetisations are parallel; used in hard-disk read heads. Abbreviated GMR.",
+  [
+   "GMR"
+  ]
+ ],
+ [
+  "Ferroelectric",
+  "A material with a spontaneous electric polarisation that can be reversed by an applied electric field, showing electric hysteresis.",
+  [
+   "ferroelectrics",
+   "ferroelectricity"
+  ]
+ ],
+ [
+  "Fowler–Nordheim tunnelling",
+  "Quantum tunnelling of electrons through a barrier made triangular and thin by a strong electric field; used to write and erase flash memory.",
+  []
+ ],
+ [
+  "Heat-assisted magnetic recording",
+  "Hard-disk recording in which a laser briefly heats each spot so that a very stable magnetic material can be written. Abbreviated HAMR.",
+  [
+   "HAMR"
+  ]
+ ],
+ [
+  "Electret",
+  "An insulator that holds a quasi-permanent electric charge or polarisation, the electric analogue of a permanent magnet.",
+  [
+   "electrets"
+  ]
+ ],
+ [
+  "Phase-change material",
+  "A material, such as a germanium–antimony–tellurium alloy, that can be switched between a glassy and a crystalline state with very different properties.",
+  [
+   "phase-change materials"
+  ]
  ]
 ];
