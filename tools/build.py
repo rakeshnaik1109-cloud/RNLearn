@@ -134,6 +134,12 @@ SERIES = {
         "label": "Memory Part",
         "lede": "An eight-part series on memory, from the physics every memory must obey, through how brains and synapses remember, to the materials and chips that store our data and the new memories that try to work like synapses, with interactive figures and worked problems in every part.",
     },
+    "rays-and-waves": {
+        "title": "Rays and Waves",
+        "parts": 12,
+        "label": "Optics Part",
+        "lede": "A twelve-part series on classical optics from the very basics: what light is, reflection and refraction, lenses, mirrors and optical instruments, light as a wave, interference, diffraction, polarisation, light in matter, coherence, Fourier optics and holography, and lasers, beams and fibres, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -596,6 +602,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " When Light Meets Light: a twelve-part series on nonlinear optics, from Franken’s first frequency-doubled laser beam to attosecond pulses, quantum light and photonic time crystals."
             if any((x.get("series") or {}).get("id") == "memory-from-synapse-to-silicon" for x in posts):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
+            if any((x.get("series") or {}).get("id") == "rays-and-waves" for x in posts):
+                lede += " Rays and Waves: a twelve-part series on classical optics, from reflection, refraction and lenses to interference, diffraction, polarisation, coherence, Fourier optics and lasers."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
                 lede += " Ultrafast Optics: a twelve-part series on femtosecond and attosecond light pulses, from what a short pulse is to mode-locking, nonlinear optics, frequency combs and attosecond science."
             if any((x.get("series") or {}).get("id") == "reading-the-picture" for x in posts):

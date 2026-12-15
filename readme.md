@@ -132,6 +132,13 @@ A fourteen-part journey from logic gates to GPUs and beyond, covering both the d
 13. **Part 13**: *GPUs and Parallel Computing* (Amdahl and Gustafson, SIMD/SIMT, warps and latency hiding, the roofline model, tensor cores)
 14. **Part 14**: *Beyond Silicon* (chiplets, accelerators, silicon photonics, neuromorphic chips, quantum computing, a look back)
 
+### New Series: *Rays and Waves* (subject: Science)
+A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part (in progress):
+1. **Part 1**: *Light, Rays and Waves: Straight Lines, the Speed of Light and the Spectrum* (straight-line travel and the pinhole camera, measuring the speed of light, particles or waves, the spectrum, irradiance and the inverse-square law, when rays work)
+2. **Part 2**: *Reflection and Refraction: Mirrors, Snell’s Law, Prisms and Rainbows* (the law of reflection, Fermat’s principle, Snell’s law, total internal reflection, dispersion and prisms, rainbows and mirages)
+3. **Part 3**: *Lenses and Mirrors: Focal Length, Images, Aberrations and the Achromat* (how a lens focuses, the thin-lens equation, curved mirrors, ray matrices and principal planes, chromatic aberration and the achromat, Fresnel lenses)
+4. **Part 4**: *Optical Instruments: The Eye, Cameras, Microscopes and Telescopes* (the eye and its glasses, the camera’s f-number and depth of field, magnifiers and microscopes, telescopes, the Seidel aberrations, seeing and adaptive optics)
+
 ### New Series: *Memory, from Synapse to Silicon* (subject: Science)
 An eight-part series on memory, from the physics that every memory must obey, through brains and synapses, to the materials and chips that store our data, with interactive figures and worked problems in every part:
 1. **Part 1**: *What Is Memory? Stable States, Energy Barriers and the Price of a Bit* (the four ingredients of memory, bits and noise, energy barriers and the Arrhenius law, the write–retention dilemma, Landauer’s principle, the forgetting curve and memory hierarchies)

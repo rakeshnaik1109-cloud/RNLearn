@@ -487,6 +487,28 @@
   };
 
   /* --- Quiz Component --- */
+  /* Display order for a question's options: a fixed shuffle seeded by the question text, so the
+     correct answer is not always in the same place and every reader sees the same order.
+     Options starting "Neither", "Both", "All" or "None" keep their place; all-numeric option lists
+     and questions with shuffle: false are left in order. order[k] = original index shown k-th. */
+  function quizOrder(q) {
+    var n = q.options.length, idx = [], i;
+    for (i = 0; i < n; i++) idx.push(i);
+    var numeric = q.options.every(function (o) { return /^[\s\u2212+~≈<>−-]*[\d.]/.test(String(o)); });
+    if (q.shuffle === false || numeric) return idx;
+    var pin = /^(neither|both|all|none)\b/i;
+    var free = idx.filter(function (k) { return !pin.test(String(q.options[k])); });
+    var h = 2166136261, str = String(q.question);
+    for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h = (h | 1) >>> 0;
+    function rnd() { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }
+    var perm = free.slice();
+    for (i = perm.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = perm[i]; perm[i] = perm[j]; perm[j] = t; }
+    var order = idx.slice();
+    free.forEach(function (pos, k) { order[pos] = perm[k]; });
+    return order;
+  }
+
   FIG.quiz = function (container, questions) {
     container.innerHTML = '';
     var widget = document.createElement('div');
@@ -521,7 +543,9 @@
       explBox.className = 'quiz-explanation';
       explBox.style.display = 'none';
 
-      q.options.forEach(function (optText, oIdx) {
+      var order = quizOrder(q);
+      order.forEach(function (oIdx) {
+        var optText = q.options[oIdx];
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'quiz-option';
@@ -539,7 +563,7 @@
             score++;
           } else {
             btn.classList.add('incorrect');
-            siblings[q.answer].classList.add('correct');
+            siblings[order.indexOf(q.answer)].classList.add('correct');
           }
 
           answered++;

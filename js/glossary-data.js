@@ -10717,5 +10717,337 @@ window.RNLEARN_GLOSSARY = [
   "Von Neumann bottleneck",
   "The limit on a computer’s speed and energy set by moving data back and forth between memory and processor.",
   []
+ ],
+ [
+  "Light ray",
+  "An idealised line along which light travels; in a uniform material rays are straight and perpendicular to the wavefronts.",
+  [
+   "light rays"
+  ]
+ ],
+ [
+  "Geometrical optics",
+  "The description of light as rays that travel in straight lines and bend at surfaces; accurate when openings and objects are much larger than the wavelength. Also called ray optics.",
+  [
+   "geometric optics",
+   "ray optics"
+  ]
+ ],
+ [
+  "Wavefront",
+  "A surface on which a wave is at the same stage of its cycle, such as the crest of a ripple; rays are perpendicular to wavefronts.",
+  [
+   "wavefronts"
+  ]
+ ],
+ [
+  "Plane wave",
+  "A wave whose wavefronts are flat and parallel, so that its rays are all parallel; light from a distant source is very nearly a plane wave.",
+  [
+   "plane waves"
+  ]
+ ],
+ [
+  "Umbra",
+  "The fully dark part of a shadow, from which no part of the light source can be seen.",
+  []
+ ],
+ [
+  "Penumbra",
+  "The partly lit edge of a shadow, from which only part of an extended light source can be seen.",
+  []
+ ],
+ [
+  "Pinhole camera",
+  "A dark box or room with a small hole that forms an inverted image on the opposite wall, using only the straight-line travel of light.",
+  [
+   "pinhole cameras"
+  ]
+ ],
+ [
+  "Irradiance",
+  "The power of light arriving per unit area of a surface, in watts per square metre.",
+  []
+ ],
+ [
+  "Electromagnetic spectrum",
+  "The whole range of electromagnetic waves, from radio waves through microwaves, infrared, visible light and ultraviolet to X-rays and gamma rays.",
+  []
+ ],
+ [
+  "Fresnel number",
+  "The quantity a²/λL for an opening of width a seen from distance L at wavelength λ; much larger than 1 means ray optics works, much smaller than 1 means far-field diffraction.",
+  []
+ ],
+ [
+  "Lambertian surface",
+  "A surface that scatters light so that it looks equally bright from every direction, like matt white paper.",
+  [
+   "Lambertian"
+  ]
+ ],
+ [
+  "Photometry",
+  "The measurement of light weighted by the sensitivity of the human eye, in units such as the lumen and the candela.",
+  []
+ ],
+ [
+  "Law of reflection",
+  "The rule that a reflected ray leaves a surface at the same angle to the normal as the incoming ray, in the same plane.",
+  []
+ ],
+ [
+  "Specular reflection",
+  "Mirror-like reflection from a smooth surface, in which parallel rays stay parallel and an image can form.",
+  []
+ ],
+ [
+  "Diffuse reflection",
+  "Reflection from a rough surface that scatters light in many directions, so the surface can be seen from anywhere but forms no image.",
+  []
+ ],
+ [
+  "Fermat’s principle",
+  "The principle that light travels between two points along a path whose travel time is stationary (usually the least); it gives the laws of reflection and refraction.",
+  [
+   "Fermat's principle",
+   "principle of least time"
+  ]
+ ],
+ [
+  "Optical path length",
+  "The refractive index times the geometric distance travelled, summed along a path; proportional to the travel time of light.",
+  []
+ ],
+ [
+  "Critical angle",
+  "The angle of incidence, going from a higher to a lower refractive index, beyond which no light is transmitted; sin θc = n₂/n₁.",
+  []
+ ],
+ [
+  "Fresnel equations",
+  "Formulas giving the fractions of light reflected and transmitted at a boundary, depending on the refractive indices, angle and polarisation.",
+  []
+ ],
+ [
+  "Abbe number",
+  "A measure of a glass’s dispersion, (n_d − 1)/(n_F − n_C); high for low-dispersion crown glasses (about 60), low for flint glasses (about 25).",
+  []
+ ],
+ [
+  "Minimum deviation",
+  "The smallest angle through which a prism can turn a ray, reached when the ray passes through it symmetrically; used to measure refractive index.",
+  [
+   "angle of minimum deviation"
+  ]
+ ],
+ [
+  "Snell’s window",
+  "The circle, about 97° across, through which an underwater observer sees the whole sky; outside it the surface reflects totally.",
+  [
+   "Snell's window"
+  ]
+ ],
+ [
+  "Antisolar point",
+  "The point in the sky directly opposite the Sun, marked by the shadow of the observer’s head; rainbows are centred on it.",
+  []
+ ],
+ [
+  "Mirage",
+  "An image displaced by rays curving through air whose refractive index varies with height, such as the apparent water on a hot road.",
+  [
+   "mirages",
+   "inferior mirage",
+   "superior mirage"
+  ]
+ ],
+ [
+  "Focal length",
+  "The distance from a lens or mirror to the point where it brings parallel light to a focus; negative for diverging lenses and convex mirrors.",
+  [
+   "focal lengths"
+  ]
+ ],
+ [
+  "Focal point",
+  "The point where rays parallel to the axis of a lens or mirror meet, or appear to come from, after passing through it.",
+  [
+   "focal points"
+  ]
+ ],
+ [
+  "Dioptre",
+  "The unit of optical power, the reciprocal of the focal length in metres; a lens of 2 dioptres has a focal length of 50 cm.",
+  [
+   "dioptres",
+   "diopter",
+   "diopters"
+  ]
+ ],
+ [
+  "Thin-lens equation",
+  "1/s + 1/s′ = 1/f, relating the distances of an object and its image from a thin lens of focal length f.",
+  []
+ ],
+ [
+  "Real image",
+  "An image through which light actually passes, so it can be caught on a screen.",
+  [
+   "real images"
+  ]
+ ],
+ [
+  "Virtual image",
+  "An image from which rays only appear to come, seen by looking into a mirror or through a lens; it cannot be caught on a screen.",
+  [
+   "virtual images"
+  ]
+ ],
+ [
+  "Lensmaker’s equation",
+  "1/f = (n − 1)(1/R₁ − 1/R₂), giving the focal length of a thin lens from its refractive index and the curvatures of its faces.",
+  [
+   "lensmaker's equation"
+  ]
+ ],
+ [
+  "Paraxial approximation",
+  "The simplification that rays stay close to the optical axis at small angles, so sin θ ≈ tan θ ≈ θ; it makes ray optics linear.",
+  [
+   "paraxial"
+  ]
+ ],
+ [
+  "Spherical aberration",
+  "The failure of a spherical lens or mirror to focus rays at different heights to the same point.",
+  []
+ ],
+ [
+  "Chromatic aberration",
+  "Blurring and colour fringes caused by a lens focusing different wavelengths at different distances, because of dispersion.",
+  []
+ ],
+ [
+  "Achromatic doublet",
+  "A lens made of a converging crown-glass element and a diverging flint-glass element, chosen so that two colours share the same focus.",
+  [
+   "achromat",
+   "achromats",
+   "achromatic lens"
+  ]
+ ],
+ [
+  "Principal plane",
+  "One of two planes from which distances are measured so that a thick lens or lens system behaves like a single thin lens.",
+  [
+   "principal planes"
+  ]
+ ],
+ [
+  "Ray transfer matrix",
+  "A 2×2 matrix that maps a ray’s height and angle through an optical element in the paraxial approximation; also called an ABCD matrix.",
+  [
+   "ray transfer matrices",
+   "ABCD matrix",
+   "ray matrices"
+  ]
+ ],
+ [
+  "Fresnel lens",
+  "A lens whose curved surface is divided into concentric rings collapsed towards a flat base, keeping its focusing power with much less material.",
+  [
+   "Fresnel lenses"
+  ]
+ ],
+ [
+  "Accommodation",
+  "The eye’s ability to increase the power of its lens, by changing the lens’s shape, to focus on nearer objects.",
+  []
+ ],
+ [
+  "Near point",
+  "The closest distance at which an eye can focus sharply; conventionally taken as 25 cm for a normal adult eye.",
+  [
+   "near points"
+  ]
+ ],
+ [
+  "Far point",
+  "The furthest distance at which an eye can focus sharply; infinity for a normal eye, finite for a short-sighted one.",
+  []
+ ],
+ [
+  "Myopia",
+  "Short sight: the eye focuses distant objects in front of the retina, usually because it is too long; corrected with diverging lenses.",
+  [
+   "myopic"
+  ]
+ ],
+ [
+  "Hyperopia",
+  "Long sight: the eye is too short for its power, so it must accommodate even for distant objects; corrected with converging lenses.",
+  [
+   "hyperopic"
+  ]
+ ],
+ [
+  "Presbyopia",
+  "The loss of accommodation with age as the eye’s lens stiffens, making near vision difficult without reading glasses.",
+  []
+ ],
+ [
+  "F-number",
+  "The ratio of a lens’s focal length to the diameter of its aperture, N = f/D; image brightness falls as 1/N².",
+  [
+   "f-numbers"
+  ]
+ ],
+ [
+  "Depth of field",
+  "The range of distances over which objects appear acceptably sharp in an image formed by a lens.",
+  []
+ ],
+ [
+  "Hyperfocal distance",
+  "The focus distance at which a lens renders everything from half that distance to infinity acceptably sharp.",
+  []
+ ],
+ [
+  "Angular magnification",
+  "The ratio of the angle an object subtends at the eye through an instrument to the angle it subtends without it.",
+  []
+ ],
+ [
+  "Exit pupil",
+  "The image of an instrument’s aperture formed by its eyepiece, through which all the light leaves; the eye should be placed there.",
+  [
+   "exit pupils"
+  ]
+ ],
+ [
+  "Seidel aberrations",
+  "The five monochromatic image faults of lens systems: spherical aberration, coma, astigmatism, field curvature and distortion.",
+  []
+ ],
+ [
+  "Astigmatism",
+  "An aberration in which rays in two perpendicular planes focus at different distances; also an eye whose cornea is curved unequally.",
+  []
+ ],
+ [
+  "Field curvature",
+  "An aberration in which the sharp image of a flat object lies on a curved surface.",
+  []
+ ],
+ [
+  "Adaptive optics",
+  "Technology that measures distortions of a wavefront, for example by atmospheric turbulence, and corrects them in real time with a deformable mirror.",
+  []
+ ],
+ [
+  "Fried parameter",
+  "The diameter over which an atmospheric wavefront stays nearly flat, written r₀; telescopes larger than r₀ are limited by seeing, not diffraction.",
+  []
  ]
 ];
