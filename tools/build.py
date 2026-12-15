@@ -490,14 +490,17 @@ def build_glossary(root_dir, public_posts, files_to_write):
         h = h[a:b] if a >= 0 and b > a else h
         h = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
         texts[p["slug"]] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))
+    lowered = {k: v.lower() for k, v in texts.items()}
     order = sorted(public_posts, key=lambda p: (list(SERIES).index((p.get("series") or {}).get("id")) if (p.get("series") or {}).get("id") in SERIES else 99, (p.get("series") or {}).get("part", 999), p.get("date", "")))
 
     def appears_in(e):
         forms = sorted([e["term"]] + e.get("forms", []), key=len, reverse=True)
         rx = re.compile("(?<![" + letters + "])(" + "|".join(re.escape(x) for x in forms) + ")(?![" + letters + "])", re.I)
+        low_forms = [x.lower() for x in forms]
         found = []
         for p in order:
-            if p["slug"] in texts and rx.search(texts[p["slug"]]):
+            # cheap substring test first; the regex then checks whole-word boundaries
+            if p["slug"] in texts and any(x in lowered[p["slug"]] for x in low_forms) and rx.search(texts[p["slug"]]):
                 part = (p.get("series") or {}).get("part")
                 label = f'{series_meta(p["series"].get("id", ""))["label"]} {part}' if part else p["title"]
                 found.append(f'<a href="articles/{p["slug"]}.html" title="{xml_escape(p["title"])}">{label}</a>')

@@ -10418,5 +10418,153 @@ window.RNLEARN_GLOSSARY = [
   [
    "phase-change materials"
   ]
+ ],
+ [
+  "SRAM",
+  "Static random-access memory: each bit is held by a loop of two inverters (usually six transistors) and kept as long as power is on, with no refresh.",
+  [
+   "static RAM"
+  ]
+ ],
+ [
+  "DRAM",
+  "Dynamic random-access memory: each bit is charge on a tiny capacitor behind one transistor; the charge leaks, so it must be refreshed every few tens of milliseconds.",
+  [
+   "dynamic RAM"
+  ]
+ ],
+ [
+  "Static noise margin",
+  "The largest voltage disturbance an SRAM cell can tolerate without flipping, read from the ‘butterfly’ plot of its two inverter curves.",
+  []
+ ],
+ [
+  "Bit line",
+  "A long wire running down a column of memory cells that carries data to and from whichever cell its word line has connected.",
+  [
+   "bit lines",
+   "bitline",
+   "bitlines"
+  ]
+ ],
+ [
+  "Word line",
+  "A wire running along a row of memory cells that switches on their access transistors, connecting them to their bit lines.",
+  [
+   "word lines",
+   "wordline",
+   "wordlines"
+  ]
+ ],
+ [
+  "Charge sharing",
+  "What happens when a small charged capacitor is connected to a larger one: the charge spreads over both, leaving only a small change in voltage.",
+  []
+ ],
+ [
+  "Refresh",
+  "Reading every row of a DRAM and writing it back before its charge leaks away; standard DRAM refreshes every cell at least every 64 ms.",
+  []
+ ],
+ [
+  "Row hammer",
+  "A DRAM disturbance in which repeatedly opening one row makes charge leak faster from cells in neighbouring rows, flipping their bits.",
+  [
+   "rowhammer"
+  ]
+ ],
+ [
+  "Row buffer",
+  "The row of sense amplifiers in a DRAM bank that holds the currently open row; reading from an already-open row is much faster.",
+  []
+ ],
+ [
+  "Error-correcting code",
+  "Extra stored bits computed from the data that let a memory detect and fix a small number of flipped bits. Abbreviated ECC.",
+  [
+   "ECC"
+  ]
+ ],
+ [
+  "Through-silicon via",
+  "A vertical copper wire passing through a silicon chip so that chips can be stacked and connected directly. Abbreviated TSV.",
+  [
+   "through-silicon vias",
+   "TSV",
+   "TSVs"
+  ]
+ ],
+ [
+  "NAND flash",
+  "Flash memory whose cells are connected in series strings, like the inputs of a NAND gate: very dense, read and written in pages, erased in blocks.",
+  [
+   "NAND string",
+   "NAND strings"
+  ]
+ ],
+ [
+  "Charge trap",
+  "A flash cell that stores electrons in traps inside an insulating layer (usually silicon nitride) instead of on a conducting floating gate.",
+  [
+   "charge-trap",
+   "charge traps"
+  ]
+ ],
+ [
+  "Multi-level cell",
+  "A flash cell that stores more than one bit by using several threshold-voltage levels: 2 bits needs 4 levels, 3 bits (TLC) 8 levels, 4 bits (QLC) 16 levels.",
+  [
+   "multi-level cells",
+   "MLC"
+  ]
+ ],
+ [
+  "3D NAND",
+  "Flash memory in which strings of cells run vertically through a stack of tens to hundreds of layers, instead of lying flat on the chip.",
+  []
+ ],
+ [
+  "Program/erase cycle",
+  "One round of writing and erasing a flash block. Each cycle damages the tunnel oxide slightly, so flash wears out after a limited number.",
+  [
+   "program/erase cycles",
+   "P/E cycles"
+  ]
+ ],
+ [
+  "Wear levelling",
+  "Spreading writes across all the blocks of a flash device so that no block wears out much earlier than the rest.",
+  []
+ ],
+ [
+  "Write amplification",
+  "The ratio of data actually written to flash to data the host asked to write, raised by the copying needed for garbage collection.",
+  []
+ ],
+ [
+  "Garbage collection",
+  "In a solid-state drive, copying the still-valid pages out of a block so that the whole block can be erased and reused.",
+  []
+ ],
+ [
+  "Flash translation layer",
+  "Firmware in a flash controller that maps the addresses the computer uses onto physical pages, hiding erase blocks, wear and bad blocks. Abbreviated FTL.",
+  [
+   "FTL"
+  ]
+ ],
+ [
+  "Perpendicular recording",
+  "Magnetic recording in which bits are magnetised up or down, perpendicular to the disk surface, allowing smaller stable bits than lengthwise recording.",
+  []
+ ],
+ [
+  "Solid-state drive",
+  "A storage device built from flash chips and a controller, with no moving parts. Abbreviated SSD.",
+  [
+   "solid-state drives",
+   "SSD",
+   "SSDs"
+  ]
  ]
 ];

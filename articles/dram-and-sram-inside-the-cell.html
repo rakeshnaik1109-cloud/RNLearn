@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRAM and SRAM, Inside the Cell: Latches, Capacitors, Sense Amplifiers and Row Hammer — RNLearn</title>
+  <meta name="description" content="How the SRAM latch and the DRAM capacitor hold a bit, noise margins, charge sharing and sense amplifiers, refresh and retention, row hammer, and the bandwidth race up to HBM.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dram-and-sram-inside-the-cell.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DRAM and SRAM, Inside the Cell: Latches, Capacitors, Sense Amplifiers and Row Hammer — RNLearn">
+  <meta property="og:description" content="How the SRAM latch and the DRAM capacitor hold a bit, noise margins, charge sharing and sense amplifiers, refresh and retention, row hammer, and the bandwidth race up to HBM.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dram-and-sram-inside-the-cell.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DRAM and SRAM, Inside the Cell: Latches, Capacitors, Sense Amplifiers and Row Hammer — RNLearn">
+  <meta name="twitter:description" content="How the SRAM latch and the DRAM capacitor hold a bit, noise margins, charge sharing and sense amplifiers, refresh and retention, row hammer, and the bandwidth race up to HBM.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DRAM and SRAM, Inside the Cell: Latches, Capacitors, Sense Amplifiers and Row Hammer",
+    "description": "How the SRAM latch and the DRAM capacitor hold a bit, noise margins, charge sharing and sense amplifiers, refresh and retention, row hammer, and the bandwidth race up to HBM.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-15",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dram-and-sram-inside-the-cell.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">DRAM and SRAM, Inside the Cell: Latches, Capacitors, Sense Amplifiers and Row Hammer</h1>
+        <p class="article-standfirst">
+          Your computer’s working memory holds each bit in either six transistors locked in a loop or one transistor guarding a capacitor that leaks its charge within seconds. One is fast and roomy, the other tiny and forgetful, and the whole machine is built around the difference.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>27 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/memory-from-synapse-to-silicon.html">Memory, from Synapse to Silicon</a> (Part 5 of 8)</div>
+  <div class="series-banner-links">
+    <a href="materials-that-remember.html">← Part 4: Materials That Remember: Hysteresis, Magnets, Ferroelectrics and Trapped Charge</a>
+    <a href="flash-and-storage.html">Part 6: Flash and Storage: Floating Gates, Multi-Level Cells, 3D NAND and the Hard Disk →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Six Transistors or One</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Static Cell: Two Inverters in a Loop</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Dynamic Cell: A Bucket That Leaks</a></li>
+              <li><a class="toc-link" href="#section-5">5. Refresh: Fighting the Leak</a></li>
+              <li><a class="toc-link" href="#section-6">6. Row Hammer: When Bits Disturb Each Other</a></li>
+              <li><a class="toc-link" href="#section-7">7. Rows, Banks and the Memory Wall</a></li>
+              <li><a class="toc-link" href="#section-8">8. Going Up: High-Bandwidth Memory</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the two kinds of memory a computer works in. Static RAM (SRAM) holds each bit in a loop of two inverters and fills the caches inside a processor. Dynamic RAM (DRAM) holds each bit as charge on a tiny capacitor and makes up the main memory. We follow a bit into each cell and back out: how a latch stays stable, how a sense amplifier detects the faint signal from a capacitor, why DRAM has to be refreshed, how hammering on one row flips bits in another, and how memory chips have been stacked to keep processors fed.</p>
+            <p><strong>You need:</strong> Part 1, <a href="what-is-memory.html">What Is Memory?</a>, especially its idea of a bit as a ball in one of two valleys, and the trapped-charge section of Part 4, <a href="materials-that-remember.html">Materials That Remember</a>. Some circuit background helps: see <a href="the-mosfet.html">The MOSFET</a> and <a href="cmos-logic-and-memory.html">CMOS Logic and Memory</a>.</p>
+            <p><strong>Try:</strong> six interactive figures, including the butterfly plot of an SRAM cell, a DRAM read from charge sharing to restore, a population of leaky cells and the refresh that rescues them, a row-hammer attack, the row buffers of a DRAM bank, and a bandwidth calculator, plus five worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Six Transistors or One</h2>
+            <p>When you open a program, its instructions and data are copied from storage into your computer’s working memory, where the processor can reach them in tens of nanoseconds instead of tens of microseconds. That working memory comes in two kinds, and they store a bit in completely different ways.</p>
+            <p><strong>Static RAM</strong>, or SRAM, uses six transistors per bit, wired as two inverters each feeding the other. Whatever one says, the other confirms, so the pair holds its state for as long as the power stays on. SRAM is fast and needs no maintenance, but six transistors take room. It fills the caches inside every processor, from a few tens of kilobytes beside each core to tens of megabytes shared between them.</p>
+            <p><strong>Dynamic RAM</strong>, or DRAM, uses one transistor and one capacitor per bit. A charged capacitor is a 1; an empty one is a 0. That is about as small as a memory cell can be, which is why DRAM holds the gigabytes of main memory in phones, laptops and servers. But the capacitor leaks. Left alone, a DRAM cell forgets its bit within seconds, so the chip must read and rewrite every cell many times a second. That constant rewriting is what “dynamic” means. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>The one-transistor DRAM cell was conceived by Robert Dennard at IBM in 1966, and his patent was issued in 1968. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> It is now made in larger numbers than any other device. Part 4 described the physics of materials that remember with no power. This part is about the two memories that need power to remember at all, and the engineering that makes them reliable.</p>
+            <figure class="fig" data-fig="fig-mem-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 opens the memory cells of a computer’s working memory. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mem5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the one-transistor cell to stacked memory and row hammer, 1966–2020.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Static Cell: Two Inverters in a Loop</h2>
+            <p>An inverter turns a high voltage into a low one and a low into a high. Connect the output of one inverter to the input of a second, and the second’s output back to the first, and you have a loop with two consistent states: node Q high and node Q̄ low, or the other way round. Each inverter holds the other in place. This is the electronic version of the two valleys in Part 1, and the same circuit that holds the state in every flip-flop and register (see <a href="cmos-logic-and-memory.html">CMOS Logic and Memory</a>). <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <p>To make a memory cell, add two <strong>access transistors</strong>, one on each side, controlled by a <strong>word line</strong> that runs along the row. When the word line is off, the loop is sealed and holds its bit. When it is on, the two nodes are connected to a pair of <strong>bit lines</strong> running down the column. Four transistors make the two inverters, plus two for access: six in all.</p>
+            <p><strong>Reading</strong> starts by charging both bit lines to the supply voltage. The word line opens, and the side storing a 0 starts slowly pulling its bit line down. A <strong>sense amplifier</strong> at the bottom of the column notices when the two lines differ by a hundred millivolts or so and snaps them to full logic levels. <strong>Writing</strong> drives one bit line high and the other low hard enough to overpower the cell’s own inverters and flip them.</p>
+            <p>Those two operations pull the design in opposite directions. During a read, the access transistor feeds current into the node that holds 0, lifting its voltage a little. If it lifts it too far, the other inverter starts to switch and the cell flips: a <em>read upset</em>. To prevent that, the pull-down transistors are made stronger than the access transistors. Their ratio, the <strong>cell ratio</strong>, is typically 1.5 to 2. But for writing, the access transistors must be able to overpower the pull-ups. So the three pairs of transistors have to be sized in a particular order of strength.</p>
+            <p>How much disturbance can a cell take? In 1987 Evert Seevinck and colleagues at Philips gave the answer that designers still use. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Plot the output of the first inverter against its input, and on the same axes the second inverter with its axes swapped. The two curves cross three times: the two stable states and the unstable midpoint. Between them they enclose two “eyes”, and the figure looks like a butterfly. The side of the largest square that fits in the smaller eye is the <strong>static noise margin</strong>: the largest voltage disturbance the cell can absorb without flipping.</p>
+            <figure class="fig" data-fig="fig-mem5-sram">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The butterfly plot of an SRAM cell.</strong> Lower the supply voltage, add mismatch between the two inverters, or switch to reading and watch the eyes shrink. When an eye closes, the cell has only one stable state left and the bit is lost.
+              </figcaption>
+            </figure>
+            <p>In a real chip, two nominally identical transistors are never quite identical. At the smallest sizes, a transistor’s channel holds only a few hundred dopant atoms, and random differences in their number and position shift its threshold voltage by tens of millivolts. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> A cache contains millions of cells, so the designer must worry about the worst of them, which may be several standard deviations from average. As Figure 3 shows, mismatch hurts most at low supply voltage. That sets a minimum voltage below which a large SRAM fails, and it is one reason why processor caches often run on a separate supply, or use eight-transistor cells with a separate read path that cannot disturb the stored bit.</p>
+            <p>SRAM is fast because the cell itself drives the bit line and nothing needs to be rewritten. It is also expensive in area. At the most advanced manufacturing processes an SRAM cell occupies a few hundredths of a square micrometre, more than ten times the area of a DRAM cell, and SRAM area has shrunk more slowly than logic in recent generations. That is why caches are measured in megabytes and main memory in gigabytes.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Dynamic Cell: A Bucket That Leaks</h2>
+            <p>Dennard’s cell is one transistor in series with one capacitor. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The transistor’s gate is the word line; its other side is the bit line. To write, open the word line and drive the bit line high to charge the capacitor, or low to empty it, then close the word line. The capacitor is now isolated, holding a few femtocoulombs of charge: tens of thousands of electrons. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <p>Before that, the first commercially successful DRAM chip, Intel’s 1103 of 1970, used three transistors per cell and held 1,024 bits. It was cheaper than magnetic-core memory, and within a few years semiconductor memory had replaced cores in new computers. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> From the 4-kilobit generation onwards, chips adopted Dennard’s one-transistor cell.</p>
+            <p>Reading a one-transistor cell is harder. The cell cannot drive anything; it can only share its charge. The bit line is first <em>precharged</em> to half the supply voltage. Then the word line opens and the cell’s capacitor $C_\mathrm{s}$ is connected to the bit line’s capacitance $C_\mathrm{b}$. Charge flows until both are at the same voltage. Since charge is conserved,</p>
+            <p>$$\Delta V_\mathrm{BL} = \left(V_\mathrm{cell} - \tfrac12 V_\mathrm{DD}\right)\frac{C_\mathrm{s}}{C_\mathrm{s} + C_\mathrm{b}}.$$</p>
+            <p>A stored 1 nudges the bit line up slightly; a 0 nudges it down. The trouble is that the bit line is a long wire connected to hundreds of cells, so its capacitance is several times the cell’s. With a 1.1 V supply and a bit line six times the cell, the signal is only about 80 millivolts. This is <strong>charge sharing</strong>, and it is the central difficulty of DRAM design. Think of pouring a cup of water into a wide trough: the level of the trough barely changes.</p>
+            <p>The signal is detected by a <strong>sense amplifier</strong>, a pair of cross-coupled inverters much like an SRAM cell, connected between the bit line and a reference bit line that stayed at the precharge voltage. Switched on, the latch amplifies whichever side is higher until one line is at the full supply and the other at zero. Its regeneration is exponential, so a smaller signal takes longer to resolve. If the signal is smaller than the amplifier’s own imbalance, its <em>offset</em>, it resolves the wrong way.</p>
+            <figure class="fig" data-fig="fig-mem5-share">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Reading a DRAM cell.</strong> Left: the bucket picture of charge sharing. Right: the voltages during a read. The word line opens at 5 ns, the cell shares its charge, the sense amplifier switches on at 12 ns, and the full level is written back before the word line closes. Shrink the cell, lengthen the bit line or let the 1 leak, and see when the read fails.
+              </figcaption>
+            </figure>
+            <p>Charge sharing destroys the stored value: after it, the cell holds only the bit line’s nearly-half voltage. DRAM reads are destructive, like those of the core memory in Part 4. The cure is the same, and it is automatic. While the word line is still open, the sense amplifier drives the bit line to the full level, and that recharges the cell. Every read is also a rewrite.</p>
+            <p>The equation shows why DRAM designers fight to keep the cell capacitance at around ten to a few tens of femtofarads even as the cell shrinks, and to keep bit lines short. As cells shrank, the capacitor could no longer be a flat plate beside the transistor. It became a deep trench etched into the silicon, or a tall cylinder standing above it, tens of times taller than it is wide. Part 7 looks at how these structures are built.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Refresh: Fighting the Leak</h2>
+            <p>The capacitor is isolated only by a transistor that is switched off and a junction in the silicon. Neither is perfect. Charge leaks across the junction, beneath the off transistor and through the gate oxide, and a stored 1 slowly decays towards 0. The chip must therefore <strong>refresh</strong> every cell: open each row, let the sense amplifiers read and restore it, and move on. Current DRAM standards require every cell to be refreshed at least every 64 milliseconds at normal temperatures; DDR5 halves that to 32 ms. <span class="cite-group">[<a class="cite" href="#ref-19">19</a>]</span> The memory controller issues 8,192 refresh commands per window, each of which refreshes a group of rows.</p>
+            <p>Most cells could last far longer. When Hamamoto and colleagues measured how long each cell in a chip holds its data, they found a large main population that kept its charge for seconds, and a small <strong>tail</strong> of cells that leaked much faster, probably because of defects near their junctions that make leakage paths. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The refresh interval is set by the tail. Leakage also grows steeply with temperature: retention roughly halves for every 10 °C of heating. That is why hot DRAM, above 85 °C, must refresh twice as often. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-mem5-ret">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. How long DRAM cells remember.</strong> Each bar counts the cells in an 8-gigabit chip whose retention time falls in that range (note the logarithmic scale). Cells to the left of the refresh line, in red, lose their data. Heat the chip, or slow the refresh, and count the failures.
+              </figcaption>
+            </figure>
+            <p>Refresh costs time and energy. In an 8-gigabit DDR4 chip, a refresh command takes about 350 ns, during which the chip can do nothing else, and one arrives every 7.8 µs: the memory spends about 4.5 per cent of its time refreshing (Problem 2). The cost grows with chip capacity, because there are more rows to refresh in the same window. In 2012 Jamie Liu, Onur Mutlu and colleagues proposed <em>RAIDR</em>, which sorts rows into groups by their measured retention and refreshes the strong majority less often. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Their later experiments showed why such schemes are hard to deploy: a cell’s retention time can change with the data stored in its neighbours, and some cells switch at random between a long and a short retention time. <span class="cite-group">[<a class="cite" href="#ref-15">15</a>]</span> Such a cell can pass every test and then fail in the field.</p>
+            <p>The other side of the story is that DRAM does not forget instantly when the power goes off. In 2008 J. Alex Halderman and colleagues showed that chips kept most of their data for seconds or more without power, and much longer if cooled with an upside-down can of compressed air. They moved chilled memory modules to another computer and read out disk-encryption keys from them, a <em>cold boot attack</em>. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> Security engineers now treat main memory as something that can be stolen.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Row Hammer: When Bits Disturb Each Other</h2>
+            <p>Memory chips are tested hard, and most people assume that a bit flips in a working DRAM only if something unusual happens, such as a particle from a cosmic ray striking it. A large study of Google’s servers, published in 2009 by Bianca Schroeder, Eduardo Pinheiro and Wolf-Dietrich Weber, found that memory errors were far more common than that picture suggested: about a third of machines saw at least one correctable error in a year. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> Servers use <strong>error-correcting codes</strong> (ECC): extra bits stored with each word that let the controller find and fix a single flipped bit. Most laptops and phones do not.</p>
+            <p>In 2014 Yoongu Kim, Onur Mutlu and colleagues at Carnegie Mellon University and Intel found something more troubling. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> They wrote a simple program that read two addresses in the same bank over and over, flushing the cache each time so that every read reached the DRAM. Each read opened a row. After a few hundred thousand openings within one refresh window, bits began to flip in the <em>neighbouring</em> rows, which the program never touched. The errors appeared in most of the DDR3 modules they tested, from all three major manufacturers, including every module they tested from 2012 and 2013. Some flipped after as few as 139,000 openings. They called it <strong>row hammer</strong>.</p>
+            <p>The cause is the density that makes DRAM cheap. Each time a word line goes high and low, it disturbs the cells in adjacent rows. The likely mechanisms include electrical coupling between neighbouring word lines and electrons that are trapped and released near the access transistors, both speeding up leakage from the victims’ capacitors. <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span> One opening does almost nothing. Hundreds of thousands of them before the next refresh drain enough charge to flip the weakest cells.</p>
+            <figure class="fig" data-fig="fig-mem5-hammer">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A row-hammer attack.</strong> Dark grey rows are opened again and again; the cells around them leak faster, and red cells have flipped. Compare a chip from 2013 with a recent one, and try the chip’s built-in defence, target row refresh, against two aggressor rows and against ten.
+              </figcaption>
+            </figure>
+            <p>What began as a reliability problem quickly became a security problem. In 2015 Mark Seaborn and Thomas Dullien of Google’s Project Zero showed that an ordinary program could use row hammer to flip bits in the tables that the operating system uses to control memory access. With the right flip, a program could gain full control of the machine. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Because the attack needs no bug in any software, only fast memory accesses, it attracted a stream of follow-up attacks.</p>
+            <p>Manufacturers responded with <strong>target row refresh</strong> (TRR): logic inside each DDR4 chip that counts which rows are being opened most often and refreshes their neighbours early. Its details were kept secret. In 2020 Pietro Frigo and colleagues worked out how several implementations behaved and showed that each could track only a few rows at a time. By hammering many rows at once, their tool TRRespass caused flips in about a third of the DDR4 modules they tested. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> The same year, a study of 1,580 chips found that as DRAM cells shrink, row hammer gets worse: the newest chips tested could flip after fewer than ten thousand openings. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p>There is no single fix. ECC catches many flips but not all. Refreshing more often helps but costs time and energy. DDR5 added new mechanisms for the controller and the chip to manage refresh of rows at risk. <span class="cite-group">[<a class="cite" href="#ref-19">19</a>]</span> Row hammer is a lesson that applies to every dense memory: when the cells are packed close enough, using one starts to affect another.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Rows, Banks and the Memory Wall</h2>
+            <p>Opening a row is the slow, costly step in any DRAM access. When a row is opened, every one of its thousands of cells is sensed at once, and the sense amplifiers then hold the whole row, typically a kilobyte per chip. This line of sense amplifiers is the <strong>row buffer</strong>. Once a row is open, reading further words from it takes only a few nanoseconds each. Reading from a different row means writing the open row back, closing it (<em>precharging</em> the bit lines), opening the new row and only then reading. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>The two-step address goes back to 1973, when Mostek’s 4-kilobit MK4096 sent the row address and then the column address over the same pins, saving pins and package cost. Every DRAM since has kept the scheme. In 1993 synchronous DRAM (SDRAM) made the interface run in step with a clock; around 2000 double data rate (DDR) SDRAM began transferring data on both edges of the clock. Each generation since, DDR2 to DDR5, has roughly doubled the data rate. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>Modern chips are divided into 16 or 32 <strong>banks</strong>, each with its own row buffer. A memory controller can open a row in one bank while another bank is busy, so a well-arranged sequence of accesses keeps several banks working at once.</p>
+            <figure class="fig" data-fig="fig-mem5-bank">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 7. Banks and row buffers.</strong> Choose an access pattern and step through it. Accesses to an open row are fast; accesses to a different row in the same bank are three times slower. The same two arrays can be fast or slow depending on whether they fall in the same bank.
+              </figcaption>
+            </figure>
+            <p>Bandwidth has increased enormously, but the time to fetch a word from a row that is not yet open, the <em>latency</em>, has improved only slowly. It is still a few tens of nanoseconds, as it was two decades ago, because it is set by the analogue steps of opening a row: charge sharing, sensing and restoring. Meanwhile processor clocks went from tens of megahertz to several gigahertz. In 1995 William Wulf and Sally McKee called this the <strong>memory wall</strong>: if processor speed kept growing faster than memory speed, processors would end up spending almost all their time waiting. <span class="cite-group">[<a class="cite" href="#ref-14">14</a>]</span></p>
+            <p>That gap is why processors have three or four levels of SRAM cache, why they fetch whole 64-byte lines at a time and guess at what will be needed next, and why programmers who care about speed arrange their data to be read in order. A cache miss that goes all the way to DRAM costs a few hundred processor cycles, during which a modern core could have executed a thousand instructions. (For more, see <a href="the-processor.html">The Processor</a> and <a href="memory-and-time.html">Memory and Time</a>.)</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Going Up: High-Bandwidth Memory</h2>
+            <p>Bandwidth, the amount of data delivered per second, is simple to estimate: the number of data wires times the rate on each wire. An ordinary memory module has 64 data wires. Making each wire faster is hard: at several gigabits per second, the wires on a circuit board behave as transmission lines, and every connector and corner reflects part of the signal. Graphics memory (GDDR) pushes each wire to 16 Gb/s and beyond, with careful board design and short distances.</p>
+            <p>The alternative is to use many more wires. A circuit board cannot carry thousands of wires from one chip to another, but a slab of silicon can. <strong>High Bandwidth Memory</strong> (HBM), standardised by JEDEC in 2013, stacks several DRAM dies on top of a base die and connects them with <strong>through-silicon vias</strong>: thousands of vertical copper wires passing right through each thinned chip. <span class="cite-group">[<a class="cite" href="#ref-18">18</a>]</span> The stack sits beside the processor on a silicon <em>interposer</em> that carries a 1,024-bit interface over a few millimetres. <span class="cite-group">[<a class="cite" href="#ref-17">17</a>]</span> The first graphics cards with HBM appeared in 2015.</p>
+            <figure class="fig" data-fig="fig-mem5-bw">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 8. Bandwidth is width times rate.</strong> Peak bandwidth of memory interfaces on a logarithmic scale. Ordinary modules gained by running each of their 64 wires faster; HBM gained by having sixteen times as many wires. Design your own interface with the sliders.
+              </figcaption>
+            </figure>
+            <p>Short wires do not just allow more of them; they also need less energy per bit, because there is less capacitance to charge and no long line to drive. Moving data, rather than computing on it, now accounts for a large share of the energy in many computers. Each newer HBM generation has run its wires faster and stacked more dies, and the bandwidth of a single stack has climbed past a terabyte per second. Most of the largest processors for training machine-learning models carry several stacks, because their arithmetic units would otherwise sit idle, waiting for data (see <a href="gpus-and-parallel-computing.html">GPUs and Parallel Computing</a>).</p>
+            <p>Inside the stack, though, each cell is still Dennard’s transistor and capacitor, read through charge sharing and refreshed every few tens of milliseconds. Part 6 turns to the memories that need no refresh and no power: flash and the hard disk.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1 (easy): the size of the signal</div>
+              <p>A DRAM cell of 20 fF sits on a bit line of 100 fF. The supply is 1.2 V and the bit line is precharged to 0.6 V. (a) What is the signal on the bit line when reading a full 1? (b) What if leakage has reduced the stored voltage to 0.9 V? (c) A sense amplifier needs at least 40 mV. What is the longest bit line it can serve with a full 1?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $\Delta V = 0.6 \times 20/120 = $ <strong>100 mV</strong>. (b) $\Delta V = 0.3 \times 20/120 = $ <strong>50 mV</strong>. (c) $0.6 \times 20/(20 + C_\mathrm{b}) \geq 0.04$ gives $20 + C_\mathrm{b} \leq 300$, so $C_\mathrm{b} \leq$ <strong>280 fF</strong>, if the stored 1 has not leaked. Designers must allow for leakage, the amplifier’s offset and noise from neighbouring lines at the same time, which is why bit lines are kept short.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2 (easy): the cost of refresh</div>
+              <p>An 8-gigabit DDR4 chip must receive 8,192 refresh commands every 64 ms. Each takes 350 ns, during which the chip cannot be read or written. (a) How often does a refresh command arrive? (b) What fraction of the time is the chip busy refreshing? (c) Above 85 °C the window halves to 32 ms. What fraction then?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $64\ \mathrm{ms}/8192 = $ <strong>7.8 µs</strong>. (b) $350\ \mathrm{ns}/7.8\ \mu\mathrm{s} \approx$ <strong>4.5%</strong>. (c) Commands arrive every 3.9 µs, so about <strong>9%</strong>. Larger chips need longer refresh commands, because each command must refresh more rows, so the cost grows with capacity unless refresh is made smarter.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3 (medium): how much charge, how much leakage?</div>
+              <p>A 15 fF cell is written to 1.1 V. It is read correctly as long as its voltage stays above 0.8 V. (a) How many electrons are stored? (b) What is the largest average leakage current that still lets it survive a 64 ms refresh interval? (c) If leakage doubles for each 10 °C, by how much can the chip warm up if the cell had a fourfold margin at the start?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $Q = CV = 15 \times 10^{-15} \times 1.1 = 1.65 \times 10^{-14}$ C, or $1.65 \times 10^{-14}/1.6 \times 10^{-19} \approx$ <strong>100,000 electrons</strong>. (b) The cell can lose $15\ \mathrm{fF} \times 0.3\ \mathrm{V} = 4.5$ fC in 64 ms: $I \leq 4.5 \times 10^{-15}/0.064 \approx 7 \times 10^{-14}$ A, about <strong>70 femtoamps</strong>. (c) A fourfold margin allows two doublings: about <strong>20 °C</strong>. Typical cells leak far less than 70 fA, which is why they hold their data for seconds; it is the rare leaky cell that sets the refresh interval.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4 (medium): how hard can you hammer?</div>
+              <p>Opening and closing a row takes at least $t_\mathrm{RC} = 46$ ns. (a) What is the largest number of row openings in one bank in a 64 ms refresh window? (b) In a double-sided attack the two aggressors are opened alternately. How many times is each opened? (c) A victim between them flips after a total of 10,000 openings of its neighbours. How long does the attack take?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) $0.064/46 \times 10^{-9} \approx$ <strong>1.4 million</strong>. (b) About <strong>700,000</strong> each; the victim sees 1.4 million neighbour openings in total. (c) $10{,}000 \times 46$ ns $\approx$ <strong>0.46 ms</strong>, less than a hundredth of the refresh window. That is why refreshing twice as often, on its own, gives little protection to recent chips.</p></details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5 (medium): feeding a processor</div>
+              <p>A processor needs 3 TB/s of memory bandwidth. (a) How many DDR5-6400 channels (64 bits, 6.4 Gb/s per wire) would that take? (b) How many HBM3 stacks (1,024 bits, 6.4 Gb/s per wire)? (c) Suppose moving a bit costs 15 pJ over a circuit board and 4 pJ to a stack beside the processor. What is the power just for moving the data in each case?</p>
+              <details><summary style="cursor:pointer;font-weight:600;">Solution</summary>
+              <p>(a) One channel gives $64 \times 6.4/8 = 51.2$ GB/s, so about <strong>59 channels</strong>, each with its own wires and pins: impractical. (b) One stack gives $1024 \times 6.4/8 = 819$ GB/s, so <strong>4 stacks</strong>. (c) $3 \times 10^{12} \times 8 = 2.4 \times 10^{13}$ bits per second; at 15 pJ that is <strong>360 W</strong>, at 4 pJ about <strong>96 W</strong>. (These energies per bit are illustrative round numbers.) Both the pin count and the power push high-bandwidth systems towards wide, short, stacked connections.</p></details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Open questions: how much further can DRAM shrink?</div>
+              <p>Every generation of DRAM has needed a capacitor that keeps about the same capacitance in a smaller footprint, a transistor that leaks less when off, and bit lines short enough to keep the signal readable. All three are getting harder, and each shrink has made disturbance between neighbours worse, as row hammer shows. Manufacturers are now exploring vertical access transistors and, further out, DRAM built in three dimensions, with cells stacked in layers like 3D flash. Whether any of these can keep the cost per bit falling is not yet clear.</p>
+              <p>Row hammer remains unsolved in principle. Defences that count row openings need to be precise yet cheap, and every published defence so far has been followed by attempts to evade it. <span class="cite-group">[<a class="cite" href="#ref-16">16</a>]</span> And the memory wall has not gone away: it has moved. For many modern workloads the limit is not the processor’s speed but the energy and bandwidth needed to move data to it, which has driven the interest in computing inside memory that Part 8 describes.</p>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Try it yourself: inside the cell</div>
+              <ol>
+                <li>In Figure 3, switch to reading and lower the cell ratio to 1. Then add 100 mV of mismatch. Which eye closes first? What happens if you lower the supply voltage as well?</li>
+                <li>In Figure 4, set the bit line to 250 fF and the cell to 8 fF. How large is the signal? Now let the stored 1 leak to 70%. At what offset does the read fail?</li>
+                <li>In Figure 5, set the temperature to 95 °C. How many cells fail with a 64 ms refresh, and how many with 32 ms? How long must the refresh interval be before cells start to fail at 45 °C?</li>
+                <li>In Figure 6, choose the recent chip and a double-sided attack. What is the smallest number of activations that flips a bit? Turn on target row refresh, then switch to ten aggressor rows.</li>
+                <li>In Figure 7, compare “Two arrays, same bank” with “Two arrays, different banks”. Why is the second three times faster?</li>
+                <li>Look up the specifications of your own computer’s memory (on many systems, the system information tool lists it). Work out its peak bandwidth from its data rate and the number of channels, as in Figure 8.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Myth vs Reality: RAM forgets the moment the power goes</div>
+              <p><strong>The myth:</strong> RAM is volatile, so the instant a computer is switched off, everything in its memory is gone.</p>
+              <p><strong>The reality:</strong> DRAM forgets gradually. Its cells leak over seconds to minutes at room temperature, and much more slowly when cold, which is what made cold boot attacks possible. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> SRAM can also keep much of its content for a short time after power is removed, and its cells often power up into the same pattern each time, a quirk used to make chip “fingerprints”. Computers that handle secrets now erase keys from memory before shutting down, and some encrypt the contents of their main memory.</p>
+              <p><strong>A second myth:</strong> more memory always makes a computer faster. Adding memory helps only if programs were running short of it and having to swap data to storage. Beyond that, what matters is latency and bandwidth: how fast data can be fetched, not how much can be held.</p>
+              <p><strong>Why it matters:</strong> “volatile” and “non-volatile” describe a time scale, not an absolute. Every memory loses information eventually; the question is how fast, and what speeds it up.</p>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Key takeaways</div>
+              <ul>
+                <li>SRAM holds each bit in two cross-coupled inverters (six transistors). It is fast and needs no refresh, but is large, so it is used for caches.</li>
+                <li>An SRAM cell’s stability is measured by its static noise margin, the largest square in the eyes of its butterfly plot; low supply voltage, mismatch and reading all shrink it.</li>
+                <li>DRAM holds each bit as charge on a capacitor behind one transistor (Dennard, 1966): the smallest practical cell, used for main memory.</li>
+                <li>Reading DRAM shares the cell’s charge with a much larger bit line, giving a signal of tens to a hundred millivolts; a sense amplifier detects it and restores the cell, because the read is destructive.</li>
+                <li>DRAM cells leak, so every cell is refreshed at least every 64 ms (32 ms in DDR5). The interval is set by the rare leaky cells, and retention roughly halves for every 10 °C.</li>
+                <li>Row hammer: opening a row many times flips bits in neighbouring rows. It has become worse as cells shrink, and it can be used to attack computers.</li>
+                <li>Opening a row is slow; reading from an already-open row is fast. Latency has barely improved for decades, which is the memory wall.</li>
+                <li>Bandwidth is width times rate. HBM stacks DRAM dies with through-silicon vias and connects them with a 1,024-bit interface.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Dennard</td>
+                <td style="padding:0.6rem 0.8rem;">1932–2024<br>IBM, USA</td>
+                <td style="padding:0.6rem 0.8rem;">The one-transistor DRAM cell (1966; patented 1968)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented the memory cell that is now made in greater numbers than any other device.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Regitz and Joel Karp</td>
+                <td style="padding:0.6rem 0.8rem;">Honeywell and Intel, USA</td>
+                <td style="padding:0.6rem 0.8rem;">The Intel 1103 (1970)</td>
+                <td style="padding:0.6rem 0.8rem;">Designed the first DRAM chip to be a commercial success, ending the reign of core memory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Proebsting</td>
+                <td style="padding:0.6rem 0.8rem;">Mostek, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Address multiplexing in the MK4096 (1973)</td>
+                <td style="padding:0.6rem 0.8rem;">Sent row and column addresses on the same pins, which became the standard DRAM interface.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Evert Seevinck</td>
+                <td style="padding:0.6rem 0.8rem;">Philips, Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Static noise margin analysis (1987)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave designers a precise way to judge how stable an SRAM cell is.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Wulf and Sally McKee</td>
+                <td style="padding:0.6rem 0.8rem;">University of Virginia, USA</td>
+                <td style="padding:0.6rem 0.8rem;">“Hitting the memory wall” (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Warned that processors would end up waiting on memory most of the time.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Yoongu Kim and Onur Mutlu</td>
+                <td style="padding:0.6rem 0.8rem;">Carnegie Mellon University, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Row hammer (2014)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that repeatedly reading one row of DRAM can flip bits in its neighbours.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about DRAM and SRAM.</p>
+            <figure class="fig" data-fig="fig-quiz-mem5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Dennard, R. H.</strong> (1968). "Field-effect transistor memory." US Patent 3,387,286, issued 4 June 1968.</li>
+              <li id="ref-2"><strong>Jacob, Bruce, Ng, Spencer W. &amp; Wang, David T.</strong> (2008). <em>Memory Systems: Cache, DRAM, Disk</em>. Burlington, MA: Morgan Kaufmann.</li>
+              <li id="ref-3"><strong>Itoh, Kiyoo.</strong> (2001). <em>VLSI Memory Chip Design</em>. Berlin: Springer.</li>
+              <li id="ref-4"><strong>Rabaey, J. M., Chandrakasan, A. &amp; Nikolić, B.</strong> (2003). <em>Digital Integrated Circuits: A Design Perspective</em>, 2nd edition. Upper Saddle River, NJ: Prentice Hall.</li>
+              <li id="ref-5"><strong>Seevinck, E., List, F. J. &amp; Lohstroh, J.</strong> (1987). "Static-noise margin analysis of MOS SRAM cells." <em>IEEE Journal of Solid-State Circuits</em>, 22(5): 748–754.</li>
+              <li id="ref-6"><strong>Hamamoto, T., Sugiura, S. &amp; Sawada, S.</strong> (1998). "On the retention time distribution of dynamic random access memory (DRAM)." <em>IEEE Transactions on Electron Devices</em>, 45(6): 1300–1309.</li>
+              <li id="ref-7"><strong>Liu, J., Jaiyen, B., Veras, R. &amp; Mutlu, O.</strong> (2012). "RAIDR: retention-aware intelligent DRAM refresh." <em>Proceedings of the 39th International Symposium on Computer Architecture (ISCA)</em>, pp. 1–12.</li>
+              <li id="ref-8"><strong>Kim, Y. et al.</strong> (2014). "Flipping bits in memory without accessing them: an experimental study of DRAM disturbance errors." <em>Proceedings of the 41st International Symposium on Computer Architecture (ISCA)</em>, pp. 361–372.</li>
+              <li id="ref-9"><strong>Kim, J. S. et al.</strong> (2020). "Revisiting RowHammer: an experimental analysis of modern DRAM devices and mitigation techniques." <em>Proceedings of the 47th International Symposium on Computer Architecture (ISCA)</em>, pp. 638–651.</li>
+              <li id="ref-10"><strong>Seaborn, M. &amp; Dullien, T.</strong> (2015). "Exploiting the DRAM rowhammer bug to gain kernel privileges." Google Project Zero blog, 9 March 2015.</li>
+              <li id="ref-11"><strong>Frigo, P. et al.</strong> (2020). "TRRespass: exploiting the many sides of target row refresh." <em>Proceedings of the 2020 IEEE Symposium on Security and Privacy</em>, pp. 747–762.</li>
+              <li id="ref-12"><strong>Schroeder, B., Pinheiro, E. &amp; Weber, W.-D.</strong> (2009). "DRAM errors in the wild: a large-scale field study." <em>ACM SIGMETRICS Performance Evaluation Review</em>, 37(1): 193–204.</li>
+              <li id="ref-13"><strong>Halderman, J. A. et al.</strong> (2008). "Lest we remember: cold boot attacks on encryption keys." <em>Proceedings of the 17th USENIX Security Symposium</em>, pp. 45–60.</li>
+              <li id="ref-14"><strong>Wulf, W. A. &amp; McKee, S. A.</strong> (1995). "Hitting the memory wall: implications of the obvious." <em>ACM SIGARCH Computer Architecture News</em>, 23(1): 20–24.</li>
+              <li id="ref-15"><strong>Liu, J., Jaiyen, B., Kim, Y., Wilkerson, C. &amp; Mutlu, O.</strong> (2013). "An experimental study of data retention behavior in modern DRAM devices: implications for retention time profiling mechanisms." <em>Proceedings of the 40th International Symposium on Computer Architecture (ISCA)</em>, pp. 60–71.</li>
+              <li id="ref-16"><strong>Mutlu, O. &amp; Kim, J. S.</strong> (2020). "RowHammer: a retrospective." <em>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</em>, 39(8): 1555–1571.</li>
+              <li id="ref-17"><strong>Lee, D. U. et al.</strong> (2014). "A 1.2 V 8 Gb 8-channel 128 GB/s high-bandwidth memory (HBM) stacked DRAM with effective microbump I/O test methods using 29 nm process and TSV." <em>IEEE International Solid-State Circuits Conference (ISSCC), Digest of Technical Papers</em>, pp. 432–433.</li>
+              <li id="ref-18"><strong>JEDEC Solid State Technology Association.</strong> (2013). <em>High Bandwidth Memory (HBM) DRAM</em>, standard JESD235. Arlington, VA: JEDEC.</li>
+              <li id="ref-19"><strong>JEDEC Solid State Technology Association.</strong> (2020). <em>DDR5 SDRAM</em>, standard JESD79-5. Arlington, VA: JEDEC.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/memory-from-synapse-to-silicon.html">Memory, from Synapse to Silicon</a> (Part 5 of 8)</div>
+  <div class="series-banner-links">
+    <a href="materials-that-remember.html">← Part 4: Materials That Remember: Hysteresis, Magnets, Ferroelectrics and Trapped Charge</a>
+    <a href="flash-and-storage.html">Part 6: Flash and Storage: Floating Gates, Multi-Level Cells, 3D NAND and the Hard Disk →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/dram-and-sram-inside-the-cell.js"></script>
+</body>
+</html>
