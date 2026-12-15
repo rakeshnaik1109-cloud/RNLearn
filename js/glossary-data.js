@@ -10644,5 +10644,78 @@ window.RNLEARN_GLOSSARY = [
    "hit rates",
    "miss rate"
   ]
+ ],
+ [
+  "MRAM",
+  "Magnetoresistive random-access memory: each bit is the relative orientation of two magnetic layers in a tunnel junction, read by its resistance.",
+  [
+   "STT-MRAM"
+  ]
+ ],
+ [
+  "Magnetic tunnel junction",
+  "Two ferromagnetic layers separated by an insulator about a nanometre thick; its resistance is low when the magnets are parallel and high when antiparallel. Abbreviated MTJ.",
+  [
+   "magnetic tunnel junctions",
+   "MTJ",
+   "MTJs"
+  ]
+ ],
+ [
+  "Tunnel magnetoresistance",
+  "The change in resistance of a magnetic tunnel junction between its parallel and antiparallel states, usually given as a percentage. Abbreviated TMR.",
+  [
+   "TMR"
+  ]
+ ],
+ [
+  "Spin-transfer torque",
+  "The twist that a current of spin-polarised electrons exerts on a magnet, strong enough to flip a nanoscale magnet; used to write MRAM.",
+  []
+ ],
+ [
+  "Phase-change memory",
+  "Memory that stores bits as the amorphous (high-resistance) or crystalline (low-resistance) state of a small volume of a chalcogenide glass, switched by heat pulses. Abbreviated PCM.",
+  [
+   "PCM"
+  ]
+ ],
+ [
+  "Resistive RAM",
+  "Memory that switches an insulator between high- and low-resistance states, usually by forming and breaking a conducting filament. Abbreviated RRAM or ReRAM.",
+  [
+   "RRAM",
+   "ReRAM"
+  ]
+ ],
+ [
+  "Ferroelectric transistor",
+  "A transistor with a ferroelectric layer in its gate, whose polarisation shifts the threshold voltage and so stores a bit without power. Abbreviated FeFET.",
+  [
+   "ferroelectric transistors",
+   "FeFET",
+   "FeFETs"
+  ]
+ ],
+ [
+  "Crossbar array",
+  "A grid of perpendicular wires with a memory device at each crossing, which can multiply a vector by a matrix in one step using Ohm’s and Kirchhoff’s laws.",
+  [
+   "crossbar arrays",
+   "crossbar"
+  ]
+ ],
+ [
+  "In-memory computing",
+  "Doing computation inside or right beside the memory array, instead of moving data to a separate processor.",
+  [
+   "compute-in-memory",
+   "computing in memory"
+  ]
+ ],
+ [
+  "Von Neumann bottleneck",
+  "The limit on a computer’s speed and energy set by moving data back and forth between memory and processor.",
+  []
  ]
 ];

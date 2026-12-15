@@ -135,6 +135,13 @@ A fourteen-part journey from logic gates to GPUs and beyond, covering both the d
 ### New Series: *Memory, from Synapse to Silicon* (subject: Science)
 An eight-part series on memory, from the physics that every memory must obey, through brains and synapses, to the materials and chips that store our data, with interactive figures and worked problems in every part:
 1. **Part 1**: *What Is Memory? Stable States, Energy Barriers and the Price of a Bit* (the four ingredients of memory, bits and noise, energy barriers and the Arrhenius law, the write–retention dilemma, Landauer’s principle, the forgetting curve and memory hierarchies)
+2. **Part 2**: *Memory in the Brain* (kinds of memory, working memory, Patient H.M. and the hippocampus, consolidation, sleep and spacing, place and grid cells, the search for the engram)
+3. **Part 3**: *Neurons and Synapses* (the neuron as a battery, the action potential, crossing the synapse, Hebb’s rule and long-term potentiation, timing, weakening and balance, molecular switches)
+4. **Part 4**: *Materials That Remember* (hysteresis, why materials are magnetic, the superparamagnetic limit, ferroelectrics, trapped charge and tunnelling, materials with two structures)
+5. **Part 5**: *DRAM and SRAM, Inside the Cell* (the SRAM latch and static noise margin, charge sharing and sense amplifiers, refresh and retention, row hammer, row buffers and the memory wall, HBM)
+6. **Part 6**: *Flash and Storage* (floating gates, step-pulse programming, multi-level cells, 3D NAND, wear, garbage collection and error correction, hard disks)
+7. **Part 7**: *Building a Memory Chip* (decoders, wire delay and subarrays, redundancy and yield, stacked capacitors, chip stacking, caches and the memory hierarchy)
+8. **Part 8**: *Emerging and Brain-Inspired Memory* (MRAM and spin-transfer torque, phase-change memory, memristors and resistive RAM, ferroelectric transistors, crossbar computing, neuromorphic learning)
 
 ### New Series: *Counting the Ways* (subject: Science)
 A ten-part series on statistical mechanics from first principles: how counting the ways atoms can be arranged explains entropy, temperature, the gas laws, free energy, noise, quantum gases, phase transitions, information and life far from equilibrium, with interactive simulations and worked problems in every part:
