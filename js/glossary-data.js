@@ -12192,5 +12192,47 @@ window.RNLEARN_GLOSSARY = [
   [
    "iterative methods"
   ]
+ ],
+ [
+  "Determinant",
+  "A number computed from a square matrix that gives the signed factor by which the matrix scales area (in 2D) or volume (in 3D); zero exactly when the matrix is not invertible.",
+  [
+   "determinants"
+  ]
+ ],
+ [
+  "Orientation",
+  "The handedness of a set of vectors, such as anticlockwise versus clockwise in the plane; transformations with negative determinant reverse it.",
+  []
+ ],
+ [
+  "Singular matrix",
+  "A square matrix with determinant zero; it squashes space into fewer dimensions and has no inverse.",
+  [
+   "singular",
+   "non-singular"
+  ]
+ ],
+ [
+  "Parallelepiped",
+  "A three-dimensional box with parallelogram faces, spanned by three vectors; its volume is the absolute value of their determinant.",
+  []
+ ],
+ [
+  "Cramer’s rule",
+  "A formula giving each unknown of a square linear system as a ratio of two determinants.",
+  []
+ ],
+ [
+  "Jacobian",
+  "The matrix of partial derivatives of a change of variables, or its determinant, which gives the local factor by which areas or volumes are stretched.",
+  [
+   "Jacobian determinant"
+  ]
+ ],
+ [
+  "Transpose",
+  "The matrix obtained by exchanging rows and columns; it has the same determinant as the original.",
+  []
  ]
 ];

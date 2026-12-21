@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Determinants: Area, Volume, Orientation and When a Matrix Collapses — RNLearn</title>
+  <meta name="description" content="The determinant as the signed factor by which a matrix scales area and volume: orientation, singular matrices, the product rule, computing by elimination, Cramer’s rule and the Jacobian.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/determinants.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Determinants: Area, Volume, Orientation and When a Matrix Collapses — RNLearn">
+  <meta property="og:description" content="The determinant as the signed factor by which a matrix scales area and volume: orientation, singular matrices, the product rule, computing by elimination, Cramer’s rule and the Jacobian.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/determinants.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Determinants: Area, Volume, Orientation and When a Matrix Collapses — RNLearn">
+  <meta name="twitter:description" content="The determinant as the signed factor by which a matrix scales area and volume: orientation, singular matrices, the product rule, computing by elimination, Cramer’s rule and the Jacobian.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Determinants: Area, Volume, Orientation and When a Matrix Collapses",
+    "description": "The determinant as the signed factor by which a matrix scales area and volume: orientation, singular matrices, the product rule, computing by elimination, Cramer’s rule and the Jacobian.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/determinants.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Determinants: Area, Volume, Orientation and When a Matrix Collapses</h1>
+        <p class="article-standfirst">
+          One number tells how much a matrix stretches space: the area or volume factor, signed by whether it flips orientation. Zero means everything is squashed flat, and the product rule, Cramer’s rule and the Jacobian all follow from the picture.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 4 of 8)</div>
+  <div class="series-banner-links">
+    <a href="solving-linear-systems.html">← Part 3: Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. How Much Does a Matrix Stretch?</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Area Scaling</a></li>
+              <li><a class="toc-link" href="#section-4">4. Orientation and the Sign</a></li>
+              <li><a class="toc-link" href="#section-5">5. Zero Means Collapse</a></li>
+              <li><a class="toc-link" href="#section-6">6. Computing Determinants</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Product Rule and Other Properties</a></li>
+              <li><a class="toc-link" href="#section-8">8. Determinants at Work</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> one number that summarises a square matrix: the <strong>determinant</strong>. Geometrically, it is the factor by which the matrix multiplies areas (in the plane) or volumes (in space), with a sign that says whether the transformation flips orientation, as a mirror does. A determinant of zero means space is squashed flat and the matrix cannot be inverted. We see why the determinant of a product is the product of the determinants, how elimination computes it efficiently, and how it gives Cramer’s rule and the Jacobian of calculus.</p>
+            <p><strong>You need:</strong> matrices as transformations (<a href="matrices-as-transformations.html">Part 2</a>) and elimination (<a href="solving-linear-systems.html">Part 3</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: watch every area scale by the same factor, turn a column and see the sign flip, squash a box in three dimensions, and solve a system by comparing parallelogram areas, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. How Much Does a Matrix Stretch?</h2>
+            <p>A linear transformation turns the unit square into a parallelogram. Its area might be larger, smaller, or zero. Because the transformation treats every part of the plane the same way, every other shape is scaled by that same factor: a circle of area 3 becomes an ellipse of area 3 times the factor. That single number, with a sign attached, is the determinant. It tells you whether a system has a unique solution, whether a transformation can be undone, and how integrals change when coordinates change. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 completes the second section, on systems and determinants. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Seki and Leibniz to the Jacobian, 1683 to 1906.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Area Scaling</h2>
+            <p>For a $2 \times 2$ matrix the determinant is</p>
+            <p>$$\det\begin{pmatrix} a &amp; b \\ c &amp; d\end{pmatrix} = ad - bc.$$</p>
+            <p>Its meaning: the columns $(a, c)$ and $(b, d)$ are the images of the unit square’s sides, and $ad - bc$ is the area of the parallelogram they span. For a stretch $\begin{pmatrix} 3 &amp; 0 \\ 0 &amp; 2\end{pmatrix}$ the square becomes a 3 by 2 rectangle of area 6. For a shear $\begin{pmatrix} 1 &amp; k \\ 0 &amp; 1\end{pmatrix}$ the determinant is 1: the square leans over, but like a pushed deck of cards it keeps its area. A rotation has determinant $\cos^2\theta + \sin^2\theta = 1$.</p>
+            <figure class="fig" data-fig="fig-la4-area">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Every area is scaled by the same factor.</strong> Drag the matrix entries. Four unit squares become four equal parallelograms, and a circle becomes an ellipse; all areas are multiplied by |det A|.
+              </figcaption>
+            </figure>
+            <p>Any region can be approximated by many tiny squares, each of which is scaled by $|\det A|$, so the area of any region is multiplied by $|\det A|$. In three dimensions the determinant of a $3 \times 3$ matrix is the volume of the box (a <strong>parallelepiped</strong>) spanned by its columns, and the factor by which it multiplies every volume.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Orientation and the Sign</h2>
+            <p>The determinant can be negative. A reflection such as $\begin{pmatrix} -1 &amp; 0 \\ 0 &amp; 1\end{pmatrix}$ has determinant $-1$: it preserves area but turns the plane over, so a letter F becomes its mirror image. In general the sign records <strong>orientation</strong>: positive when the second column is anticlockwise from the first, as $\mathbf{e}_2$ is from $\mathbf{e}_1$; negative when it is clockwise.</p>
+            <figure class="fig" data-fig="fig-la4-sign">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The sign of the determinant.</strong> Turn the second column round. The signed area (right) varies smoothly, positive when column 2 is anticlockwise from column 1 and negative when it is clockwise, passing through zero when they are parallel.
+              </figcaption>
+            </figure>
+            <p>As the figure shows, the determinant cannot jump from positive to negative: it must pass through zero, where the parallelogram collapses. That is why no continuous motion can turn a left glove into a right one. In three dimensions, a positive determinant means the columns form a right-handed set, like thumb, index and middle finger of the right hand.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Zero Means Collapse</h2>
+            <p>If $\det A = 0$, the unit square is flattened to a segment or a point: the columns are parallel (dependent), and the whole plane is squashed onto a line. Then:</p>
+            <ul>
+              <li>$A$ has no inverse, since many points land on the same point and cannot be told apart again;</li>
+              <li>$A\mathbf{x} = \mathbf{b}$ has no solution for most $\mathbf{b}$, and infinitely many for the rest (Part 3);</li>
+              <li>some non-zero vector is sent to zero, a fact that will find eigenvectors in Part 5.</li>
+            </ul>
+            <p>If $\det A \ne 0$, all of these reverse: $A$ is invertible and every system $A\mathbf{x} = \mathbf{b}$ has exactly one solution. Such a matrix is called <strong>non-singular</strong>. One number answers the main question of Part 3. Historically this was the determinant’s original job: in 1683 Seki Takakazu in Japan, and in 1693 Leibniz in a letter to l’Hôpital, each described the combination of coefficients whose vanishing decides whether equations can be solved together. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Computing Determinants</h2>
+            <p>For $3 \times 3$ matrices there is a formula with six terms, three positive and three negative. It can be organised by <strong>expansion along a row</strong>, as Laplace described in 1772:</p>
+            <p>$$\det A = a_{11}\det A_{11} - a_{12}\det A_{12} + a_{13}\det A_{13},$$</p>
+            <p>where $A_{1j}$ is the $2 \times 2$ matrix left after deleting row 1 and column $j$. The same pattern defines the determinant of any size, but the full formula for an $n \times n$ matrix has $n!$ terms: over 3.6 million for $n = 10$, and more than the number of atoms in the observable universe for $n = 60$.</p>
+            <figure class="fig" data-fig="fig-la4-vol">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A determinant as a volume.</strong> Three columns span a box. Change the height of the third column above the base: the volume, and the determinant, shrink to zero as the box flattens, and change sign when it passes through.
+              </figcaption>
+            </figure>
+            <p>Fortunately elimination gives a shortcut. Subtracting a multiple of one row from another is a shear, which does not change the determinant. Elimination turns $A$ into a triangular matrix $U$, and the determinant of a triangular matrix is simply the product of its diagonal entries. So</p>
+            <p>$$\det A = \pm\,(\text{product of the pivots}),$$</p>
+            <p>with a minus sign for each row swap. This costs about $n^3/3$ operations instead of $n!$; computers never use the expansion formula for large matrices.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Product Rule and Other Properties</h2>
+            <p>Doing $B$ and then $A$ scales areas first by $\det B$ and then by $\det A$. So</p>
+            <p>$$\det(AB) = \det A \cdot \det B.$$</p>
+            <p>Augustin-Louis Cauchy proved this in his 1812 memoir, which gave the word determinant its modern meaning and set out the theory systematically. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Several useful facts follow at once. $\det(A^{-1}) = 1/\det A$, since $A^{-1}A = I$ has determinant 1. $\det(cA) = c^n \det A$ for an $n \times n$ matrix, because each of the $n$ directions is scaled by $c$. Swapping two rows changes the sign, since it is a reflection. And a matrix and its transpose, rows and columns exchanged, have the same determinant.</p>
+            <p>One warning: in general $\det(A + B) \ne \det A + \det B$. The determinant respects multiplication, not addition.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Determinants at Work</h2>
+            <p><strong>Cramer’s rule.</strong> In 1750 Gabriel Cramer published a formula for each unknown of a linear system as a ratio of determinants. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> For two unknowns,</p>
+            <p>$$x = \frac{\det\,[\,\mathbf{b}\;\; \mathbf{a}_2\,]}{\det\,[\,\mathbf{a}_1\;\; \mathbf{a}_2\,]}, \qquad y = \frac{\det\,[\,\mathbf{a}_1\;\; \mathbf{b}\,]}{\det\,[\,\mathbf{a}_1\;\; \mathbf{a}_2\,]}.$$</p>
+            <p>The geometric reason is a shear, as the figure shows. Cramer’s rule is elegant and useful for theory, but for large systems elimination is far faster.</p>
+            <figure class="fig" data-fig="fig-la4-cramer">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Cramer’s rule as a ratio of areas.</strong> Replace one column by the target b. The new parallelogram has the same area as the dashed one, which is x (or y) times the original: so x is a ratio of determinants.
+              </figcaption>
+            </figure>
+            <p><strong>Changing variables.</strong> A smooth, curved change of coordinates looks linear when you zoom in close, as in Part 1 of <em>The Language of Change</em>. Locally it scales areas by the determinant of its matrix of partial derivatives, the <strong>Jacobian</strong>, studied by Carl Jacobi in 1841. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> For polar coordinates the Jacobian is $r$, which is why area in polar coordinates is $r\,dr\,d\theta$, and why the bell curve integrates to $\sqrt{\pi}$.</p>
+            <p><strong>Cross products and eigenvalues.</strong> The cross product of two vectors in space can be written as a $3 \times 3$ determinant, and its length is the area of their parallelogram. And in Part 5 the condition $\det(A - \lambda I) = 0$ will find the special stretching factors of a matrix, its eigenvalues.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: An area</div>
+              <p>Find the area of the parallelogram with sides $(3, 1)$ and $(1, 2)$.</p>
+              <details><summary>Show solution</summary>
+              <p>$\det\begin{pmatrix} 3 &amp; 1 \\ 1 &amp; 2\end{pmatrix} = 6 - 1 = 5$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Orientation</div>
+              <p>Is $(1, 2)$ anticlockwise or clockwise from $(2, 1)$?</p>
+              <details><summary>Show solution</summary>
+              <p>$\det\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix} = 4 - 1 = 3 &gt; 0$, so anticlockwise.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A 3 × 3 determinant</div>
+              <p>Compute $\det\begin{pmatrix} 2 &amp; 0 &amp; 1 \\ 1 &amp; 3 &amp; 0 \\ 0 &amp; 1 &amp; 4\end{pmatrix}$.</p>
+              <details><summary>Show solution</summary>
+              <p>Along row 1: $2(12 - 0) - 0 + 1(1 - 0) = 24 + 1 = 25$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: When is it singular?</div>
+              <p>For which $k$ is $\begin{pmatrix} k &amp; 4 \\ 1 &amp; k\end{pmatrix}$ not invertible?</p>
+              <details><summary>Show solution</summary>
+              <p>$k^2 - 4 = 0$, so $k = 2$ or $k = -2$. Then the columns are parallel.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The product rule</div>
+              <p>If $\det A = 3$ and $\det B = -2$ for $3 \times 3$ matrices, find $\det(AB)$, $\det(A^{-1})$ and $\det(2A)$.</p>
+              <details><summary>Show solution</summary>
+              <p>$\det(AB) = -6$; $\det(A^{-1}) = 1/3$; $\det(2A) = 2^3 \times 3 = 24$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Cramer’s rule</div>
+              <p>Solve $2x + y = 5$, $x + 3y = 5$ by Cramer’s rule.</p>
+              <details><summary>Show solution</summary>
+              <p>$\det A = 6 - 1 = 5$. $x = \det\begin{pmatrix} 5 &amp; 1 \\ 5 &amp; 3\end{pmatrix}/5 = 10/5 = 2$ and $y = \det\begin{pmatrix} 2 &amp; 5 \\ 1 &amp; 5\end{pmatrix}/5 = 5/5 = 1$.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Determinant versus permanent.</strong> The permanent is the same formula with every sign positive. The determinant takes polynomial time, but computing the permanent is believed to be intractable, a question tied to the P versus NP problem.</li>
+                <li><strong>Huge determinants.</strong> In statistics and physics one often needs the logarithm of the determinant of a matrix too large to factorise. Fast randomised estimates are an active research topic.</li>
+                <li><strong>Random matrices.</strong> How the determinant of a large random matrix is distributed has been worked out only recently for many ensembles, and open cases remain.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Shear without changing area.</strong> Push a neat stack of paper sideways and measure its side outline: the parallelogram has the same area as the rectangle.</li>
+                <li><strong>Mirrors reverse orientation.</strong> Write a word on paper and look at it in a mirror. A reflection has determinant −1.</li>
+                <li><strong>Area of a triangle.</strong> Use $\frac12\,|\det|$ of two side vectors to find the area of a triangle on graph paper, then count squares to check.</li>
+                <li><strong>Squash a box.</strong> Press a cardboard box flat. Its three edge vectors from one corner become coplanar and its volume, the determinant, goes to zero.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The determinant is just a formula to memorise. <strong>Reality:</strong> It is the signed factor by which a matrix scales area or volume.</li>
+                <li><strong>Myth:</strong> Determinants are computed by expanding along rows. <strong>Reality:</strong> For large matrices, computers multiply the pivots from elimination; expansion takes $n!$ steps.</li>
+                <li><strong>Myth:</strong> $\det(A + B) = \det A + \det B$. <strong>Reality:</strong> Only the product rule holds.</li>
+                <li><strong>Myth:</strong> A small determinant means a nearly singular matrix. <strong>Reality:</strong> $0.1I$ in 10 dimensions has determinant $10^{-10}$ but is perfectly well-conditioned; closeness to singularity is measured by the condition number.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>$\det A$ is the signed factor by which $A$ scales areas (2D) or volumes (3D); for $2 \times 2$, $ad - bc$.</li>
+                <li>A negative sign means orientation is reversed; zero means space is squashed and $A$ has no inverse.</li>
+                <li>$\det(AB) = \det A\,\det B$; shears leave it unchanged and row swaps flip its sign.</li>
+                <li>Compute it as the product of the pivots from elimination, not by expanding $n!$ terms.</li>
+                <li>Determinants give Cramer’s rule, the Jacobian of a change of variables, and the eigenvalue equation $\det(A - \lambda I) = 0$.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Seki Takakazu</td>
+                <td style="padding:0.6rem 0.8rem;">c. 1642–1708<br>Japan</td>
+                <td style="padding:0.6rem 0.8rem;">Determinants (1683)</td>
+                <td style="padding:0.6rem 0.8rem;">Described determinants for eliminating unknowns, a decade before Leibniz.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gottfried Wilhelm Leibniz</td>
+                <td style="padding:0.6rem 0.8rem;">1646–1716<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Letter to l’Hôpital (1693)</td>
+                <td style="padding:0.6rem 0.8rem;">Used indexed coefficients and a determinant condition for solving equations together.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gabriel Cramer</td>
+                <td style="padding:0.6rem 0.8rem;">1704–1752<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Cramer’s rule (1750)</td>
+                <td style="padding:0.6rem 0.8rem;">Published a formula for the unknowns of a linear system as ratios of determinants.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre-Simon Laplace</td>
+                <td style="padding:0.6rem 0.8rem;">1749–1827<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Expansion by minors (1772)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the general expansion of a determinant along a row.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Augustin-Louis Cauchy</td>
+                <td style="padding:0.6rem 0.8rem;">1789–1857<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Theory of determinants (1812)</td>
+                <td style="padding:0.6rem 0.8rem;">Systematised determinants and proved the product rule.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Gustav Jacob Jacobi</td>
+                <td style="padding:0.6rem 0.8rem;">1804–1851<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Functional determinants (1841)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied the determinant of partial derivatives now called the Jacobian.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about determinants.</p>
+            <figure class="fig" data-fig="fig-quiz-la4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Mikami, Y.</strong> (1914). <em>The Development of Mathematics in China and Japan</em>. Leipzig: B. G. Teubner.</li>
+              <li id="ref-3"><strong>Muir, T.</strong> (1906). <em>The Theory of Determinants in the Historical Order of Development</em>, Volume 1. London: Macmillan.</li>
+              <li id="ref-4"><strong>Cauchy, A.-L.</strong> (1815). "Mémoire sur les fonctions qui ne peuvent obtenir que deux valeurs égales et de signes contraires par suite des transpositions opérées entre les variables qu’elles renferment." <em>Journal de l’École Polytechnique</em>, 10 (17e cahier): 29–112.</li>
+              <li id="ref-5"><strong>Cramer, G.</strong> (1750). <em>Introduction à l’analyse des lignes courbes algébriques</em>. Geneva: Frères Cramer et Cl. Philibert.</li>
+              <li id="ref-6"><strong>Jacobi, C. G. J.</strong> (1841). "De determinantibus functionalibus." <em>Journal für die reine und angewandte Mathematik</em>, 22: 319–359.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 4 of 8)</div>
+  <div class="series-banner-links">
+    <a href="solving-linear-systems.html">← Part 3: Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/determinants.js"></script>
+</body>
+</html>

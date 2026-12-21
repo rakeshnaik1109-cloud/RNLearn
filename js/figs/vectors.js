@@ -245,7 +245,7 @@
 
   /* Series map */
   var SER_PART = 1;
-  var SER_SLUGS = ['vectors', 'matrices-as-transformations', 'solving-linear-systems', null, null, null, null, null];
+  var SER_SLUGS = ['vectors', 'matrices-as-transformations', 'solving-linear-systems', 'determinants', null, null, null, null];
   var SER_PARTS = [
     ['Vectors', 'Arrows and lists of numbers: adding, scaling, combinations, span, length and the dot product.'],
     ['Matrices as Transformations', 'A matrix moves every point of space: rotations, shears, projections, and multiplication as doing one after another.'],
