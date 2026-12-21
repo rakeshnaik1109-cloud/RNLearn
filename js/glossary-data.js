@@ -11166,5 +11166,93 @@ window.RNLEARN_GLOSSARY = [
   "Sagnac effect",
   "The shift between light beams sent in opposite directions round a rotating loop, used in optical gyroscopes.",
   []
+ ],
+ [
+  "Diffraction grating",
+  "A surface ruled with many equally spaced lines that sends light of each wavelength into sharp beams at angles given by d sin θ = mλ.",
+  [
+   "diffraction gratings"
+  ]
+ ],
+ [
+  "Fraunhofer diffraction",
+  "Diffraction observed far from an opening, or in the focal plane of a lens, where the pattern keeps its shape and only grows with distance.",
+  []
+ ],
+ [
+  "Fresnel diffraction",
+  "Diffraction observed close to an opening, where the Fresnel number is near or above 1 and the pattern changes with distance.",
+  []
+ ],
+ [
+  "Airy disc",
+  "The bright central spot of the diffraction pattern made by a circular aperture, with angular radius 1.22λ/D to the first dark ring.",
+  [
+   "Airy pattern",
+   "Airy discs"
+  ]
+ ],
+ [
+  "Rayleigh criterion",
+  "The convention that two point images are just resolved when the centre of one falls on the first dark ring of the other: θ = 1.22λ/D.",
+  [
+   "Rayleigh’s criterion",
+   "Rayleigh's criterion"
+  ]
+ ],
+ [
+  "Resolving power",
+  "The ability of an instrument to separate close features; for a spectrometer, λ/Δλ, equal to mN for a grating.",
+  []
+ ],
+ [
+  "Diffraction limit",
+  "The finest detail an optical system can resolve because of diffraction, about λ/2NA for a microscope and 1.22λ/D in angle for a telescope.",
+  [
+   "diffraction-limited"
+  ]
+ ],
+ [
+  "Poisson spot",
+  "The bright spot at the centre of the shadow of a round obstacle, predicted from Fresnel’s wave theory and seen by Arago in 1818.",
+  [
+   "Arago spot"
+  ]
+ ],
+ [
+  "Fresnel zone",
+  "One of the rings into which a wavefront is divided so that the distance to a chosen point grows by half a wavelength from each ring to the next.",
+  [
+   "Fresnel zones"
+  ]
+ ],
+ [
+  "Zone plate",
+  "A plate of concentric rings, alternately clear and opaque, that focuses light or X-rays by diffraction, with focal length r₁²/λ.",
+  [
+   "zone plates",
+   "Fresnel zone plate"
+  ]
+ ],
+ [
+  "Babinet’s principle",
+  "Complementary screens, such as a slit and a wire of the same width, give the same far-field diffraction pattern except in the straight-through direction.",
+  [
+   "Babinet's principle"
+  ]
+ ],
+ [
+  "Bragg’s law",
+  "The condition nλ = 2d sin θ for strong reflection of X-rays or other waves from planes of atoms a distance d apart in a crystal.",
+  [
+   "Bragg's law"
+  ]
+ ],
+ [
+  "Super-resolution microscopy",
+  "Fluorescence microscopy methods, such as STED and PALM, that resolve detail finer than the diffraction limit by switching molecules on and off.",
+  [
+   "super-resolution"
+  ]
  ]
 ];

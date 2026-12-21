@@ -140,6 +140,7 @@ A twelve-part series on classical optics, from rays, mirrors and lenses through 
 4. **Part 4**: *Optical Instruments: The Eye, Cameras, Microscopes and Telescopes* (the eye and its glasses, the camera’s f-number and depth of field, magnifiers and microscopes, telescopes, the Seidel aberrations, seeing and adaptive optics)
 5. **Part 5**: *Light as a Wave: Phase, Superposition, Huygens and Maxwell* (describing a wave, superposition and phasors, Huygens’ principle, light as an electromagnetic wave, intensity and radiation pressure, from waves to rays)
 6. **Part 6**: *Interference: Young’s Slits, Thin Films and Interferometers* (Young’s two slits, thin films and anti-reflection coatings, Newton’s rings and testing optics, the Michelson interferometer and LIGO, the Fabry–Pérot, interference at work)
+7. **Part 7**: *Diffraction: Slits, Gratings and the Limits of Sight* (the single slit and its phasors, gratings and spectrometers, the Airy disc and Rayleigh’s criterion, Fresnel zones and the Poisson spot, zone plates, X-ray crystallography and super-resolution microscopy)
 
 ### New Series: *Memory, from Synapse to Silicon* (subject: Science)
 An eight-part series on memory, from the physics that every memory must obey, through brains and synapses, to the materials and chips that store our data, with interactive figures and worked problems in every part:
