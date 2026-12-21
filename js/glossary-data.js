@@ -12354,5 +12354,24 @@ window.RNLEARN_GLOSSARY = [
   "Orthogonal matrix",
   "A square matrix whose columns are perpendicular unit vectors; it represents a rotation or reflection and its inverse is its transpose.",
   []
+ ],
+ [
+  "PageRank",
+  "A score for web pages given by the steady state of a random surfer, the dominant eigenvector of the Google matrix.",
+  []
+ ],
+ [
+  "Unitary matrix",
+  "A complex matrix that preserves length, the quantum analogue of a rotation; quantum gates are unitary.",
+  [
+   "unitary"
+  ]
+ ],
+ [
+  "Computed tomography",
+  "Reconstructing a cross-sectional image from X-ray measurements along many lines by solving a large linear system.",
+  [
+   "CT"
+  ]
  ]
 ];

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linear Algebra at Work: Search, Graphics, Neural Networks and Quantum Computers — RNLearn</title>
+  <meta name="description" content="Linear algebra at work: PageRank as an eigenvector, 4 × 4 matrices in computer graphics, neural networks as matrices and bends, qubits as unit vectors, CT scanners and error-correcting codes.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/linear-algebra-at-work.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Linear Algebra at Work: Search, Graphics, Neural Networks and Quantum Computers — RNLearn">
+  <meta property="og:description" content="Linear algebra at work: PageRank as an eigenvector, 4 × 4 matrices in computer graphics, neural networks as matrices and bends, qubits as unit vectors, CT scanners and error-correcting codes.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/linear-algebra-at-work.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Linear Algebra at Work: Search, Graphics, Neural Networks and Quantum Computers — RNLearn">
+  <meta name="twitter:description" content="Linear algebra at work: PageRank as an eigenvector, 4 × 4 matrices in computer graphics, neural networks as matrices and bends, qubits as unit vectors, CT scanners and error-correcting codes.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Linear Algebra at Work: Search, Graphics, Neural Networks and Quantum Computers",
+    "description": "Linear algebra at work: PageRank as an eigenvector, 4 × 4 matrices in computer graphics, neural networks as matrices and bends, qubits as unit vectors, CT scanners and error-correcting codes.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/linear-algebra-at-work.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Linear Algebra at Work: Search, Graphics, Neural Networks and Quantum Computers</h1>
+        <p class="article-standfirst">
+          A search engine ranks pages by an eigenvector, games draw every frame with 4 × 4 matrices, neural networks stack matrices with bends between them, and a quantum computer rotates a vector of enormous size.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 8 of 8)</div>
+  <div class="series-banner-links">
+    <a href="svd-and-pca.html">← Part 7: SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Hidden Engine</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Ranking the Web</a></li>
+              <li><a class="toc-link" href="#section-4">4. Pictures on a Screen</a></li>
+              <li><a class="toc-link" href="#section-5">5. Neural Networks: Matrices and Bends</a></li>
+              <li><a class="toc-link" href="#section-6">6. Quantum States as Vectors</a></li>
+              <li><a class="toc-link" href="#section-7">7. Scanners, Codes and Networks</a></li>
+              <li><a class="toc-link" href="#section-8">8. Linear Algebra You Can See, Looking Back</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the ideas of this series run much of modern technology. A search engine ranks pages by an eigenvector. Every frame of a video game is drawn by multiplying millions of points by $4 \times 4$ matrices. A neural network is a stack of matrices with bends between them. A quantum computer is a machine for multiplying a vector by enormous rotation matrices. Medical scanners solve huge linear systems, and error-correcting codes protect data with matrices of zeros and ones. We visit each, then look back over the whole series.</p>
+            <p><strong>You need:</strong> the earlier parts, especially matrices (<a href="matrices-as-transformations.html">Part 2</a>) and eigenvectors (<a href="eigenvectors-and-eigenvalues.html">Part 5</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: rank a small web, turn a 3D model, watch a network layer fold space, and apply quantum gates to a qubit, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Hidden Engine</h2>
+            <p>Most of the computing in the world is linear algebra. Graphics processors were designed to multiply matrices fast, and now train artificial intelligence because training is mostly matrix multiplication. Supercomputers are ranked by how fast they solve a linear system (Part 3). Linear algebra wins because linear problems can be solved completely, reliably and at enormous scale, and because many non-linear problems look linear when you zoom in close. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 closes the series by putting the earlier parts to work. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Dirac’s vectors to a 53-qubit processor, 1930 to 2019.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Ranking the Web</h2>
+            <p>Which pages matter most? Counting incoming links is easy to game. In 1998 Sergey Brin and Larry Page proposed a circular but sensible answer: a page is important if important pages link to it. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Picture a surfer who clicks links at random. With probability $d$, about 0.85, they follow a random link from the current page; otherwise they jump to a random page anywhere. The fraction of time spent on each page in the long run is its <strong>PageRank</strong>.</p>
+            <figure class="fig" data-fig="fig-la8-pagerank">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. PageRank on a tiny web.</strong> Six pages link to one another. Each iteration moves the surfer’s probabilities one click; the ranks (circle sizes and bars) settle to the dominant eigenvector. Change the damping and see the ranks shift.
+              </figcaption>
+            </figure>
+            <p>This is the Markov chain of Part 5: the ranks form the eigenvector with eigenvalue 1 of the “Google matrix”, and they are computed by power iteration (Part 5, section 7). The random jumps guarantee a unique answer, and they keep the second eigenvalue at most $d$, so convergence takes only dozens of iterations even for billions of pages. Modern search uses many more signals, but the eigenvector idea now ranks scientific papers, proteins in networks and players in sports.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Pictures on a Screen</h2>
+            <p>A 3D scene is a list of points: the corners of millions of triangles. To draw it, each point is turned to match the camera, moved, and projected onto the screen. Turning is a rotation matrix (Part 2). Projection divides by distance, so far objects look smaller. Translation and division by distance are not linear, but a trick makes them so: write each point as $(x, y, z, 1)$, its <strong>homogeneous coordinates</strong>. Then every step is a $4 \times 4$ matrix, and the whole chain, model to world to camera to screen, multiplies into a single matrix. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-la8-graphics">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Rotation and perspective.</strong> Turn and tilt a wireframe house and move the camera. Every corner is multiplied by the rotation matrix shown, then divided by its distance.
+              </figcaption>
+            </figure>
+            <p>Graphics processors were built to do exactly this, for every vertex of every frame, many times a second. Lighting uses dot products (Part 1) between surface directions and light directions, and the reflections in water and the shadows in games are more linear algebra still.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Neural Networks: Matrices and Bends</h2>
+            <p>In 1958 Frank Rosenblatt described the <strong>perceptron</strong>: a unit that takes a weighted sum of its inputs, a dot product, and fires if it exceeds a threshold. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> A layer of many such units computes $W\mathbf{x} + \mathbf{b}$, a matrix times a vector plus a shift, followed by a simple non-linear <strong>activation</strong> such as ReLU, which replaces negative values by zero.</p>
+            <figure class="fig" data-fig="fig-la8-layer">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A layer is a matrix and a bend.</strong> Two classes of points cannot be separated by a straight line. A matrix and shift move them; ReLU folds space so that a whole region collapses to a point. Afterwards, a straight line separates them.
+              </figcaption>
+            </figure>
+            <p>The bend is essential: without it, two layers $W_2(W_1\mathbf{x})$ are just one matrix $W_2W_1$, and depth would add nothing. With it, each layer stretches, rotates and folds space, and stacked layers can carve out very complicated boundaries. Training adjusts every entry of every $W$ to reduce errors on examples, using derivatives computed backwards through the layers, an approach made popular in 1986. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Since a network with billions of weights spends nearly all its time multiplying matrices, the graphics processors of section 4 turned out to be ideal. In 2012 a deep network trained on two of them won a major image-recognition challenge by a wide margin. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Quantum States as Vectors</h2>
+            <p>Quantum mechanics is linear algebra at its most literal. Paul Dirac’s 1930 textbook set it out with states as vectors and observable quantities as operators. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> A <strong>qubit</strong>, the quantum version of a bit, has a state that is a unit vector $\alpha|0\rangle + \beta|1\rangle$. Measuring it gives 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$: the squared components of a unit vector add up to 1, by Pythagoras.</p>
+            <figure class="fig" data-fig="fig-la8-qubit">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A qubit as a unit vector.</strong> Choose a starting state and apply gates: each is a matrix that rotates or reflects the state vector. The bars show the probabilities of measuring 0 or 1. Applying H twice returns the starting state.
+              </figcaption>
+            </figure>
+            <p>Quantum gates are <strong>unitary</strong> matrices, the complex version of rotations, which preserve length so that probabilities still add to 1. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The difficulty, and the promise, is size: $n$ qubits need a state vector with $2^n$ complex entries. Fifty-three qubits need about $9 \times 10^{15}$, which is why simulating them on ordinary computers is so hard, and why a working quantum computer could solve some problems that ordinary ones cannot. A gate on two qubits is a $4 \times 4$ matrix; on all of them, a $2^n \times 2^n$ one.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Scanners, Codes and Networks</h2>
+            <p><strong>Seeing inside the body.</strong> A CT scanner sends X-rays through the body from many angles. Each measurement records the total absorption along one line, which is a sum of the unknown absorptions of the tiny cells it crosses: one linear equation. Hundreds of thousands of equations give the image. Godfrey Hounsfield’s first scanner, reported in 1973, solved such a system by iteration, much like the methods of Part 3. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p><strong>Correcting errors.</strong> Data sent from space probes or stored on discs pick up errors. In 1950 Richard Hamming showed how to add check bits computed by a matrix over the numbers 0 and 1, where $1 + 1 = 0$. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Multiplying a received message by a parity-check matrix gives zero if all is well; otherwise the result, the syndrome, points to the bit that flipped. Later codes in phones, QR codes and deep-space links use the same idea with larger matrices.</p>
+            <p><strong>Networks.</strong> A network of friends, roads or neurons is a matrix of connections. Its eigenvectors reveal communities and central nodes; the second eigenvector of a related matrix, the graph Laplacian, splits a network into two well-connected parts. The same mathematics helps lay out circuits, segment images and understand the spread of disease.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Linear Algebra You Can See, Looking Back</h2>
+            <p>Eight parts, one idea seen from many sides.</p>
+            <ul>
+              <li><strong>Vectors</strong> (Part 1) are arrows and lists at once; combinations, length and the dot product measure them.</li>
+              <li><strong>Matrices</strong> (Part 2) are transformations: what happens to the basis vectors decides everything, and multiplication is composition.</li>
+              <li><strong>Systems</strong> (Part 3) are lines meeting or columns combining; elimination solves them, and the condition number warns when the answer cannot be trusted.</li>
+              <li><strong>Determinants</strong> (Part 4) measure how a matrix scales area and volume, and vanish when it squashes space flat.</li>
+              <li><strong>Eigenvectors</strong> (Part 5) are the directions a matrix only stretches; they govern powers, stability and long-run behaviour.</li>
+              <li><strong>Least squares</strong> (Part 6) handles equations that cannot all hold, by projecting onto the column space.</li>
+              <li><strong>The SVD</strong> (Part 7) shows every matrix as rotate, stretch, rotate, and ranks its pieces by importance.</li>
+              <li><strong>At work</strong> (Part 8), these ideas rank the web, draw pictures, train neural networks and describe quantum computers.</li>
+            </ul>
+            <p>The theme throughout is that a picture and a calculation are two views of the same thing. When a formula is puzzling, draw what it does to the plane; when a picture is too big to draw, trust the algebra that describes it. Gilbert Strang’s textbooks and lectures go much further along this path, and are a good place to continue. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A two-page web</div>
+              <p>Pages A and B link only to each other. What are their PageRanks?</p>
+              <details><summary>Show solution</summary>
+              <p>By symmetry, 0.5 each, whatever the damping.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Translation as a matrix</div>
+              <p>Write the 3 × 3 matrix that moves 2D points by $(4, -1)$ in homogeneous coordinates, and apply it to $(2, 3)$.</p>
+              <details><summary>Show solution</summary>
+              <p>$\begin{pmatrix} 1 &amp; 0 &amp; 4 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1\end{pmatrix}\begin{pmatrix} 2 \\ 3 \\ 1\end{pmatrix} = \begin{pmatrix} 6 \\ 2 \\ 1\end{pmatrix}$, the point $(6, 2)$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Collapse of linear layers</div>
+              <p>Two linear layers have $W_1 = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1\end{pmatrix}$ and $W_2 = \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; 1\end{pmatrix}$. Find the single equivalent matrix.</p>
+              <details><summary>Show solution</summary>
+              <p>$W_2W_1 = \begin{pmatrix} 2 &amp; 4 \\ 1 &amp; 3\end{pmatrix}$. Without a non-linearity, depth adds nothing.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Measuring a qubit</div>
+              <p>A qubit is in state $0.6|0\rangle + 0.8|1\rangle$. Find the measurement probabilities.</p>
+              <details><summary>Show solution</summary>
+              <p>$0.36$ for 0 and $0.64$ for 1, which add to 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Hadamard twice</div>
+              <p>Show that $H = \tfrac{1}{\sqrt2}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1\end{pmatrix}$ satisfies $H^2 = I$.</p>
+              <details><summary>Show solution</summary>
+              <p>$H^2 = \tfrac12\begin{pmatrix} 1 + 1 &amp; 1 - 1 \\ 1 - 1 &amp; 1 + 1\end{pmatrix} = I$. $H$ is a reflection.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Size of a quantum state</div>
+              <p>How many amplitudes describe 30 qubits, and how much memory is that at 16 bytes each?</p>
+              <details><summary>Show solution</summary>
+              <p>$2^{30} \approx 1.07 \times 10^9$ amplitudes, about 17 GB. Each extra qubit doubles it.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>How fast can matrices be multiplied?</strong> The schoolbook method takes about $n^3$ steps. Since Strassen’s 1969 algorithm the exponent has been lowered repeatedly, to about 2.37, but whether it can approach 2 is unknown.</li>
+                <li><strong>Why do deep networks work?</strong> Networks with far more weights than training examples generalise well in practice; a complete theory of why remains elusive.</li>
+                <li><strong>Useful quantum advantage.</strong> Which practical problems quantum computers can solve faster than classical ones, once errors are controlled, is still being mapped out.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Rank your friends’ recommendations.</strong> Draw arrows for who recommends films to whom and run a few rounds of PageRank by hand.</li>
+                <li><strong>Perspective by hand.</strong> Photograph railway lines or a corridor and see parallel lines meet. Division by distance is the projection step of graphics.</li>
+                <li><strong>A parity check.</strong> Add a check digit to a list of 0s and 1s so the total is even. Flip one digit and see that the check catches it: the simplest error-detecting code.</li>
+                <li><strong>Count the multiplications.</strong> Multiply two 3 × 3 matrices by hand and count: 27 multiplications. For 1000 × 1000 it is a billion, done by a graphics card in a fraction of a second.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> PageRank counts links. <strong>Reality:</strong> It weighs each link by the rank of the page it comes from: an eigenvector, not a count.</li>
+                <li><strong>Myth:</strong> Neural networks are mysterious non-mathematical brains. <strong>Reality:</strong> They are compositions of matrix multiplications and simple bends, trained by calculus.</li>
+                <li><strong>Myth:</strong> A quantum computer tries all answers at once. <strong>Reality:</strong> It manipulates a state vector so that amplitudes of wrong answers cancel; measurement gives one outcome.</li>
+                <li><strong>Myth:</strong> Linear algebra is only for linear problems. <strong>Reality:</strong> Non-linear problems are solved by repeated linear approximations, so linear algebra is inside almost every computation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>PageRank is the dominant eigenvector of a random surfer’s Markov chain, found by power iteration.</li>
+                <li>Computer graphics moves and projects every point with $4 \times 4$ matrices in homogeneous coordinates.</li>
+                <li>A neural-network layer is $\text{ReLU}(W\mathbf{x} + \mathbf{b})$: a matrix and a bend; training tunes the matrices.</li>
+                <li>Quantum states are unit vectors and gates are unitary matrices; probabilities are squared components.</li>
+                <li>CT scanners solve huge linear systems, and error-correcting codes use matrices over 0 and 1.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Paul Dirac</td>
+                <td style="padding:0.6rem 0.8rem;">1902–1984<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Principles of Quantum Mechanics (1930)</td>
+                <td style="padding:0.6rem 0.8rem;">Formulated quantum mechanics in the language of vectors and operators.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Hamming</td>
+                <td style="padding:0.6rem 0.8rem;">1915–1998<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Error-correcting codes (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented codes that locate and correct errors with a parity-check matrix.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Frank Rosenblatt</td>
+                <td style="padding:0.6rem 0.8rem;">1928–1971<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Perceptron (1958)</td>
+                <td style="padding:0.6rem 0.8rem;">Built the perceptron, a learning model neuron based on weighted sums.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Godfrey Hounsfield</td>
+                <td style="padding:0.6rem 0.8rem;">1919–2004<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">CT scanning (1973)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed computed tomography; Nobel Prize in Physiology or Medicine 1979.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Geoffrey Hinton</td>
+                <td style="padding:0.6rem 0.8rem;">born 1947<br>England and Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Backpropagation (1986)</td>
+                <td style="padding:0.6rem 0.8rem;">Helped popularise training multi-layer networks; Nobel Prize in Physics 2024.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Sergey Brin</td>
+                <td style="padding:0.6rem 0.8rem;">born 1973<br>Russia and United States</td>
+                <td style="padding:0.6rem 0.8rem;">PageRank (1998)</td>
+                <td style="padding:0.6rem 0.8rem;">With Larry Page, designed the search engine that ranked pages by an eigenvector.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about linear algebra at work.</p>
+            <figure class="fig" data-fig="fig-quiz-la8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Brin, S. &amp; Page, L.</strong> (1998). "The anatomy of a large-scale hypertextual Web search engine." <em>Computer Networks and ISDN Systems</em>, 30(1–7): 107–117.</li>
+              <li id="ref-3"><strong>Foley, J. D., van Dam, A., Feiner, S. K. &amp; Hughes, J. F.</strong> (1990). <em>Computer Graphics: Principles and Practice</em>, 2nd edition. Reading, MA: Addison-Wesley.</li>
+              <li id="ref-4"><strong>Rosenblatt, F.</strong> (1958). "The perceptron: a probabilistic model for information storage and organization in the brain." <em>Psychological Review</em>, 65(6): 386–408.</li>
+              <li id="ref-5"><strong>Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J.</strong> (1986). "Learning representations by back-propagating errors." <em>Nature</em>, 323: 533–536.</li>
+              <li id="ref-6"><strong>Krizhevsky, A., Sutskever, I. &amp; Hinton, G. E.</strong> (2012). "ImageNet classification with deep convolutional neural networks." <em>Advances in Neural Information Processing Systems</em>, 25: 1097–1105.</li>
+              <li id="ref-7"><strong>Dirac, P. A. M.</strong> (1930). <em>The Principles of Quantum Mechanics</em>. Oxford: Clarendon Press.</li>
+              <li id="ref-8"><strong>Nielsen, M. A. &amp; Chuang, I. L.</strong> (2010). <em>Quantum Computation and Quantum Information</em>, 10th anniversary edition. Cambridge: Cambridge University Press.</li>
+              <li id="ref-9"><strong>Hounsfield, G. N.</strong> (1973). "Computerized transverse axial scanning (tomography): Part 1. Description of system." <em>British Journal of Radiology</em>, 46(552): 1016–1022.</li>
+              <li id="ref-10"><strong>Hamming, R. W.</strong> (1950). "Error detecting and error correcting codes." <em>Bell System Technical Journal</em>, 29(2): 147–160.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 8 of 8)</div>
+  <div class="series-banner-links">
+    <a href="svd-and-pca.html">← Part 7: SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/linear-algebra-at-work.js"></script>
+</body>
+</html>
