@@ -12234,5 +12234,56 @@ window.RNLEARN_GLOSSARY = [
   "Transpose",
   "The matrix obtained by exchanging rows and columns; it has the same determinant as the original.",
   []
+ ],
+ [
+  "Eigenvector",
+  "A non-zero vector that a matrix only stretches or flips, without turning it off its line: Av = λv.",
+  [
+   "eigenvectors"
+  ]
+ ],
+ [
+  "Eigenvalue",
+  "The factor λ by which a matrix stretches one of its eigenvectors; the roots of det(A − λI) = 0.",
+  [
+   "eigenvalues"
+  ]
+ ],
+ [
+  "Trace",
+  "The sum of the diagonal entries of a square matrix, equal to the sum of its eigenvalues.",
+  []
+ ],
+ [
+  "Diagonalisation",
+  "Writing a matrix as A = SΛS⁻¹, with eigenvectors in S and eigenvalues on the diagonal of Λ.",
+  [
+   "diagonalise",
+   "diagonalizable"
+  ]
+ ],
+ [
+  "Spectral theorem",
+  "The result that a real symmetric matrix has real eigenvalues and perpendicular eigenvectors, so A = QΛQᵀ.",
+  []
+ ],
+ [
+  "Power iteration",
+  "Finding the dominant eigenvector by repeatedly multiplying a vector by the matrix and rescaling.",
+  [
+   "power method"
+  ]
+ ],
+ [
+  "Markov chain",
+  "A random process in which each step depends only on the current state; its long-run distribution is an eigenvector with eigenvalue 1.",
+  [
+   "Markov chains"
+  ]
+ ],
+ [
+  "Steady state",
+  "A distribution left unchanged by a Markov chain’s transition matrix: Px = x.",
+  []
  ]
 ];

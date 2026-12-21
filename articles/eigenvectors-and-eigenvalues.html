@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone — RNLearn</title>
+  <meta name="description" content="Eigenvectors and eigenvalues: directions a matrix only stretches, the characteristic equation, powers and diagonalisation, symmetric matrices, power iteration and Markov chains.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/eigenvectors-and-eigenvalues.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone — RNLearn">
+  <meta property="og:description" content="Eigenvectors and eigenvalues: directions a matrix only stretches, the characteristic equation, powers and diagonalisation, symmetric matrices, power iteration and Markov chains.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/eigenvectors-and-eigenvalues.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone — RNLearn">
+  <meta name="twitter:description" content="Eigenvectors and eigenvalues: directions a matrix only stretches, the characteristic equation, powers and diagonalisation, symmetric matrices, power iteration and Markov chains.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone",
+    "description": "Eigenvectors and eigenvalues: directions a matrix only stretches, the characteristic equation, powers and diagonalisation, symmetric matrices, power iteration and Markov chains.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/eigenvectors-and-eigenvalues.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone</h1>
+        <p class="article-standfirst">
+          A few special directions are only stretched by a matrix, never turned. Find them and the matrix falls apart into simple pieces: its powers, its long-run behaviour, its modes of vibration and the energy levels of atoms.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 5 of 8)</div>
+  <div class="series-banner-links">
+    <a href="determinants.html">← Part 4: Determinants: Area, Volume, Orientation and When a Matrix Collapses</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Directions a Matrix Leaves Alone</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Directions That Stay Put</a></li>
+              <li><a class="toc-link" href="#section-4">4. Finding Eigenvalues</a></li>
+              <li><a class="toc-link" href="#section-5">5. Powers of a Matrix</a></li>
+              <li><a class="toc-link" href="#section-6">6. Complex Eigenvalues and Symmetric Matrices</a></li>
+              <li><a class="toc-link" href="#section-7">7. Power Iteration</a></li>
+              <li><a class="toc-link" href="#section-8">8. Eigenvectors at Work</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> most vectors are turned by a matrix, but a few special directions are only stretched. These are the <strong>eigenvectors</strong>, and the stretch factors are the <strong>eigenvalues</strong>. Find them, and a matrix becomes simple: its powers, its long-term behaviour and its natural modes of vibration all follow. We find eigenvalues from the determinant, see why symmetric matrices behave so well, compute the largest eigenvalue by repeated multiplication, and watch a Markov chain settle to its eigenvector.</p>
+            <p><strong>You need:</strong> matrices as transformations (<a href="matrices-as-transformations.html">Part 2</a>) and determinants (<a href="determinants.html">Part 4</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: hunt for directions a matrix does not turn, watch repeated multiplication sort points along eigenvectors, run power iteration, and follow bikes between stations to a steady state, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Directions a Matrix Leaves Alone</h2>
+            <p>Apply a matrix to an arrow and the arrow generally changes both length and direction. But for most matrices there are a few lines through the origin that are mapped onto themselves: an arrow along them comes out longer, shorter or reversed, yet still on the same line. Those directions are the matrix’s own axes, and describing the matrix along them turns a tangle of numbers into a few independent stretches. This idea runs through the physics of vibration, the ranking of web pages, the stability of ecosystems and the energy levels of atoms. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 opens the third section, on the structure hidden inside a matrix. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Euler’s spinning bodies to the QR algorithm, 1765 to 1961.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Directions That Stay Put</h2>
+            <p>A non-zero vector $\mathbf{v}$ is an <strong>eigenvector</strong> of a square matrix $A$ if</p>
+            <p>$$A\mathbf{v} = \lambda \mathbf{v}$$</p>
+            <p>for some number $\lambda$, its <strong>eigenvalue</strong>. If $\lambda = 2$ the arrow doubles; if $\lambda = \tfrac12$ it halves; if $\lambda = -1$ it flips; if $\lambda = 0$ it is squashed to zero. Any multiple of an eigenvector is again an eigenvector, so really it is a direction, a line through the origin, that is special.</p>
+            <figure class="fig" data-fig="fig-la5-find">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Hunting for eigenvectors.</strong> Turn the unit vector v and watch its image Av. Where they line up, v is an eigenvector. A symmetric matrix has two perpendicular eigenvector directions; a shear has only one; a rotation has none.
+              </figcaption>
+            </figure>
+            <p>The figure also shows the unit circle mapped to an ellipse. For a symmetric matrix the eigenvectors point along the ellipse’s axes. Euler found the physical version of this in 1765: any rigid body, however irregular, has three perpendicular <strong>principal axes</strong> about which it can spin steadily. A book thrown spinning about its longest or shortest axis turns smoothly; about the middle axis it tumbles.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Finding Eigenvalues</h2>
+            <p>Rewrite $A\mathbf{v} = \lambda\mathbf{v}$ as $(A - \lambda I)\mathbf{v} = \mathbf{0}$. A non-zero $\mathbf{v}$ can only be sent to zero if $A - \lambda I$ squashes space, which by Part 4 means</p>
+            <p>$$\det(A - \lambda I) = 0.$$</p>
+            <p>This is the <strong>characteristic equation</strong>, a polynomial of degree $n$ in $\lambda$. For a $2 \times 2$ matrix it reads</p>
+            <p>$$\lambda^2 - (\operatorname{tr} A)\,\lambda + \det A = 0,$$</p>
+            <p>where the <strong>trace</strong> $\operatorname{tr} A = a + d$ is the sum of the diagonal. So the eigenvalues add up to the trace and multiply to the determinant, two quick checks on any calculation. For example, $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix}$ has trace 4 and determinant 3, so $\lambda^2 - 4\lambda + 3 = 0$ and $\lambda = 3$ or $1$. Solving $(A - 3I)\mathbf{v} = \mathbf{0}$ gives $\mathbf{v} = (1, 1)$; solving $(A - I)\mathbf{v} = \mathbf{0}$ gives $(1, -1)$.</p>
+            <p>For a triangular matrix the eigenvalues are simply the diagonal entries. For large matrices, though, nobody computes the characteristic polynomial: its roots are extremely sensitive to rounding, and better methods exist (section 7).</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Powers of a Matrix</h2>
+            <p>Eigenvectors make repeated multiplication easy. If $\mathbf{x} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2$, then each step multiplies each piece by its own eigenvalue:</p>
+            <p>$$A^k\mathbf{x} = c_1 \lambda_1^k \mathbf{v}_1 + c_2 \lambda_2^k \mathbf{v}_2.$$</p>
+            <p>Pieces with $|\lambda| &lt; 1$ die away, pieces with $|\lambda| &gt; 1$ grow, and in the long run the piece with the largest $|\lambda|$ dominates. In matrix form, if $A$ has a full set of $n$ independent eigenvectors, collect them as the columns of $S$ and the eigenvalues on the diagonal of $\Lambda$. Then</p>
+            <p>$$A = S\Lambda S^{-1}, \qquad A^k = S\Lambda^k S^{-1}.$$</p>
+            <p>This is <strong>diagonalisation</strong>: in the coordinates given by the eigenvectors, $A$ is just a diagonal matrix of independent stretches.</p>
+            <figure class="fig" data-fig="fig-la5-dyn">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Repeated multiplication.</strong> Ten starting points (red) are multiplied by A again and again. Set the two eigenvalues: points shrink, grow or run away along the eigenvector lines, and negative eigenvalues make them hop from side to side.
+              </figcaption>
+            </figure>
+            <p>Not every matrix can be diagonalised. The shear $\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1\end{pmatrix}$ has the repeated eigenvalue 1 but only one eigenvector direction, so there are not enough eigenvectors to make $S$. Such matrices are rare, in the sense that a tiny random change makes the eigenvalues distinct.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Complex Eigenvalues and Symmetric Matrices</h2>
+            <p>A rotation turns every direction, so it has no real eigenvector. Its characteristic equation still has roots, but they are complex: for rotation by $\theta$, $\lambda = \cos\theta \pm i\sin\theta = e^{\pm i\theta}$. A complex eigenvalue signals turning, and its size signals growth or decay: repeated multiplication by a matrix with eigenvalues $0.9\,e^{\pm i\theta}$ spirals inwards. This is how oscillations appear in linear models, and it links eigenvalues to the phasors of <em>The Language of Change</em>.</p>
+            <p>Symmetric matrices, with $A = A^{\mathsf T}$, are far better behaved. Cauchy proved in 1829 that all their eigenvalues are real, and their eigenvectors can be chosen perpendicular. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> This is the <strong>spectral theorem</strong>:</p>
+            <p>$$A = Q\Lambda Q^{\mathsf T},$$</p>
+            <p>with $Q$ a rotation (or reflection) whose columns are perpendicular unit eigenvectors. Every symmetric matrix is simply a stretch along perpendicular axes. Symmetric matrices appear everywhere: inertia, stress in materials, covariance in statistics and the Hamiltonians of quantum mechanics. Parts 6 and 7 rely on this theorem.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Power Iteration</h2>
+            <p>Section 5 suggests a way to find the largest eigenvalue: start with any vector and keep multiplying by $A$. The component along the dominant eigenvector grows fastest and soon dominates. Rescale after each step to keep the numbers manageable, and the vector turns towards $\mathbf{v}_1$. This <strong>power iteration</strong> was described in 1929 by Richard von Mises and Hilda Pollaczek-Geiringer. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The error shrinks by the ratio $|\lambda_2/\lambda_1|$ at every step, so it converges quickly when the top eigenvalue stands out and slowly when it does not.</p>
+            <figure class="fig" data-fig="fig-la5-power">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Power iteration.</strong> Repeated multiplication (left) turns a starting vector towards the dominant eigenvector (purple dashed line). The angle error (right, logarithmic scale) falls by a constant factor each step: fast when the eigenvalues are well separated, slow when they are close.
+              </figcaption>
+            </figure>
+            <p>Finding all the eigenvalues needs more. The standard method is the <strong>QR algorithm</strong>, found independently in 1961 by John Francis in England and Vera Kublanovskaya in the Soviet Union. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> It repeatedly factors the matrix into a rotation and a triangular matrix and multiplies them back in the other order; the result converges to a triangular matrix with the eigenvalues on its diagonal. With refinements, it remains the method behind eigenvalue routines in scientific software today.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Eigenvectors at Work</h2>
+            <p><strong>Markov chains.</strong> In 1906 Andrei Markov studied sequences of random events in which each step depends only on the one before. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Collect the transition probabilities in a matrix $P$, whose columns add up to 1. A distribution evolves as $\mathbf{x}_{k+1} = P\mathbf{x}_k$. Such a matrix always has eigenvalue 1, and under mild conditions every other eigenvalue is smaller in size, so every starting distribution settles to the same <strong>steady state</strong>, the eigenvector with $P\mathbf{x} = \mathbf{x}$. In Part 8 the same idea ranks web pages.</p>
+            <figure class="fig" data-fig="fig-la5-markov">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A Markov chain finds its eigenvector.</strong> Bikes move each night between three stations with fixed probabilities (synthetic numbers). Whatever the starting split, the shares settle to the same steady state, at a rate set by the second-largest eigenvalue.
+              </figcaption>
+            </figure>
+            <p><strong>Vibrations.</strong> A bridge, a molecule or a guitar string has natural <strong>modes</strong>: patterns that oscillate at a single frequency. They are eigenvectors of the system’s stiffness and mass matrices, and their frequencies come from the eigenvalues. Engineers check that no mode of a structure is excited by wind, footsteps or engines.</p>
+            <p><strong>Quantum mechanics.</strong> David Hilbert, studying integral equations in 1904, named the special solutions <em>Eigenfunktionen</em>, from the German <em>eigen</em>, “own”. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Two decades later Erwin Schrödinger titled his papers on wave mechanics “Quantisation as an eigenvalue problem”: the allowed energies of an atom are the eigenvalues of an operator, and its stationary states are the eigenfunctions. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The discrete lines in a spectrum are eigenvalues you can see.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Check an eigenvector</div>
+              <p>Is $(1, 2)$ an eigenvector of $\begin{pmatrix} 3 &amp; 1 \\ 2 &amp; 4\end{pmatrix}$?</p>
+              <details><summary>Show solution</summary>
+              <p>$A(1, 2) = (3 + 2,\, 2 + 8) = (5, 10) = 5\,(1, 2)$. Yes, with $\lambda = 5$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Find the eigenvalues</div>
+              <p>Find the eigenvalues of $\begin{pmatrix} 4 &amp; 1 \\ 2 &amp; 3\end{pmatrix}$.</p>
+              <details><summary>Show solution</summary>
+              <p>Trace 7, determinant 10: $\lambda^2 - 7\lambda + 10 = 0$, so $\lambda = 5$ or $2$. Check: $5 + 2 = 7$, $5 \times 2 = 10$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: And the eigenvectors</div>
+              <p>Find eigenvectors for the matrix in Problem 2.</p>
+              <details><summary>Show solution</summary>
+              <p>For $\lambda = 5$: $(A - 5I)\mathbf{v} = \mathbf{0}$ gives $-v_1 + v_2 = 0$, so $\mathbf{v} = (1, 1)$. For $\lambda = 2$: $2v_1 + v_2 = 0$, so $\mathbf{v} = (1, -2)$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: A high power</div>
+              <p>For $A = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix}$, find $A^{10}(1, 1)$ and $A^{10}(1, -1)$.</p>
+              <details><summary>Show solution</summary>
+              <p>These are eigenvectors with $\lambda = 3$ and $1$, so $A^{10}(1, 1) = 3^{10}(1, 1) = (59049, 59049)$ and $A^{10}(1, -1) = (1, -1)$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: A rotation</div>
+              <p>Find the eigenvalues of $\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0\end{pmatrix}$.</p>
+              <details><summary>Show solution</summary>
+              <p>Trace 0, determinant 1: $\lambda^2 + 1 = 0$, so $\lambda = \pm i$. A 90° rotation has no real eigenvector.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: A steady state</div>
+              <p>A two-state chain has $P = \begin{pmatrix} 0.9 &amp; 0.3 \\ 0.1 &amp; 0.7\end{pmatrix}$. Find the steady state.</p>
+              <details><summary>Show solution</summary>
+              <p>Solve $(P - I)\mathbf{x} = \mathbf{0}$: $-0.1x_1 + 0.3x_2 = 0$, so $x_1 = 3x_2$. Normalising, $\mathbf{x} = (0.75, 0.25)$. The other eigenvalue is $\operatorname{tr} P - 1 = 0.6$.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Why does the QR algorithm always work?</strong> The shifted QR algorithm converges in practice for essentially every matrix, but a complete proof of global convergence for the shift strategies used in software is still lacking.</li>
+                <li><strong>Non-normal matrices.</strong> When eigenvectors are nearly parallel, eigenvalues can mislead: a system whose eigenvalues all predict decay can grow enormously for a while. Pseudospectra, which describe this, remain an active topic in fluid dynamics and ecology.</li>
+                <li><strong>Hearing the shape of a drum.</strong> Do the vibration frequencies of a shape determine the shape? Not always, as was shown in 1992, but which shapes are determined is still not fully understood.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>The tennis racket effect.</strong> Toss a book or a phone in a padded area, spinning about each of its three axes. Two give steady spins; the middle axis tumbles.</li>
+                <li><strong>Find a mode.</strong> Shake one end of a rope or a slinky. At certain frequencies a steady standing wave appears: a mode, an eigenvector of the system.</li>
+                <li><strong>Iterate by hand.</strong> Multiply $(1, 0)$ by $\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix}$ five times and divide the components each time. The ratio heads to 1:1, the dominant eigenvector.</li>
+                <li><strong>Shuffle a deck.</strong> Card shuffling is a Markov chain on the orderings of a deck. Its second eigenvalue sets how many riffle shuffles are needed; about seven for 52 cards.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Every matrix has real eigenvectors. <strong>Reality:</strong> Rotations have none; their eigenvalues are complex.</li>
+                <li><strong>Myth:</strong> Eigenvalues are found by solving the characteristic polynomial. <strong>Reality:</strong> That works for small examples, but software uses the QR algorithm, which avoids the polynomial’s sensitivity to rounding.</li>
+                <li><strong>Myth:</strong> An eigenvector is a single vector. <strong>Reality:</strong> It is a whole direction; any non-zero multiple also works.</li>
+                <li><strong>Myth:</strong> The eigenvalues of A + B are the sums of those of A and B. <strong>Reality:</strong> Only if A and B share eigenvectors.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>An eigenvector satisfies $A\mathbf{v} = \lambda\mathbf{v}$: $A$ stretches it by $\lambda$ without turning it.</li>
+                <li>Eigenvalues solve $\det(A - \lambda I) = 0$; they add up to the trace and multiply to the determinant.</li>
+                <li>With enough eigenvectors, $A = S\Lambda S^{-1}$ and $A^k = S\Lambda^k S^{-1}$; the largest $|\lambda|$ dominates in the long run.</li>
+                <li>Complex eigenvalues mean turning; symmetric matrices have real eigenvalues and perpendicular eigenvectors.</li>
+                <li>Power iteration finds the dominant eigenvector; Markov chains settle to the eigenvector for eigenvalue 1.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Leonhard Euler</td>
+                <td style="padding:0.6rem 0.8rem;">1707–1783<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Principal axes (1765)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that every rigid body has three principal axes of steady rotation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Augustin-Louis Cauchy</td>
+                <td style="padding:0.6rem 0.8rem;">1789–1857<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Symmetric matrices (1829)</td>
+                <td style="padding:0.6rem 0.8rem;">Proved that the eigenvalues of a symmetric matrix are real.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Hilbert</td>
+                <td style="padding:0.6rem 0.8rem;">1862–1943<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Integral equations (1904)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced the terms Eigenfunktion and Eigenwert.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrei Markov</td>
+                <td style="padding:0.6rem 0.8rem;">1856–1922<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Markov chains (1906)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied chains of dependent random events, whose steady states are eigenvectors.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Erwin Schrödinger</td>
+                <td style="padding:0.6rem 0.8rem;">1887–1961<br>Austria</td>
+                <td style="padding:0.6rem 0.8rem;">Wave mechanics (1926)</td>
+                <td style="padding:0.6rem 0.8rem;">Formulated quantisation as an eigenvalue problem.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard von Mises</td>
+                <td style="padding:0.6rem 0.8rem;">1883–1953<br>Austria and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Power iteration (1929)</td>
+                <td style="padding:0.6rem 0.8rem;">With Hilda Pollaczek-Geiringer, described practical iterative methods including power iteration.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vera Kublanovskaya</td>
+                <td style="padding:0.6rem 0.8rem;">1920–2012<br>Soviet Union</td>
+                <td style="padding:0.6rem 0.8rem;">QR algorithm (1961)</td>
+                <td style="padding:0.6rem 0.8rem;">Devised the QR algorithm for eigenvalues, independently of John Francis.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about eigenvectors and eigenvalues.</p>
+            <figure class="fig" data-fig="fig-quiz-la5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Hawkins, T.</strong> (1975). "Cauchy and the spectral theory of matrices." <em>Historia Mathematica</em>, 2(1): 1–29.</li>
+              <li id="ref-3"><strong>Hilbert, D.</strong> (1904). "Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen (Erste Mitteilung)." <em>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse</em>, 1904: 49–91.</li>
+              <li id="ref-4"><strong>Markov, A. A.</strong> (1906). "Rasprostranenie zakona bol’shikh chisel na velichiny, zavisyashchie drug ot druga" (Extension of the law of large numbers to dependent quantities). <em>Izvestiya Fiziko-matematicheskogo obshchestva pri Kazanskom universitete</em>, 2nd series, 15: 135–156.</li>
+              <li id="ref-5"><strong>Schrödinger, E.</strong> (1926). "Quantisierung als Eigenwertproblem (Erste Mitteilung)." <em>Annalen der Physik</em>, 384(4): 361–376.</li>
+              <li id="ref-6"><strong>von Mises, R. &amp; Pollaczek-Geiringer, H.</strong> (1929). "Praktische Verfahren der Gleichungsauflösung." <em>ZAMM: Zeitschrift für Angewandte Mathematik und Mechanik</em>, 9: 58–77 and 152–164.</li>
+              <li id="ref-7"><strong>Francis, J. G. F.</strong> (1961). "The QR transformation: a unitary analogue to the LR transformation, Part 1." <em>The Computer Journal</em>, 4(3): 265–271.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 5 of 8)</div>
+  <div class="series-banner-links">
+    <a href="determinants.html">← Part 4: Determinants: Area, Volume, Orientation and When a Matrix Collapses</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/eigenvectors-and-eigenvalues.js"></script>
+</body>
+</html>
