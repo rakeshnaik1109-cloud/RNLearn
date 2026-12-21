@@ -149,6 +149,7 @@ A ten-part series on calculus and Fourier analysis from scratch, from rates of c
 An eight-part series on linear algebra built on pictures, from vectors and matrices as transformations through linear systems, determinants and eigenvectors to least squares, the SVD and PCA, and real-world applications, with interactive figures and worked problems in every part (in progress):
 
 - **Part 1: [Vectors](https://rakeshnaik1109-cloud.github.io/RNLearn/vectors.html)**: adding and scaling, linear combinations and span, independence, bases and coordinates, length and the dot product, documents as vectors, and the history from quaternions to vector spaces (figures: linear combinations, coordinates in a basis, the dot product and projection, cosine similarity of documents)
+- **Part 2: [Matrices as Transformations](https://rakeshnaik1109-cloud.github.io/RNLearn/matrices-as-transformations.html)**: columns as images of basis vectors, the column and row pictures, rotations, shears, stretches, reflections and projections, multiplication as composition, inverses, 3D graphics and matrix mechanics (figures: a matrix moving the plane, matrix times vector, order matters, a 3 × 3 matrix acting on a cube)
 
 ### New Series: *Rays and Waves* (subject: Science)
 A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part:

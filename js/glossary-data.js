@@ -12081,5 +12081,54 @@ window.RNLEARN_GLOSSARY = [
   [
    "quaternions"
   ]
+ ],
+ [
+  "Matrix",
+  "A rectangular array of numbers; a matrix with n columns represents a linear transformation whose columns are the images of the n basis vectors.",
+  [
+   "matrices"
+  ]
+ ],
+ [
+  "Linear transformation",
+  "A map T with T(u + v) = T(u) + T(v) and T(cu) = cT(u); geometrically it fixes the origin and keeps grid lines straight, parallel and evenly spaced.",
+  [
+   "linear map",
+   "linear transformations"
+  ]
+ ],
+ [
+  "Shear",
+  "A transformation that slides each line parallel to an axis by an amount proportional to its distance from that axis, like pushing over a deck of cards.",
+  []
+ ],
+ [
+  "Projection",
+  "A transformation that maps each vector to its shadow on a line or plane; it cannot be undone.",
+  []
+ ],
+ [
+  "Identity matrix",
+  "The matrix I with ones on the diagonal and zeros elsewhere, which leaves every vector unchanged.",
+  []
+ ],
+ [
+  "Inverse matrix",
+  "The matrix A⁻¹ that undoes A, so that A⁻¹A = AA⁻¹ = I; it exists only when A does not squash space into fewer dimensions.",
+  [
+   "matrix inverse"
+  ]
+ ],
+ [
+  "Homogeneous coordinates",
+  "Coordinates with an extra entry fixed at 1, which let translations as well as linear maps be written as matrices; standard in computer graphics.",
+  []
+ ],
+ [
+  "Commutative",
+  "Describes an operation whose result does not depend on order; matrix multiplication is generally not commutative.",
+  [
+   "non-commutative"
+  ]
  ]
 ];

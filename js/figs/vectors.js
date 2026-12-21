@@ -237,10 +237,15 @@
       el('line', { x1: ax.X(cc[0]), y1: ax.Y(cc[1]), x2: ax.X(d[0]), y2: ax.Y(d[1]), stroke: col, 'stroke-opacity': op || 0.35, 'stroke-width': Math.abs(k) < 1e-9 ? 1.6 : 1 }, g);
     }
   }
+  var FSHAPE = [[0, 0], [0.3, 0], [0.3, 0.6], [0.8, 0.6], [0.8, 0.9], [0.3, 0.9], [0.3, 1.2], [1, 1.2], [1, 1.5], [0, 1.5]];
+  function shape(g, ax, M, P, col, op) {
+    el('polygon', { points: P.map(function (p) { var q = mv(M, p); return ax.X(q[0]) + ',' + ax.Y(q[1]); }).join(' '), fill: col, 'fill-opacity': op === undefined ? 0.35 : op, stroke: col, 'stroke-width': 1.5 }, g);
+  }
+  function mstr(M, d) { return '[' + M.map(function (r) { return r.map(function (x) { return sg(x, d === undefined ? 2 : d); }).join(', '); }).join('; ') + ']'; }
 
   /* Series map */
   var SER_PART = 1;
-  var SER_SLUGS = ['vectors', null, null, null, null, null, null, null];
+  var SER_SLUGS = ['vectors', 'matrices-as-transformations', null, null, null, null, null, null];
   var SER_PARTS = [
     ['Vectors', 'Arrows and lists of numbers: adding, scaling, combinations, span, length and the dot product.'],
     ['Matrices as Transformations', 'A matrix moves every point of space: rotations, shears, projections, and multiplication as doing one after another.'],
