@@ -11295,5 +11295,55 @@ window.RNLEARN_GLOSSARY = [
    "liquid crystals",
    "liquid-crystal"
   ]
+ ],
+ [
+  "Lorentz oscillator",
+  "A model of a material in which electrons are bound by springs and driven by the field of light; it explains dispersion and absorption near a resonance.",
+  [
+   "Lorentz model"
+  ]
+ ],
+ [
+  "Extinction coefficient",
+  "The imaginary part κ of the complex refractive index, which sets how quickly light is absorbed: the absorption coefficient is 4πκ/λ.",
+  []
+ ],
+ [
+  "Beer–Lambert law",
+  "Light passing through an absorbing material falls exponentially with distance, at a rate proportional to the concentration of the absorber.",
+  [
+   "Beer-Lambert law",
+   "Beer’s law"
+  ]
+ ],
+ [
+  "Evanescent wave",
+  "A field that decays within a fraction of a wavelength beyond a surface where total internal reflection occurs, carrying no energy away.",
+  [
+   "evanescent waves",
+   "evanescent field"
+  ]
+ ],
+ [
+  "Rayleigh scattering",
+  "Scattering of light by particles much smaller than the wavelength, with strength proportional to 1/λ⁴; it makes the sky blue.",
+  []
+ ],
+ [
+  "Mie scattering",
+  "Scattering of light by particles comparable to or larger than the wavelength, which depends weakly on colour and makes clouds white.",
+  []
+ ],
+ [
+  "Cherenkov radiation",
+  "Light emitted by a charged particle travelling through a material faster than light travels in that material.",
+  []
+ ],
+ [
+  "Metamaterial",
+  "An engineered structure of elements smaller than the wavelength, designed to give optical or electromagnetic properties not found in natural materials.",
+  [
+   "metamaterials"
+  ]
  ]
 ];
