@@ -12285,5 +12285,24 @@ window.RNLEARN_GLOSSARY = [
   "Steady state",
   "A distribution left unchanged by a Markov chain’s transition matrix: Px = x.",
   []
+ ],
+ [
+  "Least squares",
+  "Choosing the unknowns to minimise the sum of squared errors when a system of equations has no exact solution.",
+  [
+   "method of least squares"
+  ]
+ ],
+ [
+  "Normal equations",
+  "The equations AᵀA x̂ = Aᵀb whose solution gives the least-squares fit; they say the error is perpendicular to the columns of A.",
+  []
+ ],
+ [
+  "Regression",
+  "Fitting a model that predicts one variable from others, typically by least squares; named by Galton.",
+  [
+   "linear regression"
+  ]
  ]
 ];

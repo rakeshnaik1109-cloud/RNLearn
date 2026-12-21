@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres — RNLearn</title>
+  <meta name="description" content="Least squares for systems with too many equations: fitting lines, projection onto the column space, the normal equations, Legendre, Gauss and Ceres, outliers, and overfitting with ridge regression.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/least-squares.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres — RNLearn">
+  <meta property="og:description" content="Least squares for systems with too many equations: fitting lines, projection onto the column space, the normal equations, Legendre, Gauss and Ceres, outliers, and overfitting with ridge regression.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/least-squares.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres — RNLearn">
+  <meta name="twitter:description" content="Least squares for systems with too many equations: fitting lines, projection onto the column space, the normal equations, Legendre, Gauss and Ceres, outliers, and overfitting with ridge regression.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres",
+    "description": "Least squares for systems with too many equations: fitting lines, projection onto the column space, the normal equations, Legendre, Gauss and Ceres, outliers, and overfitting with ridge regression.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/least-squares.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres</h1>
+        <p class="article-standfirst">
+          Measurements never agree exactly, so the equations they give have no solution. Least squares finds the closest compromise by dropping a perpendicular, an idea that found a lost asteroid and still underlies most data fitting.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 6 of 8)</div>
+  <div class="series-banner-links">
+    <a href="eigenvectors-and-eigenvalues.html">← Part 5: Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. When Equations Disagree</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Too Many Equations</a></li>
+              <li><a class="toc-link" href="#section-4">4. Projection: The Closest Point</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Normal Equations</a></li>
+              <li><a class="toc-link" href="#section-6">6. Legendre, Gauss and Ceres</a></li>
+              <li><a class="toc-link" href="#section-7">7. Outliers and Other Measures of Error</a></li>
+              <li><a class="toc-link" href="#section-8">8. Fitting Curves and Overfitting</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> real data never fit a model exactly. Ten measurements cannot all lie on one straight line, so the ten equations for its two unknowns have no solution. <strong>Least squares</strong> finds the best compromise: the line that makes the sum of squared errors as small as possible. Geometrically it is a projection, dropping a perpendicular onto the column space. We derive the normal equations, follow the story of Legendre, Gauss and the lost asteroid Ceres, and see where least squares goes wrong: outliers and overfitting.</p>
+            <p><strong>You need:</strong> the dot product (<a href="vectors.html">Part 1</a>), the column picture (<a href="solving-linear-systems.html">Part 3</a>) and transposes (<a href="determinants.html">Part 4</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: fit a line by hand, find the closest point by projection, drag an outlier, and watch a polynomial overfit, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. When Equations Disagree</h2>
+            <p>Part 3 solved systems with as many equations as unknowns. Science usually has many more equations than unknowns: hundreds of measurements to determine a handful of constants, each measurement slightly wrong. The equations contradict one another and there is no exact solution. The question changes from “what solves this?” to “what comes closest?”. The answer, least squares, is perhaps the most used piece of mathematics in all of data analysis. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 applies the geometry of the series to data. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the shape of the Earth to ridge regression, 1757 to 1970.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Too Many Equations</h2>
+            <p>Suppose we measure $y$ at ten values of $x$ and believe $y = C + Dx$. Each measurement gives one equation:</p>
+            <p>$$C + D x_i = y_i, \qquad i = 1, \dots, 10.$$</p>
+            <p>In matrix form this is $A\mathbf{x} = \mathbf{b}$ with a tall $10 \times 2$ matrix $A$, whose columns are all ones and the $x_i$, and unknowns $\mathbf{x} = (C, D)$. Ten equations, two unknowns: unless the points lie exactly on a line, there is no solution. Every candidate line misses each point by some vertical error $e_i = y_i - C - Dx_i$. Least squares picks the line that minimises</p>
+            <p>$$E = e_1^2 + e_2^2 + \dots + e_{10}^2 = \lVert \mathbf{b} - A\mathbf{x} \rVert^2.$$</p>
+            <figure class="fig" data-fig="fig-la6-fit">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Fitting a line by hand.</strong> Move the intercept and slope. Each red segment is an error, and each amber square has the error squared as its area. Least squares makes the total area of the squares as small as possible.
+              </figcaption>
+            </figure>
+            <p>Why squares, not absolute values? Squares are smooth, so calculus applies, and, as we will see, they lead to linear equations with a clean geometric meaning.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Projection: The Closest Point</h2>
+            <p>Think in the column picture. $A\mathbf{x}$ is a combination of the columns of $A$, so as $\mathbf{x}$ varies, $A\mathbf{x}$ sweeps out the <strong>column space</strong>, a plane (for two columns) inside the 10-dimensional space where $\mathbf{b}$ lives. $\mathbf{b}$ is not in that plane. We want the point $\mathbf{p} = A\hat{\mathbf{x}}$ in the plane closest to $\mathbf{b}$.</p>
+            <p>The closest point is found by dropping a perpendicular, as from a point to a floor. The simplest case is a single column $\mathbf{a}$, where the column space is a line:</p>
+            <p>$$\hat{x} = \frac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{a}^{\mathsf T}\mathbf{a}}, \qquad \mathbf{p} = \hat{x}\,\mathbf{a}.$$</p>
+            <figure class="fig" data-fig="fig-la6-proj">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Projection onto a line.</strong> Slide the point x a along the line. The error (red) is shortest exactly when it is perpendicular to a, at the projection p.
+              </figcaption>
+            </figure>
+            <p>This is Pythagoras at work: any other point on the line is the hypotenuse of a right triangle whose other side is the perpendicular, so it is farther away. The <strong>projection</strong> is the best approximation within the subspace, and the error is perpendicular to the whole subspace.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Normal Equations</h2>
+            <p>With several columns, the error $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ must be perpendicular to every column of $A$. Each column’s dot product with $\mathbf{e}$ is zero, which in one line is $A^{\mathsf T}(\mathbf{b} - A\hat{\mathbf{x}}) = \mathbf{0}$, or</p>
+            <p>$$A^{\mathsf T}A\,\hat{\mathbf{x}} = A^{\mathsf T}\mathbf{b}.$$</p>
+            <p>These are the <strong>normal equations</strong>, “normal” meaning perpendicular. $A^{\mathsf T}A$ is a small square symmetric matrix, $2 \times 2$ for a line, however many data points there are. For a straight-line fit they read</p>
+            <p>$$\begin{pmatrix} n &amp; \sum x_i \\ \sum x_i &amp; \sum x_i^2 \end{pmatrix}\begin{pmatrix} C \\ D \end{pmatrix} = \begin{pmatrix} \sum y_i \\ \sum x_i y_i \end{pmatrix}.$$</p>
+            <p>The same equations come from calculus: set the derivatives of $E$ with respect to $C$ and $D$ to zero. In practice, forming $A^{\mathsf T}A$ squares the condition number from Part 3, losing accuracy. Since Gene Golub’s work in 1965, software instead factors $A = QR$ with perpendicular columns in $Q$ and solves $R\hat{\mathbf{x}} = Q^{\mathsf T}\mathbf{b}$, which gives the same answer more reliably. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Legendre, Gauss and Ceres</h2>
+            <p>On 1 January 1801 Giuseppe Piazzi found a new object, the dwarf planet Ceres. He followed it for six weeks before it was lost in the Sun’s glare. To find it again, astronomers needed its orbit from a few observations covering a small arc. The young Carl Friedrich Gauss computed an orbit and predicted where Ceres would reappear; in December 1801 it was found close to his prediction.</p>
+            <p>The first to publish least squares, however, was Adrien-Marie Legendre, in an 1805 appendix on comet orbits, where he praised its simplicity: it “establishes a kind of equilibrium among the errors”. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> In 1809 Gauss published his own account, said he had used the method since 1795, and gave it a probabilistic foundation: if errors follow the bell-shaped curve now named after him, least squares gives the most probable values. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The resulting priority dispute is a famous one. Historians have found evidence supporting Gauss’s early use, but Legendre’s publication came first. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Gauss later proved, without assuming any bell curve, that least squares gives the best unbiased linear estimates, a result now called the Gauss–Markov theorem. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Outliers and Other Measures of Error</h2>
+            <p>Squaring has a cost. A point that misses by 10 contributes 100 to $E$, as much as a hundred points missing by 1. One bad measurement, a typing slip or a faulty sensor, can drag the whole line towards it.</p>
+            <figure class="fig" data-fig="fig-la6-outlier">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. One outlier.</strong> Drag the last point away from the others. The least-squares line (blue) tilts towards it; the line minimising absolute errors (amber) barely moves.
+              </figcaption>
+            </figure>
+            <p>Half a century before Legendre, Roger Boscovich had fitted a line to measurements of the shape of the Earth by minimising the sum of <em>absolute</em> errors. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> This <strong>least absolute deviations</strong> fit resists outliers, but it has no formula: it needs an iterative search. Modern <strong>robust regression</strong> blends the two, treating small errors with squares and large ones more gently. Least squares remains the default because it is fast, has a clear geometry, and is optimal when errors are well behaved; it is wise to plot the residuals and look for points that dominate.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Fitting Curves and Overfitting</h2>
+            <p>Least squares is not restricted to lines. To fit $y = c_0 + c_1x + c_2x^2 + \dots + c_dx^d$, add columns $x_i^2, \dots, x_i^d$ to $A$. The model is curved, but it is still <em>linear in the unknown coefficients</em>, so the same normal equations apply. The same goes for sums of sines and cosines (Fourier fitting) or any fixed set of basis functions.</p>
+            <figure class="fig" data-fig="fig-la6-poly">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Overfitting.</strong> Increase the degree of the fitted polynomial. The error on the fitted points (blue, right) keeps falling, but the error on new points (red) rises once the curve begins to chase the noise. A ridge penalty tames a high-degree fit.
+              </figcaption>
+            </figure>
+            <p>More columns always reduce the error on the data used, but beyond a point the fit memorises noise and predicts badly: <strong>overfitting</strong>. With 12 points, a degree-11 polynomial passes through every one and swings wildly between them. Two remedies are standard. Test on data not used for fitting. Or add a penalty for large coefficients, as Arthur Hoerl and Robert Kennard proposed in 1970: <strong>ridge regression</strong> solves $(A^{\mathsf T}A + \lambda I)\hat{\mathbf{x}} = A^{\mathsf T}\mathbf{b}$. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <p>Least squares also gave statistics a word. In 1886 Francis Galton fitted lines to the heights of parents and their adult children and found that the children of very tall or short parents were, on average, closer to the mean; he called this “regression towards mediocrity”. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Fitting lines to data has been called <strong>regression</strong> ever since.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Project onto a line</div>
+              <p>Project $\mathbf{b} = (3, 4)$ onto the line through $\mathbf{a} = (1, 0)$, then through $\mathbf{a} = (1, 1)$.</p>
+              <details><summary>Show solution</summary>
+              <p>Onto $(1, 0)$: $\hat{x} = 3$, $\mathbf{p} = (3, 0)$. Onto $(1, 1)$: $\hat{x} = 7/2$, $\mathbf{p} = (3.5, 3.5)$; error $(-0.5, 0.5)$, perpendicular to $(1, 1)$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Fit a line</div>
+              <p>Fit $y = C + Dx$ to the points $(0, 1)$, $(1, 2)$, $(2, 4)$.</p>
+              <details><summary>Show solution</summary>
+              <p>$n = 3$, $\sum x = 3$, $\sum x^2 = 5$, $\sum y = 7$, $\sum xy = 10$. Solve $3C + 3D = 7$, $3C + 5D = 10$: $D = 1.5$, $C = 5/6 \approx 0.83$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Check perpendicularity</div>
+              <p>For Problem 2, verify that the errors are perpendicular to both columns.</p>
+              <details><summary>Show solution</summary>
+              <p>Predictions $0.833, 2.333, 3.833$; errors $(0.167, -0.333, 0.167)$. Their sum is 0 (column of ones) and $0 \times 0.167 + 1 \times (-0.333) + 2 \times 0.167 = 0$ (column of $x$).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: The best constant</div>
+              <p>What constant $C$ best fits measurements $b_1, \dots, b_n$ in the least-squares sense?</p>
+              <details><summary>Show solution</summary>
+              <p>$A$ is a column of ones, so $\hat{C} = \sum b_i / n$: the average. Least absolute deviations would give the median instead.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Exact fit</div>
+              <p>If $\mathbf{b}$ is already in the column space of $A$, what does least squares give?</p>
+              <details><summary>Show solution</summary>
+              <p>The exact solution: $\mathbf{p} = \mathbf{b}$ and $\mathbf{e} = \mathbf{0}$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Count the columns</div>
+              <p>How many columns does $A$ have when fitting $y = c_0 + c_1 x + c_2 \sin x$ to 50 points?</p>
+              <details><summary>Show solution</summary>
+              <p>Three: ones, $x_i$ and $\sin x_i$. $A$ is $50 \times 3$, and $A^{\mathsf T}A$ is $3 \times 3$.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Double descent.</strong> In modern machine learning, models with far more parameters than data points can predict well, and test error can fall again beyond the point of exact fit. Explaining when and why is an active research area.</li>
+                <li><strong>Errors in every variable.</strong> Least squares assumes only $y$ is noisy. When $x$ is also measured with error, other methods such as total least squares are needed, and choosing between them is not always clear.</li>
+                <li><strong>Enormous problems.</strong> Randomised sketching solves least-squares problems with billions of rows by working on a small random compression; how far its guarantees extend is still being studied.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Fit a spring.</strong> Hang different weights on a rubber band and measure its length. Fit a line; its slope estimates the stretchiness.</li>
+                <li><strong>Mean versus median.</strong> Write down the travel times of ten trips, add one with a long delay, and compare how the mean (least squares) and median (least absolute deviations) change.</li>
+                <li><strong>Overfit on purpose.</strong> In a spreadsheet, fit polynomial trend lines of increasing degree to a few noisy points and watch the curve between them.</li>
+                <li><strong>Plot residuals.</strong> After any fit, plot the errors against $x$. A pattern means the model is missing something.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Least squares only fits straight lines. <strong>Reality:</strong> It fits any model that is linear in its coefficients, including polynomials and Fourier series.</li>
+                <li><strong>Myth:</strong> A better fit to the data always means a better model. <strong>Reality:</strong> Extra parameters can fit noise and predict worse.</li>
+                <li><strong>Myth:</strong> Gauss published least squares first. <strong>Reality:</strong> Legendre published in 1805, Gauss in 1809, though Gauss had probably used it earlier.</li>
+                <li><strong>Myth:</strong> Software solves the normal equations. <strong>Reality:</strong> Good software uses QR or the SVD, which avoid squaring the condition number.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>When $A\mathbf{x} = \mathbf{b}$ has no solution, least squares minimises $\lVert\mathbf{b} - A\mathbf{x}\rVert^2$.</li>
+                <li>$A\hat{\mathbf{x}}$ is the projection of $\mathbf{b}$ onto the column space; the error is perpendicular to every column.</li>
+                <li>The normal equations $A^{\mathsf T}A\hat{\mathbf{x}} = A^{\mathsf T}\mathbf{b}$ express that right angle; QR solves them more accurately.</li>
+                <li>Legendre published the method in 1805; Gauss linked it to the normal distribution of errors.</li>
+                <li>Squared errors are sensitive to outliers, and too many parameters overfit; robust methods and penalties help.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Roger Boscovich</td>
+                <td style="padding:0.6rem 0.8rem;">1711–1787<br>Ragusa (Dubrovnik)</td>
+                <td style="padding:0.6rem 0.8rem;">Shape of the Earth (1757)</td>
+                <td style="padding:0.6rem 0.8rem;">Fitted a line by minimising the sum of absolute errors.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Adrien-Marie Legendre</td>
+                <td style="padding:0.6rem 0.8rem;">1752–1833<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Least squares (1805)</td>
+                <td style="padding:0.6rem 0.8rem;">First published the method of least squares, for comet orbits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Friedrich Gauss</td>
+                <td style="padding:0.6rem 0.8rem;">1777–1855<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Theoria motus (1809)</td>
+                <td style="padding:0.6rem 0.8rem;">Recovered Ceres and linked least squares to the normal distribution of errors.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Francis Galton</td>
+                <td style="padding:0.6rem 0.8rem;">1822–1911<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Regression (1886)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied heredity of height and named regression towards the mean.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gene Golub</td>
+                <td style="padding:0.6rem 0.8rem;">1932–2007<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Numerical least squares (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to solve least-squares problems stably with orthogonal factorisations.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Hoerl</td>
+                <td style="padding:0.6rem 0.8rem;">1921–1994<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Ridge regression (1970)</td>
+                <td style="padding:0.6rem 0.8rem;">With Robert Kennard, introduced ridge regression to stabilise ill-conditioned fits.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about least squares.</p>
+            <figure class="fig" data-fig="fig-quiz-la6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Legendre, A.-M.</strong> (1805). <em>Nouvelles méthodes pour la détermination des orbites des comètes</em>. Paris: Firmin Didot.</li>
+              <li id="ref-3"><strong>Gauss, C. F.</strong> (1809). <em>Theoria motus corporum coelestium in sectionibus conicis solem ambientium</em>. Hamburg: Perthes et Besser.</li>
+              <li id="ref-4"><strong>Stigler, S. M.</strong> (1981). "Gauss and the invention of least squares." <em>The Annals of Statistics</em>, 9(3): 465–474.</li>
+              <li id="ref-5"><strong>Stigler, S. M.</strong> (1986). <em>The History of Statistics: The Measurement of Uncertainty before 1900</em>. Cambridge, MA: Belknap Press of Harvard University Press.</li>
+              <li id="ref-6"><strong>Golub, G.</strong> (1965). "Numerical methods for solving linear least squares problems." <em>Numerische Mathematik</em>, 7: 206–216.</li>
+              <li id="ref-7"><strong>Hoerl, A. E. &amp; Kennard, R. W.</strong> (1970). "Ridge regression: biased estimation for nonorthogonal problems." <em>Technometrics</em>, 12(1): 55–67.</li>
+              <li id="ref-8"><strong>Hastie, T., Tibshirani, R. &amp; Friedman, J.</strong> (2009). <em>The Elements of Statistical Learning</em>, 2nd edition. New York: Springer.</li>
+              <li id="ref-9"><strong>Galton, F.</strong> (1886). "Regression towards mediocrity in hereditary stature." <em>The Journal of the Anthropological Institute of Great Britain and Ireland</em>, 15: 246–263.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 6 of 8)</div>
+  <div class="series-banner-links">
+    <a href="eigenvectors-and-eigenvalues.html">← Part 5: Eigenvectors and Eigenvalues: The Directions a Matrix Leaves Alone</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/least-squares.js"></script>
+</body>
+</html>
