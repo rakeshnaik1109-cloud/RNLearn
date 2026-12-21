@@ -12304,5 +12304,55 @@ window.RNLEARN_GLOSSARY = [
   [
    "linear regression"
   ]
+ ],
+ [
+  "Singular value decomposition",
+  "The factorisation A = UΣVᵀ of any matrix into an orthogonal matrix, a diagonal matrix of non-negative singular values, and another orthogonal matrix.",
+  [
+   "SVD"
+  ]
+ ],
+ [
+  "Singular value",
+  "One of the non-negative numbers on the diagonal of Σ in the SVD; the semi-axes of the ellipsoid that is the image of the unit sphere.",
+  [
+   "singular values"
+  ]
+ ],
+ [
+  "Singular vector",
+  "A column of U (left) or V (right) in the SVD; Avᵢ = σᵢuᵢ.",
+  [
+   "singular vectors"
+  ]
+ ],
+ [
+  "Rank",
+  "The number of independent columns of a matrix, equal to the dimension of its column space and to the number of non-zero singular values.",
+  []
+ ],
+ [
+  "Low-rank approximation",
+  "An approximation of a matrix by one of smaller rank; truncating the SVD gives the best one.",
+  []
+ ],
+ [
+  "Principal component analysis",
+  "Finding the perpendicular directions of greatest variance in centred data, from the SVD of the data matrix.",
+  [
+   "PCA",
+   "principal components",
+   "principal component"
+  ]
+ ],
+ [
+  "Pseudo-inverse",
+  "A generalised inverse built from the SVD by inverting the non-zero singular values; it gives least-squares solutions for any matrix.",
+  []
+ ],
+ [
+  "Orthogonal matrix",
+  "A square matrix whose columns are perpendicular unit vectors; it represents a rotation or reflection and its inverse is its transpose.",
+  []
  ]
 ];

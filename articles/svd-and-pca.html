@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data — RNLearn</title>
+  <meta name="description" content="The singular value decomposition: every matrix as rotate, stretch, rotate; singular values and rank; best low-rank approximation; principal component analysis; separating signal from noise.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/svd-and-pca.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data — RNLearn">
+  <meta property="og:description" content="The singular value decomposition: every matrix as rotate, stretch, rotate; singular values and rank; best low-rank approximation; principal component analysis; separating signal from noise.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/svd-and-pca.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data — RNLearn">
+  <meta name="twitter:description" content="The singular value decomposition: every matrix as rotate, stretch, rotate; singular values and rank; best low-rank approximation; principal component analysis; separating signal from noise.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data",
+    "description": "The singular value decomposition: every matrix as rotate, stretch, rotate; singular values and rank; best low-rank approximation; principal component analysis; separating signal from noise.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/svd-and-pca.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">SVD and PCA: Rotate, Stretch, Rotate, and the Shape of Data</h1>
+        <p class="article-standfirst">
+          Every matrix, of any shape, is a rotation, a stretch and another rotation. The stretch factors rank its pieces by importance, so keeping the largest compresses pictures, removes noise and finds the main patterns in data.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 7 of 8)</div>
+  <div class="series-banner-links">
+    <a href="least-squares.html">← Part 6: Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Most Useful Factorisation</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Rotate, Stretch, Rotate</a></li>
+              <li><a class="toc-link" href="#section-4">4. Singular Values and Singular Vectors</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Best Low-Rank Approximation</a></li>
+              <li><a class="toc-link" href="#section-6">6. Principal Component Analysis</a></li>
+              <li><a class="toc-link" href="#section-7">7. Signal and Noise</a></li>
+              <li><a class="toc-link" href="#section-8">8. The SVD at Work</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> eigenvectors (Part 5) do not always exist, and only square matrices have them. The <strong>singular value decomposition</strong> works for every matrix: any linear map is a rotation, then a stretch along perpendicular axes, then another rotation. The stretch factors, the <strong>singular values</strong>, rank the matrix’s pieces by importance. Keeping only the largest gives the best low-rank approximation, which compresses images, removes noise, and, applied to data, becomes <strong>principal component analysis</strong>.</p>
+            <p><strong>You need:</strong> eigenvectors and symmetric matrices (<a href="eigenvectors-and-eigenvalues.html">Part 5</a>) and projection (<a href="least-squares.html">Part 6</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: take a circle through rotate, stretch, rotate; rebuild a picture from a few rank-one pieces; find the principal axes of a cloud of points; and separate signal from noise, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Most Useful Factorisation</h2>
+            <p>Every part of this series has added a way to see inside a matrix. The singular value decomposition, or <strong>SVD</strong>, combines them. It exists for every matrix, square or rectangular. It reveals the rank, the column space, the condition number and the best approximations. It is also the mathematics behind face recognition, recommender systems and much of modern data analysis, which is why it is sometimes called the most important matrix factorisation. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 brings together eigenvectors, projection and rank. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Beltrami and Jordan to the Netflix Prize, 1873 to 2009.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Rotate, Stretch, Rotate</h2>
+            <p>Any $2 \times 2$ matrix turns the unit circle into an ellipse, possibly a flat one. Somewhere on the circle there are two perpendicular unit vectors $\mathbf{v}_1, \mathbf{v}_2$ that land on the ellipse’s axes, as $\sigma_1\mathbf{u}_1$ and $\sigma_2\mathbf{u}_2$, with $\mathbf{u}_1, \mathbf{u}_2$ also perpendicular unit vectors. So</p>
+            <p>$$A\mathbf{v}_1 = \sigma_1\mathbf{u}_1, \quad A\mathbf{v}_2 = \sigma_2\mathbf{u}_2, \qquad\text{or}\qquad A = U\Sigma V^{\mathsf T}.$$</p>
+            <p>Read from right to left: $V^{\mathsf T}$ rotates (or reflects) the $\mathbf{v}$’s onto the axes, $\Sigma$ stretches along the axes by $\sigma_1 \ge \sigma_2 \ge 0$, and $U$ rotates the axes onto the $\mathbf{u}$’s. Every linear map is a rotation, a stretch and a rotation.</p>
+            <figure class="fig" data-fig="fig-la7-svd">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Rotate, stretch, rotate.</strong> Step through the three factors of A = UΣVᵀ and watch the circle and the letter F. Change the matrix: the singular values are the semi-axes of the ellipse.
+              </figcaption>
+            </figure>
+            <p>The decomposition was found independently by Eugenio Beltrami in 1873 and Camille Jordan in 1874, and extended to infinite dimensions by Erhard Schmidt. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The same holds in any number of dimensions and for rectangular matrices: an $m \times n$ matrix maps the unit sphere in $n$ dimensions to an ellipsoid (possibly flattened) in $m$ dimensions.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Singular Values and Singular Vectors</h2>
+            <p>How do the SVD and eigenvectors relate? Multiply $A$ by its transpose:</p>
+            <p>$$A^{\mathsf T}A = V\Sigma^{\mathsf T}U^{\mathsf T}U\Sigma V^{\mathsf T} = V\,\Sigma^2\,V^{\mathsf T}.$$</p>
+            <p>$A^{\mathsf T}A$ is symmetric, so by the spectral theorem of Part 5 it has perpendicular eigenvectors: these are the <strong>right singular vectors</strong> $\mathbf{v}_i$, and its eigenvalues are $\sigma_i^2$. Likewise $AA^{\mathsf T} = U\Sigma^2U^{\mathsf T}$ gives the <strong>left singular vectors</strong> $\mathbf{u}_i$. For a symmetric matrix with positive eigenvalues, the SVD and the eigendecomposition coincide.</p>
+            <p>The singular values summarise a matrix. The number of non-zero ones is its <strong>rank</strong>, the dimension of its column space. Their product (for a square matrix) is $|\det A|$. The ratio $\sigma_1/\sigma_n$ is the condition number of Part 3. And the SVD splits $A$ into a sum of simple pieces:</p>
+            <p>$$A = \sigma_1\mathbf{u}_1\mathbf{v}_1^{\mathsf T} + \sigma_2\mathbf{u}_2\mathbf{v}_2^{\mathsf T} + \dots + \sigma_r\mathbf{u}_r\mathbf{v}_r^{\mathsf T}.$$</p>
+            <p>Each term is a <strong>rank-one</strong> matrix, a column pattern times a row pattern, weighted by its singular value. Computing the SVD reliably took until 1965, when Gene Golub and William Kahan found a stable method that is still at the heart of numerical software. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Best Low-Rank Approximation</h2>
+            <p>Because the terms come in order of importance, stopping early gives an approximation. Keep the first $k$:</p>
+            <p>$$A_k = \sigma_1\mathbf{u}_1\mathbf{v}_1^{\mathsf T} + \dots + \sigma_k\mathbf{u}_k\mathbf{v}_k^{\mathsf T}.$$</p>
+            <p>Erhard Schmidt in 1907, and Carl Eckart and Gale Young in 1936 for matrices, proved that no matrix of rank $k$ is closer to $A$. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The error is set by the singular values left out: $\lVert A - A_k\rVert^2 = \sigma_{k+1}^2 + \sigma_{k+2}^2 + \dots$ (summing the squares of all entries). If the singular values fall quickly, a few terms capture almost everything.</p>
+            <figure class="fig" data-fig="fig-la7-image">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A picture from a few pieces.</strong> A synthetic 40 × 40 greyscale picture is a 40 × 40 matrix. Increase the rank k: the picture is rebuilt from k rank-one layers, the largest first.
+              </figcaption>
+            </figure>
+            <p>A rank-$k$ approximation of an $m \times n$ matrix needs $k(m + n + 1)$ numbers instead of $mn$. Pictures with large uniform regions compress well; fine texture needs many terms. Practical image formats such as JPEG use a fixed cosine transform instead, which is faster and needs no stored basis, but the SVD is the yardstick: no linear method of the same rank does better.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Principal Component Analysis</h2>
+            <p>Now apply the SVD to data. Put $n$ measurements of several quantities in the rows of a matrix, subtract the mean of each column, and take the SVD. The right singular vectors are the <strong>principal components</strong>: perpendicular directions ordered by how much the data spread along them. The variance along the $i$th direction is $\sigma_i^2/(n - 1)$.</p>
+            <figure class="fig" data-fig="fig-la7-pca">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The principal axes of a cloud.</strong> Stretch and tilt a cloud of synthetic points. The first principal component (red) follows the direction of greatest spread; projecting onto it reduces each point from two numbers to one.
+              </figcaption>
+            </figure>
+            <p>Karl Pearson in 1901 asked for the line and plane of “closest fit” to a cloud of points, measuring distance perpendicular to the line rather than vertically as in least squares; the answer is the first principal component. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Harold Hotelling developed the method for correlated test scores in 1933 and named it. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> PCA is used to reduce hundreds of correlated measurements, such as gene activities, survey answers or the pixels of an image, to a handful of directions that carry most of the variation. It is a way of seeing structure in data too high-dimensional to plot.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Signal and Noise</h2>
+            <p>Real data mix structure with noise. Structure usually involves a few strong patterns, giving a few large singular values. Noise has no preferred direction, so it adds many small singular values of similar size. Plot the singular values in order and look for a gap.</p>
+            <figure class="fig" data-fig="fig-la7-noise">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Singular values separate signal from noise.</strong> A rank-3 matrix plus random noise. At low noise three singular values stand clear of the rest; as the noise grows, the weakest signal sinks into the noise.
+              </figcaption>
+            </figure>
+            <p>Truncating the SVD at the gap removes most of the noise while keeping the signal, a basic method of denoising. The same idea gives the <strong>pseudo-inverse</strong>, which solves least-squares problems even when $A$ has dependent columns: invert each non-zero $\sigma_i$ and leave the zeros alone. Dropping tiny singular values as well makes ill-conditioned problems from Part 3 stable, at the cost of a small bias.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. The SVD at Work</h2>
+            <p><strong>Eigenfaces.</strong> In 1991 Matthew Turk and Alex Pentland treated each face image as a long vector of pixels and found the principal components of a collection of faces. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> A face is then described by a few dozen coefficients rather than thousands of pixels, and faces are recognised by comparing coefficients. Modern systems use neural networks, but the idea of a low-dimensional face space persists.</p>
+            <p><strong>Recommender systems.</strong> A table of users’ ratings of films is mostly empty. If tastes are driven by a few hidden factors, such as preference for comedy or for old films, the full table should be close to low rank. Fitting a low-rank factorisation to the known entries predicts the missing ones. Methods of this kind were central to the winning entries of the Netflix Prize, completed in 2009. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <p><strong>And more.</strong> The SVD of a table of word counts in documents finds topics (latent semantic analysis). In climate science, principal components of temperature maps reveal patterns such as El Niño. In genetics, the first two principal components of genetic variation among Europeans line up strikingly with a map of Europe. Wherever a matrix holds data, the SVD asks which few patterns explain most of it.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A diagonal matrix</div>
+              <p>Find the singular values of $\begin{pmatrix} 3 &amp; 0 \\ 0 &amp; -2\end{pmatrix}$.</p>
+              <details><summary>Show solution</summary>
+              <p>3 and 2. Singular values are never negative; the sign goes into $U$ (a reflection).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Through AᵀA</div>
+              <p>Find the singular values of $A = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0\end{pmatrix}$.</p>
+              <details><summary>Show solution</summary>
+              <p>$A^{\mathsf T}A = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1\end{pmatrix}$ has eigenvalues 2 and 0, so $\sigma_1 = \sqrt2$, $\sigma_2 = 0$. Rank 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A rank-one matrix</div>
+              <p>Write $\begin{pmatrix} 2 &amp; 4 \\ 1 &amp; 2\end{pmatrix}$ as a column times a row, and find its single non-zero singular value.</p>
+              <details><summary>Show solution</summary>
+              <p>$(2, 1)^{\mathsf T}(1, 2)$. Then $\sigma_1 = \lVert(2, 1)\rVert\,\lVert(1, 2)\rVert = \sqrt5 \times \sqrt5 = 5$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Approximation error</div>
+              <p>A matrix has singular values 10, 3, 1 and 0.5. What is the relative error of its best rank-2 approximation?</p>
+              <details><summary>Show solution</summary>
+              <p>$\sqrt{(1 + 0.25)/(100 + 9 + 1 + 0.25)} = \sqrt{1.25/110.25} \approx 0.106$, about 11%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Storage</div>
+              <p>How many numbers store a rank-20 approximation of a 1000 × 800 image, compared with the full image?</p>
+              <details><summary>Show solution</summary>
+              <p>$20 \times (1000 + 800 + 1) = 36\,020$ versus $800\,000$: about 4.5%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Variance explained</div>
+              <p>Centred data have singular values 6, 3 and 1. What fraction of the variance does the first principal component explain?</p>
+              <details><summary>Show solution</summary>
+              <p>$36/(36 + 9 + 1) = 36/46 \approx 78\%$.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Matrix completion.</strong> When can a low-rank matrix be recovered from a small random sample of its entries? Guarantees exist under assumptions, but real data, with missing entries that are not random, are less understood.</li>
+                <li><strong>Where to cut.</strong> Choosing how many components are signal is still partly an art. Random matrix theory gives principled thresholds for simple noise models, and extending them is active research.</li>
+                <li><strong>Interpretable components.</strong> Principal components mix every variable. Sparse PCA and non-negative factorisations seek parts that are easier to interpret, at the cost of harder computation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Ellipse from a circle.</strong> Draw a circle on a stretchy fabric or balloon and pull it in a slanted direction. It becomes an ellipse; its axes are the singular directions.</li>
+                <li><strong>Low-rank patterns.</strong> A tartan or checked fabric is close to a sum of a few column patterns times row patterns: low rank. A photograph of grass is not.</li>
+                <li><strong>Principal component by eye.</strong> Plot the heights and arm spans of a group of friends. Draw the line through the middle of the cloud along its length: the first principal component.</li>
+                <li><strong>Spreadsheet SVD.</strong> Many spreadsheet and scientific tools offer an SVD function. Try it on a small table of marks or monthly expenses and look at the first singular vector.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Singular values are just eigenvalues. <strong>Reality:</strong> They are square roots of the eigenvalues of $A^{\mathsf T}A$; they coincide with eigenvalues only for symmetric matrices with non-negative eigenvalues.</li>
+                <li><strong>Myth:</strong> JPEG compresses images with the SVD. <strong>Reality:</strong> It uses a discrete cosine transform on small blocks, which is faster; the SVD gives the theoretical best for each image.</li>
+                <li><strong>Myth:</strong> PCA finds the most important variables. <strong>Reality:</strong> It finds the directions of greatest variance, which mix variables and depend on their units; always consider standardising first.</li>
+                <li><strong>Myth:</strong> Least squares and the first principal component give the same line. <strong>Reality:</strong> Least squares minimises vertical distances; PCA minimises perpendicular distances.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Every matrix factors as $A = U\Sigma V^{\mathsf T}$: rotate, stretch along perpendicular axes, rotate.</li>
+                <li>The singular values $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ are the semi-axes of the image of the unit sphere; their count gives the rank, their ratio the condition number.</li>
+                <li>$A$ is a sum of rank-one pieces $\sigma_i\mathbf{u}_i\mathbf{v}_i^{\mathsf T}$; keeping the first $k$ is the best rank-$k$ approximation.</li>
+                <li>PCA is the SVD of centred data: principal components are directions of greatest variance.</li>
+                <li>Large singular values carry signal and small ones carry noise; truncation compresses, denoises and stabilises.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Eugenio Beltrami</td>
+                <td style="padding:0.6rem 0.8rem;">1835–1900<br>Italy</td>
+                <td style="padding:0.6rem 0.8rem;">SVD (1873)</td>
+                <td style="padding:0.6rem 0.8rem;">First derived the singular value decomposition of a real square matrix.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Camille Jordan</td>
+                <td style="padding:0.6rem 0.8rem;">1838–1922<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">SVD (1874)</td>
+                <td style="padding:0.6rem 0.8rem;">Independently gave a complete derivation of the decomposition.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Karl Pearson</td>
+                <td style="padding:0.6rem 0.8rem;">1857–1936<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Lines of closest fit (1901)</td>
+                <td style="padding:0.6rem 0.8rem;">Found the best-fitting lines and planes through clouds of points.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Erhard Schmidt</td>
+                <td style="padding:0.6rem 0.8rem;">1876–1959<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Best approximation (1907)</td>
+                <td style="padding:0.6rem 0.8rem;">Proved the optimal low-rank approximation for integral operators.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harold Hotelling</td>
+                <td style="padding:0.6rem 0.8rem;">1895–1973<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Principal components (1933)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed and named principal component analysis.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gene Golub</td>
+                <td style="padding:0.6rem 0.8rem;">1932–2007<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Computing the SVD (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">With William Kahan, made the SVD stably computable.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about the SVD and PCA.</p>
+            <figure class="fig" data-fig="fig-quiz-la7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Stewart, G. W.</strong> (1993). "On the early history of the singular value decomposition." <em>SIAM Review</em>, 35(4): 551–566.</li>
+              <li id="ref-3"><strong>Golub, G. &amp; Kahan, W.</strong> (1965). "Calculating the singular values and pseudo-inverse of a matrix." <em>Journal of the Society for Industrial and Applied Mathematics, Series B: Numerical Analysis</em>, 2(2): 205–224.</li>
+              <li id="ref-4"><strong>Eckart, C. &amp; Young, G.</strong> (1936). "The approximation of one matrix by another of lower rank." <em>Psychometrika</em>, 1(3): 211–218.</li>
+              <li id="ref-5"><strong>Pearson, K.</strong> (1901). "On lines and planes of closest fit to systems of points in space." <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 6th series, 2(11): 559–572.</li>
+              <li id="ref-6"><strong>Hotelling, H.</strong> (1933). "Analysis of a complex of statistical variables into principal components." <em>Journal of Educational Psychology</em>, 24(6): 417–441.</li>
+              <li id="ref-7"><strong>Turk, M. &amp; Pentland, A.</strong> (1991). "Eigenfaces for recognition." <em>Journal of Cognitive Neuroscience</em>, 3(1): 71–86.</li>
+              <li id="ref-8"><strong>Koren, Y., Bell, R. &amp; Volinsky, C.</strong> (2009). "Matrix factorization techniques for recommender systems." <em>Computer</em>, 42(8): 30–37.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 7 of 8)</div>
+  <div class="series-banner-links">
+    <a href="least-squares.html">← Part 6: Least Squares: Projections, Fitting Lines and the Rediscovery of Ceres</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/svd-and-pca.js"></script>
+</body>
+</html>
