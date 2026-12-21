@@ -11884,5 +11884,56 @@ window.RNLEARN_GLOSSARY = [
    "nonlinear",
    "nonlinear systems"
   ]
+ ],
+ [
+  "Imaginary unit",
+  "The number i, defined by i² = −1; engineers often write it j.",
+  [
+   "imaginary number",
+   "imaginary numbers"
+  ]
+ ],
+ [
+  "Complex plane",
+  "A plane in which the complex number a + bi is plotted as the point (a, b), with real numbers horizontal and imaginary numbers vertical; also called the Argand diagram.",
+  [
+   "Argand diagram"
+  ]
+ ],
+ [
+  "Modulus",
+  "The length |z| = √(a² + b²) of a complex number z = a + bi, its distance from the origin.",
+  []
+ ],
+ [
+  "Complex conjugate",
+  "The mirror image a − bi of the complex number a + bi in the real axis; the product of a number and its conjugate is the square of its modulus.",
+  [
+   "conjugate"
+  ]
+ ],
+ [
+  "Euler’s formula",
+  "The identity e^(iθ) = cos θ + i sin θ, which places e^(iθ) on the unit circle at angle θ.",
+  [
+   "Euler’s identity"
+  ]
+ ],
+ [
+  "Impedance",
+  "The complex ratio of voltage to current for a circuit element at a given frequency: R for a resistor, iωL for an inductor and 1/(iωC) for a capacitor.",
+  []
+ ],
+ [
+  "Roots of unity",
+  "The n complex solutions of zⁿ = 1, equally spaced round the unit circle at e^(2πik/n).",
+  [
+   "root of unity"
+  ]
+ ],
+ [
+  "Fundamental theorem of algebra",
+  "The theorem that every polynomial of degree n has exactly n complex roots, counted with multiplicity.",
+  []
  ]
 ];
