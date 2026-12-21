@@ -11712,5 +11712,66 @@ window.RNLEARN_GLOSSARY = [
   "Lebesgue integral",
   "A more general integral, defined by slicing the range of a function rather than its domain; the foundation of modern analysis and probability.",
   []
+ ],
+ [
+  "Average value of a function",
+  "The integral of a function over an interval divided by the interval’s length: the height of the rectangle with the same area.",
+  []
+ ],
+ [
+  "Solid of revolution",
+  "A solid made by rotating a curve about an axis; its volume is ∫ πr(x)² dx.",
+  [
+   "solids of revolution"
+  ]
+ ],
+ [
+  "Cavalieri’s principle",
+  "Solids whose cross-sections have equal areas at every height have equal volumes.",
+  []
+ ],
+ [
+  "Work (physics)",
+  "The energy transferred by a force acting along a path: the integral of force over distance, measured in joules.",
+  []
+ ],
+ [
+  "Probability density",
+  "A function whose integral over a range gives the probability that a continuous quantity falls in that range; its total integral is 1.",
+  [
+   "probability density function",
+   "probability densities"
+  ]
+ ],
+ [
+  "Integration by substitution",
+  "A technique that reverses the chain rule by changing the variable of integration.",
+  [
+   "substitution"
+  ]
+ ],
+ [
+  "Integration by parts",
+  "A technique that reverses the product rule: ∫ u dv = uv − ∫ v du.",
+  []
+ ],
+ [
+  "Trapezoid rule",
+  "A numerical integration rule that joins sample points with straight lines; its error falls as the square of the strip width.",
+  [
+   "trapezoidal rule"
+  ]
+ ],
+ [
+  "Simpson’s rule",
+  "A numerical integration rule that fits parabolas through groups of three points; its error falls as the fourth power of the strip width.",
+  []
+ ],
+ [
+  "Monte Carlo method",
+  "Estimating integrals or other quantities by averaging over random samples; its accuracy does not depend on the number of dimensions.",
+  [
+   "Monte Carlo"
+  ]
  ]
 ];
