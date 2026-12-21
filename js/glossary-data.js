@@ -11345,5 +11345,51 @@ window.RNLEARN_GLOSSARY = [
   [
    "metamaterials"
   ]
+ ],
+ [
+  "Temporal coherence",
+  "How well the phase of light at one moment predicts its phase a short time later; set by the width of the spectrum.",
+  []
+ ],
+ [
+  "Spatial coherence",
+  "How well the phase of light at one point across a beam predicts its phase at another point at the same moment; set by the angular size of the source.",
+  []
+ ],
+ [
+  "Van Cittert–Zernike theorem",
+  "The degree of spatial coherence of light from a distant incoherent source is the Fourier transform of the source’s brightness across the sky.",
+  [
+   "van Cittert–Zernike theorem"
+  ]
+ ],
+ [
+  "Wiener–Khinchin theorem",
+  "The correlation of a fluctuating signal with a delayed copy of itself is the Fourier transform of its power spectrum; for light, fringe visibility against delay is the transform of the spectrum.",
+  []
+ ],
+ [
+  "Fourier-transform spectroscopy",
+  "Measuring a spectrum by recording interference fringes as one arm of an interferometer is scanned, then computing their Fourier transform.",
+  []
+ ],
+ [
+  "Stellar interferometer",
+  "An instrument that combines light collected at two or more separated points to measure the coherence of starlight, and so the sizes and shapes of stars.",
+  [
+   "stellar interferometers"
+  ]
+ ],
+ [
+  "Speckle interferometry",
+  "Recovering diffraction-limited detail from many short exposures of a star whose image is broken into speckles by atmospheric turbulence.",
+  []
+ ],
+ [
+  "Thermal light",
+  "Light from many independent emitters, such as a hot body or a gas discharge, whose amplitude and phase fluctuate randomly; also called chaotic light.",
+  [
+   "chaotic light"
+  ]
  ]
 ];
