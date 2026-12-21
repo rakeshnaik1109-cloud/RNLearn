@@ -11972,5 +11972,48 @@ window.RNLEARN_GLOSSARY = [
   "Spectrum",
   "The sizes (and phases) of a signal’s frequency components, the recipe of the signal by frequency.",
   []
+ ],
+ [
+  "Fourier transform",
+  "The operation that turns a signal f(t) into its spectrum f̂(ω) = ∫ f(t) e^(−iωt) dt, giving the amount and phase of each frequency.",
+  []
+ ],
+ [
+  "Sampling theorem",
+  "The result that a signal with no frequencies above B is completely determined by samples taken at a rate above 2B per second; also called the Nyquist–Shannon theorem.",
+  [
+   "Nyquist–Shannon sampling theorem"
+  ]
+ ],
+ [
+  "Nyquist frequency",
+  "Half the sampling rate: the highest frequency that sampled data can represent without aliasing.",
+  []
+ ],
+ [
+  "Discrete Fourier transform",
+  "The Fourier transform of N samples, X_k = Σ x_n e^(−2πikn/N); abbreviated DFT.",
+  [
+   "DFT"
+  ]
+ ],
+ [
+  "Fast Fourier transform",
+  "An algorithm that computes the discrete Fourier transform in about N log N operations instead of N², by repeatedly splitting it into halves; abbreviated FFT.",
+  [
+   "FFT"
+  ]
+ ],
+ [
+  "Convolution",
+  "An operation producing each output value as a weighted sum of nearby input values, as in blurring or filtering; it corresponds to multiplication of Fourier transforms.",
+  [
+   "convolutions"
+  ]
+ ],
+ [
+  "Discrete cosine transform",
+  "A variant of the discrete Fourier transform using only cosines, used in JPEG and video compression.",
+  []
  ]
 ];

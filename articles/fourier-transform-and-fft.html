@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fourier Transform and the FFT: Spectra, Sampling, Aliasing and Fast Algorithms — RNLearn</title>
+  <meta name="description" content="The Fourier transform of non-repeating signals, the time–frequency uncertainty trade-off, sampling and aliasing, the DFT, the fast Fourier transform, filtering, and uses from JPEG to MRI.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fourier-transform-and-fft.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Fourier Transform and the FFT: Spectra, Sampling, Aliasing and Fast Algorithms — RNLearn">
+  <meta property="og:description" content="The Fourier transform of non-repeating signals, the time–frequency uncertainty trade-off, sampling and aliasing, the DFT, the fast Fourier transform, filtering, and uses from JPEG to MRI.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fourier-transform-and-fft.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Fourier Transform and the FFT: Spectra, Sampling, Aliasing and Fast Algorithms — RNLearn">
+  <meta name="twitter:description" content="The Fourier transform of non-repeating signals, the time–frequency uncertainty trade-off, sampling and aliasing, the DFT, the fast Fourier transform, filtering, and uses from JPEG to MRI.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Fourier Transform and the FFT: Spectra, Sampling, Aliasing and Fast Algorithms",
+    "description": "The Fourier transform of non-repeating signals, the time–frequency uncertainty trade-off, sampling and aliasing, the DFT, the fast Fourier transform, filtering, and uses from JPEG to MRI.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fourier-transform-and-fft.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Fourier Transform and the FFT: Spectra, Sampling, Aliasing and Fast Algorithms</h1>
+        <p class="article-standfirst">
+          Let the period grow without limit and Fourier series become the Fourier transform. Sample fast enough and nothing is lost; split the sum in halves again and again and the work collapses from N² to N log N, the algorithm now inside every phone.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="fourier-series.html">← Part 9: Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From Series to Transform</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Spectra and the Uncertainty Principle</a></li>
+              <li><a class="toc-link" href="#section-4">4. Sampling and the Discrete Fourier Transform</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Fast Fourier Transform</a></li>
+              <li><a class="toc-link" href="#section-6">6. Convolution and Filtering</a></li>
+              <li><a class="toc-link" href="#section-7">7. Fourier Everywhere</a></li>
+              <li><a class="toc-link" href="#section-8">8. The Language of Change, Looking Back</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the last part of the series. Fourier series need a repeating signal; the <strong>Fourier transform</strong> handles any signal, giving a continuous spectrum of frequencies. We see why a short pulse must have a broad spectrum, how a signal can be captured by samples without losing anything, why sampling too slowly creates false frequencies, and how the <strong>fast Fourier transform</strong>, published in 1965, cut the work so dramatically that spectra could be computed for everything from phone calls to brain scans.</p>
+            <p><strong>You need:</strong> Fourier series (<a href="fourier-series.html">Part 9</a>), complex exponentials (<a href="complex-numbers-and-phasors.html">Part 8</a>), and integrals (<a href="the-integral.html">Part 4</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: squeeze a pulse and watch its spectrum spread, sample a wave too slowly and see it alias, compare the cost of the direct and fast transforms, and clean a noisy signal by filtering its spectrum, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. From Series to Transform</h2>
+            <p>A Fourier series uses only the harmonics of one basic frequency, because the signal repeats. A single drum hit, a spoken word or a flash of light does not repeat. Imagine the period growing longer and longer: the harmonics, spaced by $2\pi$ divided by the period, crowd together until they fill the whole frequency axis, and the sum over harmonics becomes an integral. The result is the <strong>Fourier transform</strong>:</p>
+            <p>$$\hat f(\omega) = \int_{-\infty}^{\infty} f(t)\, e^{-i\omega t}\, dt, \qquad f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \hat f(\omega)\, e^{i\omega t}\, d\omega.$$</p>
+            <p>The first formula analyses a signal into frequencies; the second rebuilds it from them. Each $\hat f(\omega)$ is a phasor, as in Part 8, giving the amount and phase of frequency $\omega$. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-cf-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 10 completes the series. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-cf10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Gauss’s asteroids to JPEG, 1805 to 1992.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Spectra and the Uncertainty Principle</h2>
+            <p>Some transforms are worth knowing by heart. A Gaussian bell $e^{-t^2/2\sigma^2}$ transforms into another Gaussian, $\sigma\sqrt{2\pi}\,e^{-\sigma^2\omega^2/2}$. A rectangular pulse of half-width $a$ transforms into $2\sin(a\omega)/\omega$, the <strong>sinc</strong> function, whose slowly decaying ripples reflect the jumps at its edges, just as in Part 9. A burst of a wave at frequency $\omega_0$ has its spectrum centred on $\pm\omega_0$.</p>
+            <p>In each case the width in time and the width in frequency are inversely related: halve the duration and the spectrum doubles in width. Their product cannot be made smaller than a fixed amount, a limit reached exactly by the Gaussian. A short click contains a wide spread of frequencies, which is why it sounds like no definite note, while a pure tone must last a long time. In quantum mechanics, position and momentum are linked by a Fourier transform, and the same inequality becomes Heisenberg’s uncertainty principle.</p>
+            <figure class="fig" data-fig="fig-cf10-pair">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A pulse and its spectrum.</strong> Choose a pulse shape and change its duration. The spectrum (red) spreads as the pulse (blue) shortens; the product of their widths stays fixed.
+              </figcaption>
+            </figure>
+            <p>The transform turns calculus into algebra, as phasors did. Differentiating $f$ multiplies $\hat f$ by $i\omega$; shifting $f$ in time multiplies $\hat f$ by a phase $e^{-i\omega t_0}$. A linear differential equation becomes an algebraic equation for each frequency separately.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Sampling and the Discrete Fourier Transform</h2>
+            <p>A computer cannot store a continuous signal, only <strong>samples</strong>: values at regular instants. How fast must one sample? The answer, found by Harry Nyquist for telegraphs in 1928 and stated in general by Claude Shannon in 1949, is the <strong>sampling theorem</strong>: a signal with no frequencies above $B$ hertz is determined completely by samples taken $2B$ times a second. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Nothing between the samples is lost. Human hearing reaches about 20 000 hertz, so compact discs sample 44 100 times a second.</p>
+            <p>Sample too slowly and a fast wave passes through exactly the same points as a slower one. The fast wave then appears as a false, lower frequency, an effect called <strong>aliasing</strong>. It is why wagon wheels in films seem to turn backwards, and why recorders filter out high frequencies before sampling.</p>
+            <figure class="fig" data-fig="fig-cf10-alias">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Sampling and aliasing.</strong> A wave (blue) is sampled at the dots. Below half the sampling rate, the samples determine the wave. Above it, the same dots fit a slower wave (red dashed): the alias.
+              </figcaption>
+            </figure>
+            <p>For $N$ samples $x_0, \ldots, x_{N-1}$, the integral becomes a sum, the <strong>discrete Fourier transform</strong> (DFT):</p>
+            <p>$$X_k = \sum_{n=0}^{N-1} x_n\, e^{-2\pi i kn/N}, \qquad k = 0, 1, \ldots, N-1.$$</p>
+            <p>The numbers $e^{-2\pi i k/N}$ are the $N$th roots of unity from Part 8, spaced round the unit circle. Each $X_k$ measures how much of frequency $k$ cycles per $N$ samples the data contains.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Fast Fourier Transform</h2>
+            <p>Computed directly, the DFT needs $N$ multiplications for each of $N$ outputs: $N^2$ in all. For a million samples that is a trillion operations. In 1965 James Cooley and John Tukey published a far quicker method, the <strong>fast Fourier transform</strong> (FFT). <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <p>The trick is to split the samples into the even-numbered and the odd-numbered ones. Each half is a DFT of size $N/2$, and because the roots of unity repeat, the two half-size answers combine into the full one with only $N$ further operations, through simple pairwise steps called <strong>butterflies</strong>. Split the halves again, and again, until single samples remain. With $N = 2^k$ there are $k = \log_2 N$ levels of $N$ operations each, so the work is about $N\log_2 N$: for a million samples, some 20 million operations instead of a trillion.</p>
+            <figure class="fig" data-fig="fig-cf10-fft">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Why the FFT is fast.</strong> Left: an 8-point FFT as three stages of butterflies, with inputs in bit-reversed order. Right: operations needed for N samples by the direct method and by the FFT, on logarithmic scales.
+              </figcaption>
+            </figure>
+            <p>The idea was not entirely new. Historians later found that Gauss had used the same splitting in 1805 to fit the orbits of asteroids, in notes published only after his death, and others had rediscovered pieces of it since. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> But the 1965 paper arrived just as digital computers spread, and it made spectral analysis cheap enough for routine use.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Convolution and Filtering</h2>
+            <p>Many operations on signals are <strong>convolutions</strong>: each output value is a weighted average of nearby inputs. Blurring a photograph, the echo of a room and the response of a circuit are all convolutions. The <strong>convolution theorem</strong> says that convolving two signals corresponds to multiplying their transforms:</p>
+            <p>$$\widehat{f * g}(\omega) = \hat f(\omega)\,\hat g(\omega).$$</p>
+            <p>So a filter can be designed in frequency: transform the signal with an FFT, multiply by a mask that keeps the wanted frequencies, and transform back. With FFTs, this is also the fastest way to compute long convolutions, and even to multiply huge numbers digit by digit.</p>
+            <figure class="fig" data-fig="fig-cf10-filter">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Filtering in frequency.</strong> A synthetic signal of two tones is buried in noise. Its spectrum (bars) shows two clear peaks above the spread-out noise. Keep frequencies below the cut-off and invert: the red curve recovers the signal.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Fourier Everywhere</h2>
+            <p>The FFT is among the most used algorithms in the world. A few of its homes:</p>
+            <ul>
+              <li><strong>Images and video.</strong> JPEG divides a picture into 8 × 8 blocks and stores each as coefficients of the <strong>discrete cosine transform</strong>, a close relative of the DFT introduced by Ahmed, Natarajan and Rao in 1974. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Most high-frequency coefficients are tiny and are rounded away: smooth regions need few numbers, as Part 9’s link between smoothness and decay predicts.</li>
+              <li><strong>Medical imaging.</strong> In magnetic resonance imaging, magnetic field gradients make each position in the body radiate at its own frequency. The scanner records the Fourier transform of the image, and an inverse FFT reconstructs it. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></li>
+              <li><strong>Communications.</strong> Wi-Fi and 4G and 5G mobile networks send data on many closely spaced frequencies at once, a scheme called OFDM, and use FFTs to pack and unpack them.</li>
+              <li><strong>Science.</strong> Infrared spectrometers, X-ray crystallography, radio astronomy and the analysis of gravitational-wave signals all rest on Fourier transforms.</li>
+            </ul>
+          </section>
+
+          <section id="section-8">
+            <h2>8. The Language of Change, Looking Back</h2>
+            <p>This series began with the slope of a curve and the limit of a ratio. Derivatives led to Taylor series; integrals to the fundamental theorem; differential equations to growth, decay and oscillation; oscillation to complex numbers; and complex exponentials to Fourier’s decomposition of every signal into waves. The language of change that Newton and Leibniz began now runs, as FFTs, on every phone.</p>
+            <p>The ideas recur because they are few. A derivative is a ratio of small changes; an integral is a sum of small pieces; and a differential equation says how a state changes from moment to moment. Exponentials solve the simplest equations, complex exponentials make oscillation algebraic, and Fourier analysis splits any signal into those exponentials. The same handful of tools describes a cooling cup of tea, a swinging pendulum, an electrical filter and the image in a medical scanner.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A rectangular pulse</div>
+              <p>Find the Fourier transform of $f(t) = 1$ for $|t| \le a$ and 0 otherwise.</p>
+              <details><summary>Show solution</summary>
+              <p>$\hat f(\omega) = \int_{-a}^{a} e^{-i\omega t}\, dt = \dfrac{e^{-i\omega a} - e^{i\omega a}}{-i\omega} = \dfrac{2\sin a\omega}{\omega}$. Its first zeros are at $\omega = \pm\pi/a$: a shorter pulse spreads wider.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Sampling rate</div>
+              <p>An ECG signal has no important content above 150 Hz. What is the minimum sampling rate?</p>
+              <details><summary>Show solution</summary>
+              <p>Twice the highest frequency: 300 samples per second. In practice a margin is added, for example 500 per second, because real filters cannot cut off perfectly.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: An alias</div>
+              <p>A 70 Hz hum is sampled 100 times a second. At what frequency does it appear?</p>
+              <details><summary>Show solution</summary>
+              <p>The Nyquist frequency is 50 Hz. The 70 Hz wave matches the samples of $|70 - 100| = 30$ Hz, so it shows up as a 30 Hz component.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: A small DFT</div>
+              <p>Compute the DFT of $x = (1, 0, -1, 0)$.</p>
+              <details><summary>Show solution</summary>
+              <p>With $N = 4$, $e^{-2\pi i k n/4} = (-i)^{kn}$. $X_0 = 1 - 1 = 0$; $X_1 = 1 - (-i)^2 = 2$; $X_2 = 1 - (-1)^2 = 0$; $X_3 = 1 - (-i)^6 = 2$. The signal is a cosine at one cycle per four samples, appearing at $k = 1$ and its mirror $k = 3$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The FFT’s saving</div>
+              <p>Compare the operation counts for $N = 2^{20} \approx 10^6$.</p>
+              <details><summary>Show solution</summary>
+              <p>Direct: $N^2 \approx 1.1 \times 10^{12}$. FFT: $N\log_2 N = 2^{20} \times 20 \approx 2.1 \times 10^7$. The FFT is about 52 000 times faster: a fraction of a second instead of about 18 minutes at a billion operations per second.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: A derivative in frequency</div>
+              <p>If $\hat f(\omega)$ is the transform of $f$, what is the transform of $f''$? Use it to solve $f'' - f = -g$ in frequency.</p>
+              <details><summary>Show solution</summary>
+              <p>Each derivative multiplies by $i\omega$, so $f''$ becomes $-\omega^2 \hat f$. The equation becomes $(-\omega^2 - 1)\hat f = -\hat g$, so $\hat f = \hat g/(1 + \omega^2)$: an algebraic division that acts as a low-pass filter.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Is N log N the best possible?</strong> No one has proved that the Fourier transform cannot be computed with fewer than about $N\log N$ operations in general. Lower bounds are known only under restrictive assumptions.</li>
+                <li><strong>Sparse Fourier transforms.</strong> When only a few frequencies matter, algorithms developed since about 2012 find them faster than a full FFT. How far such methods can go in practice is an active topic.</li>
+                <li><strong>Beyond sines.</strong> Wavelets, graph Fourier transforms on networks, and quantum Fourier transforms on quantum computers extend the idea. Which of these will matter most for future data is an open question.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>See a spectrum.</strong> Open a free spectrum-analyser app and whistle, clap and hum. A whistle is a narrow peak; a clap, being short, spreads across all frequencies.</li>
+                <li><strong>Film aliasing.</strong> Record a spinning fan or wheel with a phone camera. At some speeds it seems to stand still or turn backwards.</li>
+                <li><strong>An FFT in a spreadsheet.</strong> Many spreadsheets have an FFT tool. Make 64 samples of $\sin(2\pi\cdot 5n/64)$ plus random noise and find the peak at 5.</li>
+                <li><strong>JPEG at work.</strong> Save the same photo at very low JPEG quality and zoom in: the 8 × 8 blocks and the ringing near sharp edges are the missing high frequencies.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Sampling always loses information. <strong>Reality:</strong> A band-limited signal sampled above twice its highest frequency can be rebuilt exactly.</li>
+                <li><strong>Myth:</strong> The FFT is an approximation to the DFT. <strong>Reality:</strong> It computes exactly the same numbers, just in a cleverer order.</li>
+                <li><strong>Myth:</strong> Cooley and Tukey invented the idea from nothing. <strong>Reality:</strong> Gauss had it in 1805; their 1965 paper made it widely known at the right moment.</li>
+                <li><strong>Myth:</strong> A spectrum shows when each frequency occurs. <strong>Reality:</strong> The plain transform mixes all times; to see frequencies change over time one uses short windows, as in a spectrogram.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>The Fourier transform $\hat f(\omega) = \int f(t)e^{-i\omega t}dt$ gives the spectrum of a non-repeating signal.</li>
+                <li>Narrow in time means wide in frequency; the product of widths has a minimum (the uncertainty principle).</li>
+                <li>Sampling faster than twice the highest frequency captures a signal exactly; slower sampling causes aliasing.</li>
+                <li>The FFT computes the DFT in about $N\log N$ rather than $N^2$ operations by repeatedly splitting into halves.</li>
+                <li>Convolution in time is multiplication in frequency, the basis of filtering, compression and imaging.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Friedrich Gauss</td>
+                <td style="padding:0.6rem 0.8rem;">1777–1855<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">An early FFT (1805)</td>
+                <td style="padding:0.6rem 0.8rem;">Used the splitting idea of the FFT to fit asteroid orbits, in notes published after his death.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harry Nyquist</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1976<br>Sweden and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Telegraph signalling (1928)</td>
+                <td style="padding:0.6rem 0.8rem;">Engineer at Bell Labs who related the rate of signalling to the bandwidth of a channel.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Claude Shannon</td>
+                <td style="padding:0.6rem 0.8rem;">1916–2001<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sampling theorem (1949)</td>
+                <td style="padding:0.6rem 0.8rem;">Founder of information theory who stated that band-limited signals are fixed by samples at twice their highest frequency.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James W. Cooley</td>
+                <td style="padding:0.6rem 0.8rem;">1926–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The FFT (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">IBM mathematician who programmed and published the fast Fourier transform with Tukey.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John W. Tukey</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2000<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The FFT (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">Statistician who devised the FFT splitting with Cooley, and who coined the word “bit”.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Paul Lauterbur</td>
+                <td style="padding:0.6rem 0.8rem;">1929–2007<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Magnetic resonance imaging (1973)</td>
+                <td style="padding:0.6rem 0.8rem;">Chemist who showed how to form images from nuclear magnetic resonance; Nobel Prize 2003.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nasir Ahmed</td>
+                <td style="padding:0.6rem 0.8rem;">born 1940<br>India and United States</td>
+                <td style="padding:0.6rem 0.8rem;">The discrete cosine transform (1974)</td>
+                <td style="padding:0.6rem 0.8rem;">Engineer who proposed the cosine transform that underlies JPEG and many video codecs.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about the Fourier transform and the FFT.</p>
+            <figure class="fig" data-fig="fig-quiz-cf10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bracewell, R. N.</strong> (2000). <em>The Fourier Transform and Its Applications</em>, 3rd edition. Boston: McGraw-Hill.</li>
+              <li id="ref-2"><strong>Nyquist, H.</strong> (1928). "Certain topics in telegraph transmission theory." <em>Transactions of the American Institute of Electrical Engineers</em>, 47(2): 617–644.</li>
+              <li id="ref-3"><strong>Shannon, C. E.</strong> (1949). "Communication in the presence of noise." <em>Proceedings of the IRE</em>, 37(1): 10–21.</li>
+              <li id="ref-4"><strong>Cooley, J. W. &amp; Tukey, J. W.</strong> (1965). "An algorithm for the machine calculation of complex Fourier series." <em>Mathematics of Computation</em>, 19(90): 297–301.</li>
+              <li id="ref-5"><strong>Heideman, M. T., Johnson, D. H. &amp; Burrus, C. S.</strong> (1984). "Gauss and the history of the fast Fourier transform." <em>IEEE ASSP Magazine</em>, 1(4): 14–21.</li>
+              <li id="ref-6"><strong>Ahmed, N., Natarajan, T. &amp; Rao, K. R.</strong> (1974). "Discrete cosine transform." <em>IEEE Transactions on Computers</em>, C-23(1): 90–93.</li>
+              <li id="ref-7"><strong>Lauterbur, P. C.</strong> (1973). "Image formation by induced local interactions: examples employing nuclear magnetic resonance." <em>Nature</em>, 242: 190–191.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="fourier-series.html">← Part 9: Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/fourier-transform-and-fft.js"></script>
+</body>
+</html>
