@@ -140,6 +140,18 @@ SERIES = {
         "label": "Optics Part",
         "lede": "A twelve-part series on classical optics from the very basics: what light is, reflection and refraction, lenses, mirrors and optical instruments, light as a wave, interference, diffraction, polarisation, light in matter, coherence, Fourier optics and holography, and lasers, beams and fibres, with interactive figures and worked problems in every part.",
     },
+    "language-of-change": {
+        "title": "The Language of Change",
+        "parts": 10,
+        "label": "Calculus Part",
+        "lede": "A ten-part series on calculus and Fourier analysis from scratch: rates of change and derivatives, optimisation and Taylor series, integrals and their uses, differential equations, oscillations and the phase plane, complex numbers and phasors, Fourier series, and the Fourier transform and the FFT, with interactive figures and worked problems in every part.",
+    },
+    "linear-algebra-you-can-see": {
+        "title": "Linear Algebra You Can See",
+        "parts": 8,
+        "label": "Linear Algebra Part",
+        "lede": "An eight-part series on linear algebra, built on pictures: vectors, matrices as transformations of space, solving linear systems, determinants, eigenvectors, least squares, the singular value decomposition and PCA, and how linear algebra powers search engines, graphics, machine learning and quantum mechanics, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -604,6 +616,10 @@ def build_site(root_dir, check_mode=False):
                 lede += " Memory, from Synapse to Silicon: an eight-part series on how memory works, from the physics of stable states through brains and synapses to memory chips."
             if any((x.get("series") or {}).get("id") == "rays-and-waves" for x in posts):
                 lede += " Rays and Waves: a twelve-part series on classical optics, from reflection, refraction and lenses to interference, diffraction, polarisation, coherence, Fourier optics and lasers."
+            if any((x.get("series") or {}).get("id") == "language-of-change" for x in posts):
+                lede += " The Language of Change: a ten-part series on calculus and Fourier analysis, from rates of change and derivatives to integrals, differential equations, complex numbers and the fast Fourier transform."
+            if any((x.get("series") or {}).get("id") == "linear-algebra-you-can-see" for x in posts):
+                lede += " Linear Algebra You Can See: an eight-part series on vectors, matrices, eigenvectors, least squares and the SVD, built on interactive pictures."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
                 lede += " Ultrafast Optics: a twelve-part series on femtosecond and attosecond light pulses, from what a short pulse is to mode-locking, nonlinear optics, frequency combs and attosecond science."
             if any((x.get("series") or {}).get("id") == "reading-the-picture" for x in posts):

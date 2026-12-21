@@ -22,8 +22,6 @@ A 12-part master series chronicling the history, epistemology, and methodology o
 8. **Part 8**: *The Book of Life: Evolution, the Cell, and the Code* (Darwin, Mendel, germ theory & DNA)
 9. **Part 9**: *Fire, Light and Fields: Energy, Heat and Electromagnetism in the Nineteenth Century* (Thermodynamics & Maxwell)
 10. **Part 10**: *The Strange New Physics: Relativity, the Quantum, and the Subatomic Realm* (Relativity & quantum mechanics)
-11. **Part 11**: *Fourier Optics and Holography: Spatial Frequencies, Abbe and the Hologram* (spatial frequencies and the modulation transfer function, the lens as a Fourier transformer and the 4f system, Abbe’s theory of the microscope, spatial filtering and optical correlation, phase-contrast and dark-field microscopy, holography from Gabor to digital holograms)
-12. **Part 12**: *Lasers, Beams and Fibres: Stimulated Emission, Gaussian Beams and Light in Glass* (absorption, spontaneous and stimulated emission, population inversion and threshold, the laser cavity and its modes, Gaussian beams and beam quality, optical fibres and single-mode guiding, low-loss glass, erbium amplifiers and wavelength-division multiplexing)
 11. **Part 11**: *Mathematics Becomes Infinite: Calculus, Rigour, and the Limits of Reason* (Analysis, set theory & Gödel)
 12. **Part 12**: *What is Science, Really? Demarcation, Revolutions, and the Fabric of Truth* (Popper, Kuhn & epistemology)
 
@@ -134,6 +132,10 @@ A fourteen-part journey from logic gates to GPUs and beyond, covering both the d
 13. **Part 13**: *GPUs and Parallel Computing* (Amdahl and Gustafson, SIMD/SIMT, warps and latency hiding, the roofline model, tensor cores)
 14. **Part 14**: *Beyond Silicon* (chiplets, accelerators, silicon photonics, neuromorphic chips, quantum computing, a look back)
 
+### New Series: *The Language of Change* (subject: Science)
+A ten-part series on calculus and Fourier analysis from scratch, from rates of change and limits through derivatives, integrals and differential equations to complex numbers, Fourier series and the FFT, with interactive figures and worked problems in every part (in progress):
+1. **Part 1**: *Rates of Change: Slopes, Limits and the Birth of the Derivative* (average rates and secant lines, the instantaneous rate and the tangent, limits from Zeno to Weierstrass, the derivative as a function, corners and nowhere-differentiable curves, rates in science and economics)
+
 ### New Series: *Rays and Waves* (subject: Science)
 A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part:
 1. **Part 1**: *Light, Rays and Waves: Straight Lines, the Speed of Light and the Spectrum* (straight-line travel and the pinhole camera, measuring the speed of light, particles or waves, the spectrum, irradiance and the inverse-square law, when rays work)
@@ -146,6 +148,8 @@ A twelve-part series on classical optics, from rays, mirrors and lenses through 
 8. **Part 8**: *Polarisation: Polarisers, Crystals and Liquid-Crystal Displays* (the polarisation ellipse and Jones vectors, polarisers and Malus’s law, Brewster’s angle and the polarised sky, birefringence and wave plates, optical activity and the Faraday effect, liquid-crystal displays)
 9. **Part 9**: *Light in Matter: Dispersion, Absorption, Metals and the Blue Sky* (the Lorentz oscillator and the origin of the refractive index, dispersion and group velocity, the Beer–Lambert law, metals and the plasma frequency, the Fresnel equations and evanescent waves, Rayleigh and Mie scattering, Cherenkov radiation and metamaterials)
 10. **Part 10**: *Coherence: Fringes, Stars, Speckle and Photon Bunching* (temporal coherence and the coherence length, random light, spatial coherence and the van Cittert–Zernike theorem, stellar interferometers from Michelson to the Event Horizon Telescope, laser speckle, photon bunching and antibunching)
+11. **Part 11**: *Fourier Optics and Holography: Spatial Frequencies, Abbe and the Hologram* (spatial frequencies and the modulation transfer function, the lens as a Fourier transformer and the 4f system, Abbe’s theory of the microscope, spatial filtering and optical correlation, phase-contrast and dark-field microscopy, holography from Gabor to digital holograms)
+12. **Part 12**: *Lasers, Beams and Fibres: Stimulated Emission, Gaussian Beams and Light in Glass* (absorption, spontaneous and stimulated emission, population inversion and threshold, the laser cavity and its modes, Gaussian beams and beam quality, optical fibres and single-mode guiding, low-loss glass, erbium amplifiers and wavelength-division multiplexing)
 
 ### New Series: *Memory, from Synapse to Silicon* (subject: Science)
 An eight-part series on memory, from the physics that every memory must obey, through brains and synapses, to the materials and chips that store our data, with interactive figures and worked problems in every part:

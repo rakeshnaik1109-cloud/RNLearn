@@ -11504,5 +11504,60 @@ window.RNLEARN_GLOSSARY = [
   [
    "WDM"
   ]
+ ],
+ [
+  "Average rate of change",
+  "The change in a quantity divided by the change in the quantity it depends on, (f(b) − f(a))/(b − a): the slope of a secant line.",
+  []
+ ],
+ [
+  "Secant line",
+  "A straight line through two points of a curve; its slope is the average rate of change between them.",
+  [
+   "secant lines",
+   "secant"
+  ]
+ ],
+ [
+  "Tangent line",
+  "The straight line that matches a smooth curve’s direction at a point; its slope is the derivative there.",
+  [
+   "tangent lines"
+  ]
+ ],
+ [
+  "Instantaneous rate of change",
+  "The rate of change at a single point: the limit of average rates over shrinking intervals, that is, the derivative.",
+  [
+   "instantaneous rate"
+  ]
+ ],
+ [
+  "Limit",
+  "The value a function approaches as its input approaches a given point, whether or not the function is defined there; made precise by the ε–δ definition.",
+  [
+   "limits"
+  ]
+ ],
+ [
+  "Epsilon–delta definition",
+  "The precise definition of a limit: for every tolerance ε > 0 there is a distance δ > 0 such that inputs within δ of the point give outputs within ε of the limit.",
+  [
+   "ε–δ definition"
+  ]
+ ],
+ [
+  "Differentiable function",
+  "A function that has a derivative at a point (or at every point); differentiable functions are continuous, but not all continuous functions are differentiable.",
+  [
+   "differentiable"
+  ]
+ ],
+ [
+  "Weierstrass function",
+  "A function built from an infinite sum of ever faster, ever smaller cosine waves that is continuous everywhere but differentiable nowhere.",
+  [
+   "Weierstrass’s function"
+  ]
  ]
 ];
