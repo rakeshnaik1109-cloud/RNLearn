@@ -11559,5 +11559,55 @@ window.RNLEARN_GLOSSARY = [
   [
    "Weierstrass’s function"
   ]
+ ],
+ [
+  "Power rule",
+  "The rule that the derivative of xⁿ is n xⁿ⁻¹, valid for any real power n.",
+  []
+ ],
+ [
+  "Product rule",
+  "The rule for differentiating a product: (uv)′ = u′v + uv′.",
+  []
+ ],
+ [
+  "Quotient rule",
+  "The rule for differentiating a quotient: (u/v)′ = (u′v − uv′)/v².",
+  []
+ ],
+ [
+  "Chain rule",
+  "The rule for differentiating a function of a function: dy/dx = (dy/du)(du/dx); the rates multiply.",
+  []
+ ],
+ [
+  "Second derivative",
+  "The derivative of the derivative, f″; it measures how fast the slope changes, and so which way a graph bends.",
+  [
+   "second derivatives"
+  ]
+ ],
+ [
+  "Concavity",
+  "The direction in which a graph bends: concave up (like a cup) where f″ > 0, concave down (like a cap) where f″ < 0.",
+  [
+   "concave up",
+   "concave down"
+  ]
+ ],
+ [
+  "Inflection point",
+  "A point where a curve changes from bending one way to bending the other; there the second derivative changes sign.",
+  [
+   "inflection points",
+   "point of inflection"
+  ]
+ ],
+ [
+  "Radian",
+  "The unit of angle in which the arc length of a unit circle equals the angle; a full turn is 2π radians.",
+  [
+   "radians"
+  ]
  ]
 ];

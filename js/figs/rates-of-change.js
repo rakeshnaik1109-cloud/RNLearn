@@ -176,7 +176,7 @@
     var span = b - a, step = Math.pow(10, Math.floor(Math.log10(span / (n || 5)))), err = span / (n || 5) / step;
     step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
     var t = [], v = Math.ceil(a / step - 1e-9) * step;
-    for (; v <= b + 1e-9 * span; v += step) t.push([Math.abs(v) < step * 1e-6 ? 0 : v, String(Number(v.toPrecision(6))).replace('-', '−')]);
+    for (; v <= b + 1e-9 * span; v += step) { var vv = Math.abs(v) < step * 1e-6 ? 0 : v; t.push([vv, String(Number(vv.toPrecision(6))).replace('-', '−')]); }
     return t;
   }
   // a standard x–y plot of functions; o: {L,R,T,B,x0,x1,y0,y1,xl,yl} → axes with nice ticks and a zero line
@@ -208,7 +208,7 @@
 
   /* Series map */
   var SER_PART = 1;
-  var SER_SLUGS = ['rates-of-change', null, null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['rates-of-change', 'the-derivative', null, null, null, null, null, null, null, null];
   var SER_PARTS = [
     ['Rates of Change', 'Speed, slope and the idea of a limit: how to measure change at a single instant.'],
     ['The Derivative', 'The rules of differentiation: powers, products, the chain rule, exponentials, logarithms and sines.'],
