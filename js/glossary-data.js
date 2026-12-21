@@ -12015,5 +12015,71 @@ window.RNLEARN_GLOSSARY = [
   "Discrete cosine transform",
   "A variant of the discrete Fourier transform using only cosines, used in JPEG and video compression.",
   []
+ ],
+ [
+  "Vector",
+  "A quantity with size and direction, drawn as an arrow and written as a list of numbers; more generally, any element of a vector space.",
+  [
+   "vectors"
+  ]
+ ],
+ [
+  "Scalar",
+  "An ordinary number, used to scale (stretch, shrink or reverse) a vector.",
+  [
+   "scalars"
+  ]
+ ],
+ [
+  "Linear combination",
+  "A sum of vectors each multiplied by a number, such as a u + b v.",
+  [
+   "linear combinations"
+  ]
+ ],
+ [
+  "Span",
+  "The set of all linear combinations of a given collection of vectors.",
+  []
+ ],
+ [
+  "Linear independence",
+  "The property of a set of vectors that none is a linear combination of the others.",
+  [
+   "linearly independent",
+   "independent vectors"
+  ]
+ ],
+ [
+  "Basis",
+  "A linearly independent set of vectors that spans a space, so that every vector is a unique combination of them.",
+  []
+ ],
+ [
+  "Dimension",
+  "The number of vectors in any basis of a vector space: the number of independent directions it contains.",
+  []
+ ],
+ [
+  "Dot product",
+  "The number u·v = u₁v₁ + u₂v₂ + … , equal to |u||v|cos θ; zero exactly when the vectors are perpendicular.",
+  [
+   "inner product",
+   "scalar product"
+  ]
+ ],
+ [
+  "Vector space",
+  "Any collection of objects that can be added and multiplied by numbers following the usual rules, such as arrows, lists, polynomials or functions.",
+  [
+   "vector spaces"
+  ]
+ ],
+ [
+  "Quaternion",
+  "A number of the form a + bi + cj + dk with i² = j² = k² = ijk = −1, discovered by Hamilton in 1843 and used today to describe rotations.",
+  [
+   "quaternions"
+  ]
  ]
 ];

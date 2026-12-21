@@ -145,6 +145,11 @@ A ten-part series on calculus and Fourier analysis from scratch, from rates of c
 - **Part 9: [Fourier Series](https://rakeshnaik1109-cloud.github.io/RNLearn/fourier-series.html)**: the vibrating string, Fourier’s heat flow, orthogonality and coefficients, smoothness and decay, Dirichlet’s convergence, the Gibbs phenomenon and Parseval’s theorem (figures: a cooling rod mode by mode, a coefficient as an average, building waves from sines, the Gibbs overshoot and Fejér sums)
 - **Part 10: [The Fourier Transform and the FFT](https://rakeshnaik1109-cloud.github.io/RNLearn/fourier-transform-and-fft.html)**: transform pairs and the time–frequency trade-off, the sampling theorem and aliasing, the DFT, the fast Fourier transform, convolution and filtering, and applications from JPEG to MRI (figures: a pulse and its spectrum, sampling and aliasing, the FFT butterfly and operation counts, filtering a noisy signal)
 
+### New Series: *Linear Algebra You Can See* (subject: Science)
+An eight-part series on linear algebra built on pictures, from vectors and matrices as transformations through linear systems, determinants and eigenvectors to least squares, the SVD and PCA, and real-world applications, with interactive figures and worked problems in every part (in progress):
+
+- **Part 1: [Vectors](https://rakeshnaik1109-cloud.github.io/RNLearn/vectors.html)**: adding and scaling, linear combinations and span, independence, bases and coordinates, length and the dot product, documents as vectors, and the history from quaternions to vector spaces (figures: linear combinations, coordinates in a basis, the dot product and projection, cosine similarity of documents)
+
 ### New Series: *Rays and Waves* (subject: Science)
 A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part:
 1. **Part 1**: *Light, Rays and Waves: Straight Lines, the Speed of Light and the Spectrum* (straight-line travel and the pinhole camera, measuring the speed of light, particles or waves, the spectrum, irradiance and the inverse-square law, when rays work)

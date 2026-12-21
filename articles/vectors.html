@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vectors: Arrows, Lists, Combinations and the Dot Product — RNLearn</title>
+  <meta name="description" content="Vectors as arrows and lists: adding and scaling, linear combinations and span, independence, bases and coordinates, length and the dot product, and documents as vectors.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/vectors.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Vectors: Arrows, Lists, Combinations and the Dot Product — RNLearn">
+  <meta property="og:description" content="Vectors as arrows and lists: adding and scaling, linear combinations and span, independence, bases and coordinates, length and the dot product, and documents as vectors.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/vectors.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vectors: Arrows, Lists, Combinations and the Dot Product — RNLearn">
+  <meta name="twitter:description" content="Vectors as arrows and lists: adding and scaling, linear combinations and span, independence, bases and coordinates, length and the dot product, and documents as vectors.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Vectors: Arrows, Lists, Combinations and the Dot Product",
+    "description": "Vectors as arrows and lists: adding and scaling, linear combinations and span, independence, bases and coordinates, length and the dot product, and documents as vectors.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/vectors.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Vectors: Arrows, Lists, Combinations and the Dot Product</h1>
+        <p class="article-standfirst">
+          A vector is an arrow and a list of numbers at once. Adding and scaling them builds every other idea in linear algebra, and the dot product measures angles in any number of dimensions, from forces to search engines.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 1 of 8)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Arrows and Lists</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Adding and Scaling</a></li>
+              <li><a class="toc-link" href="#section-4">4. Linear Combinations and Span</a></li>
+              <li><a class="toc-link" href="#section-5">5. Bases and Coordinates</a></li>
+              <li><a class="toc-link" href="#section-6">6. Length, Angle and the Dot Product</a></li>
+              <li><a class="toc-link" href="#section-7">7. Vectors in Many Dimensions</a></li>
+              <li><a class="toc-link" href="#section-8">8. From Quaternions to Vector Spaces</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the first idea of linear algebra, the <strong>vector</strong>. A vector is an arrow with a length and a direction, and it is also a list of numbers. The two pictures support each other: arrows make the ideas visible, lists make them computable and let them run to any number of dimensions. We add and scale vectors, combine them, describe points with a <strong>basis</strong>, and measure lengths and angles with the <strong>dot product</strong>, which turns out to compare documents as well as forces.</p>
+            <p><strong>You need:</strong> coordinates in the plane and Pythagoras’s theorem. A little trigonometry helps in Section 6.</p>
+            <p><strong>Try:</strong> four interactive figures: combine two vectors to reach any point, read off coordinates in a skewed basis, watch the dot product change with angle, and rank documents by the angle between word-count vectors, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Arrows and Lists</h2>
+            <p>A wind of 20 kilometres per hour from the south-west, a push of 5 newtons upwards, a step of three blocks east and two blocks north: each has a size and a direction, and each can be drawn as an arrow. Such quantities are <strong>vectors</strong>. Write the step east and north as the pair $(3, 2)$ and the arrow becomes a list of numbers, ready for a computer.</p>
+            <p>Linear algebra is the study of vectors and of the simplest ways to transform them. It underlies computer graphics, statistics, search engines, machine learning, quantum mechanics and the engineering of almost everything. This series builds it up with pictures first, following Gilbert Strang’s approach of seeing what the algebra does. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Eight parts, from vectors to applications. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la1-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Descartes’s coordinates to documents as vectors, 1637 to 1975.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Adding and Scaling</h2>
+            <p>Two operations define vectors. To <strong>add</strong> two arrows, place the tail of the second at the tip of the first; the sum runs from the start to the end. Equivalently, it is the diagonal of the parallelogram the two arrows form, which is how Newton described the combined effect of two forces in 1687. In lists, adding is done entry by entry:</p>
+            <p>$$(3, 2) + (1, -4) = (4, -2).$$</p>
+            <p>To <strong>scale</strong> a vector by a number, multiply its length by that number: $2\mathbf{u}$ is twice as long as $\mathbf{u}$, and $-\mathbf{u}$ points the opposite way. In lists, multiply every entry: $2(3, 2) = (6, 4)$. Numbers used this way are called <strong>scalars</strong>, because they scale.</p>
+            <p>That is all. The rules are the ordinary ones: order does not matter in a sum, $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$, and scaling spreads over addition, $c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}$. The coordinate pictures behind them go back to Descartes, who in 1637 showed how to name points by pairs of numbers.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Linear Combinations and Span</h2>
+            <p>Combining the two operations gives the central construction of the subject, the <strong>linear combination</strong>:</p>
+            <p>$$a\mathbf{u} + b\mathbf{v}.$$</p>
+            <p>Take $a$ steps along $\mathbf{u}$ and $b$ steps along $\mathbf{v}$. Which points can be reached this way? If $\mathbf{u}$ and $\mathbf{v}$ point in different directions, every point of the plane can: their combinations form a slanted grid that covers everything. If they are parallel, all combinations stay on one line. The set of all combinations is called the <strong>span</strong> of the vectors.</p>
+            <figure class="fig" data-fig="fig-la1-comb">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Linear combinations.</strong> Choose how much of u and v to use. The red arrow is au + bv. For an independent pair the purple grid of combinations fills the plane; for a parallel pair they stay on a line.
+              </figcaption>
+            </figure>
+            <p>Vectors are <strong>linearly independent</strong> if none of them is a combination of the others; each adds a genuinely new direction. Two independent vectors span a plane, three span ordinary space, and in general $n$ independent vectors span an $n$-dimensional space. This is the precise meaning of <strong>dimension</strong>: the number of independent directions needed. Whether a given target can be reached, and how, is the question of solving linear equations, the subject of Part 3.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Bases and Coordinates</h2>
+            <p>A <strong>basis</strong> is a set of independent vectors that spans the whole space. Every vector can then be written as a combination of basis vectors in exactly one way, and the amounts used are its <strong>coordinates</strong> in that basis. The usual choice in the plane is $\mathbf{e}_1 = (1, 0)$ and $\mathbf{e}_2 = (0, 1)$, the <strong>standard basis</strong>, in which the coordinates of $(x, y)$ are just $x$ and $y$.</p>
+            <p>But any two independent vectors will do, and different bases suit different problems: a crystallographer uses the edges of the crystal’s unit cell, a navigator might use north and the direction of a current. The point stays put; only its description changes.</p>
+            <figure class="fig" data-fig="fig-la1-basis">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Coordinates depend on the basis.</strong> The red point is fixed by its x and y. In a skewed or rotated basis, its coordinates are the number of steps along b₁ and b₂ needed to reach it.
+              </figcaption>
+            </figure>
+            <p>Changing basis is one of the most powerful moves in linear algebra. Many later results, eigenvectors in Part 5 and the singular value decomposition in Part 7, amount to finding the basis in which a problem becomes simple. Fourier series in the companion series <em>The Language of Change</em> do exactly this for functions, using sines and cosines as the basis.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Length, Angle and the Dot Product</h2>
+            <p>The <strong>length</strong> of $\mathbf{u} = (u_1, u_2)$ follows from Pythagoras: $|\mathbf{u}| = \sqrt{u_1^2 + u_2^2}$. In three dimensions add $u_3^2$, and so on in any dimension.</p>
+            <p>The <strong>dot product</strong> multiplies matching entries and adds them:</p>
+            <p>$$\mathbf{u}\cdot\mathbf{v} = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n.$$</p>
+            <p>It is a single number, and it has a geometric meaning: $\mathbf{u}\cdot\mathbf{v} = |\mathbf{u}|\,|\mathbf{v}|\cos\theta$, where $\theta$ is the angle between the vectors. (This follows from the law of cosines applied to the triangle formed by $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{u} - \mathbf{v}$.) So the dot product is positive when the vectors point roughly the same way, zero when they are <strong>perpendicular</strong> (or <strong>orthogonal</strong>), and negative when they point roughly opposite ways. And $\mathbf{u}\cdot\mathbf{u} = |\mathbf{u}|^2$.</p>
+            <figure class="fig" data-fig="fig-la1-dot">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The dot product.</strong> Change the angle and lengths. The thick band is the projection of u onto v; the dot product is its signed length times |v|, green when positive and red when negative.
+              </figcaption>
+            </figure>
+            <p>The dot product also gives the <strong>projection</strong> of $\mathbf{u}$ onto the direction of $\mathbf{v}$, its shadow, of signed length $(\mathbf{u}\cdot\mathbf{v})/|\mathbf{v}|$. In physics the work done by a force $\mathbf{F}$ moving an object through $\mathbf{d}$ is $\mathbf{F}\cdot\mathbf{d}$: only the component of force along the motion counts. Since $|\cos\theta| \le 1$, we also get the <strong>Cauchy–Schwarz inequality</strong> $|\mathbf{u}\cdot\mathbf{v}| \le |\mathbf{u}|\,|\mathbf{v}|$, which holds in any number of dimensions.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Vectors in Many Dimensions</h2>
+            <p>Arrows stop at three dimensions, but lists do not. A colour on a screen is a vector of red, green and blue intensities. A person’s answers to a 20-question survey are a vector in 20 dimensions. A grey-scale photograph of a million pixels is a vector in a million dimensions. The rules of addition, scaling and the dot product work unchanged, and so do lengths and angles, even though nobody can picture them.</p>
+            <p>A striking use is in searching text. In the <strong>vector space model</strong> described by Gerard Salton and colleagues in 1975, each document becomes a list of how often each word appears. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Documents about similar topics have vectors pointing in similar directions, so similarity can be measured by the cosine of the angle between them:</p>
+            <p>$$\cos\theta = \frac{\mathbf{q}\cdot\mathbf{d}}{|\mathbf{q}|\,|\mathbf{d}|}.$$</p>
+            <figure class="fig" data-fig="fig-la1-docs">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Documents as vectors.</strong> A query is a vector of word counts. Change the counts and see which of four synthetic documents points in the most similar direction.
+              </figcaption>
+            </figure>
+            <p>Modern search and language models refine the idea with learned vectors, called embeddings, of hundreds of dimensions, but the comparison is still a cosine. In 1888 Giuseppe Peano took the final step of abstraction: a <strong>vector space</strong> is any collection of objects that can be added and scaled following the usual rules. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Polynomials, sound signals and functions all qualify, which is why linear algebra applies to so much.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. From Quaternions to Vector Spaces</h2>
+            <p>The modern vector took a surprisingly winding path. In 1843 William Rowan Hamilton, trying to extend complex numbers to three dimensions, discovered <strong>quaternions</strong>, numbers $a + bi + cj + dk$ with $i^2 = j^2 = k^2 = ijk = -1$, and carved the rule into a Dublin bridge. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Quaternions multiply in a way that depends on order, and their product of two “pure” quaternions contains both what we now call the dot product and the cross product.</p>
+            <p>A year later Hermann Grassmann, a schoolteacher in Stettin, published a far more general theory of quantities in any number of dimensions, with linear combinations, independence and dimension clearly defined. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> It was so abstract that almost nobody read it in his lifetime.</p>
+            <p>In the 1880s Josiah Willard Gibbs in America and Oliver Heaviside in Britain independently cut quaternions down to a practical toolkit of vectors with separate dot and cross products, suited to Maxwell’s electromagnetism. Quaternion supporters protested bitterly, but the simpler system won, spread by the 1901 textbook that Edwin Bidwell Wilson based on Gibbs’s lectures. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Quaternions survive today in a niche they fill perfectly: describing rotations in computer graphics, robotics and spacecraft.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Combining vectors</div>
+              <p>With $\mathbf{u} = (1, 2)$ and $\mathbf{v} = (3, -1)$, compute $2\mathbf{u} - \mathbf{v}$.</p>
+              <details><summary>Show solution</summary>
+              <p>$2\mathbf{u} = (2, 4)$, so $2\mathbf{u} - \mathbf{v} = (2 - 3, 4 + 1) = (-1, 5)$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Reaching a target</div>
+              <p>Find $a$ and $b$ with $a(1, 1) + b(1, -1) = (5, 1)$.</p>
+              <details><summary>Show solution</summary>
+              <p>Entry by entry: $a + b = 5$ and $a - b = 1$. Adding gives $2a = 6$, so $a = 3$ and $b = 2$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Independence</div>
+              <p>Are $(2, 6)$ and $(-1, -3)$ independent?</p>
+              <details><summary>Show solution</summary>
+              <p>No: $(2, 6) = -2(-1, -3)$. They are parallel and span only a line.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: An angle</div>
+              <p>Find the angle between $(1, 0, 1)$ and $(0, 1, 1)$.</p>
+              <details><summary>Show solution</summary>
+              <p>Dot product $0 + 0 + 1 = 1$; each has length $\sqrt 2$. So $\cos\theta = 1/2$ and $\theta = 60°$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Projection</div>
+              <p>Project $\mathbf{u} = (4, 2)$ onto $\mathbf{v} = (1, 1)$.</p>
+              <details><summary>Show solution</summary>
+              <p>$\mathbf{u}\cdot\mathbf{v} = 6$ and $|\mathbf{v}|^2 = 2$, so the projection is $\frac{6}{2}(1, 1) = (3, 3)$. The remainder $(1, -1)$ is perpendicular to $\mathbf{v}$, as it should be.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Work done</div>
+              <p>A force $\mathbf{F} = (10, 5)$ newtons pulls a sledge through $\mathbf{d} = (8, 0)$ metres. How much work does it do?</p>
+              <details><summary>Show solution</summary>
+              <p>$\mathbf{F}\cdot\mathbf{d} = 80 + 0 = 80$ joules. The vertical part of the force does no work, since the motion is horizontal.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>What do embedding directions mean?</strong> Language models represent words and ideas as vectors in hundreds or thousands of dimensions. Which directions correspond to human-interpretable concepts, and how reliably, is an active research area.</li>
+                <li><strong>Geometry in high dimensions.</strong> In many dimensions, random vectors are almost always nearly perpendicular and most of a ball’s volume lies near its surface. How these effects shape data analysis and nearest-neighbour search is still being explored.</li>
+                <li><strong>Teaching geometry or algebra first?</strong> Whether students learn linear algebra better starting from pictures or from equations remains debated in mathematics education research.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Walk a combination.</strong> On a city grid or a chessboard, reach a square using only knight-like steps of $(2, 1)$ and $(1, 2)$ and their reverses. Which squares are reachable with whole numbers of steps?</li>
+                <li><strong>Forces as arrows.</strong> Hang a weight from two strings tied to different points and sketch the strings’ pulls as arrows. They must add to an arrow pointing straight up, equal to the weight.</li>
+                <li><strong>Colour vectors.</strong> In a drawing program, mix colours by entering red, green and blue values. Adding colours of light is vector addition.</li>
+                <li><strong>Compare texts.</strong> Count five words in two news articles, form the vectors and compute the cosine of their angle by hand.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A vector is just an arrow. <strong>Reality:</strong> Anything that can be added and scaled by the usual rules is a vector, including lists, signals and functions.</li>
+                <li><strong>Myth:</strong> A vector has a fixed position. <strong>Reality:</strong> An arrow can be slid anywhere without changing it; only length and direction matter.</li>
+                <li><strong>Myth:</strong> Coordinates are a property of the point. <strong>Reality:</strong> They depend on the chosen basis.</li>
+                <li><strong>Myth:</strong> High-dimensional spaces are science fiction. <strong>Reality:</strong> Every photograph and every spreadsheet row is a vector in many dimensions.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Vectors can be added (tip to tail, or entry by entry) and scaled by numbers.</li>
+                <li>A linear combination is $a\mathbf{u} + b\mathbf{v} + \cdots$; all of them together form the span.</li>
+                <li>Independent vectors each add a new direction; a basis is an independent set that spans, and its size is the dimension.</li>
+                <li>The dot product $\mathbf{u}\cdot\mathbf{v} = \sum u_i v_i = |\mathbf{u}||\mathbf{v}|\cos\theta$ measures length, angle and projection; zero means perpendicular.</li>
+                <li>Everything works in any number of dimensions, from colours to documents.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">René Descartes</td>
+                <td style="padding:0.6rem 0.8rem;">1596–1650<br>France and the Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">La Géométrie (1637)</td>
+                <td style="padding:0.6rem 0.8rem;">Named points by numbers, joining geometry to algebra.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Rowan Hamilton</td>
+                <td style="padding:0.6rem 0.8rem;">1805–1865<br>Ireland</td>
+                <td style="padding:0.6rem 0.8rem;">Quaternions (1843)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented four-part numbers whose products contain the dot and cross products.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hermann Grassmann</td>
+                <td style="padding:0.6rem 0.8rem;">1809–1877<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Ausdehnungslehre (1844)</td>
+                <td style="padding:0.6rem 0.8rem;">Schoolteacher who created a general theory of linear combinations, independence and dimension.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Josiah Willard Gibbs</td>
+                <td style="padding:0.6rem 0.8rem;">1839–1903<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Vector analysis (1881)</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who distilled quaternions into the vector algebra of dot and cross products.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Oliver Heaviside</td>
+                <td style="padding:0.6rem 0.8rem;">1850–1925<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Vector methods in electromagnetism</td>
+                <td style="padding:0.6rem 0.8rem;">Self-taught engineer who independently developed vector analysis and rewrote Maxwell’s equations with it.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Giuseppe Peano</td>
+                <td style="padding:0.6rem 0.8rem;">1858–1932<br>Italy</td>
+                <td style="padding:0.6rem 0.8rem;">Vector space axioms (1888)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the first abstract definition of a vector space.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gerard Salton</td>
+                <td style="padding:0.6rem 0.8rem;">1927–1995<br>Germany and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Vector space model (1975)</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist who pioneered representing documents as vectors for automatic search.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about vectors.</p>
+            <figure class="fig" data-fig="fig-quiz-la1">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Salton, G., Wong, A. &amp; Yang, C. S.</strong> (1975). "A vector space model for automatic indexing." <em>Communications of the ACM</em>, 18(11): 613–620.</li>
+              <li id="ref-3"><strong>Peano, G.</strong> (1888). <em>Calcolo geometrico secondo l’Ausdehnungslehre di H. Grassmann</em>. Turin: Fratelli Bocca.</li>
+              <li id="ref-4"><strong>Hamilton, W. R.</strong> (1844). "On quaternions; or on a new system of imaginaries in algebra." <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 25: 10–13.</li>
+              <li id="ref-5"><strong>Grassmann, H.</strong> (1844). <em>Die lineale Ausdehnungslehre, ein neuer Zweig der Mathematik</em>. Leipzig: Otto Wigand.</li>
+              <li id="ref-6"><strong>Wilson, E. B.</strong> (1901). <em>Vector Analysis: A Text-book for the Use of Students of Mathematics and Physics, Founded upon the Lectures of J. Willard Gibbs</em>. New York: Charles Scribner’s Sons.</li>
+              <li id="ref-7"><strong>Crowe, M. J.</strong> (1967). <em>A History of Vector Analysis: The Evolution of the Idea of a Vectorial System</em>. Notre Dame, IN: University of Notre Dame Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 1 of 8)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/vectors.js"></script>
+</body>
+</html>
