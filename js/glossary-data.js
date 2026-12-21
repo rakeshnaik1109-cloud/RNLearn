@@ -11829,5 +11829,60 @@ window.RNLEARN_GLOSSARY = [
   "Separation of variables",
   "A method for solving differential equations by moving each variable to its own side and integrating both sides.",
   []
+ ],
+ [
+  "Second-order differential equation",
+  "A differential equation involving the second derivative of the unknown function, such as Newton’s law of motion; its solution needs two starting conditions.",
+  [
+   "second-order equation",
+   "second-order equations"
+  ]
+ ],
+ [
+  "Phase plane",
+  "A plane whose coordinates are the state variables of a system, typically position and velocity; each solution traces a path in it.",
+  [
+   "phase portrait",
+   "phase space"
+  ]
+ ],
+ [
+  "Characteristic equation",
+  "The polynomial equation obtained by substituting e^(rt) into a linear differential equation with constant coefficients; its roots determine the solutions.",
+  []
+ ],
+ [
+  "Damping ratio",
+  "A dimensionless measure ζ of the damping of an oscillator: below 1 it rings, at 1 it is critically damped, above 1 it is overdamped.",
+  []
+ ],
+ [
+  "Critical damping",
+  "The amount of damping that returns an oscillator to rest fastest without overshooting.",
+  [
+   "critically damped",
+   "overdamped",
+   "underdamped"
+  ]
+ ],
+ [
+  "Separatrix",
+  "A curve in a phase plane that separates regions of different behaviour, such as swinging and spinning in a pendulum.",
+  []
+ ],
+ [
+  "Limit cycle",
+  "An isolated closed orbit in a phase plane that nearby paths approach (or leave); an oscillation whose amplitude is set by the system itself.",
+  [
+   "limit cycles"
+  ]
+ ],
+ [
+  "Nonlinear system",
+  "A system whose equations are not linear in the unknowns, so solutions cannot simply be added; it can show limit cycles, amplitude-dependent periods and chaos.",
+  [
+   "nonlinear",
+   "nonlinear systems"
+  ]
  ]
 ];
