@@ -11443,5 +11443,66 @@ window.RNLEARN_GLOSSARY = [
   "Holographic interferometry",
   "Comparing an object with a holographic recording of itself to reveal tiny deformations or vibrations as fringes.",
   []
+ ],
+ [
+  "Maser",
+  "Microwave amplification by stimulated emission of radiation: the microwave forerunner of the laser, first built in 1954.",
+  [
+   "masers"
+  ]
+ ],
+ [
+  "Lasing threshold",
+  "The pump level at which the gain of a laser just balances its losses; above it, laser output grows in proportion to the extra pump.",
+  [
+   "laser threshold"
+  ]
+ ],
+ [
+  "Gaussian beam",
+  "A beam whose intensity falls off from its axis as a Gaussian; it keeps this shape as it travels, narrowing to a waist and spreading by diffraction.",
+  [
+   "Gaussian beams"
+  ]
+ ],
+ [
+  "Rayleigh range",
+  "The distance from the waist of a Gaussian beam over which its area doubles, πw₀²/λ; within it the beam is nearly parallel.",
+  []
+ ],
+ [
+  "Beam quality factor",
+  "M²: the ratio of a real beam’s divergence to that of a perfect Gaussian beam with the same waist.",
+  [
+   "M²"
+  ]
+ ],
+ [
+  "Single-mode fibre",
+  "An optical fibre whose core is small enough that only one guided mode propagates (V number below 2.405), avoiding pulse spreading between modes.",
+  [
+   "single-mode fibres"
+  ]
+ ],
+ [
+  "V number",
+  "The normalised frequency of a fibre, 2πa·NA/λ for core radius a; it sets how many modes the fibre guides.",
+  []
+ ],
+ [
+  "Erbium-doped fibre amplifier",
+  "A length of fibre containing erbium ions which, pumped by a laser, amplifies light near 1550 nm directly; it made long-haul multi-wavelength fibre links practical.",
+  [
+   "EDFA",
+   "erbium amplifier",
+   "erbium amplifiers"
+  ]
+ ],
+ [
+  "Wavelength-division multiplexing",
+  "Sending many signals along one fibre on different wavelengths at once.",
+  [
+   "WDM"
+  ]
  ]
 ];

@@ -23,6 +23,7 @@ A 12-part master series chronicling the history, epistemology, and methodology o
 9. **Part 9**: *Fire, Light and Fields: Energy, Heat and Electromagnetism in the Nineteenth Century* (Thermodynamics & Maxwell)
 10. **Part 10**: *The Strange New Physics: Relativity, the Quantum, and the Subatomic Realm* (Relativity & quantum mechanics)
 11. **Part 11**: *Fourier Optics and Holography: Spatial Frequencies, Abbe and the Hologram* (spatial frequencies and the modulation transfer function, the lens as a Fourier transformer and the 4f system, Abbe’s theory of the microscope, spatial filtering and optical correlation, phase-contrast and dark-field microscopy, holography from Gabor to digital holograms)
+12. **Part 12**: *Lasers, Beams and Fibres: Stimulated Emission, Gaussian Beams and Light in Glass* (absorption, spontaneous and stimulated emission, population inversion and threshold, the laser cavity and its modes, Gaussian beams and beam quality, optical fibres and single-mode guiding, low-loss glass, erbium amplifiers and wavelength-division multiplexing)
 11. **Part 11**: *Mathematics Becomes Infinite: Calculus, Rigour, and the Limits of Reason* (Analysis, set theory & Gödel)
 12. **Part 12**: *What is Science, Really? Demarcation, Revolutions, and the Fabric of Truth* (Popper, Kuhn & epistemology)
 
@@ -134,7 +135,7 @@ A fourteen-part journey from logic gates to GPUs and beyond, covering both the d
 14. **Part 14**: *Beyond Silicon* (chiplets, accelerators, silicon photonics, neuromorphic chips, quantum computing, a look back)
 
 ### New Series: *Rays and Waves* (subject: Science)
-A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part (in progress):
+A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part:
 1. **Part 1**: *Light, Rays and Waves: Straight Lines, the Speed of Light and the Spectrum* (straight-line travel and the pinhole camera, measuring the speed of light, particles or waves, the spectrum, irradiance and the inverse-square law, when rays work)
 2. **Part 2**: *Reflection and Refraction: Mirrors, Snell’s Law, Prisms and Rainbows* (the law of reflection, Fermat’s principle, Snell’s law, total internal reflection, dispersion and prisms, rainbows and mirages)
 3. **Part 3**: *Lenses and Mirrors: Focal Length, Images, Aberrations and the Achromat* (how a lens focuses, the thin-lens equation, curved mirrors, ray matrices and principal planes, chromatic aberration and the achromat, Fresnel lenses)
