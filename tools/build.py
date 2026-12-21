@@ -152,6 +152,12 @@ SERIES = {
         "label": "Linear Algebra Part",
         "lede": "An eight-part series on linear algebra, built on pictures: vectors, matrices as transformations of space, solving linear systems, determinants, eigenvectors, least squares, the singular value decomposition and PCA, and how linear algebra powers search engines, graphics, machine learning and quantum mechanics, with interactive figures and worked problems in every part.",
     },
+    "lifes-machinery": {
+        "title": "Life’s Machinery",
+        "parts": 12,
+        "label": "Life’s Machinery Part",
+        "lede": "A twelve-part series on how living things work, from cells, membranes and proteins to energy, DNA, gene expression and its control, cell division, inheritance, evolution, nerve signals and the reading and writing of genomes, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -620,6 +626,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Language of Change: a ten-part series on calculus and Fourier analysis, from rates of change and derivatives to integrals, differential equations, complex numbers and the fast Fourier transform."
             if any((x.get("series") or {}).get("id") == "linear-algebra-you-can-see" for x in posts):
                 lede += " Linear Algebra You Can See: an eight-part series on vectors, matrices, eigenvectors, least squares and the SVD, built on interactive pictures."
+            if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
+                lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
                 lede += " Ultrafast Optics: a twelve-part series on femtosecond and attosecond light pulses, from what a short pulse is to mode-locking, nonlinear optics, frequency combs and attosecond science."
             if any((x.get("series") or {}).get("id") == "reading-the-picture" for x in posts):

@@ -12373,5 +12373,68 @@ window.RNLEARN_GLOSSARY = [
   [
    "CT"
   ]
+ ],
+ [
+  "Cell",
+  "The smallest unit of life: a membrane-bound compartment that can take in materials and energy, build its own parts and divide.",
+  [
+   "cells"
+  ]
+ ],
+ [
+  "Prokaryote",
+  "A cell without a nucleus or membrane-bound organelles: bacteria and archaea.",
+  [
+   "prokaryotes",
+   "prokaryotic"
+  ]
+ ],
+ [
+  "Eukaryote",
+  "A cell with a nucleus and membrane-bound organelles, as in animals, plants, fungi and protists.",
+  [
+   "eukaryotes",
+   "eukaryotic"
+  ]
+ ],
+ [
+  "Organelle",
+  "A specialised compartment inside a eukaryotic cell, such as a mitochondrion or the Golgi apparatus, usually enclosed by membranes.",
+  [
+   "organelles"
+  ]
+ ],
+ [
+  "Mitochondrion",
+  "The organelle that makes most of a eukaryotic cell’s ATP by respiration; it descends from a bacterium and has its own DNA.",
+  [
+   "mitochondria"
+  ]
+ ],
+ [
+  "Chloroplast",
+  "The organelle in plants and algae that carries out photosynthesis; it descends from a cyanobacterium.",
+  [
+   "chloroplasts"
+  ]
+ ],
+ [
+  "Archaea",
+  "One of the three domains of life: single-celled prokaryotes distinct from bacteria, identified by Woese and Fox in 1977.",
+  [
+   "archaeon"
+  ]
+ ],
+ [
+  "Endosymbiosis",
+  "One organism living inside another; specifically, the origin of mitochondria and chloroplasts from engulfed bacteria.",
+  [
+   "endosymbiotic"
+  ]
+ ],
+ [
+  "Diffusion",
+  "The spreading of molecules by random motion from regions of higher to lower concentration; its time grows with the square of the distance.",
+  []
  ]
 ];
