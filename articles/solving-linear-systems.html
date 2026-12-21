@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning — RNLearn</title>
+  <meta name="description" content="Linear systems Ax = b: the row and column pictures, Gaussian elimination from the Nine Chapters to Gauss, LU factorisation, ill-conditioning and the condition number, and iterative methods.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/solving-linear-systems.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning — RNLearn">
+  <meta property="og:description" content="Linear systems Ax = b: the row and column pictures, Gaussian elimination from the Nine Chapters to Gauss, LU factorisation, ill-conditioning and the condition number, and iterative methods.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/solving-linear-systems.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning — RNLearn">
+  <meta name="twitter:description" content="Linear systems Ax = b: the row and column pictures, Gaussian elimination from the Nine Chapters to Gauss, LU factorisation, ill-conditioning and the condition number, and iterative methods.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning",
+    "description": "Linear systems Ax = b: the row and column pictures, Gaussian elimination from the Nine Chapters to Gauss, LU factorisation, ill-conditioning and the condition number, and iterative methods.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/solving-linear-systems.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Solving Linear Systems: Row and Column Pictures, Elimination and Conditioning</h1>
+        <p class="article-standfirst">
+          Several equations in several unknowns are lines meeting, or columns combining. Elimination, known in China two thousand years ago, solves them; nearly parallel lines amplify every error; and the largest systems are solved by refining a guess.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 3 of 8)</div>
+  <div class="series-banner-links">
+    <a href="matrices-as-transformations.html">← Part 2: Matrices as Transformations: Rotations, Shears, Projections and Multiplication</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Many Equations, Many Unknowns</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Row Picture</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Column Picture</a></li>
+              <li><a class="toc-link" href="#section-5">5. Gaussian Elimination</a></li>
+              <li><a class="toc-link" href="#section-6">6. LU Factorisation and the Cost of Solving</a></li>
+              <li><a class="toc-link" href="#section-7">7. When Small Errors Become Large</a></li>
+              <li><a class="toc-link" href="#section-8">8. Huge Systems and Iteration</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the oldest problem in linear algebra: solving several linear equations at once. Written compactly as $A\mathbf{x} = \mathbf{b}$, a system can be seen as lines or planes meeting (the <strong>row picture</strong>) or as a combination of columns reaching a target (the <strong>column picture</strong>). We solve it by <strong>Gaussian elimination</strong>, a method found in a Chinese classic two thousand years ago, see when there is one solution, none or infinitely many, learn why some systems magnify errors, and meet the iterative methods used for the millions of equations in modern simulations.</p>
+            <p><strong>You need:</strong> vectors and linear combinations (<a href="vectors.html">Part 1</a>) and matrix–vector products (<a href="matrices-as-transformations.html">Part 2</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: switch between the row and column pictures, step through elimination on three systems, watch nearly parallel lines amplify a tiny error, and follow iterative methods to (or away from) a solution, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Many Equations, Many Unknowns</h2>
+            <p>Two tickets for adults and one for a child cost 8 pounds; one adult and three children cost 9. What does each ticket cost? Puzzles like this are <strong>linear systems</strong>: each equation adds up multiples of the unknowns. Real problems have thousands or millions of unknowns, the temperatures at points of an engine block, the prices in an economic model or the forces in a bridge, and solving them is one of the most frequent tasks computers perform.</p>
+            <p>Collecting the coefficients into a matrix $A$, the unknowns into a vector $\mathbf{x}$ and the right-hand sides into $\mathbf{b}$, every such system reads $A\mathbf{x} = \mathbf{b}$. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-la-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 puts matrices to work solving equations. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-la3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From counting rods to supercomputer rankings, about 100 CE to 1993.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Row Picture</h2>
+            <p>Each linear equation in two unknowns, such as $x + 2y = 4$, describes a line in the plane. Two equations describe two lines, and a solution must lie on both: it is where they cross. Two lines can cross at one point (one solution), be parallel (no solution) or coincide (infinitely many solutions). There are no other possibilities: a linear system never has exactly two solutions.</p>
+            <p>In three unknowns each equation is a plane in space. Two planes usually meet in a line, and a third plane cuts that line at a point. But three planes can also share a whole line, or miss each other in various ways, like the pages of a half-open book or the faces of a triangular prism.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Column Picture</h2>
+            <p>Part 2 offers a second view. The product $A\mathbf{x}$ is a combination of the columns of $A$ with weights $x$ and $y$, so the system asks: <em>which combination of the columns produces $\mathbf{b}$?</em></p>
+            <p>$$x\begin{pmatrix} 1 \\ 3\end{pmatrix} + y\begin{pmatrix} 2 \\ -1\end{pmatrix} = \begin{pmatrix} 4 \\ 5\end{pmatrix}.$$</p>
+            <p>Here the answer is $x = 2$, $y = 1$. In this picture, the system can be solved for <em>every</em> $\mathbf{b}$ exactly when the columns span the whole space, that is, when they are independent. If the columns are parallel, only targets on their line can be reached. The set of reachable targets is called the <strong>column space</strong> of $A$.</p>
+            <figure class="fig" data-fig="fig-la3-pics">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Two pictures of one system.</strong> Row picture: each equation is a line and the solution is their crossing. Column picture: the solution supplies the amounts of each column needed to reach b. Change the coefficients to make the lines parallel.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Gaussian Elimination</h2>
+            <p>The standard method of solution is to <strong>eliminate</strong> unknowns one at a time. Subtract a multiple of the first equation from each of the others so that $x$ disappears from them; then use the second equation to remove $y$ from the ones below; and so on. The coefficients form a staircase, an <strong>upper triangular</strong> matrix, and the last equation contains only one unknown. Solve it, substitute upwards, and the rest follow: <strong>back substitution</strong>.</p>
+            <p>The entries used to clear each column are the <strong>pivots</strong>. If a pivot is zero, swap in a lower row. If no non-zero entry is available, that column has no pivot, and the system either has no solution (some row becomes $0 = c$ with $c \ne 0$) or infinitely many (rows become $0 = 0$, leaving a free unknown).</p>
+            <figure class="fig" data-fig="fig-la3-elim">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Elimination step by step.</strong> Choose a system and press Next step. Each step subtracts a multiple of the pivot row; then back substitution finds the unknowns. The other two systems show how elimination reveals no solution or infinitely many.
+              </figcaption>
+            </figure>
+            <p>The method is ancient. Chapter 8 of the Chinese <em>Nine Chapters on the Mathematical Art</em>, compiled around the first century, solves systems of up to six unknowns by setting the coefficients out as columns of counting rods and eliminating, exactly as above, even handling negative numbers. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> In Europe, Newton described elimination in lecture notes published in 1707, and Gauss developed an efficient notation for it while computing the orbit of the asteroid Pallas in 1810. The name “Gaussian elimination” was attached only in the twentieth century. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. LU Factorisation and the Cost of Solving</h2>
+            <p>Elimination secretly factorises the matrix. Record the multipliers used in a lower triangular matrix $L$, with ones on its diagonal, and call the final staircase $U$. Then</p>
+            <p>$$A = LU.$$</p>
+            <p>Solving $A\mathbf{x} = \mathbf{b}$ becomes two easy triangular solves, $L\mathbf{c} = \mathbf{b}$ then $U\mathbf{x} = \mathbf{c}$. The factorisation does not depend on $\mathbf{b}$, so once $A$ is factorised, each new right-hand side costs little. Alan Turing described elimination in this triangular-factorisation form in 1948. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <p>For an $n \times n$ matrix, elimination needs about $n^3/3$ multiplications. Doubling the size multiplies the work by eight. A system with a thousand unknowns takes about a third of a billion operations, a fraction of a second today. The LINPACK programs of 1979, and their successors, became so standard that since 1993 the TOP500 list ranks the world’s supercomputers by how fast they solve a huge dense system this way. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <p>In principle one could compute the inverse $A^{-1}$ and multiply, $\mathbf{x} = A^{-1}\mathbf{b}$. In practice this is slower and less accurate than elimination, and numerical analysts rarely do it.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. When Small Errors Become Large</h2>
+            <p>When computers arrived, a worry arose: every arithmetic step rounds off a little, and a large system has billions of steps. In 1947 John von Neumann and Herman Goldstine analysed how such errors grow when inverting large matrices, and in 1948 Turing studied the same question for elimination. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Two lessons emerged.</p>
+            <p>First, <strong>pivoting</strong> matters: dividing by a tiny pivot magnifies rounding errors, so programs swap rows to use the largest available pivot. Second, some systems are inherently sensitive, whatever the method. If two lines are nearly parallel, a tiny shift in one of them moves their crossing point a long way. Such systems are <strong>ill-conditioned</strong>. Turing named the measure of sensitivity the <strong>condition number</strong>: roughly, the factor by which relative errors in the data can grow in the answer.</p>
+            <figure class="fig" data-fig="fig-la3-cond">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Ill-conditioning.</strong> Two lines are nearly parallel when ε is small. Shifting one line by a small δ moves the solution from the open circle to the red point. The smaller ε, the bigger the jump.
+              </figcaption>
+            </figure>
+            <p>A condition number of $10^k$ means one can lose about $k$ digits of accuracy. Since computers keep about 16 significant digits, a system with condition number $10^{12}$ yields an answer good to only about 4 digits. No algorithm can do better, because the data themselves do not pin the answer down more precisely. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Huge Systems and Iteration</h2>
+            <p>Simulating airflow over a wing, heat in a microchip or stresses in a dam produces systems with millions of unknowns. Fortunately each equation usually involves only a few neighbouring unknowns, so the matrix is <strong>sparse</strong>: almost all its entries are zero. Elimination would fill in many of those zeros, but <strong>iterative methods</strong> leave the matrix alone and improve a guess step by step.</p>
+            <p>The simplest, published by Carl Jacobi in 1845, solves each equation for its own unknown using the previous guess for the others. The <strong>Gauss–Seidel</strong> variant uses each new value as soon as it is computed. Both converge when each diagonal entry outweighs the rest of its row, which is common in physical problems such as heat flow; otherwise they may run away.</p>
+            <figure class="fig" data-fig="fig-la3-iter">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Iterative methods.</strong> Starting from (0, 0), each sweep updates x from the first equation and y from the second. Gauss–Seidel zigzags directly between the lines; Jacobi converges more slowly; without a dominant diagonal the guesses diverge.
+              </figcaption>
+            </figure>
+            <p>Modern iterative methods, such as conjugate gradients and multigrid, converge far faster than Jacobi’s, and solve systems with billions of unknowns on supercomputers.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Ticket prices</div>
+              <p>Two adult tickets and one child ticket cost 8; one adult and three children cost 9. Find the prices.</p>
+              <details><summary>Show solution</summary>
+              <p>$2a + c = 8$ and $a + 3c = 9$. Subtract half the first from the second: $2.5c = 5$, so $c = 2$, then $a = 3$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Elimination in three unknowns</div>
+              <p>Solve $x + y + z = 6$, $2x + 3y + z = 11$, $x - y + 2z = 5$.</p>
+              <details><summary>Show solution</summary>
+              <p>Row 2 − 2·row 1: $y - z = -1$. Row 3 − row 1: $-2y + z = -1$. Add twice the new row 2: $-z = -3$, so $z = 3$, $y = 2$, $x = 1$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Which case?</div>
+              <p>For which $k$ does $x + 2y = 3$, $2x + 4y = k$ have solutions?</p>
+              <details><summary>Show solution</summary>
+              <p>Row 2 − 2·row 1 gives $0 = k - 6$. If $k = 6$ the lines coincide and there are infinitely many solutions; otherwise there are none.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: An LU factorisation</div>
+              <p>Factorise $A = \begin{pmatrix} 2 &amp; 1 \\ 6 &amp; 8\end{pmatrix}$.</p>
+              <details><summary>Show solution</summary>
+              <p>Subtract 3 × row 1 from row 2: $U = \begin{pmatrix} 2 &amp; 1 \\ 0 &amp; 5\end{pmatrix}$, $L = \begin{pmatrix} 1 &amp; 0 \\ 3 &amp; 1\end{pmatrix}$. Check: $LU = A$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The cost of size</div>
+              <p>A computer solves a 2000 × 2000 system in 0.5 seconds. Roughly how long for 20 000 × 20 000?</p>
+              <details><summary>Show solution</summary>
+              <p>Ten times larger means $10^3 = 1000$ times the work: about 500 seconds, a little over 8 minutes (if memory allows).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Sensitivity</div>
+              <p>Solve $x + y = 2$, $x + 1.001y = 2$; then change the second right-hand side to $2.001$.</p>
+              <details><summary>Show solution</summary>
+              <p>First: $0.001y = 0$, so $(x, y) = (2, 0)$. Then $0.001y = 0.001$, so $(x, y) = (1, 1)$. A change of 0.001 in the data moved the answer by more than 1.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>The fastest possible solver.</strong> Solving a dense system takes as long as multiplying matrices, and the best exponent for that is unknown (see Part 2).</li>
+                <li><strong>Mixed precision.</strong> Graphics and AI chips compute fastest with few digits. Methods that do most of the work in low precision and then refine the answer to full accuracy are an active area.</li>
+                <li><strong>Randomised solvers.</strong> Algorithms that sample random rows or sketch the matrix can solve huge systems approximately and quickly. How accurate and reliable they can be made is still under study.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Two receipts.</strong> Take two shopping receipts with the same two items in different quantities and recover each item’s price by elimination.</li>
+                <li><strong>Graph paper.</strong> Draw $x + y = 2$ and $x + 1.1y = 2.1$. Then nudge the second line slightly and see how far the crossing moves.</li>
+                <li><strong>A spreadsheet solver.</strong> Many spreadsheets can solve $A\mathbf{x} = \mathbf{b}$ with a matrix function. Try a 3 × 3 system from this page.</li>
+                <li><strong>Heat by iteration.</strong> On a grid of cells with fixed edge values, repeatedly replace each inner cell by the average of its four neighbours. That is Jacobi’s method for the steady-state heat equation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Gauss invented Gaussian elimination. <strong>Reality:</strong> It appears in Chinese mathematics nearly two thousand years earlier; Gauss improved its notation.</li>
+                <li><strong>Myth:</strong> The best way to solve $A\mathbf{x} = \mathbf{b}$ is to compute $A^{-1}$. <strong>Reality:</strong> Elimination is faster and more accurate.</li>
+                <li><strong>Myth:</strong> A linear system can have exactly two solutions. <strong>Reality:</strong> It has none, one or infinitely many.</li>
+                <li><strong>Myth:</strong> Computers solve any system to full accuracy. <strong>Reality:</strong> Ill-conditioned systems lose digits however good the algorithm.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A linear system is $A\mathbf{x} = \mathbf{b}$: lines or planes meeting (rows), or columns combining to reach $\mathbf{b}$.</li>
+                <li>There is one solution, none or infinitely many.</li>
+                <li>Elimination produces an upper triangular system solved by back substitution; it factorises $A = LU$ and costs about $n^3/3$ operations.</li>
+                <li>The condition number measures how much errors can grow; nearly parallel lines mean an ill-conditioned system.</li>
+                <li>Huge sparse systems are solved iteratively, by methods descended from Jacobi and Gauss–Seidel.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Liu Hui</td>
+                <td style="padding:0.6rem 0.8rem;">c. 225–295<br>China</td>
+                <td style="padding:0.6rem 0.8rem;">Commentary on the Nine Chapters (263)</td>
+                <td style="padding:0.6rem 0.8rem;">Wrote the classic commentary explaining the elimination method of the Nine Chapters.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Isaac Newton</td>
+                <td style="padding:0.6rem 0.8rem;">1643–1727<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Arithmetica universalis (1707)</td>
+                <td style="padding:0.6rem 0.8rem;">Described elimination of unknowns in his algebra lectures.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Friedrich Gauss</td>
+                <td style="padding:0.6rem 0.8rem;">1777–1855<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Elimination for least squares (1810)</td>
+                <td style="padding:0.6rem 0.8rem;">Systematised elimination while computing asteroid orbits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Gustav Jacob Jacobi</td>
+                <td style="padding:0.6rem 0.8rem;">1804–1851<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Iterative solution (1845)</td>
+                <td style="padding:0.6rem 0.8rem;">Solved large systems by repeated improvement of a guess.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John von Neumann</td>
+                <td style="padding:0.6rem 0.8rem;">1903–1957<br>Hungary and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Error analysis (1947)</td>
+                <td style="padding:0.6rem 0.8rem;">With Herman Goldstine, analysed rounding errors in inverting large matrices on computers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alan Turing</td>
+                <td style="padding:0.6rem 0.8rem;">1912–1954<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Condition number (1948)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied rounding errors in elimination, wrote it as a triangular factorisation and named the condition number.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jack Dongarra</td>
+                <td style="padding:0.6rem 0.8rem;">born 1950<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">LINPACK (1979)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed the LINPACK library and benchmark; Turing Award 2021.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about solving linear systems.</p>
+            <figure class="fig" data-fig="fig-quiz-la3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strang, G.</strong> (2016). <em>Introduction to Linear Algebra</em>, 5th edition. Wellesley, MA: Wellesley-Cambridge Press.</li>
+              <li id="ref-2"><strong>Shen, K., Crossley, J. N. &amp; Lun, A. W.-C.</strong> (1999). <em>The Nine Chapters on the Mathematical Art: Companion and Commentary</em>. Oxford: Oxford University Press.</li>
+              <li id="ref-3"><strong>Grcar, J. F.</strong> (2011). "Mathematicians of Gaussian elimination." <em>Notices of the American Mathematical Society</em>, 58(6): 782–792.</li>
+              <li id="ref-4"><strong>Turing, A. M.</strong> (1948). "Rounding-off errors in matrix processes." <em>The Quarterly Journal of Mechanics and Applied Mathematics</em>, 1(1): 287–308.</li>
+              <li id="ref-5"><strong>Dongarra, J. J., Bunch, J. R., Moler, C. B. &amp; Stewart, G. W.</strong> (1979). <em>LINPACK Users’ Guide</em>. Philadelphia: SIAM.</li>
+              <li id="ref-6"><strong>von Neumann, J. &amp; Goldstine, H. H.</strong> (1947). "Numerical inverting of matrices of high order." <em>Bulletin of the American Mathematical Society</em>, 53(11): 1021–1099.</li>
+              <li id="ref-7"><strong>Trefethen, L. N. &amp; Bau, D.</strong> (1997). <em>Numerical Linear Algebra</em>. Philadelphia: SIAM.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/linear-algebra-you-can-see.html">Linear Algebra You Can See</a> (Part 3 of 8)</div>
+  <div class="series-banner-links">
+    <a href="matrices-as-transformations.html">← Part 2: Matrices as Transformations: Rotations, Shears, Projections and Multiplication</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/solving-linear-systems.js"></script>
+</body>
+</html>

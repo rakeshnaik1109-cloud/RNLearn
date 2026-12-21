@@ -12130,5 +12130,67 @@ window.RNLEARN_GLOSSARY = [
   [
    "non-commutative"
   ]
+ ],
+ [
+  "Linear system",
+  "A set of linear equations in several unknowns, written compactly as Ax = b.",
+  [
+   "linear systems",
+   "system of linear equations"
+  ]
+ ],
+ [
+  "Gaussian elimination",
+  "The method of solving a linear system by subtracting multiples of equations to make the matrix upper triangular, followed by back substitution.",
+  [
+   "elimination"
+  ]
+ ],
+ [
+  "Pivot",
+  "The non-zero entry used in elimination to clear the entries below it in its column.",
+  [
+   "pivots",
+   "pivoting"
+  ]
+ ],
+ [
+  "Back substitution",
+  "Solving an upper triangular system from the last equation upwards, substituting each unknown as it is found.",
+  []
+ ],
+ [
+  "LU factorisation",
+  "Writing a matrix as A = LU, a lower triangular matrix times an upper triangular one; it records Gaussian elimination.",
+  [
+   "LU decomposition"
+  ]
+ ],
+ [
+  "Column space",
+  "The set of all combinations of a matrix’s columns: the right-hand sides b for which Ax = b has a solution.",
+  []
+ ],
+ [
+  "Condition number",
+  "A measure of how much a matrix can amplify relative errors in data when a linear system is solved; large values mean an ill-conditioned problem.",
+  [
+   "ill-conditioned",
+   "ill-conditioning"
+  ]
+ ],
+ [
+  "Sparse matrix",
+  "A matrix in which most entries are zero, typical of large simulations.",
+  [
+   "sparse"
+  ]
+ ],
+ [
+  "Iterative method",
+  "A method that improves an approximate solution step by step, such as Jacobi or Gauss–Seidel iteration, instead of solving exactly in one pass.",
+  [
+   "iterative methods"
+  ]
  ]
 ];
