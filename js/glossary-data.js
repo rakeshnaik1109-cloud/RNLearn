@@ -11391,5 +11391,57 @@ window.RNLEARN_GLOSSARY = [
   [
    "chaotic light"
   ]
+ ],
+ [
+  "Spatial frequency",
+  "The number of cycles of a pattern per unit distance, such as stripes per millimetre; images are sums of gratings of different spatial frequencies.",
+  [
+   "spatial frequencies"
+  ]
+ ],
+ [
+  "Fourier optics",
+  "The description of imaging and diffraction in terms of spatial frequencies and Fourier transforms, which a lens performs in its focal plane.",
+  []
+ ],
+ [
+  "4f system",
+  "Two lenses separated by twice their focal length, with the object and image one focal length outside them; the plane between them holds the object’s spectrum for filtering.",
+  []
+ ],
+ [
+  "Modulation transfer function",
+  "How much of the contrast of a grating of each spatial frequency an optical system passes into the image; a standard measure of sharpness.",
+  [
+   "MTF"
+  ]
+ ],
+ [
+  "Phase contrast",
+  "A microscope technique that makes transparent specimens visible by shifting the phase of the undiffracted light so that phase delays become brightness differences.",
+  [
+   "phase-contrast microscope",
+   "phase-contrast microscopy"
+  ]
+ ],
+ [
+  "Dark-field microscopy",
+  "Microscopy in which the direct light is blocked so that only light scattered by the specimen forms the image, which glows on a dark background.",
+  [
+   "dark field"
+  ]
+ ],
+ [
+  "Hologram",
+  "A recording of the interference between light from an object and a reference wave; lit again, it recreates the object’s light wave in amplitude and phase.",
+  [
+   "holograms",
+   "holography"
+  ]
+ ],
+ [
+  "Holographic interferometry",
+  "Comparing an object with a holographic recording of itself to reveal tiny deformations or vibrations as fringes.",
+  []
  ]
 ];

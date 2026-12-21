@@ -22,6 +22,7 @@ A 12-part master series chronicling the history, epistemology, and methodology o
 8. **Part 8**: *The Book of Life: Evolution, the Cell, and the Code* (Darwin, Mendel, germ theory & DNA)
 9. **Part 9**: *Fire, Light and Fields: Energy, Heat and Electromagnetism in the Nineteenth Century* (Thermodynamics & Maxwell)
 10. **Part 10**: *The Strange New Physics: Relativity, the Quantum, and the Subatomic Realm* (Relativity & quantum mechanics)
+11. **Part 11**: *Fourier Optics and Holography: Spatial Frequencies, Abbe and the Hologram* (spatial frequencies and the modulation transfer function, the lens as a Fourier transformer and the 4f system, Abbe’s theory of the microscope, spatial filtering and optical correlation, phase-contrast and dark-field microscopy, holography from Gabor to digital holograms)
 11. **Part 11**: *Mathematics Becomes Infinite: Calculus, Rigour, and the Limits of Reason* (Analysis, set theory & Gödel)
 12. **Part 12**: *What is Science, Really? Demarcation, Revolutions, and the Fabric of Truth* (Popper, Kuhn & epistemology)
 
