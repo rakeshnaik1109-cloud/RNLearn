@@ -11935,5 +11935,42 @@ window.RNLEARN_GLOSSARY = [
   "Fundamental theorem of algebra",
   "The theorem that every polynomial of degree n has exactly n complex roots, counted with multiplicity.",
   []
+ ],
+ [
+  "Fourier series",
+  "A representation of a periodic function as a sum of sines and cosines (or complex exponentials) at whole-number multiples of a basic frequency.",
+  []
+ ],
+ [
+  "Orthogonality",
+  "The property that two functions’ product integrates to zero over a period, as for sines and cosines of different whole-number frequencies; the function-space analogue of perpendicular vectors.",
+  [
+   "orthogonal"
+  ]
+ ],
+ [
+  "Heat equation",
+  "The partial differential equation ∂u/∂t = ∂²u/∂x² describing how temperature spreads; its sine modes decay like e^(−n²t).",
+  []
+ ],
+ [
+  "Wave equation",
+  "The partial differential equation ∂²y/∂t² = c² ∂²y/∂x² describing vibrating strings and other waves travelling at speed c.",
+  []
+ ],
+ [
+  "Gibbs phenomenon",
+  "The overshoot of about 9% of the jump that partial Fourier sums show near a discontinuity, however many terms are used.",
+  []
+ ],
+ [
+  "Parseval’s theorem",
+  "The statement that a signal’s energy equals the sum of the energies of its Fourier components.",
+  []
+ ],
+ [
+  "Spectrum",
+  "The sizes (and phases) of a signal’s frequency components, the recipe of the signal by frequency.",
+  []
  ]
 ];

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon — RNLearn</title>
+  <meta name="description" content="Fourier series from the vibrating string and heat flow: orthogonality and coefficients, square and triangle waves, smoothness and decay, convergence, the Gibbs overshoot and Parseval’s theorem.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fourier-series.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon — RNLearn">
+  <meta property="og:description" content="Fourier series from the vibrating string and heat flow: orthogonality and coefficients, square and triangle waves, smoothness and decay, convergence, the Gibbs overshoot and Parseval’s theorem.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fourier-series.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon — RNLearn">
+  <meta name="twitter:description" content="Fourier series from the vibrating string and heat flow: orthogonality and coefficients, square and triangle waves, smoothness and decay, convergence, the Gibbs overshoot and Parseval’s theorem.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon",
+    "description": "Fourier series from the vibrating string and heat flow: orthogonality and coefficients, square and triangle waves, smoothness and decay, convergence, the Gibbs overshoot and Parseval’s theorem.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fourier-series.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Fourier Series: Building Any Wave from Sines, Heat Flow and the Gibbs Phenomenon</h1>
+        <p class="article-standfirst">
+          Fourier claimed that any repeating shape, corners and jumps included, is a sum of smooth sines. Multiplying and averaging finds the recipe, heat flow erases the high notes first, and at every jump a stubborn 9% overshoot remains.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>12 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="complex-numbers-and-phasors.html">← Part 8: Complex Numbers and Phasors: Rotations, Euler’s Formula and Alternating Current</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Waves Made of Waves</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Vibrating String</a></li>
+              <li><a class="toc-link" href="#section-4">4. Fourier and the Flow of Heat</a></li>
+              <li><a class="toc-link" href="#section-5">5. Finding the Coefficients</a></li>
+              <li><a class="toc-link" href="#section-6">6. Building Shapes from Sines</a></li>
+              <li><a class="toc-link" href="#section-7">7. Convergence and the Gibbs Phenomenon</a></li>
+              <li><a class="toc-link" href="#section-8">8. Complex Form, Spectra and Energy</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how any repeating signal, even one with sharp corners and jumps, can be built from smooth sine and cosine waves. Joseph Fourier made this claim while solving the flow of heat, and his <strong>Fourier series</strong> became one of the most useful ideas in science. We find the recipe for each wave by multiplying and averaging, see why smooth signals need fewer harmonics, and meet the stubborn 9% overshoot at a jump called the <strong>Gibbs phenomenon</strong>.</p>
+            <p><strong>You need:</strong> integrals (<a href="the-integral.html">Part 4</a>), the heat-flow idea of differential equations (<a href="differential-equations.html">Part 6</a>), and phasors (<a href="complex-numbers-and-phasors.html">Part 8</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: watch a hot rod cool mode by mode, find a coefficient by multiplying and averaging, build square, sawtooth and triangle waves from sines, and zoom in on the Gibbs overshoot, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Waves Made of Waves</h2>
+            <p>A violin and a flute playing the same note sound different, even though both vibrate 440 times a second. The difference lies in their <em>harmonics</em>: vibrations at 880, 1320, 1760 times a second and so on, mixed in different proportions. The ear hears the mixture as tone colour. Fourier’s remarkable claim is that this is not special to music. Any repeating pattern, a heartbeat, a tide, a digital square wave, is a sum of sines and cosines at whole-number multiples of one basic frequency.</p>
+            <p>This part shows how to find that recipe and what can go wrong. Part 10 then takes away the requirement that the signal repeats, and shows how computers find spectra fast. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-cf-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 9 builds on integrals, differential equations and phasors. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-cf9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From vibrating strings to Carleson’s theorem, 1747 to 1966.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Vibrating String</h2>
+            <p>The story begins with a plucked string. In 1747 Jean le Rond d’Alembert wrote down the <strong>wave equation</strong>, $\partial^2 y/\partial t^2 = c^2\,\partial^2 y/\partial x^2$, which says the string’s acceleration at each point is proportional to its curvature there. He solved it with waves travelling left and right.</p>
+            <p>A string fixed at both ends has special shapes that vibrate without changing form: $\sin x$, $\sin 2x$, $\sin 3x$, … on a string of length $\pi$. Each is a <strong>standing wave</strong>, or <strong>mode</strong>, and mode $n$ oscillates $n$ times as fast as the first. These are the harmonics of music. In 1753 Daniel Bernoulli argued that every motion of the string is a mix of these modes. Euler and d’Alembert objected: a string plucked into a sharp triangle has a corner, and how could smooth sines add up to a corner? The argument ran for decades without a resolution, because nobody knew how to find the right mix.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Fourier and the Flow of Heat</h2>
+            <p>Joseph Fourier, a mathematician who had travelled with Napoleon’s army to Egypt and later governed a French department, studied heat flow. Temperature $u$ in a thin rod obeys the <strong>heat equation</strong> $\partial u/\partial t = \partial^2 u/\partial x^2$: a point warms if it is colder than the average of its neighbours, which is what positive curvature means.</p>
+            <p>Fourier noticed that the sine shapes again keep their form. With the rod’s ends held at zero temperature, $\sin nx$ simply shrinks: $u = e^{-n^2 t}\sin nx$ satisfies the equation, a direct use of the exponential solutions of Part 6. So if the starting temperature could be written as a sum $\sum b_n \sin nx$, the answer would be</p>
+            <p>$$u(x, t) = \sum_{n=1}^{\infty} b_n\, e^{-n^2 t} \sin nx.$$</p>
+            <p>His 1807 memoir claimed that <em>any</em> starting temperature, even one with jumps, could be written this way. The examiners, including Lagrange and Laplace, doubted the generality and criticised the rigour; the full theory appeared in his 1822 book, <em>Théorie analytique de la chaleur</em>. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-cf9-heat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A cooling rod, mode by mode.</strong> The rod’s ends are held cold. Choose a starting temperature and advance time. Each sine mode (bars) shrinks by e<sup>−n²t</sup>, so sharp features, made of high modes, vanish first, and every starting shape ends as one smooth arch.
+              </figcaption>
+            </figure>
+            <p>The figure shows why heat flow smooths things out: high harmonics are what make sharp features, and they die fastest. It is the same reason a hot spot on a frying pan spreads into a gentle warm patch.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Finding the Coefficients</h2>
+            <p>How much of each harmonic does a function contain? For a function $f$ repeating every $2\pi$, write</p>
+            <p>$$f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \big(a_n \cos nx + b_n \sin nx\big).$$</p>
+            <p>The key fact is <strong>orthogonality</strong>: over one full period, the product of two different harmonics averages to zero. For example, $\int_{-\pi}^{\pi} \sin mx \sin nx\, dx = 0$ when $m \ne n$, and equals $\pi$ when $m = n$; sines times cosines always give zero. So to find $b_n$, multiply both sides by $\sin nx$ and integrate. Every term vanishes except one, leaving</p>
+            <p>$$b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\, dx, \qquad a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\, dx.$$</p>
+            <p>This is exactly how one finds the north component of a vector: take the dot product with a unit vector pointing north. The sines and cosines act like perpendicular directions in a space of functions, an idea that returns in the companion series on linear algebra.</p>
+            <figure class="fig" data-fig="fig-cf9-coef">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A coefficient as an average.</strong> Top: a function (black) and a test wave (blue). Bottom: their product. The green area minus the red area, divided by π, is the coefficient. For sin 3x + ½ sin 5x, only n = 3 and n = 5 survive.
+              </figcaption>
+            </figure>
+            <p>Symmetry saves work. An odd function, with $f(-x) = -f(x)$, has only sine terms; an even function has only cosines and the constant. The square wave, which is $+1$ for $0 &lt; x &lt; \pi$ and $-1$ for $-\pi &lt; x &lt; 0$, is odd, and the integral gives $b_n = 4/(n\pi)$ for odd $n$ and zero for even $n$.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Building Shapes from Sines</h2>
+            <p>With the coefficients in hand, the square wave is</p>
+            <p>$$\text{square}(x) = \frac{4}{\pi}\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right).$$</p>
+            <p>Adding the terms one at a time, the sum wobbles towards the square shape, its flat tops filling in and its sides steepening. Bernoulli was right after all: smooth sines can build corners and even jumps, as long as one uses infinitely many.</p>
+            <figure class="fig" data-fig="fig-cf9-build">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Building waves from sines.</strong> Choose a wave and the number of harmonics. The red curve is the partial sum; the bars show the spectrum. The triangle wave converges far faster than the square wave or sawtooth.
+              </figcaption>
+            </figure>
+            <p>The figure shows a general law: <strong>smoothness controls how fast coefficients shrink</strong>. A function with a jump has coefficients falling like $1/n$. One that is continuous but has corners, like the triangle wave, has coefficients falling like $1/n^2$. Every extra derivative that exists buys another power of $n$. This is why smooth signals can be compressed into a few numbers, and why the sharp edges in an image or the click at the start of a sound are expensive to store.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Convergence and the Gibbs Phenomenon</h2>
+            <p>Does the series really add up to the function? In 1829 Peter Gustav Lejeune Dirichlet proved that for any function that is piecewise smooth with finitely many jumps, the series converges to $f(x)$ at every point of continuity, and at a jump to the <em>midpoint</em> of the two sides. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The square-wave series at $x = 0$ gives zero, halfway between $-1$ and $+1$.</p>
+            <p>But something odd happens near a jump. In 1898 Albert Michelson built a mechanical harmonic analyser that could add 80 harmonics. Its plot of a square wave showed a sharp “ear” on each side of every jump, overshooting the level by about 9%, and adding more terms did not make the ears go away. Josiah Willard Gibbs explained in letters to <em>Nature</em> that this was real mathematics, not a flaw of the machine. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> It turned out that Henry Wilbraham had already found and computed the overshoot in 1848, but his paper had been forgotten. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-cf9-gibbs">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The Gibbs phenomenon.</strong> A close-up of the square wave’s partial sum near the jump at 0. As N grows, the ripple moves closer to the jump but its peak stays about 9% of the jump above the level. Switch to Fejér sums to remove it.
+              </figcaption>
+            </figure>
+            <p>The overshoot tends to $(2/\pi)\operatorname{Si}(\pi) \approx 1.179$ for a jump from $-1$ to $1$, about 8.95% of the jump. There is no contradiction with Dirichlet: at any fixed $x$ the ripple eventually passes by, but there is always a ripple somewhere. The cure, found by Lipót Fejér in 1900, is to average the successive partial sums; the averaged sums never overshoot. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Engineers use the same idea, called <strong>windowing</strong>, to reduce ringing in filters and spectra.</p>
+            <p>For general functions the question proved hard. Some continuous functions have Fourier series that diverge at some points, and only in 1966 did Lennart Carleson prove that the series of any square-integrable function converges at almost every point. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Complex Form, Spectra and Energy</h2>
+            <p>Euler’s formula from Part 8 gives a neater form. Since $\cos nx$ and $\sin nx$ are combinations of $e^{inx}$ and $e^{-inx}$,</p>
+            <p>$$f(x) = \sum_{n=-\infty}^{\infty} c_n e^{inx}, \qquad c_n = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\, e^{-inx}\, dx.$$</p>
+            <p>Each $c_n$ is a phasor: its size is the amplitude of harmonic $n$ and its angle is the phase. The list of sizes is the <strong>spectrum</strong>, the recipe of the signal by frequency.</p>
+            <p>The energy of a signal, the average of $f^2$, splits cleanly among the harmonics. This is <strong>Parseval’s theorem</strong>: $\frac{1}{\pi}\int_{-\pi}^{\pi} f^2\, dx = \frac{a_0^2}{2} + \sum (a_n^2 + b_n^2)$. It is Pythagoras’s theorem in a space with infinitely many perpendicular directions. Applied to the sawtooth $f(x) = x$, it gives $\sum 1/n^2 = \pi^2/6$, the answer to the Basel problem that Euler first solved by a different route.</p>
+            <p>Practical harmonic analysis came early. In 1872 William Thomson, later Lord Kelvin, designed a tide-predicting machine: tides are a sum of harmonics driven by the Moon and Sun, and the machine added them with pulleys and a wire to draw a year of tides in hours. Today the same idea runs in every audio equaliser and spectrum display, computed by the fast algorithms of Part 10.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Square-wave coefficients</div>
+              <p>Show that the square wave has $b_n = 4/(n\pi)$ for odd $n$.</p>
+              <details><summary>Show solution</summary>
+              <p>The function is odd, so $b_n = \frac{2}{\pi}\int_0^{\pi} \sin nx\, dx = \frac{2}{\pi}\cdot\frac{1 - \cos n\pi}{n}$. For odd $n$, $\cos n\pi = -1$, giving $4/(n\pi)$; for even $n$ it is zero.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: A series for π</div>
+              <p>Put $x = \pi/2$ in the square-wave series.</p>
+              <details><summary>Show solution</summary>
+              <p>$\sin(n\pi/2)$ is $1, -1, 1, \ldots$ for $n = 1, 3, 5, \ldots$, so $1 = \frac{4}{\pi}\left(1 - \frac13 + \frac15 - \cdots\right)$, giving Leibniz’s series $1 - \frac13 + \frac15 - \cdots = \pi/4$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: At the jump</div>
+              <p>What does the sawtooth series $2\sum (-1)^{n+1}\sin(nx)/(n\pi)$ give at $x = \pi$?</p>
+              <details><summary>Show solution</summary>
+              <p>Every term is $\sin n\pi = 0$, so the sum is 0: the midpoint of the jump from $+1$ to $-1$, as Dirichlet’s theorem says.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Parseval</div>
+              <p>Use Parseval’s theorem on the square wave to find $1 + \frac19 + \frac1{25} + \cdots$.</p>
+              <details><summary>Show solution</summary>
+              <p>$\frac{1}{\pi}\int_{-\pi}^{\pi} 1\, dx = 2$, and $\sum b_n^2 = \frac{16}{\pi^2}\sum_{\text{odd}} \frac{1}{n^2}$. So $\sum_{\text{odd}} 1/n^2 = \pi^2/8$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Cooling modes</div>
+              <p>In the heat equation $u_t = u_{xx}$, by the time mode 1 has halved, how much is left of mode 3?</p>
+              <details><summary>Show solution</summary>
+              <p>Mode 1 halves when $e^{-t} = \frac12$, so $t = \ln 2$. Mode 3 is then $e^{-9\ln 2} = 2^{-9} = 1/512$ of its starting size.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Using symmetry</div>
+              <p>Which coefficients of $f(x) = |x|$ on $(-\pi, \pi)$ are zero?</p>
+              <details><summary>Show solution</summary>
+              <p>$|x|$ is even, so every $b_n = 0$. In fact $|x| = \frac{\pi}{2} - \frac{4}{\pi}\left(\cos x + \frac{\cos 3x}{9} + \frac{\cos 5x}{25} + \cdots\right)$, coefficients falling like $1/n^2$ because it has corners but no jumps.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Convergence in higher dimensions.</strong> Carleson’s theorem concerns functions of one variable. For functions on a plane or in space, which ways of adding up the series converge almost everywhere is still only partly understood.</li>
+                <li><strong>The best basis.</strong> Sines suit smooth, repeating signals but waste effort on edges. Wavelets, curvelets and learned dictionaries try to describe images and sounds with fewer numbers, and which is best for a given task is an active research question.</li>
+                <li><strong>Sparse signals.</strong> When a spectrum has only a few significant harmonics, compressed sensing can recover it from far fewer samples than classical theory demands. Understanding exactly when this works is ongoing work.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>See harmonics on a string.</strong> Pluck a guitar string while lightly touching it at the middle, then a third of the way along: you silence the first mode and hear the second or third harmonic alone.</li>
+                <li><strong>Build a square wave in a spreadsheet.</strong> In a column of $x$ values, add $\sin x + \sin 3x/3 + \cdots$ for 5, 20 and 100 terms and plot each; look for the ears at the jumps.</li>
+                <li><strong>Tone colour.</strong> Sing “oo” and then “ee” on the same note into a free spectrum-analyser app: the fundamental stays put while the harmonics change.</li>
+                <li><strong>Smoothing by heat.</strong> Put a drop of food colouring in still water and watch the sharp edges blur first, the high modes dying fastest. Strictly this is diffusion, but it obeys the same equation as heat.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Sines are smooth, so they cannot add up to a jump. <strong>Reality:</strong> Infinitely many can; the sum converges to the midpoint at the jump itself.</li>
+                <li><strong>Myth:</strong> With enough terms the Gibbs overshoot disappears. <strong>Reality:</strong> It narrows but stays about 9% of the jump high.</li>
+                <li><strong>Myth:</strong> Fourier series only apply to sound. <strong>Reality:</strong> They describe heat, tides, images, quantum states and any repeating pattern.</li>
+                <li><strong>Myth:</strong> Fourier’s work was accepted at once. <strong>Reality:</strong> His 1807 memoir was criticised by Lagrange and others; rigorous foundations took decades.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A periodic function is a sum of harmonics: $\frac{a_0}{2} + \sum (a_n\cos nx + b_n \sin nx)$, or $\sum c_n e^{inx}$.</li>
+                <li>Orthogonality gives the coefficients: multiply by the harmonic and average.</li>
+                <li>In the heat equation, mode $n$ decays like $e^{-n^2 t}$, so sharp features fade first.</li>
+                <li>Smoother functions have faster-falling coefficients: $1/n$ with jumps, $1/n^2$ with corners.</li>
+                <li>At a jump the series gives the midpoint, and partial sums overshoot by about 9% (the Gibbs phenomenon); Fejér averaging removes it.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daniel Bernoulli</td>
+                <td style="padding:0.6rem 0.8rem;">1700–1782<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Harmonics of a string (1753)</td>
+                <td style="padding:0.6rem 0.8rem;">Argued that every vibration of a string is a sum of its sine-shaped modes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Fourier</td>
+                <td style="padding:0.6rem 0.8rem;">1768–1830<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Théorie analytique de la chaleur (1822)</td>
+                <td style="padding:0.6rem 0.8rem;">Solved heat flow by expanding temperatures in sines and claimed any function could be so expanded.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Gustav Lejeune Dirichlet</td>
+                <td style="padding:0.6rem 0.8rem;">1805–1859<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Convergence (1829)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the first rigorous proof that Fourier series converge for a broad class of functions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Henry Wilbraham</td>
+                <td style="padding:0.6rem 0.8rem;">1825–1883<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">The overshoot (1848)</td>
+                <td style="padding:0.6rem 0.8rem;">First described and computed the overshoot of Fourier sums at a jump.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Josiah Willard Gibbs</td>
+                <td style="padding:0.6rem 0.8rem;">1839–1903<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Letters to Nature (1898–1899)</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who explained the overshoot seen on Michelson’s harmonic analyser; it bears his name.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lipót Fejér</td>
+                <td style="padding:0.6rem 0.8rem;">1880–1959<br>Hungary</td>
+                <td style="padding:0.6rem 0.8rem;">Averaged sums (1900)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that averaging partial sums gives convergence for every continuous function, without overshoot.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lennart Carleson</td>
+                <td style="padding:0.6rem 0.8rem;">born 1928<br>Sweden</td>
+                <td style="padding:0.6rem 0.8rem;">Carleson’s theorem (1966)</td>
+                <td style="padding:0.6rem 0.8rem;">Proved that Fourier series of square-integrable functions converge almost everywhere.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about Fourier series.</p>
+            <figure class="fig" data-fig="fig-quiz-cf9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Körner, T. W.</strong> (1988). <em>Fourier Analysis</em>. Cambridge: Cambridge University Press.</li>
+              <li id="ref-2"><strong>Fourier, J.</strong> (1822). <em>Théorie analytique de la chaleur</em>. Paris: Firmin Didot.</li>
+              <li id="ref-3"><strong>Dirichlet, P. G. L.</strong> (1829). "Sur la convergence des séries trigonométriques qui servent à représenter une fonction arbitraire entre des limites données." <em>Journal für die reine und angewandte Mathematik</em>, 4: 157–169.</li>
+              <li id="ref-4"><strong>Gibbs, J. W.</strong> (1899). "Fourier’s series." <em>Nature</em>, 59: 606.</li>
+              <li id="ref-5"><strong>Wilbraham, H.</strong> (1848). "On a certain periodic function." <em>The Cambridge and Dublin Mathematical Journal</em>, 3: 198–201.</li>
+              <li id="ref-6"><strong>Hewitt, E. &amp; Hewitt, R. E.</strong> (1979). "The Gibbs–Wilbraham phenomenon: an episode in Fourier analysis." <em>Archive for History of Exact Sciences</em>, 21(2): 129–160.</li>
+              <li id="ref-7"><strong>Fejér, L.</strong> (1900). "Sur les fonctions bornées et intégrables." <em>Comptes Rendus de l’Académie des Sciences</em>, 131: 984–987.</li>
+              <li id="ref-8"><strong>Carleson, L.</strong> (1966). "On convergence and growth of partial sums of Fourier series." <em>Acta Mathematica</em>, 116: 135–157.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="complex-numbers-and-phasors.html">← Part 8: Complex Numbers and Phasors: Rotations, Euler’s Formula and Alternating Current</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/fourier-series.js"></script>
+</body>
+</html>
