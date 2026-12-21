@@ -141,6 +141,7 @@ A twelve-part series on classical optics, from rays, mirrors and lenses through 
 5. **Part 5**: *Light as a Wave: Phase, Superposition, Huygens and Maxwell* (describing a wave, superposition and phasors, Huygens’ principle, light as an electromagnetic wave, intensity and radiation pressure, from waves to rays)
 6. **Part 6**: *Interference: Young’s Slits, Thin Films and Interferometers* (Young’s two slits, thin films and anti-reflection coatings, Newton’s rings and testing optics, the Michelson interferometer and LIGO, the Fabry–Pérot, interference at work)
 7. **Part 7**: *Diffraction: Slits, Gratings and the Limits of Sight* (the single slit and its phasors, gratings and spectrometers, the Airy disc and Rayleigh’s criterion, Fresnel zones and the Poisson spot, zone plates, X-ray crystallography and super-resolution microscopy)
+8. **Part 8**: *Polarisation: Polarisers, Crystals and Liquid-Crystal Displays* (the polarisation ellipse and Jones vectors, polarisers and Malus’s law, Brewster’s angle and the polarised sky, birefringence and wave plates, optical activity and the Faraday effect, liquid-crystal displays)
 
 ### New Series: *Memory, from Synapse to Silicon* (subject: Science)
 An eight-part series on memory, from the physics that every memory must obey, through brains and synapses, to the materials and chips that store our data, with interactive figures and worked problems in every part:

@@ -11254,5 +11254,46 @@ window.RNLEARN_GLOSSARY = [
   [
    "super-resolution"
   ]
+ ],
+ [
+  "Polariser",
+  "A device that transmits light whose field lies along one direction, its transmission axis, and blocks the perpendicular component.",
+  [
+   "polarisers",
+   "polarizer",
+   "polarizers"
+  ]
+ ],
+ [
+  "Malus’s law",
+  "The intensity of linearly polarised light passing a polariser at angle θ to its polarisation is I₀cos²θ.",
+  [
+   "Malus's law"
+  ]
+ ],
+ [
+  "Jones calculus",
+  "A method of calculating polarisation in which states are two-component complex vectors and optical elements are 2 × 2 matrices.",
+  [
+   "Jones vector",
+   "Jones vectors",
+   "Jones matrix"
+  ]
+ ],
+ [
+  "Faraday effect",
+  "The rotation of polarisation by a magnetic field along the beam; it is non-reciprocal and is used in optical isolators.",
+  [
+   "Faraday rotation",
+   "Faraday rotator"
+  ]
+ ],
+ [
+  "Liquid crystal",
+  "A state of matter whose molecules flow like a liquid but line up like a crystal, so that it is birefringent and can be switched by an electric field.",
+  [
+   "liquid crystals",
+   "liquid-crystal"
+  ]
  ]
 ];
