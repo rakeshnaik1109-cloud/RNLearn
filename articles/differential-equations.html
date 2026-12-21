@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Differential Equations: Growth, Decay, Limits and Euler’s Method — RNLearn</title>
+  <meta name="description" content="Equations of change: exponential growth and decay, radiocarbon dating, Newton’s law of cooling, the logistic curve, slope fields, and solving step by step with Euler and Runge–Kutta.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/differential-equations.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Differential Equations: Growth, Decay, Limits and Euler’s Method — RNLearn">
+  <meta property="og:description" content="Equations of change: exponential growth and decay, radiocarbon dating, Newton’s law of cooling, the logistic curve, slope fields, and solving step by step with Euler and Runge–Kutta.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/differential-equations.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Differential Equations: Growth, Decay, Limits and Euler’s Method — RNLearn">
+  <meta name="twitter:description" content="Equations of change: exponential growth and decay, radiocarbon dating, Newton’s law of cooling, the logistic curve, slope fields, and solving step by step with Euler and Runge–Kutta.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Differential Equations: Growth, Decay, Limits and Euler’s Method",
+    "description": "Equations of change: exponential growth and decay, radiocarbon dating, Newton’s law of cooling, the logistic curve, slope fields, and solving step by step with Euler and Runge–Kutta.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/differential-equations.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Differential Equations: Growth, Decay, Limits and Euler’s Method</h1>
+        <p class="article-standfirst">
+          Most laws of nature say not what a quantity is but how fast it changes. Those laws are differential equations, and their solutions date ancient bones, cool cups of coffee and bend exploding populations into S-shaped curves.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>12 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="integrals-at-work.html">← Part 5: Integrals at Work: Averages, Volumes, Work, Probability and Simpson’s Rule</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Equations of Change</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Growth and Decay</a></li>
+              <li><a class="toc-link" href="#section-4">4. Cooling and Mixing</a></li>
+              <li><a class="toc-link" href="#section-5">5. Limits to Growth: the Logistic Equation</a></li>
+              <li><a class="toc-link" href="#section-6">6. Slope Fields</a></li>
+              <li><a class="toc-link" href="#section-7">7. Euler’s Method</a></li>
+              <li><a class="toc-link" href="#section-8">8. Better Solvers and Systems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> equations whose unknowns are functions. Most laws of nature do not say what a quantity <em>is</em> but how fast it <em>changes</em>: a population grows in proportion to its size, a cup of tea cools in proportion to how much hotter it is than the room. Such laws are <strong>differential equations</strong>. Their solutions explain exponential growth and decay, radiocarbon dating, the S-shaped curve of a population meeting its limits, and, when no formula exists, they can be followed step by step on a computer.</p>
+            <p><strong>You need:</strong> derivatives (<a href="the-derivative.html">Part 2</a>), the exponential function, and integrals (<a href="the-integral.html">Part 4</a>).</p>
+            <p><strong>Try:</strong> four interactive figures: watch carbon-14 decay and coffee cool, grow a population against a ceiling, follow solutions through a slope field, and race Euler’s method against Runge–Kutta, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Equations of Change</h2>
+            <p>An ordinary equation, such as $x^2 = 4$, asks for a number. A <strong>differential equation</strong> asks for a function, and the clue is a relation between the function and its derivatives. The simplest example is</p>
+            <p>$$\frac{dy}{dt} = ky:$$</p>
+            <p>“the rate of change of $y$ is proportional to $y$”. That one sentence describes money earning compound interest, a colony of bacteria with plenty of food, the decay of a radioactive sample, and the early spread of an epidemic. Newton saw that the laws of motion are differential equations: force fixes the rate of change of velocity. Since then nearly every branch of science has been written in this language. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>This part introduces equations with one unknown function, called first-order equations because only the first derivative appears. Part 7 goes on to second-order equations and oscillations.</p>
+            <figure class="fig" data-fig="fig-cf-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 begins the differential-equations section. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-cf6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Newton’s fluxions to radiocarbon dating, 1671 to 1949.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Growth and Decay</h2>
+            <p>Which functions satisfy $dy/dt = ky$? From Part 2, the derivative of $e^{kt}$ is $ke^{kt}$, so $y = y_0 e^{kt}$ works for any starting value $y_0$, and in fact it is the only solution. For $k &gt; 0$ this is <strong>exponential growth</strong>, with a fixed <strong>doubling time</strong> $\ln 2/k$; for $k &lt; 0$ it is <strong>exponential decay</strong>, with a fixed <strong>half-life</strong> $\ln 2/|k|$.</p>
+            <p>Radioactive decay is the cleanest example. Each atom of carbon-14 has the same small chance of decaying in each second, so the number decaying per second is proportional to the number present. The half-life of carbon-14 is about 5730 years. Living things take in carbon-14 from the air; after death, it decays. Measuring what fraction is left dates bones, wood and cloth up to about 50 000 years old. In 1949 James Arnold and Willard Libby showed that the method gave the right ages for samples of known date, such as wood from Egyptian tombs. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>Growth can be startling. In 1798 Thomas Malthus argued that population, growing exponentially, must outrun food supply, which he thought grew only steadily. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> A bacterium that divides every 20 minutes would, if nothing stopped it, double 144 times in two days, producing a colony thousands of times heavier than the Earth. Something always stops it, as Section 5 shows.</p>
+            <figure class="fig" data-fig="fig-cf6-decay">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Growth, decay and cooling.</strong> Change the rate constant k. The red dots mark successive half-lives or doubling times, equally spaced in time. The coffee approaches room temperature instead of zero.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Cooling and Mixing</h2>
+            <p>In 1701 Newton published, anonymously, a scale of temperatures based on the observation that a hot body cools at a rate proportional to how much hotter it is than its surroundings. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> In symbols, with room temperature $T_a$,</p>
+            <p>$$\frac{dT}{dt} = -k\,(T - T_a).$$</p>
+            <p>The excess temperature $T - T_a$ obeys the decay equation, so $T(t) = T_a + (T_0 - T_a)e^{-kt}$. A cup of coffee at 90 °C in a 20 °C room approaches 20 °C exponentially, losing half its excess heat in each fixed interval. Forensic scientists have used the same law to estimate time of death from body temperature, though real bodies cool less simply.</p>
+            <p>The same shape describes many “approach to equilibrium” problems. Salt water flowing into a tank of fresh water, with the mixture draining at the same rate, gives a salt concentration that rises exponentially towards that of the inflow. A capacitor charging through a resistor approaches the supply voltage the same way, with a time constant equal to resistance times capacitance.</p>
+            <p>These equations can be solved by <strong>separation of variables</strong>: gather everything involving $T$ on one side and $t$ on the other, $dT/(T - T_a) = -k\,dt$, and integrate both sides to get $\ln|T - T_a| = -kt + C$.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Limits to Growth: the Logistic Equation</h2>
+            <p>No population grows exponentially for ever: food, space and predators intervene. In 1838 the Belgian mathematician Pierre-François Verhulst proposed that the per-capita growth rate falls in proportion to how close the population is to a ceiling $K$, the <strong>carrying capacity</strong>: <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <p>$$\frac{dP}{dt} = rP\left(1 - \frac{P}{K}\right).$$</p>
+            <p>When $P$ is small the bracket is close to 1 and growth is nearly exponential. As $P$ approaches $K$ the bracket shrinks to zero and growth stops. The solution is the S-shaped <strong>logistic curve</strong>,</p>
+            <p>$$P(t) = \frac{K}{1 + (K/P_0 - 1)e^{-rt}},$$</p>
+            <p>which rises fastest at $P = K/2$. Logistic curves describe yeast in a flask, the spread of a new technology through a market, and the early phases of many epidemics.</p>
+            <figure class="fig" data-fig="fig-cf6-logistic">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The logistic equation.</strong> Left: logistic growth (black) against unchecked exponential growth (red). Right: the growth rate as a function of population, a parabola that is zero at 0 and at K. Try starting above K.
+              </figcaption>
+            </figure>
+            <p>The right-hand panel shows a powerful idea: for an equation of the form $dP/dt = g(P)$, the behaviour can be read without solving anything. Where $g &gt; 0$ the population rises; where $g &lt; 0$ it falls; where $g = 0$ it stays put. These <strong>equilibria</strong> are stable if nearby populations move towards them, like $K$, and unstable if they move away, like 0.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Slope Fields</h2>
+            <p>Most differential equations cannot be solved with a formula. But a first-order equation $dy/dx = f(x, y)$ always says something definite: at every point $(x, y)$, a solution passing through it must have slope $f(x, y)$. Drawing a short line segment with that slope at many points gives a <strong>slope field</strong>, a map of the flow. Every solution is a curve that follows the segments everywhere, like a leaf carried by a stream.</p>
+            <figure class="fig" data-fig="fig-cf6-field">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Slope fields.</strong> The short lines show the slope each equation requires. The red curve is the solution through the blue starting point; move the point to explore the whole family. The last equation’s solutions escape to infinity.
+              </figcaption>
+            </figure>
+            <p>For reasonable equations a solution through each starting point exists and is unique, so solutions never cross; this was proved in the nineteenth century by Cauchy, Lipschitz and Picard. Existence does not mean the solution lasts for ever: the innocent-looking $y' = x^2 + y^2$ has solutions that shoot to infinity at a finite value of $x$.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Euler’s Method</h2>
+            <p>The slope field suggests a way to compute a solution. Start at $(x_0, y_0)$. Follow the slope there for a short step $h$:</p>
+            <p>$$y_{n+1} = y_n + h\,f(x_n, y_n), \qquad x_{n+1} = x_n + h.$$</p>
+            <p>Then look up the new slope and repeat. This is <strong>Euler’s method</strong>, described by Euler in his textbook on integral calculus in 1768. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> It is the tangent-line approximation of Part 3 applied over and over. For $y' = y$ with $y(0) = 1$, Euler’s method with step $h$ gives $y_n = (1 + h)^n$, and at $x = 1$ with $n = 1/h$ steps this is $(1 + 1/n)^n$, Bernoulli’s compound-interest formula, which approaches $e$, as it should.</p>
+            <figure class="fig" data-fig="fig-cf6-euler">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Euler versus Runge–Kutta.</strong> Solve y′ = y numerically from 0 to 2 and compare with the exact eˣ. Euler’s straight steps lag behind the curving solution; Runge–Kutta is far more accurate for the same number of steps.
+              </figcaption>
+            </figure>
+            <p>Euler’s method is simple but slow to converge: its error is proportional to $h$, so a thousand times more work buys only three more correct digits.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Better Solvers and Systems</h2>
+            <p>In 1895 Carl Runge, and in 1901 Wilhelm Kutta, showed how to do much better by sampling the slope several times within each step and combining the samples cleverly. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The classical fourth-order <strong>Runge–Kutta method</strong> (RK4) uses four slope samples per step and has an error proportional to $h^4$: doubling the number of steps cuts the error sixteen-fold. Modern solvers go further, adjusting the step size automatically to keep the error within a requested tolerance. They are used to forecast weather, plan spacecraft trajectories and simulate circuits. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p>Real systems often involve several interacting quantities, each with its own rate equation. In 1926 Vito Volterra, following work by Alfred Lotka, modelled fish ($x$) and their predators ($y$): <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <p>$$\frac{dx}{dt} = ax - bxy, \qquad \frac{dy}{dt} = -cy + dxy.$$</p>
+            <p>Prey grow when predators are few; predators grow when prey are plentiful; the populations chase each other in endless cycles. In 1927 William Kermack and Anderson McKendrick wrote a similar system for epidemics, dividing a population into susceptible, infected and recovered groups: the SIR model. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Its key number, the reproduction number $R_0$, became familiar to everyone during the COVID-19 pandemic. Such systems are best pictured not as graphs against time but as paths in a plane of the variables, an idea Part 7 develops.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Checking a solution</div>
+              <p>Show that $y = 3e^{-2t}$ solves $y' = -2y$ with $y(0) = 3$.</p>
+              <details><summary>Show solution</summary>
+              <p>$y' = 3 \cdot (-2)e^{-2t} = -2y$, and $y(0) = 3e^0 = 3$. Both conditions hold.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Radiocarbon dating</div>
+              <p>A piece of charcoal has 30% of the carbon-14 of living wood. How old is it? (Half-life 5730 years.)</p>
+              <details><summary>Show solution</summary>
+              <p>$0.30 = (1/2)^{t/5730}$, so $t = 5730 \ln(0.30)/\ln(0.5) = 5730 \times 1.737 \approx 9950$ years.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Cooling coffee</div>
+              <p>Coffee at 90 °C in a 20 °C room is 60 °C after 10 minutes. When will it be 40 °C?</p>
+              <details><summary>Show solution</summary>
+              <p>The excess falls from 70 to 40 °C in 10 min, a factor $4/7$. To reach an excess of 20 °C needs a factor $2/7$ overall: $t = 10 \ln(2/7)/\ln(4/7) = 10 \times 2.239 \approx 22.4$ minutes.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Separation of variables</div>
+              <p>Solve $dy/dx = xy$ with $y(0) = 1$.</p>
+              <details><summary>Show solution</summary>
+              <p>$dy/y = x\,dx$, so $\ln y = x^2/2 + C$. With $y(0) = 1$, $C = 0$: $y = e^{x^2/2}$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The logistic peak</div>
+              <p>A fish population in a lake follows $dP/dt = 0.4P(1 - P/5000)$ per year. What is the largest sustainable harvest?</p>
+              <details><summary>Show solution</summary>
+              <p>Growth is fastest at $P = K/2 = 2500$, where $dP/dt = 0.4 \times 2500 \times 0.5 = 500$ fish per year. Harvesting 500 a year while keeping the population at 2500 is the “maximum sustainable yield”, a concept fisheries managers use, with caution.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Euler by hand</div>
+              <p>Use Euler’s method with $h = 0.5$ to estimate $y(1)$ for $y' = x + y$, $y(0) = 1$. The exact value is $2e - 2 \approx 3.437$.</p>
+              <details><summary>Show solution</summary>
+              <p>Step 1: slope $0 + 1 = 1$, so $y(0.5) \approx 1.5$. Step 2: slope $0.5 + 1.5 = 2$, so $y(1) \approx 2.5$. The estimate is well below the truth, because the solution curves upwards; smaller steps would help.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Fitting models to data.</strong> The rate constants in a model of an epidemic or a cell are rarely known; estimating them from noisy data, and knowing how far to trust the predictions, is a central problem in mathematical biology.</li>
+                <li><strong>Learning the equations.</strong> New methods try to discover differential equations directly from data, or replace parts of them with neural networks. When such learned models can be trusted outside the data they were trained on is an open question.</li>
+                <li><strong>Stiff equations.</strong> Systems with processes on very different timescales, such as chemical reactions, force ordinary solvers to take tiny steps. Designing efficient solvers for them is an ongoing subject of numerical analysis.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Cool a mug.</strong> Measure the temperature of a mug of hot water every two minutes with a kitchen thermometer. Plot the logarithm of (temperature − room temperature) against time: it should be close to a straight line, whose slope is −k.</li>
+                <li><strong>Beer froth or bubbles.</strong> Pour a fizzy drink into a tall glass and measure the height of the foam every 15 seconds. Foam decay is often roughly exponential; find its half-life.</li>
+                <li><strong>Euler on a spreadsheet.</strong> Put $x$ in one column and $y$ in the next, with each new $y$ equal to the previous $y$ plus $h$ times the slope. Try $y' = y$ with $h = 0.1$ and compare with $e^x$.</li>
+                <li><strong>Dice decay.</strong> Roll 100 dice (or one die 100 times, tracking “survivors”), removing every six each round. The survivors fall by about a sixth each round: an exponential with half-life about 3.8 rounds.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A half-life means everything is gone after two half-lives. <strong>Reality:</strong> After two half-lives a quarter remains, after ten about a thousandth.</li>
+                <li><strong>Myth:</strong> Exponential growth just means fast growth. <strong>Reality:</strong> It means growth by a fixed factor in each fixed interval; it can start very slowly.</li>
+                <li><strong>Myth:</strong> Every differential equation has a formula for its solution. <strong>Reality:</strong> Most do not; they are understood through slope fields, equilibria and numerical solvers.</li>
+                <li><strong>Myth:</strong> Smooth equations always have solutions that exist for all time. <strong>Reality:</strong> Nonlinear equations such as $y' = y^2$ can blow up in finite time.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A differential equation relates an unknown function to its derivatives; its solution is a function.</li>
+                <li>$y' = ky$ gives $y = y_0e^{kt}$: exponential growth or decay with a fixed doubling time or half-life, $\ln 2/|k|$.</li>
+                <li>Newton’s law of cooling and the logistic equation describe approach to an equilibrium.</li>
+                <li>Slope fields show the shape of all solutions; equilibria can be stable or unstable.</li>
+                <li>Euler’s method follows the slope step by step (error $\propto h$); Runge–Kutta methods are far more accurate (error $\propto h^4$).</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Isaac Newton</td>
+                <td style="padding:0.6rem 0.8rem;">1643–1727<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Fluxional equations and cooling</td>
+                <td style="padding:0.6rem 0.8rem;">Wrote the laws of motion and the law of cooling as equations of change.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Leonhard Euler</td>
+                <td style="padding:0.6rem 0.8rem;">1707–1783<br>Switzerland and Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Euler’s method (1768)</td>
+                <td style="padding:0.6rem 0.8rem;">Systematised the solution of differential equations and gave the first numerical method.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Thomas Robert Malthus</td>
+                <td style="padding:0.6rem 0.8rem;">1766–1834<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Population growth (1798)</td>
+                <td style="padding:0.6rem 0.8rem;">Argued that unchecked population growth is geometric and must outrun food supply.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre-François Verhulst</td>
+                <td style="padding:0.6rem 0.8rem;">1804–1849<br>Belgium</td>
+                <td style="padding:0.6rem 0.8rem;">The logistic equation (1838)</td>
+                <td style="padding:0.6rem 0.8rem;">Modelled population growth that slows as it approaches a limit.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Runge</td>
+                <td style="padding:0.6rem 0.8rem;">1856–1927<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Numerical methods (1895)</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician and physicist who devised multi-stage methods for solving differential equations.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Wilhelm Kutta</td>
+                <td style="padding:0.6rem 0.8rem;">1867–1944<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">The Runge–Kutta method (1901)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed the classical fourth-order method; also a pioneer of aerodynamics.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vito Volterra</td>
+                <td style="padding:0.6rem 0.8rem;">1860–1940<br>Italy</td>
+                <td style="padding:0.6rem 0.8rem;">Predator–prey equations (1926)</td>
+                <td style="padding:0.6rem 0.8rem;">Modelled interacting species, founding mathematical ecology with Alfred Lotka.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Willard Libby</td>
+                <td style="padding:0.6rem 0.8rem;">1908–1980<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Radiocarbon dating (1949)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed dating by the exponential decay of carbon-14; Nobel Prize in Chemistry 1960.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about differential equations.</p>
+            <figure class="fig" data-fig="fig-quiz-cf6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strogatz, S. H.</strong> (2015). <em>Nonlinear Dynamics and Chaos</em>, 2nd edition. Boulder, CO: Westview Press.</li>
+              <li id="ref-2"><strong>Arnold, J. R. &amp; Libby, W. F.</strong> (1949). "Age determinations by radiocarbon content: checks with samples of known age." <em>Science</em>, 110: 678–680.</li>
+              <li id="ref-3"><strong>Malthus, T. R.</strong> (1798). <em>An Essay on the Principle of Population</em>. London: J. Johnson.</li>
+              <li id="ref-4"><strong>[Newton, I.]</strong> (1701). "Scala graduum caloris." <em>Philosophical Transactions of the Royal Society</em>, 22: 824–829.</li>
+              <li id="ref-5"><strong>Verhulst, P.-F.</strong> (1838). "Notice sur la loi que la population suit dans son accroissement." <em>Correspondance mathématique et physique</em>, 10: 113–121.</li>
+              <li id="ref-6"><strong>Euler, L.</strong> (1768). <em>Institutionum calculi integralis</em>, vol. 1. St Petersburg: Academia Imperialis Scientiarum.</li>
+              <li id="ref-7"><strong>Runge, C.</strong> (1895). "Über die numerische Auflösung von Differentialgleichungen." <em>Mathematische Annalen</em>, 46: 167–178.</li>
+              <li id="ref-8"><strong>Kutta, W.</strong> (1901). "Beitrag zur näherungsweisen Integration totaler Differentialgleichungen." <em>Zeitschrift für Mathematik und Physik</em>, 46: 435–453.</li>
+              <li id="ref-9"><strong>Hairer, E., Nørsett, S. P. &amp; Wanner, G.</strong> (1993). <em>Solving Ordinary Differential Equations I: Nonstiff Problems</em>, 2nd edition. Berlin: Springer.</li>
+              <li id="ref-10"><strong>Volterra, V.</strong> (1926). "Fluctuations in the abundance of a species considered mathematically." <em>Nature</em>, 118: 558–560.</li>
+              <li id="ref-11"><strong>Kermack, W. O. &amp; McKendrick, A. G.</strong> (1927). "A contribution to the mathematical theory of epidemics." <em>Proceedings of the Royal Society A</em>, 115: 700–721.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="integrals-at-work.html">← Part 5: Integrals at Work: Averages, Volumes, Work, Probability and Simpson’s Rule</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/differential-equations.js"></script>
+</body>
+</html>

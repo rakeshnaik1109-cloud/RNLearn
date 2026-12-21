@@ -11773,5 +11773,61 @@ window.RNLEARN_GLOSSARY = [
   [
    "Monte Carlo"
   ]
+ ],
+ [
+  "Differential equation",
+  "An equation relating an unknown function to one or more of its derivatives; its solution is a function.",
+  [
+   "differential equations"
+  ]
+ ],
+ [
+  "Exponential decay",
+  "Decrease at a rate proportional to the amount present, giving y = y₀e^(−kt) with a fixed half-life.",
+  []
+ ],
+ [
+  "Newton’s law of cooling",
+  "A body cools at a rate proportional to the difference between its temperature and that of its surroundings.",
+  []
+ ],
+ [
+  "Logistic equation",
+  "dP/dt = rP(1 − P/K): growth that is nearly exponential at first and levels off at the carrying capacity K, giving an S-shaped curve.",
+  [
+   "logistic curve",
+   "logistic growth"
+  ]
+ ],
+ [
+  "Carrying capacity",
+  "The largest population an environment can sustain; the stable equilibrium K of the logistic equation.",
+  []
+ ],
+ [
+  "Slope field",
+  "A plot of short line segments showing the slope a first-order differential equation requires at each point; solutions follow the segments.",
+  [
+   "slope fields",
+   "direction field"
+  ]
+ ],
+ [
+  "Euler’s method",
+  "A numerical method that solves y′ = f(x, y) by repeated steps y → y + h f(x, y); its error is proportional to the step size.",
+  []
+ ],
+ [
+  "Runge–Kutta method",
+  "A family of numerical methods that sample the slope several times per step; the classical fourth-order version has error proportional to h⁴.",
+  [
+   "Runge–Kutta methods",
+   "RK4"
+  ]
+ ],
+ [
+  "Separation of variables",
+  "A method for solving differential equations by moving each variable to its own side and integrating both sides.",
+  []
  ]
 ];
