@@ -11108,5 +11108,63 @@ window.RNLEARN_GLOSSARY = [
   "Eikonal equation",
   "The equation for the phase of a wave in the short-wavelength limit, from which the rays of geometrical optics follow.",
   []
+ ],
+ [
+  "Michelson interferometer",
+  "An interferometer that splits a beam into two perpendicular arms with a beam splitter and recombines the beams returned by two mirrors.",
+  [
+   "Michelson interferometers"
+  ]
+ ],
+ [
+  "Fabry–Pérot interferometer",
+  "Two parallel, highly reflecting mirrors between which light bounces many times, transmitting only narrow bands of frequencies.",
+  [
+   "Fabry–Pérot",
+   "Fabry-Perot interferometer",
+   "Fabry–Perot interferometer"
+  ]
+ ],
+ [
+  "Free spectral range",
+  "The frequency spacing c/2d between neighbouring transmission peaks of a Fabry–Pérot interferometer or laser cavity of length d.",
+  []
+ ],
+ [
+  "Thin-film interference",
+  "Interference between light reflected from the front and back surfaces of a film whose thickness is comparable to the wavelength, giving colours or cancelling reflection.",
+  []
+ ],
+ [
+  "Dielectric mirror",
+  "A mirror made of alternating quarter-wave layers of high and low refractive index whose reflections add in step; it can reflect more than 99.99% of the light.",
+  [
+   "dielectric mirrors"
+  ]
+ ],
+ [
+  "Newton’s rings",
+  "Concentric interference rings formed in the thin air gap between a curved lens and a flat plate; the dark ring radii are √(mλR).",
+  [
+   "Newton's rings"
+  ]
+ ],
+ [
+  "Structural colour",
+  "Colour produced by interference or diffraction in structures with features comparable to the wavelength of light, rather than by pigments.",
+  [
+   "structural colours",
+   "structural color"
+  ]
+ ],
+ [
+  "Optical coherence tomography",
+  "A medical imaging method that uses broadband interferometry to build micrometre-resolution cross-sections of tissue such as the retina.",
+  []
+ ],
+ [
+  "Sagnac effect",
+  "The shift between light beams sent in opposite directions round a rotating loop, used in optical gyroscopes.",
+  []
  ]
 ];
