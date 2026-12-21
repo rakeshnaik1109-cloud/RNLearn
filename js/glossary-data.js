@@ -11669,5 +11669,48 @@ window.RNLEARN_GLOSSARY = [
    "l’Hôpital’s rule",
    "L'Hôpital's rule"
   ]
+ ],
+ [
+  "Riemann sum",
+  "A sum of the areas of thin rectangles, Σ f(xₖ) Δx, approximating the area under a curve.",
+  [
+   "Riemann sums"
+  ]
+ ],
+ [
+  "Definite integral",
+  "The limit of Riemann sums as the strips become thin, written ∫ₐᵇ f(x) dx: the signed area under f between a and b.",
+  [
+   "definite integrals"
+  ]
+ ],
+ [
+  "Antiderivative",
+  "A function F whose derivative is f; also called an indefinite integral, written ∫ f(x) dx = F(x) + C.",
+  [
+   "antiderivatives",
+   "indefinite integral",
+   "indefinite integrals"
+  ]
+ ],
+ [
+  "Constant of integration",
+  "The arbitrary constant C in an indefinite integral, present because adding a constant does not change a derivative.",
+  []
+ ],
+ [
+  "Signed area",
+  "Area counted positive above the axis and negative below it; what a definite integral measures.",
+  []
+ ],
+ [
+  "Net change theorem",
+  "The integral of a rate of change over an interval equals the total change in the quantity: ∫ₐᵇ Q′ dt = Q(b) − Q(a).",
+  []
+ ],
+ [
+  "Lebesgue integral",
+  "A more general integral, defined by slicing the range of a function rather than its domain; the foundation of modern analysis and probability.",
+  []
  ]
 ];
