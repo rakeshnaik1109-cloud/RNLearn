@@ -11609,5 +11609,65 @@ window.RNLEARN_GLOSSARY = [
   [
    "radians"
   ]
+ ],
+ [
+  "Second-derivative test",
+  "At a critical point, a negative second derivative means a local maximum and a positive one a local minimum.",
+  []
+ ],
+ [
+  "Optimisation",
+  "Finding the input that makes a quantity as large or as small as possible, often by setting a derivative to zero.",
+  [
+   "optimization"
+  ]
+ ],
+ [
+  "Linear approximation",
+  "Approximating a function near a point by its tangent line: f(a + h) ≈ f(a) + f′(a)h.",
+  [
+   "linearisation",
+   "linearization"
+  ]
+ ],
+ [
+  "Newton’s method",
+  "An iterative method for solving f(x) = 0 by repeatedly replacing x with x − f(x)/f′(x); also called the Newton–Raphson method.",
+  [
+   "Newton–Raphson method",
+   "Newton-Raphson method"
+  ]
+ ],
+ [
+  "Quadratic convergence",
+  "Convergence in which the error is roughly squared at each step, so the number of correct digits roughly doubles.",
+  []
+ ],
+ [
+  "Taylor series",
+  "The infinite series f(a) + f′(a)h + f″(a)h²/2! + …, which rebuilds a smooth function from its derivatives at one point.",
+  [
+   "Taylor polynomial",
+   "Taylor polynomials",
+   "Maclaurin series"
+  ]
+ ],
+ [
+  "Radius of convergence",
+  "The distance from the centre of a power series within which it converges; outside it, the series diverges.",
+  []
+ ],
+ [
+  "Mean value theorem",
+  "For a smooth function on an interval, at some point the derivative equals the average rate of change over the interval.",
+  []
+ ],
+ [
+  "L’Hôpital’s rule",
+  "A rule for limits of the form 0/0 or ∞/∞: the limit of f/g equals the limit of f′/g′ when the latter exists.",
+  [
+   "l’Hôpital’s rule",
+   "L'Hôpital's rule"
+  ]
  ]
 ];

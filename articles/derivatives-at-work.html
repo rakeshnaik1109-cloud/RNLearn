@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Derivatives at Work: Optimisation, Approximation, Newton’s Method and Taylor Series — RNLearn</title>
+  <meta name="description" content="Using derivatives: finding maxima and minima, the tangent-line approximation, Newton’s method for solving equations, Taylor series, the mean value theorem and l’Hôpital’s rule.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/derivatives-at-work.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Derivatives at Work: Optimisation, Approximation, Newton’s Method and Taylor Series — RNLearn">
+  <meta property="og:description" content="Using derivatives: finding maxima and minima, the tangent-line approximation, Newton’s method for solving equations, Taylor series, the mean value theorem and l’Hôpital’s rule.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/derivatives-at-work.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Derivatives at Work: Optimisation, Approximation, Newton’s Method and Taylor Series — RNLearn">
+  <meta name="twitter:description" content="Using derivatives: finding maxima and minima, the tangent-line approximation, Newton’s method for solving equations, Taylor series, the mean value theorem and l’Hôpital’s rule.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Derivatives at Work: Optimisation, Approximation, Newton’s Method and Taylor Series",
+    "description": "Using derivatives: finding maxima and minima, the tangent-line approximation, Newton’s method for solving equations, Taylor series, the mean value theorem and l’Hôpital’s rule.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/derivatives-at-work.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Derivatives at Work: Optimisation, Approximation, Newton’s Method and Taylor Series</h1>
+        <p class="article-standfirst">
+          Set a derivative to zero and you find the best design. Replace a curve by its tangent and you get a quick estimate. Slide down tangents and you solve equations to sixteen digits. Add more derivatives and you can compute sines and logarithms.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-21">21 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>13 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-derivative.html">← Part 2: The Derivative: Powers, Products, Chains and the Number e</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Putting Derivatives to Work</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Peaks and Troughs</a></li>
+              <li><a class="toc-link" href="#section-4">4. Optimisation Problems</a></li>
+              <li><a class="toc-link" href="#section-5">5. Straight-Line Approximation</a></li>
+              <li><a class="toc-link" href="#section-6">6. Newton’s Method</a></li>
+              <li><a class="toc-link" href="#section-7">7. Taylor Series</a></li>
+              <li><a class="toc-link" href="#section-8">8. The Mean Value Theorem and l’Hôpital’s Rule</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> what derivatives are for. Setting a derivative to zero finds the best design, the cheapest route or the path of light. Replacing a curve by its tangent gives quick, accurate estimates. Sliding down tangents, Newton’s method finds roots of equations to sixteen digits in a handful of steps. And adding higher derivatives builds the Taylor series, the polynomials that calculators and computers use to evaluate $\sin$, $e^x$ and $\ln$.</p>
+            <p><strong>You need:</strong> the rules of <a href="the-derivative.html">Part 2</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: design the biggest box, test the tangent-line approximation, run Newton’s method (and find its trap), and build Taylor polynomials of growing degree, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Putting Derivatives to Work</h2>
+            <p>A derivative tells you how a quantity responds to a small change. That simple fact has three great uses. First, at the best possible choice, the highest profit or the lowest cost, a small change makes no first-order difference, so the derivative is zero: that is how optimal designs are found. Second, over a short distance a curve is almost its tangent, so derivatives give simple, accurate approximations. Third, approximations can be improved step by step, giving fast methods for solving equations and for computing functions. This part treats each in turn. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-cf-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 puts derivatives to work. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-cf3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Kepler’s wine barrels to Cayley’s fractal question, 1615 to 1879.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Peaks and Troughs</h2>
+            <p>In 1615 Johannes Kepler, buying wine for his wedding, became curious about how merchants measured the volume of a barrel with a single rod. Studying barrels of different shapes, he noticed that near the shape of greatest volume, small changes in the proportions hardly changed the volume at all. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> That observation is the heart of optimisation. At a smooth peak or trough of a function the tangent is horizontal:</p>
+            <p>$$f'(x) = 0.$$</p>
+            <p>Points where this happens are called <strong>critical points</strong>. Not every critical point is a peak or trough ($x^3$ has a flat tangent at 0 but keeps rising), so we need a test. The <strong>second-derivative test</strong> says: if $f'(a) = 0$ and $f''(a) &lt; 0$, the graph is bending downwards, so $a$ is a local maximum; if $f''(a) &gt; 0$ it is a local minimum. The largest value on a closed interval is either at a critical point or at one of the ends, so to find it, compare those few candidates.</p>
+            <p>Fermat was finding maxima this way in the 1630s, two generations before calculus had a name: he compared $f(x)$ with $f(x + e)$, treated them as nearly equal, divided by $e$ and then set $e$ to zero, which is setting the derivative to zero. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Optimisation Problems</h2>
+            <p>A classic problem: from a rectangular sheet of card 30 cm by 20 cm, cut equal squares of side $x$ from the corners and fold up the sides to make an open box. Which $x$ gives the largest volume? The volume is</p>
+            <p>$$V(x) = x(30 - 2x)(20 - 2x),$$</p>
+            <p>and it is zero both when $x = 0$ (no sides) and when $x = 10$ (no base), so there must be a best size in between. Expanding, $V = 4x^3 - 100x^2 + 600x$, so $V'(x) = 12x^2 - 200x + 600$. Setting this to zero and solving the quadratic gives $x \approx 3.92$ cm and a volume of about 1056 cm³. The other root, 12.7 cm, is outside the sensible range.</p>
+            <figure class="fig" data-fig="fig-cf3-box">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The biggest box.</strong> Choose the size of the corner squares. The graph shows the volume and its tangent; at the best size, the tangent is flat. Change the length of the sheet and the best corner size moves.
+              </figcaption>
+            </figure>
+            <p>The same pattern, write the quantity as a function of one variable, differentiate, set to zero, solves problems from the shape of a drinks can that uses the least metal to the speed at which a lorry uses the least fuel per kilometre. Nature optimises too. In 1662 Fermat showed that light travelling between two media follows the path that takes the least time, and that setting the derivative of the travel time to zero gives exactly Snell’s law of refraction. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> When a quantity depends on many variables, as the error of a machine-learning model does, the same idea becomes <strong>gradient descent</strong>: repeatedly step downhill in the direction in which the function falls fastest.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Straight-Line Approximation</h2>
+            <p>Close to a point $a$, a smooth function is nearly its tangent line:</p>
+            <p>$$f(a + h) \approx f(a) + f'(a)\,h.$$</p>
+            <p>This <strong>linear approximation</strong> is how engineers and scientists estimate small effects every day. For $\sqrt{x}$ near 4: $\sqrt{4 + h} \approx 2 + h/4$, so $\sqrt{4.1} \approx 2.025$ (true value 2.0248). For small angles in radians, $\sin h \approx h$, which is why a pendulum swinging through small angles behaves simply. A steel rail 100 m long whose length grows by 12 millionths of itself per degree grows by about 1.2 mm per degree, an estimate that is itself a derivative.</p>
+            <figure class="fig" data-fig="fig-cf3-linear">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The tangent-line approximation.</strong> The green tangent at the blue point stands in for the curve. Move away from the point and watch the red error grow. Halving the step roughly quarters the error.
+              </figcaption>
+            </figure>
+            <p>How good is it? The error comes from the bending of the curve, and it is roughly $\tfrac12 f''(a)\,h^2$: it shrinks like the <em>square</em> of the step. Halve the distance and the error falls by a factor of four. This is what “locally straight” means quantitatively.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Newton’s Method</h2>
+            <p>Linear approximation also solves equations. To find a root of $f(x) = 0$, start with a guess $x_0$. Replace the curve by its tangent at $x_0$ and solve the much easier linear equation $f(x_0) + f'(x_0)(x - x_0) = 0$. Its solution,</p>
+            <p>$$x_1 = x_0 - \frac{f(x_0)}{f'(x_0)},$$</p>
+            <p>is usually a much better guess. Repeat. For $f(x) = x^2 - 2$, starting at $x_0 = 3$, the guesses are 1.833, 1.462, 1.4149, 1.41421362, 1.414213562373095: $\sqrt 2$ to sixteen figures in five steps. Close to a root, the error is roughly squared at every step, so the number of correct digits doubles each time; this is called <strong>quadratic convergence</strong>.</p>
+            <p>Newton described a version of the method in <em>De analysi</em>, written in 1669 and circulated in manuscript, using it on $x^3 - 2x - 5 = 0$; it was printed only in 1711. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Joseph Raphson published a simpler iterative form in 1690, and the modern formula with the derivative was set out by Thomas Simpson in 1740. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The method is still at the core of the software that solves equations in engineering, finance and science.</p>
+            <figure class="fig" data-fig="fig-cf3-newton">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Newton’s method.</strong> Press Next step to follow each tangent down to the axis. The table shows the digits locking in. In the last example, starting at 0, the method cycles for ever between 0 and 1.
+              </figcaption>
+            </figure>
+            <p>Newton’s method can fail. A flat tangent sends the next guess off to infinity, and some starting points lead to endless cycles, as the last example in Figure 5 shows. In 1879 Arthur Cayley asked which root the method finds from each starting point when complex numbers are allowed. For quadratics the answer is simple; for cubics he could not solve it, and a century later computers showed why: the boundaries between the regions are fractals. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Taylor Series</h2>
+            <p>If one derivative gives a line, more derivatives give better curves. The polynomial of degree $n$ that matches $f$ and its first $n$ derivatives at $a$ is the <strong>Taylor polynomial</strong></p>
+            <p>$$f(a + h) \approx f(a) + f'(a)\,h + \frac{f''(a)}{2!}h^2 + \frac{f'''(a)}{3!}h^3 + \dots + \frac{f^{(n)}(a)}{n!}h^n.$$</p>
+            <p>Brook Taylor published the general series in 1715, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> and Colin Maclaurin used series about $a = 0$ so widely in his <em>Treatise of Fluxions</em> of 1742 that they are called Maclaurin series. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Since every derivative of $e^x$ at 0 is 1, and those of $\sin x$ cycle through $0, 1, 0, -1$:</p>
+            <p>$$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots, \qquad \sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$$</p>
+            <figure class="fig" data-fig="fig-cf3-taylor">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Taylor polynomials.</strong> Raise the degree and watch the red polynomial hug the black curve over a wider and wider range. For sin x and eˣ this goes on for ever; for ln(1 + x) and 1/(1 + x²) the polynomials never escape the green band.
+              </figcaption>
+            </figure>
+            <p>For $e^x$ and $\sin x$ the series converge for every $x$. Others work only within a <strong>radius of convergence</strong>: the series for $\ln(1 + x)$ converges only for $-1 &lt; x \le 1$. A surprise is $1/(1 + x^2)$, which is smooth for every real $x$, yet whose series $1 - x^2 + x^4 - \cdots$ diverges for $|x| &gt; 1$. The explanation lies off the real line, at $x = \pm i$, where the function blows up; Part 8 introduces the complex numbers that make sense of it.</p>
+            <p>Taylor polynomials are how machines compute. A calculator does not look up $\sin 0.3$; it evaluates a short polynomial, after first using identities to bring the angle close to zero where few terms are needed.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. The Mean Value Theorem and l’Hôpital’s Rule</h2>
+            <p>Two results tie the subject together. The <strong>mean value theorem</strong> says that if you drive 120 km in 1.5 hours, at some instant your speedometer read exactly 80 km/h: for a smooth function on an interval, somewhere the instantaneous rate equals the average rate,</p>
+            <p>$$f'(c) = \frac{f(b) - f(a)}{b - a} \quad \text{for some } c \text{ between } a \text{ and } b.$$</p>
+            <p>It sounds obvious, but it is the bridge from information about derivatives to information about functions. It proves, for example, that a function with zero derivative everywhere is constant, and Lagrange used it in 1797 to bound the error of a Taylor polynomial. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p><strong>L’Hôpital’s rule</strong> handles limits of the form $0/0$. If $f(a) = g(a) = 0$, then near $a$ both are almost linear, $f \approx f'(a)(x - a)$ and $g \approx g'(a)(x - a)$, so their ratio tends to $f'(a)/g'(a)$. For example, $\lim_{x \to 0} \sin x / x = \cos 0 / 1 = 1$. The rule appeared in l’Hôpital’s 1696 textbook, but it was Johann Bernoulli’s, sold to l’Hôpital with his lessons. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Classifying critical points</div>
+              <p>Find and classify the critical points of $f(x) = x^3 - 3x$.</p>
+              <details><summary>Show solution</summary>
+              <p>$f'(x) = 3x^2 - 3 = 0$ at $x = \pm 1$. $f''(x) = 6x$: at $x = -1$ it is $-6$, a local maximum ($f = 2$); at $x = 1$ it is $+6$, a local minimum ($f = -2$).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: The largest field</div>
+              <p>A farmer has 200 m of fencing to make a rectangular pen against a long wall (no fence needed on that side). What dimensions give the largest area?</p>
+              <details><summary>Show solution</summary>
+              <p>With two sides of length $x$ perpendicular to the wall, the third side is $200 - 2x$, and the area is $A = x(200 - 2x)$. $A' = 200 - 4x = 0$ at $x = 50$ m. The pen is 50 m by 100 m, area 5000 m².</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A quick estimate</div>
+              <p>Use a linear approximation to estimate $\sqrt[3]{27.5}$.</p>
+              <details><summary>Show solution</summary>
+              <p>For $f(x) = x^{1/3}$ at $a = 27$: $f(27) = 3$ and $f'(27) = \tfrac13 \cdot 27^{-2/3} = 1/27$. So $\sqrt[3]{27.5} \approx 3 + 0.5/27 = 3.0185$. The true value is 3.01844.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Newton’s own equation</div>
+              <p>Take one Newton step for $x^3 - 2x - 5 = 0$ from $x_0 = 2$.</p>
+              <details><summary>Show solution</summary>
+              <p>$f(2) = -1$ and $f'(2) = 3 \cdot 4 - 2 = 10$, so $x_1 = 2 + 0.1 = 2.1$. One more step gives 2.094568, against the root 2.0945515.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: A Taylor polynomial</div>
+              <p>Use the degree-2 Taylor polynomial of $\cos x$ at 0 to estimate $\cos 0.2$.</p>
+              <details><summary>Show solution</summary>
+              <p>$\cos 0 = 1$, $\cos'(0) = -\sin 0 = 0$, $\cos''(0) = -\cos 0 = -1$. So $\cos x \approx 1 - x^2/2$ and $\cos 0.2 \approx 0.98$. The true value is 0.980067; the next term, $x^4/24 = 0.000067$, accounts for the difference.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: L’Hôpital’s rule</div>
+              <p>Find $\displaystyle\lim_{x \to 0} \frac{e^x - 1}{x}$.</p>
+              <details><summary>Show solution</summary>
+              <p>Both top and bottom tend to 0. Differentiating each: $e^x / 1 \to 1$. This is the slope of $e^x$ at 0, as found in Part 2.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Optimising with many variables.</strong> Training a neural network means minimising a function of billions of variables with many local minima and saddle points. Why simple gradient descent finds good solutions at all is only partly understood.</li>
+                <li><strong>Where Newton’s method goes.</strong> The fractal basins Cayley wondered about are still studied; finding starting points guaranteed to reach every root of a polynomial was solved only in 2001, and making it efficient remains an active topic. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></li>
+                <li><strong>Fast, accurate functions.</strong> Choosing polynomials that compute $\sin$, $\exp$ and $\log$ to the last bit as quickly as possible, on every kind of processor, is an ongoing engineering problem.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Experiments with everyday things</div>
+              <ul>
+                <li><strong>Build the best box.</strong> Cut corners of 2, 4 and 6 cm from three A4 sheets, fold them into boxes and fill each with rice or lentils. Which holds most? Compare with the calculus answer for a 29.7 × 21 cm sheet, about 4.04 cm.</li>
+                <li><strong>Newton on a calculator.</strong> Type 3, then repeatedly compute (Ans + 2/Ans)/2, which is Newton’s method for $\sqrt 2$. Count the steps to fill the display.</li>
+                <li><strong>Small angles.</strong> In radian mode, compare $\sin x$ with $x$ for $x = 0.5, 0.2, 0.1, 0.05$. How small must the angle be for agreement to three figures?</li>
+                <li><strong>The mean value theorem in the car.</strong> On a journey, note the distance and time between two points, compute the average speed, and watch for the moment the speedometer shows it.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Where $f' = 0$ there is always a maximum or minimum. <strong>Reality:</strong> It may be neither, as for $x^3$ at 0; check with $f''$ or the signs of $f'$.</li>
+                <li><strong>Myth:</strong> The largest value is always where $f' = 0$. <strong>Reality:</strong> On a closed interval it may be at an end point.</li>
+                <li><strong>Myth:</strong> Newton’s method always finds a root. <strong>Reality:</strong> It can diverge or cycle; it is reliable only from a good starting guess.</li>
+                <li><strong>Myth:</strong> More terms of a Taylor series always help. <strong>Reality:</strong> Outside the radius of convergence, adding terms makes things worse.</li>
+                <li><strong>Myth:</strong> Calculators store tables of sines. <strong>Reality:</strong> They compute them with polynomial approximations and other algorithms.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>At a smooth maximum or minimum, $f' = 0$; the sign of $f''$ tells which.</li>
+                <li>To optimise: express the quantity in one variable, differentiate, set to zero, and check the ends.</li>
+                <li>Linear approximation: $f(a + h) \approx f(a) + f'(a)h$, with error roughly $\tfrac12 f''(a)h^2$.</li>
+                <li>Newton’s method, $x \to x - f(x)/f'(x)$, doubles the correct digits each step near a root, but can fail from a poor start.</li>
+                <li>Taylor series rebuild a function from its derivatives at one point; they converge within a radius that may be infinite.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Johannes Kepler</td>
+                <td style="padding:0.6rem 0.8rem;">1571–1630<br>Germany and Austria</td>
+                <td style="padding:0.6rem 0.8rem;">Wine barrels (1615)</td>
+                <td style="padding:0.6rem 0.8rem;">Astronomer who noticed that near a maximum, small changes hardly matter, while studying barrel volumes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre de Fermat</td>
+                <td style="padding:0.6rem 0.8rem;">1607–1665<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Maxima, minima and least time</td>
+                <td style="padding:0.6rem 0.8rem;">Found maxima and tangents before calculus, and derived refraction from the principle of least time.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Isaac Newton</td>
+                <td style="padding:0.6rem 0.8rem;">1643–1727<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Newton’s method (1669)</td>
+                <td style="padding:0.6rem 0.8rem;">Solved equations by successive linear corrections, among many other contributions to calculus.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Raphson</td>
+                <td style="padding:0.6rem 0.8rem;">c. 1648–1715<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Iterative root finding (1690)</td>
+                <td style="padding:0.6rem 0.8rem;">Published a simpler iterative version of Newton’s method.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Brook Taylor</td>
+                <td style="padding:0.6rem 0.8rem;">1685–1731<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Taylor series (1715)</td>
+                <td style="padding:0.6rem 0.8rem;">Published the general series expressing a function through its derivatives at a point.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Colin Maclaurin</td>
+                <td style="padding:0.6rem 0.8rem;">1698–1746<br>Scotland</td>
+                <td style="padding:0.6rem 0.8rem;"><em>Treatise of Fluxions</em> (1742)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave a rigorous account of Newton’s calculus and used series about zero widely.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph-Louis Lagrange</td>
+                <td style="padding:0.6rem 0.8rem;">1736–1813<br>Italy and France</td>
+                <td style="padding:0.6rem 0.8rem;">The mean value theorem (1797)</td>
+                <td style="padding:0.6rem 0.8rem;">Used the theorem to give the remainder term of Taylor’s series.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Cayley</td>
+                <td style="padding:0.6rem 0.8rem;">1821–1895<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Newton’s method in the complex plane (1879)</td>
+                <td style="padding:0.6rem 0.8rem;">Asked which root Newton’s method reaches from each starting point, a question answered by fractals.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions to check what you remember about putting derivatives to work.</p>
+            <figure class="fig" data-fig="fig-quiz-cf3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Stewart, J.</strong> (2015). <em>Calculus</em>, 8th edition. Boston: Cengage Learning.</li>
+              <li id="ref-2"><strong>Kepler, J.</strong> (1615). <em>Nova stereometria doliorum vinariorum</em>. Linz: Johannes Plancus.</li>
+              <li id="ref-3"><strong>Kline, M.</strong> (1972). <em>Mathematical Thought from Ancient to Modern Times</em>. New York: Oxford University Press.</li>
+              <li id="ref-4"><strong>Newton, I.</strong> (1711). <em>Analysis per quantitatum series, fluxiones, ac differentias</em>, ed. W. Jones. London: Pearson. (Includes <em>De analysi</em>, written 1669.)</li>
+              <li id="ref-5"><strong>Ypma, T. J.</strong> (1995). "Historical development of the Newton–Raphson method." <em>SIAM Review</em>, 37(4): 531–551.</li>
+              <li id="ref-6"><strong>Cayley, A.</strong> (1879). "The Newton–Fourier imaginary problem." <em>American Journal of Mathematics</em>, 2(1): 97.</li>
+              <li id="ref-7"><strong>Taylor, B.</strong> (1715). <em>Methodus incrementorum directa et inversa</em>. London: Innys.</li>
+              <li id="ref-8"><strong>Maclaurin, C.</strong> (1742). <em>A Treatise of Fluxions</em>. Edinburgh: Ruddimans.</li>
+              <li id="ref-9"><strong>Lagrange, J.-L.</strong> (1797). <em>Théorie des fonctions analytiques</em>. Paris: Imprimerie de la République.</li>
+              <li id="ref-10"><strong>l’Hôpital, G. de</strong> (1696). <em>Analyse des infiniment petits, pour l’intelligence des lignes courbes</em>. Paris: Imprimerie Royale.</li>
+              <li id="ref-11"><strong>Hubbard, J., Schleicher, D. &amp; Sutherland, S.</strong> (2001). "How to find all roots of complex polynomials by Newton’s method." <em>Inventiones Mathematicae</em>, 146: 1–33.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/language-of-change.html">The Language of Change</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-derivative.html">← Part 2: The Derivative: Powers, Products, Chains and the Number e</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/derivatives-at-work.js"></script>
+</body>
+</html>

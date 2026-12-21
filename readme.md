@@ -136,6 +136,7 @@ A fourteen-part journey from logic gates to GPUs and beyond, covering both the d
 A ten-part series on calculus and Fourier analysis from scratch, from rates of change and limits through derivatives, integrals and differential equations to complex numbers, Fourier series and the FFT, with interactive figures and worked problems in every part (in progress):
 1. **Part 1**: *Rates of Change: Slopes, Limits and the Birth of the Derivative* (average rates and secant lines, the instantaneous rate and the tangent, limits from Zeno to Weierstrass, the derivative as a function, corners and nowhere-differentiable curves, rates in science and economics)
 2. **Part 2**: *The Derivative: Powers, Products, Chains and the Number e* (the power, sum, product and quotient rules, the chain rule, why eˣ is its own derivative and the natural logarithm, sines and cosines in radians, reading a graph from its first and second derivatives)
+3. **Part 3**: *Derivatives at Work: Optimisation, Approximation, Newton’s Method and Taylor Series* (critical points and the second-derivative test, optimisation from boxes to Fermat’s least time, linear approximation and its error, Newton’s method and its traps, Taylor series and the radius of convergence, the mean value theorem and l’Hôpital’s rule)
 
 ### New Series: *Rays and Waves* (subject: Science)
 A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part:

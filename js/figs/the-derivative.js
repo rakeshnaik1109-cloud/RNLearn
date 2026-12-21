@@ -208,7 +208,7 @@
 
   /* Series map */
   var SER_PART = 2;
-  var SER_SLUGS = ['rates-of-change', 'the-derivative', null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['rates-of-change', 'the-derivative', 'derivatives-at-work', null, null, null, null, null, null, null];
   var SER_PARTS = [
     ['Rates of Change', 'Speed, slope and the idea of a limit: how to measure change at a single instant.'],
     ['The Derivative', 'The rules of differentiation: powers, products, the chain rule, exponentials, logarithms and sines.'],
