@@ -13293,5 +13293,44 @@ window.RNLEARN_GLOSSARY = [
   "Efficiency at maximum power",
   "The efficiency, about 1 − √(T_C/T_H), of an engine optimised for power output rather than efficiency.",
   []
+ ],
+ [
+  "T–S diagram",
+  "A plot of temperature against entropy, on which heat is the area under a reversible path.",
+  [
+   "temperature–entropy diagram"
+  ]
+ ],
+ [
+  "Isentropic",
+  "At constant entropy; a reversible adiabatic process.",
+  []
+ ],
+ [
+  "Irreversible process",
+  "A process that creates entropy and cannot be undone without changes elsewhere.",
+  [
+   "irreversibility"
+  ]
+ ],
+ [
+  "Entropy of mixing",
+  "The entropy gained when different substances mix.",
+  []
+ ],
+ [
+  "Gibbs paradox",
+  "The puzzle that mixing identical gases gives no entropy while any small difference gives a finite amount.",
+  []
+ ],
+ [
+  "Exergy",
+  "The maximum useful work obtainable from energy in given surroundings.",
+  []
+ ],
+ [
+  "Lost work",
+  "Work potential destroyed by irreversibility, equal to ambient temperature times entropy created.",
+  []
  ]
 ];
