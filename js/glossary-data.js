@@ -12810,5 +12810,54 @@ window.RNLEARN_GLOSSARY = [
   [
    "stem cells"
   ]
+ ],
+ [
+  "Sister chromatid",
+  "One of the two identical copies of a chromosome made by DNA replication, joined at the centromere.",
+  [
+   "sister chromatids",
+   "chromatid",
+   "chromatids"
+  ]
+ ],
+ [
+  "Cell cycle",
+  "The sequence of growth (G1), DNA copying (S), preparation (G2) and division (M) in a dividing cell.",
+  []
+ ],
+ [
+  "Cyclin",
+  "A protein whose level rises and falls through the cell cycle, switching on cyclin-dependent kinases.",
+  [
+   "cyclins"
+  ]
+ ],
+ [
+  "Checkpoint",
+  "A control point where the cell cycle halts if conditions are wrong, for example if DNA is damaged.",
+  [
+   "checkpoints"
+  ]
+ ],
+ [
+  "Telomere",
+  "A protective repeated sequence at the end of a chromosome, which shortens with each division in most cells.",
+  [
+   "telomeres"
+  ]
+ ],
+ [
+  "Oncogene",
+  "A gene whose overactive form drives cancer; usually a mutated growth-promoting gene.",
+  [
+   "oncogenes"
+  ]
+ ],
+ [
+  "Tumour suppressor",
+  "A gene that restrains cell division; losing both copies can contribute to cancer.",
+  [
+   "tumour suppressors"
+  ]
  ]
 ];
