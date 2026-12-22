@@ -12859,5 +12859,40 @@ window.RNLEARN_GLOSSARY = [
   [
    "tumour suppressors"
   ]
+ ],
+ [
+  "Dominant",
+  "An allele whose effect shows even when only one copy is present.",
+  []
+ ],
+ [
+  "Recessive",
+  "An allele whose effect shows only when two copies are present.",
+  []
+ ],
+ [
+  "Segregation",
+  "Separation of the two copies of a gene into different gametes (Mendel’s first law).",
+  []
+ ],
+ [
+  "Punnett square",
+  "A grid showing all combinations of gametes from two parents and the resulting offspring.",
+  []
+ ],
+ [
+  "Centimorgan",
+  "Unit of genetic map distance: 1% recombination between two nearby genes.",
+  [
+   "centimorgans",
+   "cM"
+  ]
+ ],
+ [
+  "Hardy–Weinberg principle",
+  "In a large randomly mating population with no selection, migration or mutation, allele and genotype frequencies stay constant: p², 2pq, q².",
+  [
+   "Hardy–Weinberg"
+  ]
  ]
 ];
