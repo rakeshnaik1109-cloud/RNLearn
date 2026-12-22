@@ -12436,5 +12436,74 @@ window.RNLEARN_GLOSSARY = [
   "Diffusion",
   "The spreading of molecules by random motion from regions of higher to lower concentration; its time grows with the square of the distance.",
   []
+ ],
+ [
+  "Phospholipid",
+  "A molecule with a water-loving head and two oily tails; phospholipids form the bilayer of cell membranes.",
+  [
+   "phospholipids"
+  ]
+ ],
+ [
+  "Lipid bilayer",
+  "A sheet two molecules thick with oily tails inside and water-loving heads outside; the basic structure of every cell membrane.",
+  [
+   "bilayer"
+  ]
+ ],
+ [
+  "Fluid mosaic model",
+  "The picture of a membrane as a fluid lipid bilayer in which proteins float and drift, proposed by Singer and Nicolson in 1972.",
+  []
+ ],
+ [
+  "Osmosis",
+  "The movement of water across a membrane towards the side with more dissolved particles.",
+  []
+ ],
+ [
+  "Osmotic pressure",
+  "The pressure needed to stop water flowing into a solution by osmosis; for dilute solutions π = cRT.",
+  []
+ ],
+ [
+  "Isotonic",
+  "Having the same total concentration of dissolved particles as a cell’s interior, so there is no net water flow.",
+  [
+   "hypotonic",
+   "hypertonic"
+  ]
+ ],
+ [
+  "Ion channel",
+  "A membrane protein forming a pore through which particular ions flow down their gradient.",
+  [
+   "ion channels"
+  ]
+ ],
+ [
+  "Carrier protein",
+  "A membrane protein that binds a molecule, changes shape and releases it on the other side; its rate saturates.",
+  [
+   "carrier proteins",
+   "transporter"
+  ]
+ ],
+ [
+  "Active transport",
+  "Moving a substance across a membrane against its concentration gradient, using energy.",
+  []
+ ],
+ [
+  "Sodium–potassium pump",
+  "A membrane enzyme that uses one ATP to move three Na⁺ out and two K⁺ into the cell.",
+  []
+ ],
+ [
+  "Aquaporin",
+  "A membrane channel that lets water through rapidly; discovered by Peter Agre’s group.",
+  [
+   "aquaporins"
+  ]
  ]
 ];

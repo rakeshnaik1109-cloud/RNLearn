@@ -160,6 +160,7 @@ An eight-part series on linear algebra built on pictures, from vectors and matri
 ### New Series: *Life’s Machinery* (subject: Science)
 A twelve-part series on how living things work, from cells, membranes and proteins to energy, DNA, gene expression and its control, cell division, inheritance, evolution, nerve signals and the reading and writing of genomes, with interactive figures and worked problems in every part (in progress):
 - **Part 1: [Cells: The Units of Life](https://rakeshnaik1109-cloud.github.io/RNLearn/cells-the-units-of-life.html)**: Hooke and Leeuwenhoek, the cell theory, the resolution limit of microscopes, why cells are small (surface, volume and diffusion), animal, plant and bacterial cells, the three domains of life and endosymbiosis (figures: the scale of life, the resolution limit, why cells are small, inside three kinds of cell)
+- **Part 2: [Membranes and Transport](https://rakeshnaik1109-cloud.github.io/RNLearn/membranes-and-transport.html)**: the lipid bilayer and fluid mosaic model, diffusion and Fick’s law, osmosis and osmotic pressure, aquaporins, ion channels and saturating carriers, the sodium–potassium pump and secondary active transport (figures: diffusion across a membrane, osmosis and cell volume, channels versus carriers, the pump step by step)
 
 ### New Series: *Rays and Waves* (subject: Science)
 A twelve-part series on classical optics, from rays, mirrors and lenses through the wave nature of light to lasers and fibres, with interactive figures and worked problems in every part:
