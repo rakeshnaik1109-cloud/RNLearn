@@ -12894,5 +12894,39 @@ window.RNLEARN_GLOSSARY = [
   [
    "Hardy–Weinberg"
   ]
+ ],
+ [
+  "Evolution",
+  "Change in the heritable characteristics of populations over generations; in genetic terms, change in allele frequencies.",
+  []
+ ],
+ [
+  "Fitness",
+  "The relative number of offspring an individual or genotype leaves in the next generation.",
+  []
+ ],
+ [
+  "Adaptation",
+  "A heritable trait that improves survival or reproduction in a given environment, or the process that produces it.",
+  [
+   "adaptations"
+  ]
+ ],
+ [
+  "Fixation",
+  "The point at which an allele reaches 100% frequency in a population, all alternatives having been lost.",
+  [
+   "fixed"
+  ]
+ ],
+ [
+  "Neutral theory",
+  "Kimura’s theory that most molecular changes have little effect on fitness and spread by drift.",
+  []
+ ],
+ [
+  "Fluctuation test",
+  "Luria and Delbrück’s experiment showing that mutations arise randomly before selection, revealed by jackpot cultures.",
+  []
  ]
 ];
