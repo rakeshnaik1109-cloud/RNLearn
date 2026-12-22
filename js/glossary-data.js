@@ -13382,5 +13382,49 @@ window.RNLEARN_GLOSSARY = [
   "Adiabatic demagnetisation",
   "Cooling a magnetic material by removing a magnetic field while it is thermally isolated.",
   []
+ ],
+ [
+  "Conduction",
+  "Heat transfer through a material by molecular collisions and electrons, without bulk motion.",
+  []
+ ],
+ [
+  "Thermal radiation",
+  "Electromagnetic radiation emitted by a body because of its temperature.",
+  [
+   "radiation"
+  ]
+ ],
+ [
+  "Fourier’s law",
+  "Conductive heat flux is proportional to the temperature gradient: q = −k dT/dx.",
+  []
+ ],
+ [
+  "Thermal conductivity",
+  "A material’s ability to conduct heat, in W/(m·K).",
+  []
+ ],
+ [
+  "U-value",
+  "The rate of heat loss through a building element per square metre per kelvin of temperature difference.",
+  [
+   "U-values"
+  ]
+ ],
+ [
+  "Thermal diffusivity",
+  "α = k/(ρc), which sets how fast temperature changes spread through a material.",
+  []
+ ],
+ [
+  "Stefan–Boltzmann law",
+  "The power radiated by a black body is σT⁴ per unit area.",
+  []
+ ],
+ [
+  "Emissivity",
+  "The fraction of black-body radiation a real surface emits, between 0 and 1.",
+  []
  ]
 ];
