@@ -13514,5 +13514,40 @@ window.RNLEARN_GLOSSARY = [
   "Climate sensitivity",
   "The eventual global warming from a doubling of carbon dioxide.",
   []
+ ],
+ [
+  "Rankine cycle",
+  "The steam power cycle of pumping, boiling, expansion through a turbine and condensation.",
+  []
+ ],
+ [
+  "Combined cycle",
+  "A gas turbine whose hot exhaust raises steam for a second, steam-turbine cycle.",
+  [
+   "combined cycles"
+  ]
+ ],
+ [
+  "Combined heat and power",
+  "Generating electricity while using the rejected heat for heating; also called cogeneration.",
+  [
+   "CHP",
+   "cogeneration"
+  ]
+ ],
+ [
+  "District heating",
+  "A network of pipes carrying hot water from central sources to heat buildings.",
+  []
+ ],
+ [
+  "Primary energy",
+  "Energy in its original form, such as fuel, before any conversion.",
+  []
+ ],
+ [
+  "Electrification",
+  "Replacing fuel-burning devices with electric ones such as heat pumps and electric vehicles.",
+  []
  ]
 ];
