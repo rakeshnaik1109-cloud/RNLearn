@@ -12736,5 +12736,79 @@ window.RNLEARN_GLOSSARY = [
   [
    "frameshift"
   ]
+ ],
+ [
+  "Gene regulation",
+  "Control of when, where and how strongly a gene is expressed.",
+  [
+   "gene control"
+  ]
+ ],
+ [
+  "Operon",
+  "A group of bacterial genes transcribed together from one promoter and controlled as a unit.",
+  [
+   "operons",
+   "lac operon"
+  ]
+ ],
+ [
+  "Repressor",
+  "A protein that binds DNA near a gene and blocks its transcription.",
+  [
+   "repressors"
+  ]
+ ],
+ [
+  "Operator",
+  "The stretch of DNA where a repressor binds to switch off an operon.",
+  []
+ ],
+ [
+  "Diauxie",
+  "Two-phase growth of bacteria on two sugars, using one first and then switching to the other.",
+  []
+ ],
+ [
+  "Cooperativity",
+  "Binding in which one molecule makes the binding of the next easier, producing a steep, switch-like response.",
+  [
+   "cooperative"
+  ]
+ ],
+ [
+  "Transcription factor",
+  "A protein that binds specific DNA sequences to switch genes on or off.",
+  [
+   "transcription factors"
+  ]
+ ],
+ [
+  "Enhancer",
+  "A DNA region that boosts transcription of a gene, sometimes from tens of thousands of bases away.",
+  [
+   "enhancers"
+  ]
+ ],
+ [
+  "Epigenetics",
+  "Heritable changes in gene activity, such as DNA methylation, that do not alter the DNA sequence.",
+  [
+   "epigenetic"
+  ]
+ ],
+ [
+  "RNA interference",
+  "Silencing of a gene by small RNAs that match its messenger RNA.",
+  [
+   "RNAi"
+  ]
+ ],
+ [
+  "Stem cell",
+  "A cell that can both renew itself and give rise to specialised cell types.",
+  [
+   "stem cells"
+  ]
  ]
 ];
