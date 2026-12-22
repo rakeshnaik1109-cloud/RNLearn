@@ -12685,5 +12685,56 @@ window.RNLEARN_GLOSSARY = [
   [
    "mutations"
   ]
+ ],
+ [
+  "Messenger RNA",
+  "mRNA: a short-lived RNA copy of a gene that carries its instructions to the ribosome.",
+  [
+   "mRNA"
+  ]
+ ],
+ [
+  "Transcription",
+  "Copying a gene’s DNA sequence into RNA, carried out by RNA polymerase.",
+  []
+ ],
+ [
+  "Translation",
+  "Building a protein by reading the codons of an mRNA on a ribosome.",
+  []
+ ],
+ [
+  "Genetic code",
+  "The table relating the 64 codons to 20 amino acids and three stop signals; nearly universal across life.",
+  []
+ ],
+ [
+  "Ribosome",
+  "The RNA–protein machine that translates mRNA into protein.",
+  [
+   "ribosomes"
+  ]
+ ],
+ [
+  "Transfer RNA",
+  "tRNA: an adaptor molecule that carries an amino acid and matches it to a codon.",
+  [
+   "tRNA",
+   "transfer RNAs"
+  ]
+ ],
+ [
+  "Intron",
+  "A non-coding stretch within a gene that is spliced out of the RNA before translation.",
+  [
+   "introns"
+  ]
+ ],
+ [
+  "Reading frame",
+  "The way a sequence is divided into consecutive triplets; shifting it by one or two bases changes every codon after the shift.",
+  [
+   "frameshift"
+  ]
  ]
 ];
