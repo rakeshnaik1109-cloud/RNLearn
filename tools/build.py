@@ -164,6 +164,12 @@ SERIES = {
         "label": "Heat Part",
         "lede": "A twelve-part series on classical and applied thermodynamics: temperature, heat as energy, the gas laws, the first law, engines, Carnot’s limit, entropy, refrigerators and heat pumps, how heat moves, phase changes, weather and climate, and energy in the real world, with interactive figures and worked problems in every part.",
     },
+    "the-living-planet": {
+        "title": "The Living Planet",
+        "parts": 10,
+        "label": "Living Planet Part",
+        "lede": "A ten-part series on how the Earth works: its layered interior, rocks and deep time, plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages, and the long partnership between the planet and life, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -634,6 +640,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Linear Algebra You Can See: an eight-part series on vectors, matrices, eigenvectors, least squares and the SVD, built on interactive pictures."
             if any((x.get("series") or {}).get("id") == "heat-chance-and-entropy" for x in posts):
                 lede += " Heat, Chance and Entropy: a twelve-part series on thermodynamics in practice, from thermometers and Joule’s paddle wheel to engines, Carnot’s limit, heat pumps, weather, climate and energy."
+            if any((x.get("series") or {}).get("id") == "the-living-planet" for x in posts):
+                lede += " The Living Planet: a ten-part series on Earth science, from the planet’s interior and plate tectonics to earthquakes, volcanoes, oceans, the carbon cycle, ice ages and life."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

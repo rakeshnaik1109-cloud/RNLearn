@@ -13549,5 +13549,49 @@ window.RNLEARN_GLOSSARY = [
   "Electrification",
   "Replacing fuel-burning devices with electric ones such as heat pumps and electric vehicles.",
   []
+ ],
+ [
+  "Crust",
+  "The Earth’s thin rocky outer layer, above the Moho.",
+  []
+ ],
+ [
+  "Mantle",
+  "The thick layer of solid but slowly flowing silicate rock between the crust and the core.",
+  []
+ ],
+ [
+  "Outer core",
+  "The liquid iron–nickel layer from about 2900 to 5150 km depth.",
+  []
+ ],
+ [
+  "Inner core",
+  "The solid iron–nickel sphere at the Earth’s centre, 1221 km in radius.",
+  []
+ ],
+ [
+  "Moho",
+  "The Mohorovičić discontinuity, the boundary between crust and mantle.",
+  []
+ ],
+ [
+  "P wave",
+  "A compressional seismic wave, the fastest kind.",
+  [
+   "P waves"
+  ]
+ ],
+ [
+  "S wave",
+  "A shear seismic wave, which cannot travel through liquids.",
+  [
+   "S waves"
+  ]
+ ],
+ [
+  "Shadow zone",
+  "A range of distances from an earthquake where direct waves do not arrive because of the core.",
+  []
  ]
 ];
