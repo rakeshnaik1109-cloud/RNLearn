@@ -13788,5 +13788,48 @@ window.RNLEARN_GLOSSARY = [
   [
    "pyroclastic flows"
   ]
+ ],
+ [
+  "Root",
+  "The thickened crust beneath a mountain range that supports it isostatically.",
+  [
+   "roots"
+  ]
+ ],
+ [
+  "Thrust fault",
+  "A low-angle fault along which one slab of rock is pushed over another.",
+  [
+   "thrust sheets"
+  ]
+ ],
+ [
+  "Erosion",
+  "The removal of rock and soil by water, ice, wind and gravity.",
+  []
+ ],
+ [
+  "Sediment",
+  "Particles of rock carried and deposited by water, ice or wind.",
+  []
+ ],
+ [
+  "Floodplain",
+  "Flat land beside a river built of sediment deposited in floods.",
+  [
+   "floodplains"
+  ]
+ ],
+ [
+  "Equilibrium line",
+  "The altitude on a glacier where yearly snowfall and melting balance.",
+  []
+ ],
+ [
+  "Moraine",
+  "A ridge or heap of rock debris left by a glacier.",
+  [
+   "moraines"
+  ]
  ]
 ];
