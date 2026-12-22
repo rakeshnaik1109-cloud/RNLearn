@@ -13626,5 +13626,56 @@ window.RNLEARN_GLOSSARY = [
   "Radiometric dating",
   "Finding the age of a rock or mineral from the decay of radioactive isotopes it contains.",
   []
+ ],
+ [
+  "Continental drift",
+  "Wegener’s hypothesis that continents move across the Earth’s surface.",
+  []
+ ],
+ [
+  "Pangaea",
+  "The supercontinent that assembled about 300 million years ago and broke up from about 180 million years ago.",
+  []
+ ],
+ [
+  "Seafloor spreading",
+  "The creation of new ocean floor at mid-ocean ridges and its movement away from them.",
+  []
+ ],
+ [
+  "Mid-ocean ridge",
+  "An undersea mountain chain where plates move apart and new crust forms.",
+  [
+   "ridges"
+  ]
+ ],
+ [
+  "Magnetic reversal",
+  "A swap of the Earth’s north and south magnetic poles.",
+  [
+   "reversals"
+  ]
+ ],
+ [
+  "Plate tectonics",
+  "The theory that the lithosphere is divided into rigid plates that move relative to each other.",
+  []
+ ],
+ [
+  "Lithosphere",
+  "The rigid outer layer of the Earth, crust plus uppermost mantle, about 100 km thick.",
+  []
+ ],
+ [
+  "Subduction",
+  "The sinking of one plate beneath another into the mantle.",
+  []
+ ],
+ [
+  "Transform fault",
+  "A plate boundary where plates slide past each other horizontally.",
+  [
+   "transform faults"
+  ]
  ]
 ];
