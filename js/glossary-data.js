@@ -13089,5 +13089,40 @@ window.RNLEARN_GLOSSARY = [
   "Kelvin",
   "The SI unit of temperature; one kelvin equals one Celsius degree, with zero at absolute zero.",
   []
+ ],
+ [
+  "Heat",
+  "Energy transferred from one body to another because of a temperature difference.",
+  []
+ ],
+ [
+  "Specific heat",
+  "The heat needed to raise the temperature of unit mass of a substance by one kelvin.",
+  [
+   "specific heats",
+   "specific heat capacity"
+  ]
+ ],
+ [
+  "Latent heat",
+  "Heat absorbed or released during a change of state, such as melting, without a change in temperature.",
+  []
+ ],
+ [
+  "Calorimetry",
+  "Measurement of heat, typically by tracking temperature changes in insulated water.",
+  []
+ ],
+ [
+  "Calorie",
+  "The heat that warms one gram of water by one degree Celsius, about 4.19 J; a food Calorie is 1,000 of these.",
+  [
+   "calories"
+  ]
+ ],
+ [
+  "Dulong–Petit law",
+  "The empirical rule that most solid elements have a molar heat capacity of about 3R ≈ 25 J/(mol·K).",
+  []
  ]
 ];
