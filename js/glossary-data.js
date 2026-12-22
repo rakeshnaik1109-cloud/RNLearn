@@ -13426,5 +13426,41 @@ window.RNLEARN_GLOSSARY = [
   "Emissivity",
   "The fraction of black-body radiation a real surface emits, between 0 and 1.",
   []
+ ],
+ [
+  "Phase diagram",
+  "A map of the stable phase of a substance against temperature and pressure.",
+  [
+   "phase diagrams"
+  ]
+ ],
+ [
+  "Triple point",
+  "The single temperature and pressure at which solid, liquid and vapour coexist.",
+  []
+ ],
+ [
+  "Supercritical fluid",
+  "A substance above its critical temperature and pressure.",
+  []
+ ],
+ [
+  "Phase rule",
+  "Gibbs’s rule relating the number of coexisting phases to the number of free variables.",
+  []
+ ],
+ [
+  "Supercooling",
+  "Cooling a liquid below its freezing point without it freezing.",
+  [
+   "supercooled"
+  ]
+ ],
+ [
+  "Sublimation",
+  "Direct change from solid to vapour.",
+  [
+   "sublimes"
+  ]
  ]
 ];
