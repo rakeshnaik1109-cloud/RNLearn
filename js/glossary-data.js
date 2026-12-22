@@ -12569,5 +12569,66 @@ window.RNLEARN_GLOSSARY = [
    "inhibitor",
    "inhibitors"
   ]
+ ],
+ [
+  "ATP",
+  "Adenosine triphosphate, the cell’s energy currency; splitting it to ADP and phosphate releases energy used to drive other reactions.",
+  []
+ ],
+ [
+  "Glycolysis",
+  "The first stage of sugar breakdown, in the cytoplasm, splitting glucose into two pyruvates and making 2 ATP.",
+  []
+ ],
+ [
+  "Krebs cycle",
+  "The citric acid cycle: a cycle of reactions in mitochondria that burns acetyl groups to CO₂, loading electron carriers.",
+  [
+   "citric acid cycle"
+  ]
+ ],
+ [
+  "Fermentation",
+  "Breaking down sugar without oxygen, yielding only 2 ATP per glucose and producing lactate or ethanol.",
+  []
+ ],
+ [
+  "Cellular respiration",
+  "The breakdown of food molecules with oxygen to make ATP, releasing CO₂ and water.",
+  [
+   "respiration"
+  ]
+ ],
+ [
+  "Chemiosmosis",
+  "The use of a proton gradient across a membrane to drive ATP synthesis, proposed by Peter Mitchell in 1961.",
+  []
+ ],
+ [
+  "Proton-motive force",
+  "The energy stored per proton in a gradient across a membrane, combining voltage and pH difference.",
+  []
+ ],
+ [
+  "ATP synthase",
+  "A rotary enzyme in membranes that uses the flow of protons to make ATP from ADP and phosphate.",
+  []
+ ],
+ [
+  "Photosynthesis",
+  "The use of light energy by plants, algae and some bacteria to make sugar from CO₂ and water, releasing oxygen.",
+  []
+ ],
+ [
+  "Calvin cycle",
+  "The cycle of reactions in chloroplasts that fixes CO₂ into sugar using ATP and NADPH.",
+  []
+ ],
+ [
+  "Limiting factor",
+  "The factor in shortest supply, such as light or CO₂, that sets the rate of a process.",
+  [
+   "limiting factors"
+  ]
  ]
 ];
