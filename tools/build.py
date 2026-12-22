@@ -158,6 +158,12 @@ SERIES = {
         "label": "Life’s Machinery Part",
         "lede": "A twelve-part series on how living things work, from cells, membranes and proteins to energy, DNA, gene expression and its control, cell division, inheritance, evolution, nerve signals and the reading and writing of genomes, with interactive figures and worked problems in every part.",
     },
+    "heat-chance-and-entropy": {
+        "title": "Heat, Chance and Entropy",
+        "parts": 12,
+        "label": "Heat Part",
+        "lede": "A twelve-part series on classical and applied thermodynamics: temperature, heat as energy, the gas laws, the first law, engines, Carnot’s limit, entropy, refrigerators and heat pumps, how heat moves, phase changes, weather and climate, and energy in the real world, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -626,6 +632,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Language of Change: a ten-part series on calculus and Fourier analysis, from rates of change and derivatives to integrals, differential equations, complex numbers and the fast Fourier transform."
             if any((x.get("series") or {}).get("id") == "linear-algebra-you-can-see" for x in posts):
                 lede += " Linear Algebra You Can See: an eight-part series on vectors, matrices, eigenvectors, least squares and the SVD, built on interactive pictures."
+            if any((x.get("series") or {}).get("id") == "heat-chance-and-entropy" for x in posts):
+                lede += " Heat, Chance and Entropy: a twelve-part series on thermodynamics in practice, from thermometers and Joule’s paddle wheel to engines, Carnot’s limit, heat pumps, weather, climate and energy."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

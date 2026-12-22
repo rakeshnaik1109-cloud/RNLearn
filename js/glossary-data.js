@@ -13043,5 +13043,51 @@ window.RNLEARN_GLOSSARY = [
   [
    "frameshifts"
   ]
+ ],
+ [
+  "Temperature",
+  "A measure of how hot something is; in a gas it is proportional to the average energy of random molecular motion.",
+  []
+ ],
+ [
+  "Thermal equilibrium",
+  "The state reached when bodies in contact stop exchanging heat because they are at the same temperature.",
+  []
+ ],
+ [
+  "Zeroth law of thermodynamics",
+  "If two bodies are each in thermal equilibrium with a third, they are in equilibrium with each other.",
+  [
+   "zeroth law"
+  ]
+ ],
+ [
+  "Thermoscope",
+  "An early instrument showing changes in temperature without a numerical scale.",
+  []
+ ],
+ [
+  "Fixed point",
+  "A reproducible temperature, such as the freezing of water, used to calibrate a thermometer scale.",
+  [
+   "fixed points"
+  ]
+ ],
+ [
+  "Thermocouple",
+  "A temperature sensor made of two different metals joined together, producing a voltage that depends on temperature difference.",
+  [
+   "thermocouples"
+  ]
+ ],
+ [
+  "Absolute zero",
+  "The lowest possible temperature, 0 K or −273.15 °C.",
+  []
+ ],
+ [
+  "Kelvin",
+  "The SI unit of temperature; one kelvin equals one Celsius degree, with zero at absolute zero.",
+  []
  ]
 ];
