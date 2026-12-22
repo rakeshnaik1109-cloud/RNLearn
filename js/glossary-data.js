@@ -13593,5 +13593,38 @@ window.RNLEARN_GLOSSARY = [
   "Shadow zone",
   "A range of distances from an earthquake where direct waves do not arrive because of the core.",
   []
+ ],
+ [
+  "Unconformity",
+  "A buried erosion surface separating rocks of very different ages.",
+  [
+   "unconformities"
+  ]
+ ],
+ [
+  "Igneous rock",
+  "Rock formed by the cooling and crystallisation of magma or lava.",
+  [
+   "igneous"
+  ]
+ ],
+ [
+  "Sedimentary rock",
+  "Rock formed from compacted and cemented sediment.",
+  [
+   "sedimentary"
+  ]
+ ],
+ [
+  "Metamorphic rock",
+  "Rock transformed by heat and pressure without melting.",
+  [
+   "metamorphic"
+  ]
+ ],
+ [
+  "Radiometric dating",
+  "Finding the age of a rock or mineral from the decay of radioactive isotopes it contains.",
+  []
  ]
 ];
