@@ -13332,5 +13332,55 @@ window.RNLEARN_GLOSSARY = [
   "Lost work",
   "Work potential destroyed by irreversibility, equal to ambient temperature times entropy created.",
   []
+ ],
+ [
+  "Refrigerator",
+  "A device that uses work to remove heat from a cold space and reject it to warmer surroundings.",
+  [
+   "refrigerators"
+  ]
+ ],
+ [
+  "Heat pump",
+  "A device that uses work to move heat from a cold source into a warm space for heating.",
+  [
+   "heat pumps"
+  ]
+ ],
+ [
+  "Coefficient of performance",
+  "Heat moved per unit of work for a refrigerator or heat pump (COP).",
+  [
+   "COP"
+  ]
+ ],
+ [
+  "Refrigerant",
+  "The working fluid of a refrigerator, which evaporates and condenses in each cycle.",
+  [
+   "refrigerants"
+  ]
+ ],
+ [
+  "Vapour-compression cycle",
+  "The refrigeration cycle of evaporation, compression, condensation and expansion.",
+  []
+ ],
+ [
+  "Inversion temperature",
+  "The temperature below which a gas cools when throttled.",
+  []
+ ],
+ [
+  "Third law of thermodynamics",
+  "Entropy changes vanish as temperature approaches absolute zero, which cannot be reached in a finite number of steps.",
+  [
+   "third law"
+  ]
+ ],
+ [
+  "Adiabatic demagnetisation",
+  "Cooling a magnetic material by removing a magnetic field while it is thermally isolated.",
+  []
  ]
 ];
