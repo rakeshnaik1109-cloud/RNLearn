@@ -13677,5 +13677,59 @@ window.RNLEARN_GLOSSARY = [
   [
    "transform faults"
   ]
+ ],
+ [
+  "Fault",
+  "A fracture in the crust along which rocks have moved.",
+  [
+   "faults"
+  ]
+ ],
+ [
+  "Elastic rebound",
+  "Reid’s theory that earthquakes release elastic strain built up on a locked fault.",
+  []
+ ],
+ [
+  "Epicentre",
+  "The point on the surface directly above where an earthquake starts.",
+  []
+ ],
+ [
+  "Seismograph",
+  "An instrument that records ground motion.",
+  [
+   "seismographs",
+   "seismogram"
+  ]
+ ],
+ [
+  "Surface wave",
+  "A seismic wave that travels along the Earth’s surface, often the most damaging.",
+  [
+   "surface waves"
+  ]
+ ],
+ [
+  "Moment magnitude",
+  "A magnitude scale based on seismic moment: rigidity × fault area × slip.",
+  []
+ ],
+ [
+  "Seismic moment",
+  "The product of rock rigidity, fault area and average slip, measuring earthquake size.",
+  []
+ ],
+ [
+  "Gutenberg–Richter law",
+  "log N = a − bM: the number of earthquakes falls tenfold per magnitude step when b ≈ 1.",
+  []
+ ],
+ [
+  "Aftershock",
+  "A smaller earthquake following a larger one in the same area.",
+  [
+   "aftershocks"
+  ]
  ]
 ];
