@@ -13731,5 +13731,62 @@ window.RNLEARN_GLOSSARY = [
   [
    "aftershocks"
   ]
+ ],
+ [
+  "Magma",
+  "Molten or partly molten rock beneath the surface; called lava once erupted.",
+  []
+ ],
+ [
+  "Viscosity",
+  "A fluid’s resistance to flow; how “sticky” it is.",
+  [
+   "viscous"
+  ]
+ ],
+ [
+  "Basalt",
+  "A dark, low-silica volcanic rock; its magma is runny.",
+  []
+ ],
+ [
+  "Rhyolite",
+  "A pale, silica-rich volcanic rock; its magma is very viscous.",
+  []
+ ],
+ [
+  "Volcanic explosivity index",
+  "A 0–8 logarithmic scale of eruption size, based on erupted volume and plume height.",
+  [
+   "VEI"
+  ]
+ ],
+ [
+  "Hotspot",
+  "A long-lived source of volcanism thought to lie above a mantle plume.",
+  [
+   "hotspots"
+  ]
+ ],
+ [
+  "Mantle plume",
+  "A narrow column of hot rock rising through the mantle.",
+  [
+   "plumes"
+  ]
+ ],
+ [
+  "Flood basalt",
+  "A vast outpouring of basalt lava covering a large region.",
+  [
+   "flood basalts"
+  ]
+ ],
+ [
+  "Pyroclastic flow",
+  "A fast, ground-hugging avalanche of hot gas, ash and rock.",
+  [
+   "pyroclastic flows"
+  ]
  ]
 ];
