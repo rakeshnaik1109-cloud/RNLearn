@@ -13462,5 +13462,57 @@ window.RNLEARN_GLOSSARY = [
   [
    "sublimes"
   ]
+ ],
+ [
+  "Relative humidity",
+  "The water vapour pressure as a percentage of the saturation vapour pressure at that temperature.",
+  []
+ ],
+ [
+  "Dew point",
+  "The temperature to which air must be cooled to become saturated.",
+  []
+ ],
+ [
+  "Saturation vapour pressure",
+  "The pressure of water vapour in equilibrium with liquid water at a given temperature.",
+  []
+ ],
+ [
+  "Lapse rate",
+  "The rate at which temperature falls with height.",
+  [
+   "lapse rates"
+  ]
+ ],
+ [
+  "Dry adiabatic lapse rate",
+  "The cooling rate of rising unsaturated air, about 9.8 °C per km.",
+  []
+ ],
+ [
+  "Moist adiabatic lapse rate",
+  "The slower cooling rate of rising saturated air, reduced by latent heat release.",
+  []
+ ],
+ [
+  "Albedo",
+  "The fraction of incoming sunlight reflected.",
+  []
+ ],
+ [
+  "Greenhouse effect",
+  "Warming of a planet’s surface by atmospheric gases that absorb and re-emit infrared radiation.",
+  []
+ ],
+ [
+  "Radiative forcing",
+  "A change in the energy balance at the top of the atmosphere, in W/m².",
+  []
+ ],
+ [
+  "Climate sensitivity",
+  "The eventual global warming from a doubling of carbon dioxide.",
+  []
  ]
 ];
