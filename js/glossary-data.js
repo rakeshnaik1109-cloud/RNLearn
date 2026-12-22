@@ -13831,5 +13831,60 @@ window.RNLEARN_GLOSSARY = [
   [
    "moraines"
   ]
+ ],
+ [
+  "Coriolis effect",
+  "The apparent deflection of moving objects seen from a rotating frame such as the Earth.",
+  []
+ ],
+ [
+  "Ekman transport",
+  "The net movement of wind-driven surface water at right angles to the wind.",
+  []
+ ],
+ [
+  "Upwelling",
+  "The rise of cold, nutrient-rich deep water to the surface.",
+  [
+   "upwells"
+  ]
+ ],
+ [
+  "Gyre",
+  "A large, basin-wide rotating system of ocean currents.",
+  [
+   "gyres"
+  ]
+ ],
+ [
+  "Western boundary current",
+  "A fast, narrow current on the western side of an ocean basin, such as the Gulf Stream.",
+  [
+   "western boundary currents"
+  ]
+ ],
+ [
+  "Thermohaline circulation",
+  "Ocean circulation driven by differences in temperature and salinity, and so density.",
+  []
+ ],
+ [
+  "Salinity",
+  "The amount of dissolved salt in seawater, about 35 grams per kilogram on average.",
+  []
+ ],
+ [
+  "Spring tide",
+  "A large tidal range at new and full Moon, when Sun and Moon align.",
+  [
+   "spring tides"
+  ]
+ ],
+ [
+  "Neap tide",
+  "A small tidal range at the quarter Moons.",
+  [
+   "neap tides"
+  ]
  ]
 ];
