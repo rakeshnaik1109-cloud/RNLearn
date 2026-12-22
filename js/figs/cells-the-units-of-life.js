@@ -211,7 +211,7 @@
 
   /* Series map */
   var SER_PART = 1;
-  var SER_SLUGS = ['cells-the-units-of-life', 'membranes-and-transport', null, null, null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['cells-the-units-of-life', 'membranes-and-transport', 'proteins-and-enzymes', null, null, null, null, null, null, null, null, null];
   var SER_PARTS = [
     ['Cells: The Units of Life', 'Cell theory, microscopes, why cells are small, and the parts of prokaryotic and eukaryotic cells.'],
     ['Membranes and Transport', 'The lipid bilayer, diffusion and osmosis, channels and pumps, and how cells keep their insides different.'],

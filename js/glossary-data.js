@@ -12505,5 +12505,69 @@ window.RNLEARN_GLOSSARY = [
   [
    "aquaporins"
   ]
+ ],
+ [
+  "Protein",
+  "A chain of amino acids folded into a specific 3D shape; proteins carry out most of the work in cells.",
+  [
+   "proteins"
+  ]
+ ],
+ [
+  "Amino acid",
+  "One of 20 building blocks of proteins, sharing a common backbone but differing in their side chains.",
+  [
+   "amino acids"
+  ]
+ ],
+ [
+  "Peptide bond",
+  "The chemical bond that joins amino acids end to end in a protein chain.",
+  [
+   "peptide bonds"
+  ]
+ ],
+ [
+  "Alpha helix",
+  "A spiral arrangement of a protein chain held by hydrogen bonds between turns, predicted by Pauling, Corey and Branson in 1951.",
+  []
+ ],
+ [
+  "Enzyme",
+  "A biological catalyst, usually a protein, that speeds a specific chemical reaction without being used up.",
+  [
+   "enzymes"
+  ]
+ ],
+ [
+  "Activation energy",
+  "The energy barrier that reactants must cross to become products; enzymes lower it.",
+  []
+ ],
+ [
+  "Active site",
+  "The pocket on an enzyme where the substrate binds and the reaction takes place.",
+  []
+ ],
+ [
+  "Denaturation",
+  "Loss of a protein’s folded shape, for example by heat or extreme pH, which destroys its function.",
+  [
+   "denatured",
+   "denature"
+  ]
+ ],
+ [
+  "Michaelis constant",
+  "Kₘ: the substrate concentration at which an enzyme works at half its maximum rate.",
+  []
+ ],
+ [
+  "Enzyme inhibitor",
+  "A molecule that slows an enzyme, either by competing for the active site or by binding elsewhere.",
+  [
+   "inhibitor",
+   "inhibitors"
+  ]
  ]
 ];
