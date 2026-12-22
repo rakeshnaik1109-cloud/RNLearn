@@ -13225,5 +13225,61 @@ window.RNLEARN_GLOSSARY = [
   "Joule–Thomson effect",
   "The change in temperature of a real gas forced through a valve or porous plug.",
   []
+ ],
+ [
+  "Heat engine",
+  "A device that takes in heat, converts part of it to work and rejects the rest at a lower temperature.",
+  [
+   "heat engines"
+  ]
+ ],
+ [
+  "Efficiency",
+  "For a heat engine, the work delivered divided by the heat taken in.",
+  []
+ ],
+ [
+  "Separate condenser",
+  "Watt’s invention: condensing steam in a vessel apart from the cylinder, so the cylinder stays hot.",
+  []
+ ],
+ [
+  "Indicator diagram",
+  "A recorded graph of cylinder pressure against piston position, whose area gives the work per stroke.",
+  [
+   "indicator"
+  ]
+ ],
+ [
+  "Cut-off",
+  "The point in a stroke at which steam admission stops and the steam begins to expand.",
+  []
+ ],
+ [
+  "Internal combustion engine",
+  "An engine that burns its fuel inside the cylinder.",
+  []
+ ],
+ [
+  "Compression ratio",
+  "The ratio of a cylinder’s largest to smallest volume.",
+  []
+ ],
+ [
+  "Knock",
+  "Premature self-ignition of the fuel–air mixture in a petrol engine.",
+  []
+ ],
+ [
+  "Regenerator",
+  "A heat store through which working gas passes, absorbing and returning heat within each cycle.",
+  []
+ ],
+ [
+  "Turbine",
+  "A machine in which flowing fluid turns rows of blades on a rotating shaft.",
+  [
+   "turbines"
+  ]
  ]
 ];
