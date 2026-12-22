@@ -13281,5 +13281,17 @@ window.RNLEARN_GLOSSARY = [
   [
    "turbines"
   ]
+ ],
+ [
+  "Carnot efficiency",
+  "The maximum efficiency of a heat engine between two temperatures, 1 − T_C/T_H.",
+  [
+   "Carnot limit"
+  ]
+ ],
+ [
+  "Efficiency at maximum power",
+  "The efficiency, about 1 − √(T_C/T_H), of an engine optimised for power output rather than efficiency.",
+  []
  ]
 ];
