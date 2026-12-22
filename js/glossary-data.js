@@ -12630,5 +12630,60 @@ window.RNLEARN_GLOSSARY = [
   [
    "limiting factors"
   ]
+ ],
+ [
+  "DNA",
+  "Deoxyribonucleic acid: the double-stranded molecule that stores genetic information in the order of its four bases.",
+  []
+ ],
+ [
+  "Nucleotide",
+  "A building block of DNA or RNA: a sugar, a phosphate and a base.",
+  [
+   "nucleotides"
+  ]
+ ],
+ [
+  "Double helix",
+  "The structure of DNA: two strands wound around each other, with paired bases inside.",
+  []
+ ],
+ [
+  "Chargaff’s rules",
+  "In double-stranded DNA the amounts of A and T are equal, and so are G and C.",
+  [
+   "Chargaff’s rule"
+  ]
+ ],
+ [
+  "Transformation",
+  "The uptake of DNA by a bacterium that changes its inherited traits, discovered by Griffith in 1928.",
+  []
+ ],
+ [
+  "Semi-conservative replication",
+  "DNA copying in which each new double helix contains one old strand and one newly made strand.",
+  [
+   "semi-conservative"
+  ]
+ ],
+ [
+  "DNA polymerase",
+  "An enzyme that builds a new DNA strand by adding nucleotides that pair with a template.",
+  [
+   "DNA polymerases"
+  ]
+ ],
+ [
+  "Chromatin",
+  "DNA packed with histone proteins inside the eukaryotic nucleus.",
+  []
+ ],
+ [
+  "Mutation",
+  "A change in the DNA sequence, arising from copying errors or damage.",
+  [
+   "mutations"
+  ]
  ]
 ];
