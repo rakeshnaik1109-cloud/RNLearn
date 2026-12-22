@@ -214,7 +214,7 @@
 
   /* Series map */
   var SER_PART = 1;
-  var SER_SLUGS = ['what-is-temperature', 'heat-is-energy', null, null, null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['what-is-temperature', 'heat-is-energy', 'gases-and-the-gas-laws', null, null, null, null, null, null, null, null, null];
   var SER_PARTS = [
     ['What Is Temperature?', 'Thermometers and scales, thermal equilibrium, the zeroth law and what temperature measures.'],
     ['Heat Is Energy', 'From caloric to Joule’s paddle wheel: specific heat, calorimetry and the mechanical equivalent of heat.'],
@@ -352,7 +352,7 @@
       fplot(svg, ax, o, function (t) { return Tf + (Tb - Tf) * Math.exp(-t * kk * kk / (4 * r)); }, { stroke: BLUE, 'stroke-width': 2.4 });
       el('line', { x1: o.L, y1: ax.Y(Tf), x2: o.R, y2: ax.Y(Tf), stroke: c.faint, 'stroke-dasharray': '4 4' }, svg);
       legend(svg, [[RED, 'A'], [BLUE, 'B']], o.R - 70, o.T + fs(12), fs, c);
-      out.innerHTML = 'Heat flows from the hotter object to the colder until both reach <strong>' + sg(Tf, 3) + ' °C</strong>. ' + (r < 0.1 ? 'B has a tiny heat capacity, like a thermometer: it ends up at A’s temperature while barely changing A. That is why a good thermometer is small.' : r > 10 ? 'B is huge, like the sea: A simply takes on B’s temperature.' : 'The final temperature is the heat-capacity-weighted average of the two.') +
+      out.innerHTML = 'Heat flows from the hotter object to the colder until both reach <strong>' + sg(Tf, 1) + ' °C</strong>. ' + (r < 0.1 ? 'B has a tiny heat capacity, like a thermometer: it ends up at A’s temperature while barely changing A. That is why a good thermometer is small.' : r > 10 ? 'B is huge, like the sea: A simply takes on B’s temperature.' : 'The final temperature is the heat-capacity-weighted average of the two.') +
         NOTE + 'Simple model: the rate of heat flow is proportional to the temperature difference. Final temperature = (C<sub>A</sub>T<sub>A</sub> + C<sub>B</sub>T<sub>B</sub>)/(C<sub>A</sub> + C<sub>B</sub>).</span>';
     }
     draw();
@@ -409,7 +409,7 @@
     var act = buttons(container, LQ.map(function (l) { return l[0]; }), function (k) { liq = k; act(k); draw(); });
     var out = readout(container);
     function draw() {
-      setVal(container, 'hc1-lq-t', sg(T, 3) + ' °C'); setVal(container, 'hc1-lq-b', sg(bore, 2) + ' mm');
+      setVal(container, 'hc1-lq-t', sg(T, 1) + ' °C'); setVal(container, 'hc1-lq-b', sg(bore, 2) + ' mm');
       var Vb = 200, area = Math.PI * bore * bore / 4, h = function (t) { return Vb * vol(t) / area; };
       var c = C(), A = newSVG(svgWrap, container, 280, 'A liquid-in-glass thermometer and the height of its column against temperature'), svg = A.svg, fs = A.fs, W = A.W, narrow = W < 560;
       var tx = narrow ? 40 : W * 0.2, ttop = 20, tbot = 230, hmax = Math.max(h(40), h(0), 1), hmin = Math.min(0, h(4) * (liq === 2 ? 1 : 0));

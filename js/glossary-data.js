@@ -13124,5 +13124,51 @@ window.RNLEARN_GLOSSARY = [
   "Dulong–Petit law",
   "The empirical rule that most solid elements have a molar heat capacity of about 3R ≈ 25 J/(mol·K).",
   []
+ ],
+ [
+  "Pressure",
+  "Force per unit area; in a gas it comes from molecular impacts on the walls.",
+  []
+ ],
+ [
+  "Boyle’s law",
+  "At fixed temperature, the pressure of a gas is inversely proportional to its volume.",
+  []
+ ],
+ [
+  "Charles’s law",
+  "At fixed pressure, the volume of a gas is proportional to its absolute temperature.",
+  []
+ ],
+ [
+  "Isotherm",
+  "A curve on a pressure–volume diagram along which temperature is constant.",
+  [
+   "isotherms"
+  ]
+ ],
+ [
+  "Ideal gas",
+  "A gas obeying PV = nRT exactly, a good model for real gases at low pressure.",
+  [
+   "ideal gases"
+  ]
+ ],
+ [
+  "Gas constant",
+  "R = 8.314 J/(mol·K), the constant in the ideal gas law.",
+  []
+ ],
+ [
+  "Mole",
+  "The amount of substance containing 6.022 × 10²³ particles.",
+  [
+   "moles"
+  ]
+ ],
+ [
+  "Critical temperature",
+  "The temperature above which a gas cannot be liquefied by pressure alone.",
+  []
  ]
 ];

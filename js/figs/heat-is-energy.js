@@ -214,7 +214,7 @@
 
   /* Series map */
   var SER_PART = 2;
-  var SER_SLUGS = ['what-is-temperature', 'heat-is-energy', null, null, null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['what-is-temperature', 'heat-is-energy', 'gases-and-the-gas-laws', null, null, null, null, null, null, null, null, null];
   var SER_PARTS = [
     ['What Is Temperature?', 'Thermometers and scales, thermal equilibrium, the zeroth law and what temperature measures.'],
     ['Heat Is Energy', 'From caloric to Joule’s paddle wheel: specific heat, calorimetry and the mechanical equivalent of heat.'],
