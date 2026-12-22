@@ -12928,5 +12928,52 @@ window.RNLEARN_GLOSSARY = [
   "Fluctuation test",
   "Luria and Delbrück’s experiment showing that mutations arise randomly before selection, revealed by jackpot cultures.",
   []
+ ],
+ [
+  "Equilibrium potential",
+  "The voltage at which an ion’s electrical and concentration gradients balance, given by the Nernst equation.",
+  [
+   "equilibrium potentials",
+   "Nernst potential"
+  ]
+ ],
+ [
+  "Depolarisation",
+  "A change of membrane voltage towards less negative values.",
+  [
+   "depolarises",
+   "depolarised"
+  ]
+ ],
+ [
+  "Refractory period",
+  "The interval after an action potential during which another cannot easily be fired.",
+  [
+   "refractory"
+  ]
+ ],
+ [
+  "Voltage clamp",
+  "A technique that holds the membrane voltage fixed and measures the current needed to do so.",
+  []
+ ],
+ [
+  "Synapse",
+  "A junction where a neuron passes a signal to another cell, usually by releasing neurotransmitter.",
+  [
+   "synapses"
+  ]
+ ],
+ [
+  "Quantal release",
+  "Release of neurotransmitter in fixed packets, each the contents of one vesicle.",
+  [
+   "quanta"
+  ]
+ ],
+ [
+  "Patch clamp",
+  "A method of recording currents through a tiny patch of membrane, fine enough to see single ion channels.",
+  []
  ]
 ];
