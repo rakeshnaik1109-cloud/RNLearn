@@ -12975,5 +12975,73 @@ window.RNLEARN_GLOSSARY = [
   "Patch clamp",
   "A method of recording currents through a tiny patch of membrane, fine enough to see single ion channels.",
   []
+ ],
+ [
+  "Restriction enzyme",
+  "A bacterial enzyme that cuts DNA at a specific short sequence.",
+  [
+   "restriction enzymes"
+  ]
+ ],
+ [
+  "Recombinant DNA",
+  "DNA made by joining pieces from different sources.",
+  []
+ ],
+ [
+  "PCR",
+  "Polymerase chain reaction: repeated cycles of heating, primer binding and copying that double a chosen DNA region each cycle.",
+  [
+   "polymerase chain reaction"
+  ]
+ ],
+ [
+  "Primer",
+  "A short single-stranded DNA piece that binds a template and gives polymerase a starting point.",
+  [
+   "primers"
+  ]
+ ],
+ [
+  "Sanger sequencing",
+  "DNA sequencing by chain termination, in which fragments stopping at every position reveal the sequence.",
+  []
+ ],
+ [
+  "Shotgun sequencing",
+  "Sequencing random fragments of a genome and assembling them by their overlaps.",
+  []
+ ],
+ [
+  "Coverage",
+  "The average number of times each base of a genome is read in a sequencing project.",
+  []
+ ],
+ [
+  "Genome",
+  "The complete set of DNA in an organism.",
+  [
+   "genomes"
+  ]
+ ],
+ [
+  "CRISPR–Cas9",
+  "A bacterial immune system adapted as a tool: the Cas9 enzyme, guided by an RNA, cuts DNA at a chosen sequence.",
+  [
+   "CRISPR",
+   "Cas9"
+  ]
+ ],
+ [
+  "PAM",
+  "Protospacer adjacent motif: a short sequence (NGG for the common Cas9) that must sit next to the target for Cas9 to cut.",
+  []
+ ],
+ [
+  "Frameshift",
+  "An insertion or deletion not a multiple of three bases, which changes every codon downstream.",
+  [
+   "frameshifts"
+  ]
  ]
 ];
