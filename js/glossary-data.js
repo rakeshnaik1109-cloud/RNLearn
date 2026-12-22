@@ -13170,5 +13170,60 @@ window.RNLEARN_GLOSSARY = [
   "Critical temperature",
   "The temperature above which a gas cannot be liquefied by pressure alone.",
   []
+ ],
+ [
+  "First law of thermodynamics",
+  "The change in internal energy of a system equals the heat added minus the work done by the system: ΔU = Q − W.",
+  [
+   "first law"
+  ]
+ ],
+ [
+  "Internal energy",
+  "The total energy contained in a system’s molecular motion and interactions; a property of its state.",
+  []
+ ],
+ [
+  "PV diagram",
+  "A graph of pressure against volume on which work appears as the area under a path.",
+  [
+   "pressure–volume diagram"
+  ]
+ ],
+ [
+  "Isothermal process",
+  "A change at constant temperature.",
+  [
+   "isothermal"
+  ]
+ ],
+ [
+  "Adiabatic process",
+  "A change with no heat exchanged with the surroundings.",
+  [
+   "adiabatic"
+  ]
+ ],
+ [
+  "Heat capacity ratio",
+  "γ = C_P/C_V, about 1.4 for air and 5/3 for monatomic gases.",
+  []
+ ],
+ [
+  "Thermodynamic cycle",
+  "A sequence of processes returning a system to its starting state.",
+  [
+   "cycle"
+  ]
+ ],
+ [
+  "Free expansion",
+  "Expansion of a gas into a vacuum, doing no work.",
+  []
+ ],
+ [
+  "Joule–Thomson effect",
+  "The change in temperature of a real gas forced through a valve or porous plug.",
+  []
  ]
 ];
