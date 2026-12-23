@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDTD in One Dimension: Your First Simulation in Python — RNLearn</title>
+  <meta name="description" content="A 1D FDTD code in Python: update loop, soft and hard sources, metal walls, dielectrics, lossy media, and a slab’s whole spectrum from one pulsed run, checked against exact results.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-one-dimension.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FDTD in One Dimension: Your First Simulation in Python — RNLearn">
+  <meta property="og:description" content="A 1D FDTD code in Python: update loop, soft and hard sources, metal walls, dielectrics, lossy media, and a slab’s whole spectrum from one pulsed run, checked against exact results.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-one-dimension.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FDTD in One Dimension: Your First Simulation in Python — RNLearn">
+  <meta name="twitter:description" content="A 1D FDTD code in Python: update loop, soft and hard sources, metal walls, dielectrics, lossy media, and a slab’s whole spectrum from one pulsed run, checked against exact results.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "FDTD in One Dimension: Your First Simulation in Python",
+    "description": "A 1D FDTD code in Python: update loop, soft and hard sources, metal walls, dielectrics, lossy media, and a slab’s whole spectrum from one pulsed run, checked against exact results.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-one-dimension.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">FDTD in One Dimension: Your First Simulation in Python</h1>
+        <p class="article-standfirst">
+          Twenty lines of Python are enough to send a pulse of light down a wire of numbers, bounce it off a mirror, split it at a glass surface and read a whole reflection spectrum from a single run.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>15 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 2 of 14)</div>
+  <div class="series-banner-links">
+    <a href="from-maxwells-equations-to-the-yee-cell.html">← Part 1: From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic</a>
+    <a href="stability-and-numerical-dispersion.html">Part 3: Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Simulator in Twenty Lines</a></li>
+              <li><a class="toc-link" href="#section-2">2. Setting Up the Grid</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Update Loop</a></li>
+              <li><a class="toc-link" href="#section-4">4. Walls and Open Ends</a></li>
+              <li><a class="toc-link" href="#section-5">5. Sources: Soft and Hard</a></li>
+              <li><a class="toc-link" href="#section-6">6. Materials: A Glass Surface</a></li>
+              <li><a class="toc-link" href="#section-7">7. Losses: Conductors and Absorbers</a></li>
+              <li><a class="toc-link" href="#section-8">8. A Whole Spectrum from One Run</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> we turn the two update equations of Part 1 into a working one-dimensional simulator. We launch pulses, reflect them from metal walls, let them leave through open ends, split them at a glass surface, absorb them in a lossy material, and finally compute the full reflection and transmission spectrum of a thin film from a single pulsed run. Every result is checked against an exact formula.</p>
+            <p><strong>You need:</strong> <a href="from-maxwells-equations-to-the-yee-cell.html">Part 1</a>, NumPy arrays and slicing, and for the last section the Fourier transform (see <a href="fourier-transform-and-fft.html">The Fourier Transform and the FFT</a>).</p>
+            <p><strong>Try:</strong> three interactive figures: a 1D FDTD playground with a choice of source, material and walls, a glass surface compared with Fresnel’s formulas, and a thin-film spectrum compared with the exact Airy formula. Five Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Simulator in Twenty Lines</h2>
+            <p>Part 1 ended with two lines of arithmetic: add <em>S</em> times the difference of neighbouring <em>E</em> values to <em>H</em>, then add <em>S</em>/ε<sub>r</sub> times the difference of neighbouring <em>H</em> values to <em>E</em>. Repeat. That is the whole of FDTD in one dimension. This part wraps those two lines in just enough code to do real optics, and checks each result against physics we already know, because a simulation that has never been checked is only a guess.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 builds the first working code.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. Setting Up the Grid</h2>
+            <p>We need two NumPy arrays: <code>ez</code> with <em>N</em> values at <em>x</em> = 0, Δ<em>x</em>, …, (<em>N</em> − 1)Δ<em>x</em>, and <code>hy</code> with <em>N</em> − 1 values at the half-cell points between them. As in Part 1, <code>hy</code> stores η₀<em>H</em><sub>y</sub>, so both arrays have the same size in a plane wave, and every coefficient is the Courant number <em>S</em> = <em>c</em>Δ<em>t</em>/Δ<em>x</em>.</p>
+            <p>In this part we use <em>S</em> = 1, sometimes called the <strong>magic time step</strong>. In one dimension it is the largest stable value, and in vacuum a wave then moves exactly one cell per time step with no distortion at all. Part 3 explains why; for now it makes the results easy to check by eye. The arrays start at zero. Because the loop never updates <code>ez[0]</code> and <code>ez[N-1]</code>, they stay zero: the grid is closed by two perfect electric conductors, two perfect mirrors.</p>
+            <p>The two updates translate directly into slices. <code>ez[1:] - ez[:-1]</code> is the difference across every cell at once, which lands on the <em>H</em> points; <code>hy[1:] - hy[:-1]</code> is the difference across every pair of <em>H</em> values, which lands on the interior <em>E</em> points. A Python loop over individual cells would give the same answer, many times more slowly.</p>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Update Loop</h2>
+            <p>Here is the complete program. A <strong>Gaussian pulse</strong>, exp[−((<em>n</em> − 40)/12)²], is added to <code>ez</code> at cell 100 over the first 80 or so steps, and snapshots are kept at five times.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A first 1D FDTD simulation. Fields Ez and Hy along x; H is stored as eta0*H so both have
+# the same size in a plane wave. S = c*dt/dx is the Courant number: S = 1 means a wave
+# moves exactly one cell per time step (Part 3 explains why that is special in 1D).
+N = 400               # number of Ez points
+S = 1.0
+steps = 600
+ez = np.zeros(N)      # Ez[i] at x = i*dx, ends ez[0] and ez[N-1] stay 0: perfect conductors
+hy = np.zeros(N - 1)  # Hy[i] at x = (i + 1/2)*dx, between Ez[i] and Ez[i+1]
+
+src, width, delay = 100, 12.0, 40.0      # source cell; Gaussian width and delay, in steps
+snapshots = {}
+for n in range(steps):
+    hy += S * (ez[1:] - ez[:-1])                       # Faraday's law, half a step later
+    ez[1:-1] += S * (hy[1:] - hy[:-1])                 # Ampere-Maxwell law, the next whole step
+    ez[src] += np.exp(-((n - delay) / width) ** 2)     # soft source: add the pulse to whatever is there
+    if n in (60, 160, 260, 420, 560):
+        snapshots[n] = ez.copy()
+
+fig, axes = plt.subplots(len(snapshots), 1, figsize=(8, 7), sharex=True)
+for ax, (n, e) in zip(axes, snapshots.items()):
+    ax.plot(e)
+    ax.set_ylim(-1.1, 1.1)
+    ax.set_ylabel(f"step {n}")
+axes[-1].set_xlabel("cell index i")
+axes[0].set_title("A soft source launches two pulses; perfect conductors at the ends flip them")
+plt.tight_layout()
+plt.show()
+
+# Check the speed: at S = 1 the right-going pulse should move exactly one cell per step
+peak = 0.5 * np.exp(0)                                   # each half of the pulse has amplitude 1/2
+e60, e160 = snapshots[60], snapshots[160]
+x60 = src + np.argmax(e60[src:]); x160 = src + np.argmax(e160[src:])
+print(f"right-going peak moved {x160 - x60} cells in 100 steps; amplitude {e160.max():.3f} (expected {peak:.3f})")
+print(f"after reflection from the right wall (step 420) the pulse is inverted: min Ez = {snapshots[420].min():.3f}")</code></pre>
+            <p>Running it confirms three facts. The source launches two pulses, each of amplitude 0.500, one in each direction, because adding to <em>E</em> at a point creates a disturbance that spreads both ways. The right-going pulse moves exactly 100 cells in 100 steps. And after hitting the right wall, where <em>E</em> must be zero, it comes back upside down with amplitude −0.500: the reflection coefficient of a perfect conductor is −1.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Walls and Open Ends</h2>
+            <p>The edges of the grid need rules too. A <strong>perfect electric conductor</strong> (PEC) forces the tangential <em>E</em> to zero; we get it for free by not updating the end cells. A <strong>perfect magnetic conductor</strong> (PMC) forces the tangential <em>H</em> to zero instead. It does not exist in nature but is a useful mathematical mirror: it reflects <em>E</em> without changing its sign. In code, the end value of <em>E</em> is updated as usual but with the missing <em>H</em> beyond the edge set to zero.</p>
+            <p>Most problems need the opposite of a mirror: an open end through which waves leave as if the grid went on for ever. At <em>S</em> = 1 in vacuum there is a perfect trick. A wave moves exactly one cell per step, so the value that the end cell should have now is the value its neighbour had one step ago. Two lines do it:</p>
+            <pre><code class="language-python">ez[0], left_old = left_old, ez[1]       # after the E update
+ez[-1], right_old = right_old, ez[-2]</code></pre>
+            <p>This is exact only at <em>S</em> = 1 and only in vacuum. In 2D and 3D, where <em>S</em> must be smaller, and inside materials, where waves move more slowly, it reflects. Part 4 is about doing this properly; until then we use it with care.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Sources: Soft and Hard</h2>
+            <p>There are two simple ways to inject a wave at a point. A <strong>hard source</strong> overwrites the field: <code>ez[src] = g(n)</code>. A <strong>soft source</strong> adds to it: <code>ez[src] += g(n)</code>. The hard source looks more natural, but it has a serious flaw. While it is controlling <code>ez[src]</code>, nothing else can change that value, so any wave coming back towards the source is reflected, just as by a metal wall. After the pulse is over, a hard source holds the field at zero and becomes exactly a metal wall.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Hard source: overwrite Ez at one cell. Soft source: add to it.
+# A hard source works, but the cell it controls behaves like a wall for anything that comes back.
+# The left end is open (it copies its neighbour's old value, exact at S = 1); the right end is metal.
+N, S, steps = 300, 1.0, 700
+src, width, delay = 60, 10.0, 30.0
+
+def run(kind):
+    ez, hy = np.zeros(N), np.zeros(N - 1)
+    trace = []
+    left_old = 0.0
+    for n in range(steps):
+        hy += S * (ez[1:] - ez[:-1])
+        ez[1:-1] += S * (hy[1:] - hy[:-1])
+        ez[0], left_old = left_old, ez[1]
+        pulse = np.exp(-((n - delay) / width) ** 2)
+        if kind == "hard":
+            ez[src] = pulse
+        else:
+            ez[src] += pulse
+        trace.append(ez[30])           # a probe to the left of the source
+    return np.array(trace)
+
+for kind in ["hard", "soft"]:
+    tr = run(kind)
+    first = np.abs(tr[:200]).max()     # the pulse sent left at the start
+    late = np.abs(tr[400:]).max()      # the echo from the right wall, if it gets past the source
+    print(f"{kind} source: pulse sent left {first:.3f}; echo from the right wall at the probe {late:.3f}")
+    plt.plot(tr, label=f"{kind} source")
+plt.xlabel("time step")
+plt.ylabel("Ez at cell 30 (left of the source)")
+plt.legend()
+plt.title("The echo from the right wall passes a soft source but bounces off a hard one")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>With an open left end and a metal right end, the hard source sends a pulse of amplitude 1.000 to the left; the soft source sends 0.500, half its injected value each way. The difference shows up later. The echo from the right wall passes straight through the soft source and reaches the probe on the left with amplitude 0.500. With the hard source the echo never arrives: the source cell reflects it. Soft sources are therefore the default, and Part 5 introduces the even cleaner total-field/scattered-field source.</p>
+            <p>The waveform matters too. A <strong>Gaussian pulse</strong> contains a broad, smooth band of frequencies around zero. A <strong>Ricker wavelet</strong>, the second derivative of a Gaussian, has no zero-frequency part; that matters in 3D, where a source current with a nonzero average leaves charge behind. A <strong>sine wave switched on gradually</strong> approximates a single frequency; switching it on suddenly would add a spray of other frequencies.</p>
+            <figure class="fig" data-fig="fig-fdtd2-sim">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. A 1D FDTD playground.</strong> Choose the source, the waveform, the material filling the right half and the walls at the ends. Things to try: a hard source with metal walls (the pulse is trapped); a sine wave into glass (part reflects and the wavelength shrinks); a pulse into a good conductor (almost total reflection).
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Materials: A Glass Surface</h2>
+            <p>Inside a dielectric with relative permittivity ε<sub>r</sub>, Ampère’s law becomes ε<sub>0</sub>ε<sub>r</sub>∂<em>E</em>/∂<em>t</em> = ∂<em>H</em>/∂<em>x</em>, so the only change to the code is to divide the <em>E</em> update by ε<sub>r</sub>, cell by cell. The array <code>eps</code> is the material: it can describe a single surface, a film, a stack of layers or anything else in one dimension.</p>
+            <p>When a pulse in vacuum meets a material of refractive index <em>n</em><sub>2</sub> = √ε<sub>r</sub> head on, Fresnel’s formulas predict the reflected and transmitted amplitudes:</p>
+            <div class="eq-box">
+              <div class="eq-name">Fresnel coefficients at normal incidence</div>
+              $$r = \frac{n_1 - n_2}{n_1 + n_2}, \qquad t = \frac{2n_1}{n_1 + n_2}$$
+            </div>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A pulse in vacuum meets glass-like material with relative permittivity eps_r (n = sqrt(eps_r)).
+# Compare the reflected and transmitted amplitudes with the Fresnel formulas at normal incidence.
+# The ends copy their neighbour's previous value: an exact exit door for waves at S = 1 in vacuum.
+N, S = 1600, 1.0
+src, width, delay = 300, 30.0, 120.0
+interface, probe_r, probe_t = 800, 550, 1000
+
+def run(eps_r, steps=2400, snapshot=None):
+    eps = np.ones(N)
+    eps[interface:] = eps_r
+    ez, hy = np.zeros(N), np.zeros(N - 1)
+    left_old, right_old = 0.0, 0.0
+    rec_r, rec_t = np.zeros(steps), np.zeros(steps)
+    for n in range(steps):
+        hy += S * (ez[1:] - ez[:-1])
+        ez[1:-1] += (S / eps[1:-1]) * (hy[1:] - hy[:-1])   # Ampere's law now divides by eps
+        ez[0], left_old = left_old, ez[1]                  # waves leave through both ends
+        ez[-1], right_old = right_old, ez[-2]
+        ez[src] += np.exp(-((n - delay) / width) ** 2)
+        rec_r[n], rec_t[n] = ez[probe_r], ez[probe_t]
+        if n == snapshot:
+            return ez.copy()
+    return rec_r, rec_t
+
+inc = 0.5                                   # the soft source sends amplitude 1/2 each way
+for eps_r in [2.25, 4.0, 12.0]:            # glass, n = 1.5; n = 2; silicon-like, n ~ 3.46
+    n2 = np.sqrt(eps_r)
+    rec_r, rec_t = run(eps_r)
+    late = rec_r[700:]                      # after the incident pulse has passed the probe
+    r_meas = late[np.argmax(np.abs(late))] / inc
+    t_meas = rec_t.max() / inc
+    print(f"n2 = {n2:.2f}: r = {r_meas:+.4f} (Fresnel {(1 - n2) / (1 + n2):+.4f}),"
+          f"  t = {t_meas:.4f} (Fresnel {2 / (1 + n2):.4f})")
+
+ez = run(4.0, snapshot=900)
+plt.plot(ez)
+plt.axvspan(interface, N, color="0.9")
+plt.xlabel("cell index i")
+plt.ylabel("Ez")
+plt.title("n = 2: reflected pulse (inverted, 1/3) and slower, shorter transmitted pulse (2/3)")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The simulation reproduces them to three or four decimal places: for <em>n</em><sub>2</sub> = 2 it finds <em>r</em> = −0.3337 and <em>t</em> = 0.6669 against −1/3 and 2/3. Agreement is slightly worse for the high-index material, <em>n</em><sub>2</sub> ≈ 3.46 (<em>t</em> = 0.4469 against 0.4480), and the reason is instructive. Inside the material the pulse moves 3.46 times slower and is 3.46 times shorter, so the same grid resolves it with 3.46 times fewer cells. Try narrowing the pulse in the figure below and watch the agreement get worse: the grid is starting to distort short waves, a problem Part 3 analyses.</p>
+            <figure class="fig" data-fig="fig-fdtd2-fresnel">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A pulse meets a surface.</strong> The snapshot shows the inverted reflected pulse and the shorter transmitted pulse; the panel compares the measured amplitudes with Fresnel’s formulas.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Losses: Conductors and Absorbers</h2>
+            <p>In a material with conductivity σ, the electric field drives a current density σ<em>E</em>, and Ampère’s law gains a term: ε∂<em>E</em>/∂<em>t</em> + σ<em>E</em> = ∂<em>H</em>/∂<em>x</em>. The time derivative is centred at step <em>n</em> + ½, so σ<em>E</em> should be too. <em>E</em> is not stored at half steps, so we use the average of the old and new values, (<em>E</em><sup>n</sup> + <em>E</em><sup>n+1</sup>)/2, and solve for <em>E</em><sup>n+1</sup>:</p>
+            <div class="eq-box">
+              <div class="eq-name">Update in a conducting medium</div>
+              $$E^{n+1}_i = c_a\,E^{n}_i + c_b\,\big(\tilde H_{i+\frac12} - \tilde H_{i-\frac12}\big), \qquad c_a = \frac{1 - \frac{\sigma\Delta t}{2\varepsilon}}{1 + \frac{\sigma\Delta t}{2\varepsilon}}, \qquad c_b = \frac{S/\varepsilon_r}{1 + \frac{\sigma\Delta t}{2\varepsilon}}$$
+            </div>
+            <p>However large σ is, |<em>c</em><sub>a</sub>| stays below 1, so the update never becomes unstable; for a very good conductor <em>c</em><sub>a</sub> approaches −1 and <em>c</em><sub>b</sub> approaches zero, and the material acts as a mirror. A sine wave entering a lossy material should decay as e<sup>−α<em>x</em></sup>, with</p>
+            <div class="eq-box">
+              <div class="eq-name">Attenuation constant of a lossy dielectric</div>
+              $$\alpha = \omega\sqrt{\frac{\mu\varepsilon}{2}}\left[\sqrt{1 + \left(\frac{\sigma}{\omega\varepsilon}\right)^2} - 1\right]^{1/2}$$
+            </div>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A conducting (lossy) medium: Ampere's law gains a current sigma*E.
+# Averaging E between the old and new steps keeps the update stable for any sigma.
+c0, eps0 = 299_792_458.0, 8.8541878128e-12
+lam = 1e-6                     # 1 micrometre free-space wavelength
+dx = lam / 50                  # 50 cells per wavelength
+S = 1.0
+dt = S * dx / c0
+N, steps = 1200, 3000
+start = 600                    # lossy medium from here on
+eps_r, sigma = 4.0, 2e4        # permittivity and conductivity (S/m) of the medium
+
+eps = np.ones(N); eps[start:] = eps_r
+sig = np.zeros(N); sig[start:] = sigma
+loss = sig * dt / (2 * eps0 * eps)
+ca = (1 - loss) / (1 + loss)                 # how much of the old E survives
+cb = (S / eps) / (1 + loss)                  # how strongly curl H drives E
+
+ez, hy = np.zeros(N), np.zeros(N - 1)
+omega = 2 * np.pi * c0 / lam
+amp = np.zeros(N)
+left_old = 0.0
+for n in range(steps):
+    hy += S * (ez[1:] - ez[:-1])
+    ez[1:-1] = ca[1:-1] * ez[1:-1] + cb[1:-1] * (hy[1:] - hy[:-1])
+    ez[0], left_old = left_old, ez[1]              # let reflected waves leave on the left
+    ramp = min(1.0, n / 300)                       # switch the sine on gently
+    ez[100] += ramp * np.sin(omega * n * dt)
+    if n &gt; steps - 200:
+        amp = np.maximum(amp, np.abs(ez))          # envelope over the last few periods
+ez_end = ez
+
+# Theory: E ~ exp(-alpha x) with alpha = omega*sqrt(mu eps/2)*sqrt(sqrt(1 + (sigma/(omega eps))^2) - 1)
+e = eps_r * eps0
+alpha = omega * np.sqrt(4e-7 * np.pi * e / 2) * np.sqrt(np.sqrt(1 + (sigma / (omega * e)) ** 2) - 1)
+x = np.arange(N) * dx
+fit = slice(start + 25, start + 150)      # 0.5 to 3 um into the medium
+alpha_fdtd = -np.polyfit(x[fit], np.log(amp[fit]), 1)[0]
+print(f"loss tangent sigma/(omega*eps) = {sigma / (omega * e):.2f}")
+print(f"attenuation constant: FDTD {alpha_fdtd / 1e6:.3f} per um, theory {alpha / 1e6:.3f} per um "
+      f"({100 * (alpha_fdtd / alpha - 1):+.1f} %)")
+
+plt.semilogy((x - x[start]) * 1e6, amp, label="FDTD envelope")
+plt.semilogy((x[start:] - x[start]) * 1e6, amp[start + 5] * np.exp(-alpha * (x[start:] - x[start + 5])), "--",
+             label="exp(-alpha x), theory")
+plt.xlim(-2, 8)
+plt.ylim(1e-6, 5)
+plt.xlabel("distance into the lossy medium (um)")
+plt.ylabel("|Ez| envelope")
+plt.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>For ε<sub>r</sub> = 4 and σ = 2 × 10⁴ S/m at a free-space wavelength of 1 µm (a loss tangent σ/ωε of 0.30), the simulation gives α = 1.875 µm⁻¹ against the exact 1.863 µm⁻¹, within 0.6 per cent at 50 cells per free-space wavelength. Metals at optical frequencies are not simple conductors: their electrons respond with a delay, and Parts 8 and 9 replace σ with the Drude and Drude–Lorentz models needed for silver and gold.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. A Whole Spectrum from One Run</h2>
+            <p>Here is the feature that makes FDTD so popular. A short pulse contains a wide band of frequencies. Every frequency travels through the simulation independently, because Maxwell’s equations in ordinary materials are linear. So if we record the field at a probe and take its Fourier transform, we get the response at every frequency in the pulse from one run.</p>
+            <p>To find the reflection and transmission spectra of a thin film, we need three signals: the incident field alone, the total field in front of the film, and the transmitted field behind it. The incident field comes from a second, reference run with the film removed. Then, frequency by frequency,</p>
+            <div class="eq-box">
+              <div class="eq-name">Spectra from two runs</div>
+              $$R(\omega) = \frac{|\mathcal{F}[E_{\text{total}} - E_{\text{inc}}](\omega)|^2}{|\mathcal{F}[E_{\text{inc}}](\omega)|^2}, \qquad T(\omega) = \frac{|\mathcal{F}[E_{\text{trans}}](\omega)|^2}{|\mathcal{F}[E_{\text{inc}}](\omega)|^2}$$
+            </div>
+            <p>For a lossless slab of index <em>n</em> and thickness <em>d</em> in air, waves bouncing back and forth inside interfere, and the exact transmission is the Airy formula of a Fabry–Pérot interferometer:</p>
+            <div class="eq-box">
+              <div class="eq-name">Transmission of a slab (Airy formula)</div>
+              $$T = \frac{1}{1 + F\sin^2\!\big(2\pi n d/\lambda\big)}, \qquad F = \frac{4r^2}{(1 - r^2)^2}, \qquad r = \frac{1-n}{1+n}$$
+            </div>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Reflection and transmission spectra of a dielectric slab from ONE pulsed run,
+# checked against the exact Fabry-Perot (Airy) formula.
+c0 = 299_792_458.0
+dx = 5e-9                        # 5 nm cells
+S = 1.0                          # magic time step: in vacuum a wave moves exactly 1 cell per step
+dt = S * dx / c0
+N, steps = 2000, 12000
+n_slab, d = 2.0, 300e-9          # refractive index and thickness of the slab
+s0 = 700                         # slab starts here
+s1 = s0 + int(round(d / dx))
+src, probe_r, probe_t = 400, 500, 1400
+
+def run(with_slab):
+    eps = np.ones(N)
+    if with_slab:
+        eps[s0:s1] = n_slab**2
+    ez, hy = np.zeros(N), np.zeros(N - 1)
+    rec_r, rec_t = np.zeros(steps), np.zeros(steps)
+    left_old, right_old = 0.0, 0.0
+    for n in range(steps):
+        hy += S * (ez[1:] - ez[:-1])
+        ez[1:-1] += (S / eps[1:-1]) * (hy[1:] - hy[:-1])
+        # simple absorbing ends, exact at S = 1 in vacuum: copy the neighbour's previous value
+        ez[0], left_old = left_old, ez[1]
+        ez[-1], right_old = right_old, ez[-2]
+        ez[src] += np.exp(-((n - 80) / 20) ** 2)     # short pulse: a broad spectrum
+        rec_r[n], rec_t[n] = ez[probe_r], ez[probe_t]
+    return rec_r, rec_t
+
+inc_r, inc_t = run(False)        # incident field alone, at both probes
+tot_r, tot_t = run(True)
+ref = tot_r - inc_r              # what the slab sent back
+
+f = np.fft.rfftfreq(steps, dt)
+lam = c0 / f[1:]
+spec = lambda s: np.abs(np.fft.rfft(s))[1:] ** 2
+R = spec(ref) / spec(inc_r)
+T = spec(tot_t) / spec(inc_t)
+
+# Exact result for a lossless slab at normal incidence
+r1 = (1 - n_slab) / (1 + n_slab)
+F = 4 * r1**2 / (1 - r1**2) ** 2
+T_exact = 1 / (1 + F * np.sin(2 * np.pi * n_slab * d / lam) ** 2)
+
+band = (lam &gt; 400e-9) &amp; (lam &lt; 1200e-9)
+print(f"largest |T_FDTD - T_exact| between 400 and 1200 nm: {np.abs(T - T_exact)[band].max():.4f}")
+print(f"largest |R + T - 1| (energy check):                {np.abs(R + T - 1)[band].max():.4f}")
+peaks = lam[band][np.argsort(-T[band])[:1]]
+print(f"a transmission peak at {peaks[0] * 1e9:.0f} nm; exact peaks at 2nd/m = "
+      + ", ".join(f"{2 * n_slab * d / m * 1e9:.0f}" for m in (1, 2, 3)) + " nm")
+
+plt.plot(lam[band] * 1e9, T[band], label="T, FDTD")
+plt.plot(lam[band] * 1e9, R[band], label="R, FDTD")
+plt.plot(lam[band] * 1e9, T_exact[band], "k--", lw=1, label="T, exact")
+plt.xlabel("wavelength (nm)")
+plt.ylabel("fraction of power")
+plt.title(f"Slab, n = {n_slab}, {d * 1e9:.0f} nm thick: whole spectrum from one run")
+plt.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>With 5 nm cells, a 300 nm slab of index 2 and two runs of 12,000 steps (each well under a second in NumPy), the FDTD transmission matches the exact formula to within 0.0018 everywhere from 400 to 1200 nm, and <em>R</em> + <em>T</em> = 1 to four decimal places. The transmission peaks at 600 nm, where the slab is exactly two half-wavelengths thick (λ = 2<em>nd</em>/<em>m</em> with <em>m</em> = 2). A frequency-domain method would have needed one calculation per wavelength.</p>
+            <figure class="fig" data-fig="fig-fdtd2-spectrum">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A thin-film spectrum from one run.</strong> This figure runs the same two simulations in your browser. Change the index and thickness and compare FDTD (solid) with the exact Airy formula (dashed).
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Time step in physical units</div>
+              <p>With 5 nm cells and <em>S</em> = 1, what is Δ<em>t</em>, and how long did the 12,000-step slab simulation cover?</p>
+              <details><summary>Show solution</summary>
+              <p>Δ<em>t</em> = <em>S</em>Δ<em>x</em>/<em>c</em> = 5 × 10⁻⁹/3.00 × 10⁸ = 1.67 × 10⁻¹⁷ s, or 16.7 attoseconds. 12,000 steps cover 200 fs, long enough for the pulse to cross the grid and for the light trapped in the slab to leak out.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Reflected power from glass</div>
+              <p>What fraction of the power is reflected at normal incidence from glass with <em>n</em> = 1.5, and what fraction is transmitted?</p>
+              <details><summary>Show solution</summary>
+              <p><em>r</em> = (1 − 1.5)/2.5 = −0.2, so <em>R</em> = 0.04, 4 per cent. Power is not |<em>t</em>|² but <em>n</em><sub>2</sub>|<em>t</em>|²/<em>n</em><sub>1</sub> = 1.5 × 0.8² = 0.96, because the transmitted wave has a smaller impedance. 0.04 + 0.96 = 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Cells in a film</div>
+              <p>A 100 nm film of titanium dioxide (<em>n</em> ≈ 2.5) is to be simulated down to 400 nm wavelength with at least 20 cells per wavelength inside the film. What is the largest cell size, and how many cells span the film?</p>
+              <details><summary>Show solution</summary>
+              <p>The shortest wavelength in the film is 400/2.5 = 160 nm, so Δ<em>x</em> ≤ 160/20 = 8 nm. The film is then only 12.5 cells thick, so its edges fall between grid points. Choosing Δ<em>x</em> = 5 nm gives exactly 20 cells and avoids that problem.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: The loss coefficients</div>
+              <p>With σΔ<em>t</em>/(2ε) = 0.05, what are <em>c</em><sub>a</sub> and the factor by which an undriven field decays per step? What about σΔ<em>t</em>/(2ε) = 10?</p>
+              <details><summary>Show solution</summary>
+              <p><em>c</em><sub>a</sub> = 0.95/1.05 = 0.905: the field shrinks by about 10 per cent per step. For 10, <em>c</em><sub>a</sub> = −9/11 = −0.818: the field flips sign each step while shrinking, an unphysical oscillation that is a sign the conductivity is far too large for the time step, though it stays stable.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Transmission peaks</div>
+              <p>At which wavelengths between 400 and 1200 nm does a 300 nm slab of index 2 transmit all the light?</p>
+              <details><summary>Show solution</summary>
+              <p>Where sin(2π<em>nd</em>/λ) = 0, so λ = 2<em>nd</em>/<em>m</em> = 1200/<em>m</em> nm: 1200, 600 and 400 nm. Between them, at 800 and 480 nm, the reflection reaches its maximum, 4<em>r</em>²/(1 + <em>r</em>²)² ≈ 0.36.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Frequency resolution</div>
+              <p>A record of 12,000 steps of 16.7 as is Fourier transformed. How finely are the frequencies resolved?</p>
+              <details><summary>Show solution</summary>
+              <p>The record lasts <em>T</em> = 200 fs, so the frequency spacing is 1/<em>T</em> = 5 THz. Near 600 nm (500 THz) that is about 6 nm. A sharper resonance needs a longer run, or zero padding to interpolate between points (which adds no new information).</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Beyond one dimension</div>
+              <ul>
+                <li><strong>Slow resonances.</strong> A high-quality optical cavity rings for millions of periods, far too long to simulate step by step. Harmonic inversion and filter diagonalisation extract its frequencies from a short record, an active area in computational photonics.</li>
+                <li><strong>Nonlinear and active materials.</strong> When ε depends on the field itself, frequencies mix and the simple Fourier argument fails, but FDTD still works, which makes it one of the few tools for simulating intense pulses in nonlinear media.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>A quarter-wave coating.</strong> Put a layer of index √1.5 and thickness 600/(4√1.5) nm on top of glass of index 1.5 and check that reflection at 600 nm drops to nearly zero.</li>
+                <li><strong>A Bragg mirror.</strong> Stack ten pairs of quarter-wave layers of index 1.5 and 2.5 and look for the stop band where <em>R</em> is almost 1.</li>
+                <li><strong>A wrong time step.</strong> In any program, set <code>S = 1.01</code> and see what happens. Part 3 explains it.</li>
+                <li><strong>Animate.</strong> Use <code>matplotlib.animation.FuncAnimation</code> to draw <code>ez</code> every few steps.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A source should set the field to the value you want. <strong>Reality:</strong> A hard source reflects everything that comes back to it. Add to the field instead.</li>
+                <li><strong>Myth:</strong> A soft source of amplitude 1 launches a wave of amplitude 1. <strong>Reality:</strong> It launches two waves of amplitude ½, one each way, and in general the launched amplitude depends on <em>S</em> and the material; measure the incident field with a reference run.</li>
+                <li><strong>Myth:</strong> You need one simulation per wavelength. <strong>Reality:</strong> One pulse and two Fourier transforms give the whole spectrum.</li>
+                <li><strong>Myth:</strong> A perfect conductor absorbs. <strong>Reality:</strong> It reflects everything; absorption needs a finite conductivity.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A 1D FDTD code is two array updates in a loop; NumPy slices do each in one line.</li>
+                <li>Unchanged end values make perfect mirrors; at S = 1 copying the neighbour’s old value makes a perfect exit.</li>
+                <li>Soft sources add to the field and let waves pass; hard sources reflect them.</li>
+                <li>Materials enter through ε<sub>r</sub> and σ in the coefficients, and averaging σE in time keeps losses stable.</li>
+                <li>One pulsed run, a reference run and Fourier transforms give a whole spectrum, here matching the exact answer to 0.2 per cent.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Fourier</td>
+                <td style="padding:0.6rem 0.8rem;">1768–1830<br>France</td>
+                <td style="padding:0.6rem 0.8rem;"><em>Théorie analytique de la chaleur</em> (1822)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that any signal is a sum of waves, which is why one pulse gives a whole spectrum.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Augustin-Jean Fresnel</td>
+                <td style="padding:0.6rem 0.8rem;">1788–1827<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Reflection and transmission coefficients (1823)</td>
+                <td style="padding:0.6rem 0.8rem;">His formulas are the first check of any 1D code.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Fabry and Alfred Pérot</td>
+                <td style="padding:0.6rem 0.8rem;">1867–1945 and 1863–1925<br>Marseille, France</td>
+                <td style="padding:0.6rem 0.8rem;">The Fabry–Pérot interferometer (1899)</td>
+                <td style="padding:0.6rem 0.8rem;">Their two-mirror interferometer is the model for every thin-film resonance.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on your first FDTD code.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Schneider, J. B.</strong> (2010). <em>Understanding the Finite-Difference Time-Domain Method</em>. Washington State University, available free online.</li>
+              <li id="ref-2"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition. Norwood, MA: Artech House.</li>
+              <li id="ref-3"><strong>Born, M. &amp; Wolf, E.</strong> (1999). <em>Principles of Optics</em>, 7th edition, sections 1.5 and 7.6. Cambridge: Cambridge University Press.</li>
+              <li id="ref-4"><strong>Pérot, A. &amp; Fabry, C.</strong> (1899). "On the application of interference phenomena to the solution of various problems of spectroscopy and metrology." <em>Astrophysical Journal</em>, 9: 87–115.</li>
+              <li id="ref-5"><strong>Griffiths, D. J.</strong> (2017). <em>Introduction to Electrodynamics</em>, 4th edition, chapter 9. Cambridge: Cambridge University Press.</li>
+              <li id="ref-6"><strong>Sullivan, D. M.</strong> (2013). <em>Electromagnetic Simulation Using the FDTD Method</em>, 2nd edition. Hoboken, NJ: Wiley-IEEE Press.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “FDTD in One Dimension: Your First Simulation in Python.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-one-dimension.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-one-dimension.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026fdtd,
+  author = {Naik, Rakesh},
+  title  = {FDTD in One Dimension: Your First Simulation in Python},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-one-dimension.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 2 of 14)</div>
+  <div class="series-banner-links">
+    <a href="from-maxwells-equations-to-the-yee-cell.html">← Part 1: From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic</a>
+    <a href="stability-and-numerical-dispersion.html">Part 3: Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/fdtd-in-one-dimension.js"></script>
+</body>
+</html>

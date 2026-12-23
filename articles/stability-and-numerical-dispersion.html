@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be — RNLearn</title>
+  <meta name="description" content="Why FDTD explodes when Δt is too large, von Neumann analysis, the Courant limit in 1D, 2D and 3D, numerical phase velocity, grid anisotropy and how many cells per wavelength you need.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stability-and-numerical-dispersion.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be — RNLearn">
+  <meta property="og:description" content="Why FDTD explodes when Δt is too large, von Neumann analysis, the Courant limit in 1D, 2D and 3D, numerical phase velocity, grid anisotropy and how many cells per wavelength you need.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stability-and-numerical-dispersion.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be — RNLearn">
+  <meta name="twitter:description" content="Why FDTD explodes when Δt is too large, von Neumann analysis, the Courant limit in 1D, 2D and 3D, numerical phase velocity, grid anisotropy and how many cells per wavelength you need.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be",
+    "description": "Why FDTD explodes when Δt is too large, von Neumann analysis, the Courant limit in 1D, 2D and 3D, numerical phase velocity, grid anisotropy and how many cells per wavelength you need.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stability-and-numerical-dispersion.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be</h1>
+        <p class="article-standfirst">
+          Make the time step one per cent too long and a working simulation explodes into nonsense. Make the cells too coarse and it runs happily while quietly giving the wrong answer. Both limits follow from one short calculation.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>14 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 3 of 14)</div>
+  <div class="series-banner-links">
+    <a href="fdtd-in-one-dimension.html">← Part 2: FDTD in One Dimension: Your First Simulation in Python</a>
+    <a href="absorbing-boundaries-mur-and-pml.html">Part 4: Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Two Ways to Fail</a></li>
+              <li><a class="toc-link" href="#section-2">2. One Per Cent Too Long</a></li>
+              <li><a class="toc-link" href="#section-3">3. Von Neumann’s Test</a></li>
+              <li><a class="toc-link" href="#section-4">4. Waves at the Wrong Speed</a></li>
+              <li><a class="toc-link" href="#section-5">5. A Grid Has Directions</a></li>
+              <li><a class="toc-link" href="#section-6">6. What Happens to a Pulse</a></li>
+              <li><a class="toc-link" href="#section-7">7. Rules for Choosing Δx and Δt</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the two ways an FDTD simulation can fail. If the time step is too long, it is <em>unstable</em>: tiny rounding errors grow exponentially until the numbers overflow. If the cells are too large, it is stable but <em>inaccurate</em>: waves travel at the wrong speed, by an amount that depends on their wavelength and direction. One calculation, von Neumann’s, explains both, and gives the rules for choosing Δ<em>x</em> and Δ<em>t</em>.</p>
+            <p><strong>You need:</strong> <a href="fdtd-in-one-dimension.html">Part 2</a>, complex exponentials (see <a href="complex-numbers-and-phasors.html">Complex Numbers and Phasors</a>) and the idea of phase velocity.</p>
+            <p><strong>Try:</strong> three interactive figures: push the Courant number past 1 and watch a simulation explode, explore numerical phase velocity against resolution and direction in 1D, 2D and 3D, and see a short pulse break up into ripples. Three Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Two Ways to Fail</h2>
+            <p>In Part 2 everything worked, partly because we always used <em>S</em> = 1 and smooth pulses many cells wide. Real simulations are rarely so kind. In two and three dimensions <em>S</em> = 1 is not allowed. Metal nanostructures need cells of a nanometre or two, and the time step must shrink with them. And to save time and memory we are always tempted to use the coarsest grid we can get away with. This part asks how coarse that is.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 sets the rules for Δ<em>x</em> and Δ<em>t</em>.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. One Per Cent Too Long</h2>
+            <p>Take the program from Part 2 and change only the Courant number, from 1 to 1.01. After 400 steps the largest field on the grid is not 0.5 but about 10⁴¹. At <em>S</em> = 1.05 it is 10¹⁰¹. The growth is not a slow drift: it is a saw-tooth pattern, alternating in sign from cell to cell, that multiplies by a fixed factor every step.</p>
+            <figure class="fig" data-fig="fig-fdtd3-blowup">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Instability.</strong> Set the Courant number just above 1 and press Restart. The pulse travels normally for a while, then a saw-tooth pattern rises out of the rounding error and swamps everything. Below 1 the simulation runs for ever.
+              </figcaption>
+            </figure>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Run the same 1D simulation with Courant numbers just below and just above 1.
+N, steps = 300, 400
+
+def run(S):
+    ez, hy = np.zeros(N), np.zeros(N - 1)
+    peak = []
+    for n in range(steps):
+        hy += S * (ez[1:] - ez[:-1])
+        ez[1:-1] += S * (hy[1:] - hy[:-1])
+        ez[150] += np.exp(-((n - 30) / 8) ** 2)
+        peak.append(np.abs(ez).max())
+    return np.array(peak)
+
+for S in [0.99, 1.0, 1.01, 1.05]:
+    p = run(S)
+    print(f"S = {S:.2f}: largest |Ez| after {steps} steps = {p[-1]:.3g}")
+    plt.semilogy(p, label=f"S = {S}")
+
+# Von Neumann analysis: for S &gt; 1 the worst mode (two cells per wavelength) grows by
+# g = (S + sqrt(S^2 - 1))^2 every step.
+S = 1.05
+g = (S + np.sqrt(S**2 - 1)) ** 2
+p = run(S)
+measured = np.exp(np.polyfit(np.arange(250, 350), np.log(p[250:350]), 1)[0])
+print(f"S = 1.05: predicted growth per step {g:.4f}, measured {measured:.4f}")
+
+plt.xlabel("time step")
+plt.ylabel("largest |Ez| on the grid")
+plt.legend()
+plt.title("A 1% larger time step turns a working simulation into garbage")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The program prints largest fields of 0.507 at <em>S</em> = 0.99 and 0.5 at <em>S</em> = 1, but 1.07 × 10⁴¹ at 1.01 and 1.53 × 10¹⁰¹ at 1.05. At <em>S</em> = 1.05 the measured growth is a factor of 1.874 per step. The next section predicts 1.877.</p>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Von Neumann’s Test</h2>
+            <p>The way to understand a linear update rule is to feed it a single wave and see what it does. This approach, known as <strong>von Neumann stability analysis</strong> after John von Neumann, who used it for weather and shock-wave calculations in the 1940s, works because any field on the grid is a sum of such waves and, the update being linear, each is treated separately. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> So try</p>
+            <div class="eq-box">
+              <div class="eq-name">A trial wave on the grid</div>
+              $$E^n_i = E_0\,e^{\,j(k\,i\Delta x - \omega\, n\Delta t)}, \qquad \tilde H^{\,n+\frac12}_{i+\frac12} = H_0\,e^{\,j(k\,(i+\frac12)\Delta x - \omega\,(n+\frac12)\Delta t)}$$
+            </div>
+            <p>Substituting into the <em>H</em> update, the difference in time becomes $H_0(e^{-j\omega\Delta t/2} - e^{j\omega\Delta t/2}) = -2jH_0\sin(\omega\Delta t/2)$, and the difference in space becomes $2jSE_0\sin(k\Delta x/2)$. The <em>E</em> update gives the same with the roles swapped. Eliminating <em>E</em><sub>0</sub> and <em>H</em><sub>0</sub> leaves one equation linking ω and <em>k</em>:</p>
+            <div class="eq-box">
+              <div class="eq-name">Numerical dispersion relation of the Yee scheme in 1D</div>
+              $$\sin\!\Big(\frac{\omega\Delta t}{2}\Big) = S\,\sin\!\Big(\frac{k\Delta x}{2}\Big)$$
+            </div>
+            <p>For small Δ<em>t</em> and Δ<em>x</em> both sines are close to their arguments and the equation becomes ω = <em>ck</em>, the exact dispersion relation of light in vacuum. For finite cells it is something slightly different, and everything in this part follows from that difference.</p>
+            <p><strong>Stability.</strong> Every wave that fits on the grid, with <em>k</em>Δ<em>x</em> anywhere from 0 to π, must give a real ω, or else e<sup>−jωnΔt</sup> grows or shrinks exponentially. The right-hand side reaches <em>S</em> when <em>k</em>Δ<em>x</em> = π, the saw-tooth wave with two cells per wavelength. A sine cannot exceed 1, so we need</p>
+            <div class="eq-box">
+              <div class="eq-name">The Courant–Friedrichs–Lewy (CFL) condition</div>
+              $$S = \frac{c\,\Delta t}{\Delta x} \le 1 \ \text{(1D)}, \qquad c\,\Delta t \le \frac{1}{\sqrt{\dfrac{1}{\Delta x^2} + \dfrac{1}{\Delta y^2} + \dfrac{1}{\Delta z^2}}} \ \text{(3D)}$$
+            </div>
+            <p>For equal cells this is <em>S</em> ≤ 1/√2 ≈ 0.707 in 2D and <em>S</em> ≤ 1/√3 ≈ 0.577 in 3D. When <em>S</em> &gt; 1, the saw-tooth wave has sin(ωΔ<em>t</em>/2) = <em>S</em> &gt; 1, which needs a complex ω, and its amplitude is multiplied every step by <em>g</em> = (<em>S</em> + √(<em>S</em>² − 1))². For <em>S</em> = 1.05 that is 1.877, as measured above. Rounding errors of order 10⁻¹⁶ contain a little of every wave, so the saw-tooth is always there to grow.</p>
+            <p>There is a simple physical picture too. In one time step the numerical scheme passes information only from a cell to its neighbours. If the true wave travels further than one cell in one step, the grid cannot keep up with it. Richard Courant, Kurt Friedrichs and Hans Lewy published this “domain of dependence” argument in 1928, two decades before electronic computers. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Allen Taflove and Morris Brodwin derived the corresponding limit for Yee’s scheme in 1975. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Waves at the Wrong Speed</h2>
+            <p>Below the limit, every wave is stable, but not every wave travels at <em>c</em>. Solving the dispersion relation for <em>k</em> and writing <em>N</em> = λ/Δ<em>x</em> for the number of cells per free-space wavelength (so that ωΔ<em>t</em> = 2π<em>S</em>/<em>N</em>) gives the <strong>numerical phase velocity</strong>:</p>
+            <div class="eq-box">
+              <div class="eq-name">Numerical phase velocity in 1D</div>
+              $$\frac{v_p}{c} = \frac{\pi/N}{\arcsin\!\big[\sin(\pi S/N)/S\big]} \;\approx\; 1 - \frac{\pi^2}{6N^2}\,\big(1 - S^2\big)$$
+            </div>
+            <p>Three facts follow. The error falls as 1/<em>N</em>²: double the resolution and the speed error falls fourfold, the second-order accuracy of central differences. Grid waves are always too slow, never too fast. And at <em>S</em> = 1 the error is exactly zero for every wavelength, the reason for the “magic time step” of Part 2. Lowering <em>S</em> makes things worse, which surprises many people: at fixed Δ<em>x</em> a smaller time step does not make an FDTD simulation more accurate, because the errors from space and time partly cancel and a smaller Δ<em>t</em> removes the cancelling part.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+
+# Numerical dispersion relation of the Yee scheme (same cell size d in every direction):
+#   (1/S^2) sin^2(w dt/2) = sum over axes of sin^2(k_axis d/2)
+# With N cells per free-space wavelength, w*dt = 2*pi*S/N.
+
+def vp_1d(N, S):
+    """Numerical phase velocity / c in 1D."""
+    return (np.pi / N) / np.arcsin(np.sin(np.pi * S / N) / S)
+
+def vp_2d(N, S, phi):
+    """Numerical phase velocity / c in 2D for propagation at angle phi to the x axis."""
+    lhs = np.sin(np.pi * S / N) ** 2 / S**2
+    f = lambda kd: np.sin(kd * np.cos(phi) / 2) ** 2 + np.sin(kd * np.sin(phi) / 2) ** 2 - lhs
+    kd = brentq(f, 1e-9, np.pi)          # k * d
+    return (2 * np.pi / N) / kd
+
+Ns = np.linspace(4, 40, 200)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+for S in [1.0, 0.9, 0.5, 0.25]:
+    a1.plot(Ns, vp_1d(Ns, S), label=f"1D, S = {S}")
+a1.plot(Ns, [vp_2d(N, 0.5, 0) for N in Ns], "k--", label="2D, S = 0.5, along an axis")
+a1.plot(Ns, [vp_2d(N, 0.5, np.pi / 4) for N in Ns], "k:", label="2D, S = 0.5, diagonal")
+a1.set_xlabel("cells per wavelength N")
+a1.set_ylabel("numerical phase velocity / c")
+a1.legend(fontsize=8)
+
+phi = np.linspace(0, 2 * np.pi, 361)
+for N in [5, 10, 20]:
+    v = np.array([vp_2d(N, 0.5, p) for p in phi])
+    a2.plot(np.degrees(phi), (1 - v) * 100, label=f"N = {N}")
+a2.set_xlabel("propagation angle (degrees)")
+a2.set_ylabel("phase velocity error (%)")
+a2.set_title("2D, S = 0.5: waves are slowest along the axes")
+a2.legend()
+plt.tight_layout()
+plt.show()
+
+for N in [5, 10, 20, 40]:
+    err = 1 - vp_1d(N, 0.5)
+    # phase error after travelling 100 wavelengths, in degrees
+    print(f"N = {N:2d} cells/wavelength, S = 0.5: speed error {100 * err:.3f} %, "
+          f"phase error after 100 wavelengths {360 * 100 * err:.0f} degrees")
+
+# Check the formula against a simulation: measure the wavelength on the grid at N = 6, S = 0.5
+N_lam, S, cells, steps = 6, 0.5, 3000, 4000
+ez, hy = np.zeros(cells), np.zeros(cells - 1)
+w_dt = 2 * np.pi * S / N_lam
+for n in range(steps):
+    hy += S * (ez[1:] - ez[:-1])
+    ez[1:-1] += S * (hy[1:] - hy[:-1])
+    ez[10] += np.sin(w_dt * n) * min(1, n / 200)
+seg = ez[200:1600]
+spec = np.abs(np.fft.rfft(seg * np.hanning(len(seg)), 1 &lt;&lt; 18))
+k_meas = 2 * np.pi * np.argmax(spec) / (1 &lt;&lt; 18)           # radians per cell
+print(f"N = 6, S = 0.5: simulated wavelength {2 * np.pi / k_meas:.3f} cells, "
+      f"formula {N_lam * vp_1d(N_lam, S):.3f} cells, a perfect grid would give {N_lam}")</code></pre>
+            <p>At <em>S</em> = 0.5 the program finds speed errors of 5.7 per cent at 5 cells per wavelength, 1.27 per cent at 10, 0.31 at 20 and 0.077 at 40. Small as they look, they accumulate. A wave that travels 100 wavelengths with a 0.31 per cent speed error arrives 112° out of phase, enough to ruin an interference pattern. The last line checks the formula against an actual simulation: at 6 cells per wavelength a sine wave on the grid has a wavelength of 5.774 cells instead of 6, exactly as predicted.</p>
+            <p>Very short waves do not travel at all. At <em>S</em> &lt; 1, frequencies with sin(ωΔ<em>t</em>/2) &gt; <em>S</em> have no real <em>k</em>; they decay from cell to cell instead. At <em>S</em> = 0.5 this happens below 3 cells per wavelength. The grid is a low-pass filter, and any part of a source’s spectrum above its cut-off is not radiated properly.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. A Grid Has Directions</h2>
+            <p>In two and three dimensions the dispersion relation becomes</p>
+            <div class="eq-box">
+              <div class="eq-name">Numerical dispersion relation in 3D</div>
+              $$\frac{1}{(c\Delta t)^2}\sin^2\!\Big(\frac{\omega\Delta t}{2}\Big) = \frac{1}{\Delta x^2}\sin^2\!\Big(\frac{k_x\Delta x}{2}\Big) + \frac{1}{\Delta y^2}\sin^2\!\Big(\frac{k_y\Delta y}{2}\Big) + \frac{1}{\Delta z^2}\sin^2\!\Big(\frac{k_z\Delta z}{2}\Big)$$
+            </div>
+            <p>A wave travelling along a grid axis sees cells of size Δ<em>x</em>; one travelling along a diagonal sees an effectively finer grid and is less slowed. So the numerical speed depends on direction: the grid is <strong>anisotropic</strong>. A circular wave from a point source becomes very slightly square, lagging along the axes. In 2D at the largest allowed <em>S</em> = 1/√2 the diagonal direction is exactly dispersion-free, just as 1D is at <em>S</em> = 1, but the axes are not, and no choice of <em>S</em> fixes every direction at once.</p>
+            <figure class="fig" data-fig="fig-fdtd3-disp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Numerical phase velocity.</strong> Left tab: speed against resolution, in 1D, 2D or 3D, along an axis and along a diagonal. Right tab: the speed error in every direction on a 2D grid. The error falls as the square of the resolution.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. What Happens to a Pulse</h2>
+            <p>A pulse is a sum of many wavelengths. If they all travel at slightly different speeds, the pulse changes shape as it goes: the long-wavelength parts keep up and the short-wavelength parts lag behind, trailing the pulse as ripples. This is <strong>numerical dispersion</strong>, the grid’s own version of the chromatic dispersion of glass.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A short pulse travels 1500 cells. At S = 1 (1D) the grid has no dispersion;
+# at S = 0.5 the high-frequency parts lag behind and trail as ripples.
+cells, src = 2400, 400   # the left-going twin bounces off the left wall and stays 800 cells behind
+
+def travel(S, width, distance=1500):
+    ez, hy = np.zeros(cells), np.zeros(cells - 1)
+    steps = int((distance + 6 * width) / S)
+    for n in range(steps):
+        hy += S * (ez[1:] - ez[:-1])
+        ez[1:-1] += S * (hy[1:] - hy[:-1])
+        t = n * S                                  # time in units of dx/c
+        ez[src] += S * np.exp(-((t - 4 * width) / width) ** 2)
+    return ez
+
+fig, axes = plt.subplots(2, 1, figsize=(8, 5), sharex=True)
+for ax, width in zip(axes, [3.0, 10.0]):
+    for S in [1.0, 0.5]:
+        e = travel(S, width)
+        ax.plot(np.arange(cells), e / np.abs(e).max(), label=f"S = {S}")
+        front = np.argmax(e)
+        tail = np.abs(e[front - int(3 * width) - 300: front - int(3 * width)]).max() / np.abs(e).max()
+        print(f"pulse width {width:4.1f} cells, S = {S}: ripple trailing the pulse = {100 * tail:.1f} % of the peak")
+    ax.set_xlim(src + 1250, src + 1600)
+    ax.set_ylabel(f"width {width:.0f} cells")
+    ax.legend()
+axes[-1].set_xlabel("cell index")
+axes[0].set_title("After 1500 cells: short pulses ripple at S = 0.5, not at S = 1")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>After 1500 cells, a Gaussian pulse 3 cells wide trails ripples reaching 65 per cent of its peak at <em>S</em> = 0.5, and none at <em>S</em> = 1. A pulse 10 cells wide trails ripples of only 0.4 per cent. A pulse <em>w</em> cells wide contains wavelengths down to about 2<em>w</em> cells, so the 3-cell pulse contains waves of 6 cells and fewer, deep in the region where the grid slows them by several per cent.</p>
+            <figure class="fig" data-fig="fig-fdtd3-pulse">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A pulse after a long trip.</strong> Choose the Courant number, the pulse width and the distance. The dashed curve is the same pulse at <em>S</em> = 1, where the 1D grid is exact.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Rules for Choosing Δx and Δt</h2>
+            <ul>
+              <li><strong>Resolve the shortest wavelength in the densest material.</strong> Inside a material of index <em>n</em> the wavelength is λ/<em>n</em>. Aim for at least 10 cells per wavelength there, 20 or more if waves travel many wavelengths or phase matters (interference, resonances).</li>
+              <li><strong>Resolve the geometry.</strong> A 5 nm gap between silver nanorods needs several cells across it, which usually sets a far smaller Δ<em>x</em> than the wavelength rule. Metals also need the field’s decay length inside them, about 20–25 nm for silver at visible wavelengths, to be resolved.</li>
+              <li><strong>Then take the largest stable time step.</strong> Typically 95–99 per cent of the Courant limit, since a smaller Δ<em>t</em> costs time without improving accuracy.</li>
+              <li><strong>Check convergence.</strong> Halve Δ<em>x</em> and see whether the answer changes. If it does, the first answer was not converged. Part 14 makes this systematic.</li>
+            </ul>
+            <p>Each halving of Δ<em>x</em> in 3D multiplies the number of cells by 8 and, through the Courant limit, the number of time steps by 2: a sixteenfold increase in run time. That cost is why non-uniform grids, subcell models of curved surfaces and higher-order schemes exist.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: The 3D time step</div>
+              <p>What is the largest stable time step for cubic cells of 1 nm, and how many steps are needed for 50 fs?</p>
+              <details><summary>Show solution</summary>
+              <p>Δ<em>t</em> ≤ Δ<em>x</em>/(<em>c</em>√3) = 10⁻⁹/(3.00 × 10⁸ × 1.732) = 1.93 × 10⁻¹⁸ s. 50 fs needs 5 × 10⁻¹⁴/1.93 × 10⁻¹⁸ ≈ 26,000 steps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Unequal cells</div>
+              <p>A 2D grid has Δ<em>x</em> = 10 nm and Δ<em>y</em> = 2 nm. What limits the time step?</p>
+              <details><summary>Show solution</summary>
+              <p><em>c</em>Δ<em>t</em> ≤ 1/√(1/100 + 1/4) nm = 1/√0.26 = 1.96 nm, so Δ<em>t</em> ≤ 6.5 × 10⁻¹⁸ s. The small cell dominates: the limit is barely larger than the 1D limit for 2 nm cells.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Growth rate</div>
+              <p>Using <em>g</em> = (<em>S</em> + √(<em>S</em>² − 1))², how many steps does it take at <em>S</em> = 1.01 for rounding noise of 10⁻¹⁶ to grow to 1?</p>
+              <details><summary>Show solution</summary>
+              <p>√(1.0201 − 1) = 0.1418, so <em>g</em> = 1.1518² = 1.327. ln(10¹⁶)/ln(1.327) = 36.8/0.283 ≈ 130 steps. The simulation looks fine for the first hundred steps and then fails suddenly, which is why instability can surprise people.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Phase error budget</div>
+              <p>Light must cross 30 wavelengths of a waveguide with less than 10° of phase error. At <em>S</em> = 0.5 in 1D, roughly how many cells per wavelength are needed?</p>
+              <details><summary>Show solution</summary>
+              <p>The phase error is 360° × 30 × π²(1 − <em>S</em>²)/(6<em>N</em>²) = 10800 × 1.234/<em>N</em>² degrees. Setting this below 10 gives <em>N</em>² &gt; 1333, so <em>N</em> ≥ 37 cells per wavelength.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Cells in silicon</div>
+              <p>A silicon (<em>n</em> ≈ 3.5) photonic chip operates at 1550 nm. What cell size gives 20 cells per wavelength in the silicon?</p>
+              <details><summary>Show solution</summary>
+              <p>λ/<em>n</em> = 1550/3.5 = 443 nm, so Δ<em>x</em> ≈ 22 nm. The waveguide edges and any gaps between waveguides may need finer cells still.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: The cost of refinement</div>
+              <p>A 3D simulation takes 1 hour. How long with cells half as large in every direction, using the largest stable time step?</p>
+              <details><summary>Show solution</summary>
+              <p>8 times more cells and 2 times more steps: 16 hours. Halving again would take 256 hours, more than ten days.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Beyond the Courant limit.</strong> Implicit methods such as alternating-direction-implicit (ADI) FDTD remain stable at any time step, at the cost of solving equations every step and larger errors at large steps. When they pay off is still debated.</li>
+                <li><strong>Higher-order and optimised stencils.</strong> Using more neighbours reduces dispersion, but complicates boundaries and material interfaces.</li>
+                <li><strong>Local time stepping.</strong> Fine cells around a nanostructure force a tiny time step on the whole grid. Schemes that step different regions at different rates while staying stable are an active research topic.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Find the cut-off.</strong> At <em>S</em> = 0.5, drive a sine wave of 2.5 cells per wavelength and watch it decay a few cells from the source.</li>
+                <li><strong>Measure the anisotropy.</strong> In Part 6 you will build a 2D code; drop a point source in it and compare how far the wave has gone along an axis and along a diagonal.</li>
+                <li><strong>A dispersion-free diagonal.</strong> Use the formula above to show that in 2D at <em>S</em> = 1/√2 a wave at 45° travels at exactly <em>c</em>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A smaller time step always improves accuracy. <strong>Reality:</strong> At fixed Δ<em>x</em> it makes the Yee scheme slightly less accurate; it only costs time.</li>
+                <li><strong>Myth:</strong> An unstable simulation slowly drifts. <strong>Reality:</strong> It grows exponentially and fails suddenly, often after a stretch that looks fine.</li>
+                <li><strong>Myth:</strong> Two cells per wavelength is enough, like the Nyquist limit for sampling. <strong>Reality:</strong> At two cells per wavelength grid waves stop moving entirely. Ten is a bare minimum.</li>
+                <li><strong>Myth:</strong> Numerical dispersion only matters in 1D toy codes. <strong>Reality:</strong> It limits every large FDTD simulation, and in 2D and 3D it also depends on direction.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Von Neumann analysis gives the grid’s dispersion relation: sin(ωΔt/2) = S sin(kΔx/2) in 1D.</li>
+                <li>Stability needs S ≤ 1 in 1D, 1/√2 in 2D and 1/√3 in 3D; beyond that, the shortest waves grow exponentially.</li>
+                <li>Grid waves are too slow by about π²(1 − S²)/(6N²); the error falls as the square of the resolution.</li>
+                <li>On 2D and 3D grids the speed depends on direction.</li>
+                <li>Use 10–20 cells per wavelength in the densest material, resolve the geometry, take the largest stable Δt and check convergence.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Courant, Kurt Friedrichs and Hans Lewy</td>
+                <td style="padding:0.6rem 0.8rem;">Göttingen, Germany, 1928</td>
+                <td style="padding:0.6rem 0.8rem;">Difference equations of mathematical physics</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that an explicit scheme must not let a wave outrun the grid.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John von Neumann</td>
+                <td style="padding:0.6rem 0.8rem;">1903–1957<br>Hungary and USA</td>
+                <td style="padding:0.6rem 0.8rem;">Fourier stability analysis of difference schemes (1940s)</td>
+                <td style="padding:0.6rem 0.8rem;">His test, one wave at a time, is how every time-stepping scheme is checked.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Allen Taflove and Morris Brodwin</td>
+                <td style="padding:0.6rem 0.8rem;">Northwestern University, USA, 1975</td>
+                <td style="padding:0.6rem 0.8rem;">The stability limit of Yee’s scheme</td>
+                <td style="padding:0.6rem 0.8rem;">Made long FDTD runs reliable.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on stability and numerical dispersion.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Courant, R., Friedrichs, K. &amp; Lewy, H.</strong> (1928). "Über die partiellen Differenzengleichungen der mathematischen Physik." <em>Mathematische Annalen</em>, 100: 32–74.</li>
+              <li id="ref-2"><strong>Taflove, A. &amp; Brodwin, M. E.</strong> (1975). "Numerical solution of steady-state electromagnetic scattering problems using the time-dependent Maxwell’s equations." <em>IEEE Transactions on Microwave Theory and Techniques</em>, 23(8): 623–630.</li>
+              <li id="ref-3"><strong>Charney, J. G., Fjørtoft, R. &amp; von Neumann, J.</strong> (1950). "Numerical integration of the barotropic vorticity equation." <em>Tellus</em>, 2(4): 237–254.</li>
+              <li id="ref-4"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition, chapter 4. Norwood, MA: Artech House.</li>
+              <li id="ref-5"><strong>Schneider, J. B.</strong> (2010). <em>Understanding the Finite-Difference Time-Domain Method</em>. Washington State University, available free online.</li>
+              <li id="ref-6"><strong>Namiki, T.</strong> (1999). "A new FDTD algorithm based on alternating-direction implicit method." <em>IEEE Transactions on Microwave Theory and Techniques</em>, 47(10): 2003–2007.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stability-and-numerical-dispersion.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stability-and-numerical-dispersion.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026stability,
+  author = {Naik, Rakesh},
+  title  = {Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stability-and-numerical-dispersion.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 3 of 14)</div>
+  <div class="series-banner-links">
+    <a href="fdtd-in-one-dimension.html">← Part 2: FDTD in One Dimension: Your First Simulation in Python</a>
+    <a href="absorbing-boundaries-mur-and-pml.html">Part 4: Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/stability-and-numerical-dispersion.js"></script>
+</body>
+</html>

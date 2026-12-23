@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic — RNLearn</title>
+  <meta name="description" content="Why simulate light, Maxwell’s curl equations, finite differences, the staggered Yee cell and the leapfrog in time: the ideas behind FDTD, with Python you can run.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-maxwells-equations-to-the-yee-cell.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic — RNLearn">
+  <meta property="og:description" content="Why simulate light, Maxwell’s curl equations, finite differences, the staggered Yee cell and the leapfrog in time: the ideas behind FDTD, with Python you can run.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-maxwells-equations-to-the-yee-cell.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic — RNLearn">
+  <meta name="twitter:description" content="Why simulate light, Maxwell’s curl equations, finite differences, the staggered Yee cell and the leapfrog in time: the ideas behind FDTD, with Python you can run.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic",
+    "description": "Why simulate light, Maxwell’s curl equations, finite differences, the staggered Yee cell and the leapfrog in time: the ideas behind FDTD, with Python you can run.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-maxwells-equations-to-the-yee-cell.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic</h1>
+        <p class="article-standfirst">
+          Maxwell’s equations describe every beam, lens and nanoparticle, but they can be solved by hand only for the simplest shapes. In 1966 Kane Yee found a way to let a computer march them forward in time, one tiny step and one tiny cell at a time.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>16 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 1 of 14)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <a href="fdtd-in-one-dimension.html">Part 2: FDTD in One Dimension: Your First Simulation in Python →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Light You Cannot Solve by Hand</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Maxwell’s Curl Equations</a></li>
+              <li><a class="toc-link" href="#section-4">4. Derivatives from Differences</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Staggered Grid</a></li>
+              <li><a class="toc-link" href="#section-6">6. Leaping in Time</a></li>
+              <li><a class="toc-link" href="#section-7">7. Six Update Equations in Three Dimensions</a></li>
+              <li><a class="toc-link" href="#section-8">8. What FDTD Is Good At, and What It Is Not</a></li>
+              <li><a class="toc-link" href="#section-9">9. A Map of This Series</a></li>
+              <li><a class="toc-link" href="#section-10">10. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-11">11. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-12">12. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-13">13. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-14">14. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-15">15. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-16">16. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-17">17. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the ideas behind the finite-difference time-domain (FDTD) method, the most widely used way of simulating light in nanophotonics. We start from Maxwell’s two curl equations, replace each derivative by a difference between neighbouring values, put the electric and magnetic fields on Kane Yee’s staggered grid, and step them forward in time like a leapfrog. By the end you will know why the Yee cell looks the way it does and why it never creates false electric charge.</p>
+            <p><strong>You need:</strong> Maxwell’s equations in differential form (see <a href="electromagnetic-waves-from-maxwell.html">Electromagnetic Waves from Maxwell</a>), Taylor series (<a href="derivatives-at-work.html">Derivatives at Work</a>) and a little Python with NumPy.</p>
+            <p><strong>Try:</strong> five interactive figures: compare forward and central differences, watch Euler’s method spiral out of control while the leapfrog stays on track, explore the Yee cell and the loop of fields around each component, and launch a first pulse on a grid. Three Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Light You Cannot Solve by Hand</h2>
+            <p>Shine a green laser on a film of tilted silver nanorods, each a few tens of nanometres across, and the light does something no textbook formula predicts in full. Electrons in the silver slosh back and forth, the field squeezes into the gaps between neighbouring rods, and in those gaps it can be tens or hundreds of times stronger than in the beam. These <strong>hotspots</strong> are what make surface-enhanced Raman scattering (SERS) so sensitive that single molecules can sometimes be detected. <span class="cite-group">[<a class="cite" href="#ref-13">13</a>]</span> To design such a film, you need to know where the hotspots are and how strong they get.</p>
+            <p>Maxwell’s equations contain the whole answer, but they can be solved exactly only for a handful of shapes: flat interfaces and layers, a sphere (Mie theory), an infinitely long cylinder and a few others. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> A finite rod, a pair of rods with a 5 nm gap, a whole forest of rods on a glass slide: for these we need a computer. The <strong>finite-difference time-domain method</strong>, FDTD for short, is the most direct way to do it. It chops space into tiny boxes and time into tiny steps, and then simply lets Maxwell’s equations push the fields forward, step after step, exactly as nature does, only much more slowly.</p>
+            <p>This series builds FDTD from nothing. Every part has interactive simulations that run in your browser and Python code that you can copy and run, each one checked against an exact answer. The last parts use what we build to simulate silver nanoparticles and SERS hotspots, and compare the results with the free program Meep and the finite element solver COMSOL.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Tap a part to see what it covers. Dashed circles are parts still to be written.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-fdtd1-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Maxwell’s equations to free FDTD software, 1865 to 2010.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Maxwell’s Curl Equations</h2>
+            <p>In 1865 James Clerk Maxwell completed the laws of electromagnetism. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> In a material with no free charges or currents, with permittivity ε and permeability μ, they read</p>
+            <div class="eq-box">
+              <div class="eq-name">Maxwell’s equations in a source-free, linear medium</div>
+              $$\nabla\times\mathbf{E} = -\mu\,\frac{\partial \mathbf{H}}{\partial t}, \qquad \nabla\times\mathbf{H} = \varepsilon\,\frac{\partial \mathbf{E}}{\partial t}, \qquad \nabla\cdot(\varepsilon\mathbf{E}) = 0, \qquad \nabla\cdot(\mu\mathbf{H}) = 0$$
+            </div>
+            <p>The first is Faraday’s law: a magnetic field that changes in time is surrounded by a circulating electric field. The second is the Ampère–Maxwell law: a changing electric field is surrounded by a circulating magnetic field. Together they are a recipe for the future. If you know <strong>E</strong> and <strong>H</strong> everywhere now, the curl equations tell you how fast each is changing, so you can work out what they will be a moment later, and then a moment after that. This is exactly what FDTD does.</p>
+            <p>The two divergence equations, Gauss’s laws, contain no time derivative. They are constraints, not instructions. If they hold at the start, the curl equations keep them true for ever, because the divergence of a curl is always zero. We will see in <a href="#section-5">section 5</a> that Yee’s grid has the same property exactly.</p>
+            <p>The simplest case to compute is a wave travelling along <em>x</em> with its electric field pointing along <em>z</em> and its magnetic field along <em>y</em>. Nothing depends on <em>y</em> or <em>z</em>, and the six field components shrink to two:</p>
+            <div class="eq-box">
+              <div class="eq-name">The curl equations in one dimension</div>
+              $$\frac{\partial H_y}{\partial t} = \frac{1}{\mu}\,\frac{\partial E_z}{\partial x}, \qquad \frac{\partial E_z}{\partial t} = \frac{1}{\varepsilon}\,\frac{\partial H_y}{\partial x}$$
+            </div>
+            <p>Differentiate either equation in time and substitute the other, and you get the wave equation with speed $v = 1/\sqrt{\mu\varepsilon}$; in vacuum that is $c = 1/\sqrt{\mu_0\varepsilon_0} \approx 3\times10^8$ m/s. For a wave moving in the +<em>x</em> direction, $H_y = -E_z/\eta$, where $\eta = \sqrt{\mu/\varepsilon}$ is the wave impedance, about 377 Ω in vacuum. All of Parts 2 to 5 live in this one-dimensional world.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Derivatives from Differences</h2>
+            <p>A computer cannot store a field at every point of space, only at a finite set of points, say every Δ<em>x</em> along a line. It cannot take a derivative either, only differences between stored numbers. The question is which difference to take. Taylor’s theorem gives the answer (see <a href="derivatives-at-work.html">Derivatives at Work</a>):</p>
+            <div class="eq-box">
+              <div class="eq-name">Forward and central differences</div>
+              $$\frac{f(x+h)-f(x)}{h} = f'(x) + \frac{h}{2}f''(x) + \dots, \qquad \frac{f(x+\tfrac{h}{2})-f(x-\tfrac{h}{2})}{h} = f'(x) + \frac{h^2}{24}f'''(x) + \dots$$
+            </div>
+            <p>The <strong>forward difference</strong> is wrong by an amount proportional to <em>h</em>: halve the step and you halve the error. In the <strong>central difference</strong>, taken symmetrically about the point, the terms in <em>h</em> cancel and the error is proportional to <em>h</em>²: halve the step and the error falls fourfold. For the same number of stored values, central differences are far more accurate. The whole design of FDTD follows from insisting on them, in space and in time.</p>
+            <figure class="fig" data-fig="fig-fdtd1-diff">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Forward and central differences.</strong> The slope of sin <em>x</em> at a point, estimated from two values a distance <em>h</em> apart. On the right, the error against <em>h</em> on logarithmic axes: a line of slope 1 for the forward difference and slope 2 for the central one.
+              </figcaption>
+            </figure>
+            <p>The same experiment in Python measures the slopes of the error curves directly:</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# How accurate is a finite difference? Differentiate sin(x) at x = 1, where the exact answer is cos(1).
+x0 = 1.0
+exact = np.cos(x0)
+h = np.logspace(-5, 0, 60)                           # step sizes from 1e-5 to 1
+
+forward = (np.sin(x0 + h) - np.sin(x0)) / h                  # uses the point ahead only
+central = (np.sin(x0 + h / 2) - np.sin(x0 - h / 2)) / h      # symmetric about x0
+
+err_f = np.abs(forward - exact)
+err_c = np.abs(central - exact)
+
+# Slope of the error on a log-log plot = order of accuracy
+mask = (h &gt; 1e-3) &amp; (h &lt; 1e-1)
+order_f = np.polyfit(np.log(h[mask]), np.log(err_f[mask]), 1)[0]
+order_c = np.polyfit(np.log(h[mask]), np.log(err_c[mask]), 1)[0]
+print(f"forward difference: error ~ h^{order_f:.2f}")
+print(f"central difference: error ~ h^{order_c:.2f}")
+print(f"at h = 0.1: forward error {np.interp(0.1, h, err_f):.2e}, central error {np.interp(0.1, h, err_c):.2e}")
+
+plt.loglog(h, err_f, label=f"forward, slope {order_f:.2f}")
+plt.loglog(h, err_c, label=f"central, slope {order_c:.2f}")
+plt.xlabel("step size h")
+plt.ylabel("|error| in d(sin x)/dx at x = 1")
+plt.legend()
+plt.title("Halving h halves the forward error but quarters the central error")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>It prints an order of 1.00 for the forward difference and 2.00 for the central one. At <em>h</em> = 0.1 the forward error is 0.043 and the central error only 0.00023, close to the prediction <em>h</em>²|cos 1|/24 ≈ 0.000225 from the Taylor series.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Staggered Grid</h2>
+            <p>A central difference has a catch. The difference $E_z(x+\tfrac{h}{2}) - E_z(x-\tfrac{h}{2})$ estimates the derivative at <em>x</em>, halfway between the two values. If <em>E</em> is stored at points 0, Δ<em>x</em>, 2Δ<em>x</em>, …, then ∂<em>E</em>/∂<em>x</em> is naturally known at Δ<em>x</em>/2, 3Δ<em>x</em>/2, …: between the <em>E</em> points. And that is just where Faraday’s law needs it, to update <em>H</em>. So store <em>H</em> there. Then the differences of <em>H</em> land back on the <em>E</em> points, exactly where Ampère’s law needs them. Each field sits in the gaps of the other. This is a <strong>staggered grid</strong>.</p>
+            <p>The alternative, storing both fields at the same points and differencing across two cells, $E(x+\Delta x) - E(x-\Delta x)$, is worse in two ways. It is four times less accurate, and it never compares neighbouring points, so the even-numbered and odd-numbered points form two separate grids that drift apart. A saw-tooth pattern that alternates from point to point has zero derivative by this formula and is invisible to it.</p>
+            <p>In 1966 Kane Yee, working at the Lawrence Radiation Laboratory in Livermore, California, extended the idea to three dimensions. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> In a <strong>Yee cell</strong> each electric field component sits at the middle of a cell edge pointing along that edge, and each magnetic field component sits at the centre of a cell face pointing straight through it. Look at any <em>E</em> component and you find four <em>H</em> components circling it; look at any <em>H</em> component and four <em>E</em> components circle it. The curl, which in integral form is the circulation of a field around a loop, becomes the circulation around one little square of the grid.</p>
+            <figure class="fig" data-fig="fig-fdtd1-yee">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The Yee cell.</strong> In 3D, choose a component to see where it lives and what updates it. In the slice, tap an <em>E</em><sub>z</sub> point to see the loop of four magnetic components around it.
+              </figcaption>
+            </figure>
+            <p>The staggered grid has a remarkable bonus. The divergence of <strong>E</strong> at a grid corner, built from the six <em>E</em> components on the edges that meet there, is exactly zero whenever <strong>E</strong> is the discrete curl of something. Since every update adds a discrete curl of <strong>H</strong> to <strong>E</strong>, a grid that starts with no charge never acquires any, up to rounding error. The same holds for <strong>H</strong>. The following program builds a periodic 3D Yee grid, fills it with random fields that obey Gauss’s laws, and runs it for 500 steps:</p>
+<pre><code class="language-python">import numpy as np
+
+# A 3D Yee grid in a periodic box. Fields are normalised: H stands for eta0*H, and S = c*dt/dx.
+# Index convention: Ex[i,j,k] sits at (i+1/2, j, k), Ey at (i, j+1/2, k), Ez at (i, j, k+1/2),
+# Hx at (i, j+1/2, k+1/2), Hy at (i+1/2, j, k+1/2), Hz at (i+1/2, j+1/2, k).
+N, S = 24, 0.5
+rng = np.random.default_rng(0)
+
+def fwd(a, ax):  # forward difference a[i+1] - a[i] (periodic)
+    return np.roll(a, -1, axis=ax) - a
+
+def bwd(a, ax):  # backward difference a[i] - a[i-1] (periodic)
+    return a - np.roll(a, 1, axis=ax)
+
+def curl_E(Ex, Ey, Ez):   # lands on the H positions
+    return (fwd(Ez, 1) - fwd(Ey, 2), fwd(Ex, 2) - fwd(Ez, 0), fwd(Ey, 0) - fwd(Ex, 1))
+
+def curl_H(Hx, Hy, Hz):   # lands on the E positions
+    return (bwd(Hz, 1) - bwd(Hy, 2), bwd(Hx, 2) - bwd(Hz, 0), bwd(Hy, 0) - bwd(Hx, 1))
+
+def div_E(Ex, Ey, Ez):    # at the cell corners (i, j, k)
+    return bwd(Ex, 0) + bwd(Ey, 1) + bwd(Ez, 2)
+
+def div_H(Hx, Hy, Hz):    # at the cell centres (i+1/2, j+1/2, k+1/2)
+    return fwd(Hx, 0) + fwd(Hy, 1) + fwd(Hz, 2)
+
+# Start from random fields that obey Gauss's law: the curl of anything has zero divergence,
+# and on the Yee grid this is true exactly, not just approximately.
+E = list(curl_H(*rng.standard_normal((3, N, N, N))))
+H = list(curl_E(*rng.standard_normal((3, N, N, N))))
+print(f"start: max |div E| = {np.abs(div_E(*E)).max():.1e}, max |div H| = {np.abs(div_H(*H)).max():.1e}")
+
+def step(E, H):
+    cE = curl_E(*E)
+    H_new = [H[c] - S * cE[c] for c in range(3)]  # Faraday: dH/dt = -curl E
+    cH = curl_H(*H_new)
+    E_new = [E[c] + S * cH[c] for c in range(3)]  # Ampere-Maxwell: dE/dt = curl H
+    return E_new, H_new
+
+def energy(E, H_before, H_after):
+    # E lives at whole steps, H at half steps; the energy the Yee scheme conserves exactly
+    # pairs E(n)^2 with H(n-1/2).H(n+1/2)
+    return sum((e * e).sum() for e in E) + sum((a * b).sum() for a, b in zip(H_before, H_after))
+
+E_next, H_next = step(E, H)
+energy0 = energy(E, H, H_next)
+for n in range(500):
+    E, H = E_next, H_next
+    E_next, H_next = step(E, H)
+energy_end = energy(E, H, H_next)
+print(f"after 500 steps: max |div E| = {np.abs(div_E(*E)).max():.1e}, max |div H| = {np.abs(div_H(*H)).max():.1e}")
+rel = abs(energy_end / energy0 - 1)
+print(f"discrete energy: start {energy0:.6f}, after 500 steps {energy_end:.6f}, "
+      f"relative change {'below 1e-12' if rel &lt; 1e-12 else f'{rel:.1e}'}")
+# Gauss's laws stay satisfied to rounding error: the Yee grid never creates false charge,
+# and with no sources or losses the discrete energy is conserved.</code></pre>
+            <p>It reports a largest divergence of about 2 × 10⁻¹⁵ at the start and 6 × 10⁻¹⁴ after 500 steps: rounding error in numbers of order one. The discrete energy, which pairs <strong>E</strong> at whole steps with <strong>H</strong> at the half steps either side, is conserved to better than one part in 10¹². Many simpler-looking schemes fail one or both tests; the Yee grid passes both automatically.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Leaping in Time</h2>
+            <p>Time gets the same treatment. Store <em>E</em> at whole time steps, 0, Δ<em>t</em>, 2Δ<em>t</em>, …, and <em>H</em> at the half steps between them. Then the change in <em>H</em> from step <em>n</em> − ½ to <em>n</em> + ½ is a central difference in time about step <em>n</em>, exactly when the newest <em>E</em> is known; and the change in <em>E</em> from <em>n</em> to <em>n</em> + 1 is centred on <em>n</em> + ½, when the newest <em>H</em> is known. The two fields jump over each other like children playing leapfrog.</p>
+            <p>Why not simply update both together from their old values? A mass on a spring, the simplest system that trades energy back and forth like <em>E</em> and <em>H</em> in a wave, shows what goes wrong. Stepping position and velocity together from their old values (forward Euler) multiplies the energy by 1 + (ωΔ<em>t</em>)² at every step, so the orbit spirals outward for ever, however small the time step. The leapfrog, with velocity at half steps, conserves a slightly modified energy exactly, and stays on its orbit indefinitely, as long as ωΔ<em>t</em> &lt; 2.</p>
+            <figure class="fig" data-fig="fig-fdtd1-leapfrog">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Euler against the leapfrog.</strong> The motion of a mass on a spring in the plane of position and velocity. The exact motion is the dashed circle. Raise ω·Δ<em>t</em> past 2 to find the leapfrog’s limit.
+              </figcaption>
+            </figure>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A mass on a spring, x'' = -w^2 x, is the simplest "wave": energy sloshes between
+# position (like E) and velocity (like H). Compare two ways of stepping it in time.
+w = 1.0                       # angular frequency
+dt = 0.2                      # time step (w*dt = 0.2, about 31 steps per period)
+steps = int(50 * 2 * np.pi / (w * dt))   # 50 periods
+
+# 1) Forward Euler: update x and v at the same instant, using old values only
+x, v = 1.0, 0.0
+energy_euler = []
+for n in range(steps):
+    x, v = x + dt * v, v - dt * w**2 * x
+    energy_euler.append(0.5 * v**2 + 0.5 * w**2 * x**2)
+
+# 2) Leapfrog: v lives at half steps, x at whole steps, and each is updated from the other's newest value
+x = 1.0
+v = 0.0 - 0.5 * dt * w**2 * x            # start v at t = -dt/2
+energy_leap, energy_naive = [], []
+for n in range(steps):
+    v_old = v
+    v = v - dt * w**2 * x                # v(n+1/2) from x(n)
+    # x and v live half a step apart, so the quantity the leapfrog keeps exactly
+    # uses the two velocities either side of x(n):
+    energy_leap.append(0.5 * v_old * v + 0.5 * w**2 * x**2)
+    energy_naive.append(0.5 * v**2 + 0.5 * w**2 * x**2)
+    x = x + dt * v                       # x(n+1) from v(n+1/2)
+
+t = dt * np.arange(1, steps + 1)
+print(f"Euler multiplies the energy by 1 + (w*dt)^2 = {1 + (w * dt)**2:.2f} every step")
+print(f"after 50 periods, Euler energy / start = {energy_euler[-1] / 0.5:.2e}")
+print(f"after 50 periods, leapfrog energy / start = {energy_leap[-1] / energy_leap[0]:.12f}")
+print(f"(the naive energy 0.5v^2 + 0.5w^2x^2 just wobbles, between "
+      f"{min(energy_naive) / 0.5:.3f} and {max(energy_naive) / 0.5:.3f})")
+
+# The leapfrog is only stable for w*dt &lt;= 2: the same kind of limit as the Courant condition
+for wdt in [1.9, 2.0, 2.1]:
+    x, v = 1.0, -0.5 * wdt * 1.0
+    for n in range(200):
+        v -= wdt * x                     # (w = 1, dt = wdt)
+        x += wdt * v
+    print(f"w*dt = {wdt}: |x| after 200 steps = {abs(x):.3g}")
+
+plt.semilogy(t, np.array(energy_euler) / 0.5, label="forward Euler")
+plt.semilogy(t, np.array(energy_leap) / energy_leap[0], label="leapfrog")
+plt.ylim(0.1, 1e30)
+plt.xlabel("time (units of 1/w)")
+plt.ylabel("energy / initial energy")
+plt.legend()
+plt.title("Euler pumps in energy; the leapfrog keeps it")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>After 50 periods at ωΔ<em>t</em> = 0.2, Euler’s energy has grown by a factor of about 5 × 10²⁶, while the leapfrog’s modified energy is unchanged to twelve decimal places. Notice also the last three lines: at ωΔ<em>t</em> = 1.9 the leapfrog is fine, at exactly 2 its amplitude grows steadily, and at 2.1 it explodes. The leapfrog has a time-step limit, and so will FDTD. That is the subject of Part 3.</p>
+            <p>Putting the staggering in space and time together, with <em>E</em> stored at $x_i = i\Delta x$ and <em>H</em> at $x_{i+1/2}$, the one-dimensional equations become</p>
+            <div class="eq-box">
+              <div class="eq-name">The 1D FDTD update equations</div>
+              $$H_y\big|^{n+\frac12}_{i+\frac12} = H_y\big|^{n-\frac12}_{i+\frac12} + \frac{\Delta t}{\mu\,\Delta x}\Big(E_z\big|^{n}_{i+1} - E_z\big|^{n}_{i}\Big)$$
+              $$E_z\big|^{n+1}_{i} = E_z\big|^{n}_{i} + \frac{\Delta t}{\varepsilon\,\Delta x}\Big(H_y\big|^{n+\frac12}_{i+\frac12} - H_y\big|^{n+\frac12}_{i-\frac12}\Big)$$
+            </div>
+            <p>Every quantity on the right is already known, so each new value is computed directly: there is no system of equations to solve. Methods like this are called <strong>explicit</strong>. They are simple and fast, and the price is a limit on the time step.</p>
+            <p>Two small changes make the numbers friendlier. First, store $\tilde H = \eta_0 H$ instead of <em>H</em>; in a plane wave in vacuum $|E| = \eta_0|H|$, so the two arrays then have the same size. Second, notice that $\Delta t/(\varepsilon_0\eta_0\Delta x) = c\Delta t/\Delta x$, because $1/(\varepsilon_0\eta_0) = c$. With $S = c\Delta t/\Delta x$, called the <strong>Courant number</strong>, and relative permittivity $\varepsilon_r$, the whole method in vacuum-normalised form is</p>
+            <div class="eq-box">
+              <div class="eq-name">Normalised 1D updates (μ = μ₀)</div>
+              $$\tilde H_{i+\frac12} \mathrel{+}= S\,\big(E_{i+1} - E_{i}\big), \qquad E_{i} \mathrel{+}= \frac{S}{\varepsilon_{r,i}}\,\big(\tilde H_{i+\frac12} - \tilde H_{i-\frac12}\big)$$
+            </div>
+            <p>These two lines, in a loop, are a complete electromagnetic simulator. Part 2 builds one in Python. Here is a preview: a pulse launched between two metal walls. The red curve is <em>E</em><sub>z</sub> and the blue curve is η₀<em>H</em><sub>y</sub>, stored half a cell to the side.</p>
+            <figure class="fig" data-fig="fig-fdtd1-live">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A first pulse on the grid.</strong> A source in the left part of the grid launches two pulses, one each way. At a metal wall E must be zero, so the reflected pulse comes back upside down. Lower the Courant number to slow the wave down, measured in cells per step.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Six Update Equations in Three Dimensions</h2>
+            <p>In three dimensions there are six field components, each with its own place in the Yee cell and its own update. Written with integer indices (<em>i</em>, <em>j</em>, <em>k</em>) that each mean “the half-cell position appropriate to this component”, as in the Python code of section 5, the <em>x</em> components are</p>
+            <div class="eq-box">
+              <div class="eq-name">Two of the six 3D updates</div>
+              $$H_x \mathrel{-}= \frac{\Delta t}{\mu}\left(\frac{E_z\big|_{j+1}-E_z\big|_{j}}{\Delta y} - \frac{E_y\big|_{k+1}-E_y\big|_{k}}{\Delta z}\right), \qquad E_x \mathrel{+}= \frac{\Delta t}{\varepsilon}\left(\frac{H_z\big|_{j}-H_z\big|_{j-1}}{\Delta y} - \frac{H_y\big|_{k}-H_y\big|_{k-1}}{\Delta z}\right)$$
+            </div>
+            <p>and the other four follow by cycling <em>x</em> → <em>y</em> → <em>z</em> → <em>x</em>. In NumPy each update is one line acting on whole arrays at once. A simulation of 500 × 500 × 500 cells has 750 million field values and, at 8 bytes each, needs 6 gigabytes just to store them, which is why real codes use single precision, clever memory layouts and graphics processors.</p>
+            <p>The time step is limited, as for the leapfrog oscillator. For cubic cells the limit turns out to be $S \le 1/\sqrt{3} \approx 0.577$ in 3D, $1/\sqrt2$ in 2D and 1 in 1D. Allen Taflove and Morris Brodwin derived the correct limit for Yee’s scheme in 1975, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> drawing on the stability theory that Richard Courant, Kurt Friedrichs and Hans Lewy had published in 1928. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Part 3 derives it.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What FDTD Is Good At, and What It Is Not</h2>
+            <p>Yee’s method waited more than a decade for computers big enough to use it. In 1980 Taflove gave it its name, finite-difference time-domain, in a study of microwaves leaking into a metal cavity. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Two inventions then made it practical for open problems, where waves must leave the grid: Gerrit Mur’s absorbing boundary condition of 1981 <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> and Jean-Pierre Bérenger’s perfectly matched layer of 1994 <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> (both in Part 4). Today FDTD is used for antennas, mobile-phone radiation in the head, radar, solar cells, photonic chips and plasmonics, in commercial programs and in free ones such as Meep, released by a group at MIT and described in 2010. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The standard reference is Taflove and Hagness’s <em>Computational Electrodynamics</em>; <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> John Schneider’s free online book <em>Understanding the FDTD Method</em> is a gentle introduction. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <p>FDTD is one of several ways to solve Maxwell’s equations. Each has its strengths:</p>
+            <div class="table-container" style="overflow-x:auto; margin:1.5rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.93rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.5rem 0.7rem;">Method</th>
+                    <th style="padding:0.5rem 0.7rem;">Works in</th>
+                    <th style="padding:0.5rem 0.7rem;">Best for</th>
+                    <th style="padding:0.5rem 0.7rem;">Weak at</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem; font-weight:600;">FDTD</td><td style="padding:0.5rem 0.7rem;">Time, on a regular grid</td><td style="padding:0.5rem 0.7rem;">Broadband results from one run; pulses; any shape; easy to code and to run in parallel</td><td style="padding:0.5rem 0.7rem;">Curved surfaces (staircasing); very fine features; metals need extra equations; long, high-Q resonances</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem; font-weight:600;">Finite element method (FEM), e.g. COMSOL</td><td style="padding:0.5rem 0.7rem;">Frequency, on a mesh of triangles or tetrahedra</td><td style="padding:0.5rem 0.7rem;">Curved and multi-scale geometry; measured, tabulated material data at each frequency</td><td style="padding:0.5rem 0.7rem;">One frequency per solve; large sparse matrix equations; memory-hungry in 3D</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem; font-weight:600;">Boundary element method</td><td style="padding:0.5rem 0.7rem;">Frequency, on surfaces only</td><td style="padding:0.5rem 0.7rem;">Particles made of a few uniform materials</td><td style="padding:0.5rem 0.7rem;">Complicated, inhomogeneous materials</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem; font-weight:600;">Mie and other exact series</td><td style="padding:0.5rem 0.7rem;">Frequency</td><td style="padding:0.5rem 0.7rem;">Spheres, layered spheres, infinite cylinders; benchmarks for everything else</td><td style="padding:0.5rem 0.7rem;">Any other shape</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem; font-weight:600;">Transfer matrices, RCWA</td><td style="padding:0.5rem 0.7rem;">Frequency, layer by layer</td><td style="padding:0.5rem 0.7rem;">Thin films, gratings and other periodic layers</td><td style="padding:0.5rem 0.7rem;">Isolated or non-periodic objects</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>For a SERS substrate the choice is often between FDTD and FEM. FDTD gives the whole spectrum of a nanorod array in one run; FEM follows a curved silver surface more faithfully and handles a 1 nm gap without making every cell 1 nm. The final part of this series runs the same silver nanorod in our own code, in Meep and in COMSOL, and compares them. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. A Map of This Series</h2>
+            <ol>
+              <li><strong>From Maxwell’s Equations to the Yee Cell</strong> (this part): finite differences, the staggered grid and the leapfrog.</li>
+              <li><strong>FDTD in One Dimension:</strong> a first code, sources, walls, dielectrics, losses and spectra.</li>
+              <li><strong>Stability and Numerical Dispersion:</strong> the Courant limit and how fine the grid must be.</li>
+              <li><strong>Absorbing Boundaries:</strong> Mur’s condition and the perfectly matched layer.</li>
+              <li><strong>Sources and Measurements:</strong> total-field/scattered-field sources, flux and spectra.</li>
+              <li><strong>FDTD in Two Dimensions:</strong> TE and TM waves, the convolutional PML, scattering from a cylinder.</li>
+              <li><strong>FDTD in Three Dimensions:</strong> the full Yee cube, memory, speed and checking results.</li>
+              <li><strong>Dispersive Materials I:</strong> Debye and Drude media and auxiliary differential equations.</li>
+              <li><strong>Dispersive Materials II:</strong> Drude–Lorentz models of silver and gold.</li>
+              <li><strong>Periodic Structures:</strong> Bloch boundaries, gratings and photonic crystals.</li>
+              <li><strong>Near to Far Field:</strong> radiation patterns and cross-sections.</li>
+              <li><strong>Plasmonic Nanoparticles:</strong> Mie benchmarks, silver spheres and nanorods.</li>
+              <li><strong>SERS Hotspots:</strong> gaps, tips and arrays of tilted nanorods made by glancing angle deposition.</li>
+              <li><strong>Meep, COMSOL and Validation:</strong> convergence, staircasing and choosing a method.</li>
+            </ol>
+            <p>For the materials side of the last parts, see the companion series <a href="why-shape-matters-nanorods-nanowires-and-nanocolumns.html">Forests of Light</a>, especially <a href="glancing-angle-deposition-from-first-principles.html">Glancing Angle Deposition from First Principles</a> and <a href="nanorod-arrays-for-sers.html">Nanorod Arrays for SERS</a>.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Error of a central difference</div>
+              <p>Estimate the error of the central difference for d(sin <em>x</em>)/d<em>x</em> at <em>x</em> = 1 with <em>h</em> = 0.1, using the Taylor series.</p>
+              <details><summary>Show solution</summary>
+              <p>Error ≈ (<em>h</em>²/24)|<em>f</em>‴(1)| = (0.01/24) × cos 1 = 0.000417 × 0.540 ≈ 2.25 × 10⁻⁴. The Python program measures 2.27 × 10⁻⁴; the small difference comes from the next term of the series.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Normalised units</div>
+              <p>Show that with $\tilde H = \eta_0 H$ the coefficient of the <em>E</em> update in vacuum becomes the Courant number S.</p>
+              <details><summary>Show solution</summary>
+              <p>The update adds $\frac{\Delta t}{\varepsilon_0\Delta x}\Delta H = \frac{\Delta t}{\varepsilon_0\eta_0\Delta x}\Delta\tilde H$. Since $\eta_0 = \sqrt{\mu_0/\varepsilon_0}$, $\varepsilon_0\eta_0 = \sqrt{\mu_0\varepsilon_0} = 1/c$, so the coefficient is $c\Delta t/\Delta x = S$. The <em>H</em> update works the same way, with $\mu_0/\eta_0 = 1/c$.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A plane wave obeys the 1D equations</div>
+              <p>Check that $E_z = f(x - ct)$, $H_y = -f(x - ct)/\eta_0$ satisfies ∂<em>H</em><sub>y</sub>/∂<em>t</em> = (1/μ₀) ∂<em>E</em><sub>z</sub>/∂<em>x</em>.</p>
+              <details><summary>Show solution</summary>
+              <p>∂<em>H</em><sub>y</sub>/∂<em>t</em> = −(1/η₀)(−<em>c</em>)<em>f</em>′ = (<em>c</em>/η₀)<em>f</em>′, and (1/μ₀)∂<em>E</em><sub>z</sub>/∂<em>x</em> = <em>f</em>′/μ₀. These agree because η₀ = μ₀<em>c</em>. The minus sign means that for a wave moving towards +<em>x</em>, <em>E</em><sub>z</sub> and <em>H</em><sub>y</sub> have opposite signs, so the Poynting vector <strong>E</strong> × <strong>H</strong> points along +<em>x</em>.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Memory for a nanorod</div>
+              <p>A box of 1 µm × 1 µm × 1 µm around a silver nanorod is divided into cubic cells 2 nm on a side. How many cells is that, and how much memory do the six field components need in double precision?</p>
+              <details><summary>Show solution</summary>
+              <p>500 cells per side, so 500³ = 1.25 × 10⁸ cells. Six components × 8 bytes × 1.25 × 10⁸ = 6 × 10⁹ bytes, about 6 GB, before any material coefficients or absorbing layers. In single precision, 3 GB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: How many time steps?</div>
+              <p>For the same 2 nm cells in 3D, what is the largest stable time step, and how many steps are needed to simulate 100 fs, long enough for a silver nanorod’s resonance to ring down?</p>
+              <details><summary>Show solution</summary>
+              <p>Δ<em>t</em> ≤ Δ<em>x</em>/(<em>c</em>√3) = 2 × 10⁻⁹/(3.00 × 10⁸ × 1.732) ≈ 3.85 × 10⁻¹⁸ s, or 3.85 attoseconds. 100 fs needs 10⁻¹³/3.85 × 10⁻¹⁸ ≈ 26,000 steps, each touching all 750 million field values.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Why not collocated grids?</div>
+              <p>On a grid where <em>E</em> and <em>H</em> are both stored at every point, the derivative at point <em>i</em> is estimated as (<em>E</em><sub>i+1</sub> − <em>E</em><sub>i−1</sub>)/(2Δ<em>x</em>). What does this give for the saw-tooth field <em>E</em><sub>i</sub> = (−1)<sup>i</sup>?</p>
+              <details><summary>Show solution</summary>
+              <p><em>E</em><sub>i+1</sub> and <em>E</em><sub>i−1</sub> are equal, so the estimate is zero everywhere: the scheme cannot see the most rapidly varying pattern on the grid, and that pattern can sit there, or grow from rounding error, without being corrected. On the staggered grid the same pattern has the largest possible difference between neighbours, (−1)<sup>i+1</sup> − (−1)<sup>i</sup> = ±2.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Curved surfaces on square grids.</strong> Staircased metal surfaces cause errors that converge slowly. Subcell methods such as conformal FDTD and subpixel averaging help, but metals with sharp tips and nanometre gaps remain difficult (Part 14).</li>
+                <li><strong>Below a nanometre.</strong> In gaps under about 1 nm, electrons tunnel between particles and the response of the metal depends on position, effects missing from ordinary Maxwell’s equations. Hydrodynamic and quantum-corrected models are being added to FDTD codes.</li>
+                <li><strong>Inverse design.</strong> Adjoint methods compute how a result changes with every cell’s permittivity at the cost of one extra simulation, letting computers design photonic devices with shapes no person would draw.</li>
+                <li><strong>Faster solvers.</strong> Graphics processors, exascale supercomputers and machine-learned surrogate models are pushing the size of problems that can be simulated.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Run the code.</strong> Copy the three programs into a file or a Jupyter notebook. You need Python 3 with NumPy and Matplotlib.</li>
+                <li><strong>Break the leapfrog.</strong> In the oscillator program, update <code>x</code> before <code>v</code> but keep both from old values, and watch the energy grow like Euler’s.</li>
+                <li><strong>Break Gauss’s law.</strong> In the 3D program, replace one backward difference in <code>curl_H</code> with a forward one and see how fast the divergence grows.</li>
+                <li><strong>Read the original.</strong> Yee’s 1966 paper is only six pages long and still readable.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> FDTD approximates Maxwell’s equations, so it slowly creates or loses charge and energy. <strong>Reality:</strong> On the Yee grid Gauss’s laws and a discrete energy are kept exactly, apart from rounding.</li>
+                <li><strong>Myth:</strong> A smaller time step always makes the simulation more accurate. <strong>Reality:</strong> In FDTD the space and time errors partly cancel; in 1D the most accurate choice is the largest stable step (Part 3).</li>
+                <li><strong>Myth:</strong> FDTD needs one simulation per wavelength. <strong>Reality:</strong> One short pulse contains many wavelengths, and a Fourier transform separates them (Part 2).</li>
+                <li><strong>Myth:</strong> The grid must be finer than the smallest wavelength by a factor of two, like sampling a signal. <strong>Reality:</strong> Two cells per wavelength is the absolute limit where waves stop moving at all; accurate results need ten to twenty or more.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>FDTD steps Faraday’s law and the Ampère–Maxwell law forward in time on a grid.</li>
+                <li>Central differences are second-order accurate: halve the cell and the error falls fourfold.</li>
+                <li>Yee’s staggered cell puts <strong>E</strong> on edges and <strong>H</strong> at face centres, so each curl is a loop around a little square.</li>
+                <li>The leapfrog puts <strong>H</strong> half a step after <strong>E</strong>; it conserves energy but limits the time step.</li>
+                <li>On the Yee grid Gauss’s laws are kept exactly; no false charge appears.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James Clerk Maxwell</td>
+                <td style="padding:0.6rem 0.8rem;">1831–1879<br>Scotland and England</td>
+                <td style="padding:0.6rem 0.8rem;">A dynamical theory of the electromagnetic field (1865)</td>
+                <td style="padding:0.6rem 0.8rem;">Wrote the equations FDTD solves and showed that light is an electromagnetic wave.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Courant</td>
+                <td style="padding:0.6rem 0.8rem;">1888–1972<br>Germany and USA</td>
+                <td style="padding:0.6rem 0.8rem;">With Friedrichs and Lewy, stability of difference equations (1928)</td>
+                <td style="padding:0.6rem 0.8rem;">His name is on the time-step limit of every explicit wave solver.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Kane S. Yee</td>
+                <td style="padding:0.6rem 0.8rem;">Lawrence Radiation Laboratory, Livermore, USA</td>
+                <td style="padding:0.6rem 0.8rem;">The staggered grid for Maxwell’s equations (1966)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented the cell at the heart of FDTD.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Allen Taflove</td>
+                <td style="padding:0.6rem 0.8rem;">1949–2021<br>Northwestern University, USA</td>
+                <td style="padding:0.6rem 0.8rem;">Correct stability limit (1975, with Brodwin); named FDTD (1980); the standard textbook</td>
+                <td style="padding:0.6rem 0.8rem;">Turned Yee’s idea into a practical, widely taught method.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-16">
+            <h2>16. Test Yourself</h2>
+            <p>Ten quick questions on the ideas behind FDTD.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd1">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-17">
+            <h2>17. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Maxwell, J. C.</strong> (1865). "A dynamical theory of the electromagnetic field." <em>Philosophical Transactions of the Royal Society of London</em>, 155: 459–512.</li>
+              <li id="ref-2"><strong>Yee, K. S.</strong> (1966). "Numerical solution of initial boundary value problems involving Maxwell’s equations in isotropic media." <em>IEEE Transactions on Antennas and Propagation</em>, 14(3): 302–307.</li>
+              <li id="ref-3"><strong>Courant, R., Friedrichs, K. &amp; Lewy, H.</strong> (1928). "Über die partiellen Differenzengleichungen der mathematischen Physik." <em>Mathematische Annalen</em>, 100: 32–74.</li>
+              <li id="ref-4"><strong>Taflove, A. &amp; Brodwin, M. E.</strong> (1975). "Numerical solution of steady-state electromagnetic scattering problems using the time-dependent Maxwell’s equations." <em>IEEE Transactions on Microwave Theory and Techniques</em>, 23(8): 623–630.</li>
+              <li id="ref-5"><strong>Taflove, A.</strong> (1980). "Application of the finite-difference time-domain method to sinusoidal steady-state electromagnetic-penetration problems." <em>IEEE Transactions on Electromagnetic Compatibility</em>, 22(3): 191–202.</li>
+              <li id="ref-6"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition. Norwood, MA: Artech House.</li>
+              <li id="ref-7"><strong>Schneider, J. B.</strong> (2010). <em>Understanding the Finite-Difference Time-Domain Method</em>. Washington State University, available free online.</li>
+              <li id="ref-8"><strong>Oskooi, A. F., Roundy, D., Ibanescu, M., Bermel, P., Joannopoulos, J. D. &amp; Johnson, S. G.</strong> (2010). "MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method." <em>Computer Physics Communications</em>, 181(3): 687–702.</li>
+              <li id="ref-9"><strong>Mur, G.</strong> (1981). "Absorbing boundary conditions for the finite-difference approximation of the time-domain electromagnetic-field equations." <em>IEEE Transactions on Electromagnetic Compatibility</em>, 23(4): 377–382.</li>
+              <li id="ref-10"><strong>Bérenger, J.-P.</strong> (1994). "A perfectly matched layer for the absorption of electromagnetic waves." <em>Journal of Computational Physics</em>, 114(2): 185–200.</li>
+              <li id="ref-11"><strong>Jin, J.-M.</strong> (2014). <em>The Finite Element Method in Electromagnetics</em>, 3rd edition. Hoboken, NJ: Wiley-IEEE Press.</li>
+              <li id="ref-12"><strong>Bohren, C. F. &amp; Huffman, D. R.</strong> (1983). <em>Absorption and Scattering of Light by Small Particles</em>. New York: Wiley.</li>
+              <li id="ref-13"><strong>Le Ru, E. C. &amp; Etchegoin, P. G.</strong> (2009). <em>Principles of Surface-Enhanced Raman Spectroscopy and Related Plasmonic Effects</em>. Amsterdam: Elsevier.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-maxwells-equations-to-the-yee-cell.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-maxwells-equations-to-the-yee-cell.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026from,
+  author = {Naik, Rakesh},
+  title  = {From Maxwell’s Equations to the Yee Cell: How FDTD Turns Light into Arithmetic},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-maxwells-equations-to-the-yee-cell.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 1 of 14)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <a href="fdtd-in-one-dimension.html">Part 2: FDTD in One Dimension: Your First Simulation in Python →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/from-maxwells-equations-to-the-yee-cell.js"></script>
+</body>
+</html>
