@@ -15679,5 +15679,17 @@ window.RNLEARN_GLOSSARY = [
   [
    "complex cells"
   ]
+ ],
+ [
+  "Hebbian learning",
+  "Strengthening a synapse when its input and output neurons are active together.",
+  [
+   "Hebb’s rule"
+  ]
+ ],
+ [
+  "Synaptic scaling",
+  "Homeostatic multiplication of all a neuron’s synaptic strengths to keep its firing in range.",
+  []
  ]
 ];
