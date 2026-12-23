@@ -14241,5 +14241,10 @@ window.RNLEARN_GLOSSARY = [
   [
    "loopholes"
   ]
+ ],
+ [
+  "Logical qubit",
+  "A qubit encoded in many physical qubits with error correction.",
+  []
  ]
 ];
