@@ -14932,5 +14932,31 @@ window.RNLEARN_GLOSSARY = [
   "Lithium problem",
   "Observed primordial lithium is about three times less than predicted.",
   []
+ ],
+ [
+  "Dark halo",
+  "The roughly spherical cloud of dark matter surrounding a galaxy.",
+  [
+   "dark halos"
+  ]
+ ],
+ [
+  "Einstein radius",
+  "The angular radius of the ring image formed by a perfectly aligned lens.",
+  []
+ ],
+ [
+  "WIMP",
+  "Weakly interacting massive particle, a candidate for dark matter.",
+  [
+   "WIMPs"
+  ]
+ ],
+ [
+  "Axion",
+  "A hypothetical very light particle, a candidate for dark matter.",
+  [
+   "axions"
+  ]
  ]
 ];
