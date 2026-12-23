@@ -15961,5 +15961,34 @@ window.RNLEARN_GLOSSARY = [
   "Quantum cascade laser",
   "A semiconductor laser using transitions between subbands, with wavelength set by layer design.",
   []
+ ],
+ [
+  "Rabi frequency",
+  "The rate at which a resonant field drives a two-level system between its states, proportional to the field amplitude.",
+  []
+ ],
+ [
+  "Pulse area",
+  "The time integral of the Rabi frequency, equal to the rotation angle of the Bloch vector.",
+  []
+ ],
+ [
+  "π pulse",
+  "A pulse of area π that inverts a two-level system.",
+  [
+   "π pulses"
+  ]
+ ],
+ [
+  "Spin echo",
+  "The refocusing of dephased spins by a π pulse, producing a signal at twice the pulse delay.",
+  [
+   "spin echoes"
+  ]
+ ],
+ [
+  "Adiabatic rapid passage",
+  "Population transfer by sweeping a field slowly through resonance.",
+  []
  ]
 ];

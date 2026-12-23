@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rabi Oscillations and Coherent Control — RNLearn</title>
+  <meta name="description" content="Rabi oscillations, the Bloch sphere and optical Bloch equations, pulse area and π pulses, spin and photon echoes, adiabatic rapid passage and the toolkit of quantum control.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rabi-oscillations-and-coherent-control.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rabi Oscillations and Coherent Control — RNLearn">
+  <meta property="og:description" content="Rabi oscillations, the Bloch sphere and optical Bloch equations, pulse area and π pulses, spin and photon echoes, adiabatic rapid passage and the toolkit of quantum control.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rabi-oscillations-and-coherent-control.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rabi Oscillations and Coherent Control — RNLearn">
+  <meta name="twitter:description" content="Rabi oscillations, the Bloch sphere and optical Bloch equations, pulse area and π pulses, spin and photon echoes, adiabatic rapid passage and the toolkit of quantum control.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Rabi Oscillations and Coherent Control",
+    "description": "Rabi oscillations, the Bloch sphere and optical Bloch equations, pulse area and π pulses, spin and photon echoes, adiabatic rapid passage and the toolkit of quantum control.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rabi-oscillations-and-coherent-control.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Rabi Oscillations and Coherent Control</h1>
+        <p class="article-standfirst">
+          Drive an atom faster than it forgets its phase and it stops jumping at random: it swings, rotates and echoes on command.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/lasers-and-light-matter-series.html">Lasers and Light–Matter Interaction</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="semiconductor-lasers.html">← Part 8: Semiconductor Lasers</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Beyond Rate Equations</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Rabi Oscillations</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Bloch Sphere</a></li>
+              <li><a class="toc-link" href="#section-5">5. Pulse Area</a></li>
+              <li><a class="toc-link" href="#section-6">6. Dephasing and Echoes</a></li>
+              <li><a class="toc-link" href="#section-7">7. Adiabatic Passage</a></li>
+              <li><a class="toc-link" href="#section-8">8. Coherent Control Today</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> what happens when light drives an atom faster than the atom can lose its coherence? Rate equations give way to quantum dynamics. We meet Rabi oscillations, picture two-level systems as arrows on the Bloch sphere, use pulse area to make π and π/2 pulses, undo dephasing with spin and photon echoes, and achieve robust transfer with adiabatic rapid passage: the toolkit of NMR, atomic clocks and quantum computers.</p>
+            <p><strong>You need:</strong> Parts 1 and 2. A qubit picture of light appears in <a href="polarisation-the-photon-as-a-qubit.html">Polarisation: the Photon as a Qubit</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: Rabi oscillations, the Bloch sphere, echoes, and adiabatic passage, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Beyond Rate Equations</h2>
+            <p>Einstein’s rate equations (Part 1) treat absorption and emission as random jumps. They work when the atom’s quantum phase is scrambled faster than light can change its state, as in most lasers. But with intense coherent light, or atoms well isolated from their surroundings, the atom evolves smoothly into superpositions of ground and excited states, and its behaviour is governed by amplitudes and phases rather than probabilities. Controlling that evolution precisely is the basis of magnetic resonance imaging, atomic clocks and quantum computing.</p>
+            <figure class="fig" data-fig="fig-lz-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 9 opens the final section, on controlling atoms with light. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lz9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From magnetic resonance to optical coherence, 1932 to 1975.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Rabi Oscillations</h2>
+            <p>In 1937 Isidor Rabi calculated how a spin in a magnetic field responds to a second, rotating field. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> On resonance the spin flips completely and back again at a frequency proportional to the driving field, now called the <strong>Rabi frequency</strong> Ω. Exactly the same happens for an atom in a light wave, where Ω is the transition dipole times the electric field divided by ħ. Off resonance, the oscillation becomes faster and smaller. Rabi used this resonance to measure nuclear magnetic moments, work recognised by the 1944 Nobel Prize in Physics.</p>
+            <figure class="fig" data-fig="fig-lz9-rabi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Rabi oscillations.</strong> Excited-state probability against time. Change the detuning and dephasing.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Bloch Sphere</h2>
+            <p>Felix Bloch described nuclear magnetisation in 1946 as a vector precessing in a magnetic field, decaying with two relaxation times: T₁ for the population and T₂ for the phase. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> In 1957 Richard Feynman, Frank Vernon and Robert Hellwarth showed that any two-level quantum system, including an atom driven by light, can be represented the same way. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The state becomes an arrow on a sphere, and a resonant field rotates it about a horizontal axis. The resulting <strong>optical Bloch equations</strong> describe atoms in laser light, including the damping that returns them to the rate-equation picture.</p>
+            <figure class="fig" data-fig="fig-lz9-bloch">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The Bloch sphere.</strong> The Bloch vector during a pulse. Choose a pulse area and change the detuning.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Pulse Area</h2>
+            <p>For a resonant pulse, what matters is not its shape but its <strong>area</strong>, the integral of the Rabi frequency over time, which equals the rotation angle on the Bloch sphere. A <strong>π pulse</strong> inverts the atom; a <strong>π/2 pulse</strong> creates an equal superposition; a <strong>2π pulse</strong> returns it to the start with a sign change of its quantum state. These are the elementary operations of quantum control. In a quantum computer, the same rotations act on qubits made of ions, atoms or superconducting circuits; the challenge is to make them precise to better than one part in a thousand.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Dephasing and Echoes</h2>
+            <p>In a real sample, atoms sit in slightly different environments, so their frequencies differ and their phases drift apart after a π/2 pulse; the collective signal decays. In 1950 Erwin Hahn found that a second pulse could reverse this. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> After a π pulse at time τ, the fast and slow spins swap roles and come back into step at 2τ, producing a <strong>spin echo</strong>. Norman Kurnit, Isaac Abella and Sven Hartmann observed the optical version, the <strong>photon echo</strong>, in ruby in 1964. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Echoes separate reversible from irreversible dephasing and underpin MRI and quantum error suppression.</p>
+            <figure class="fig" data-fig="fig-lz9-echo">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Echoes.</strong> Collective signal from many atoms after a π/2 and a π pulse. Change the delay, frequency spread and T₂.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Adiabatic Passage</h2>
+            <p>π pulses demand the right field strength and exact resonance. A more forgiving approach is to sweep the frequency slowly through resonance. The state then follows the slowly turning field from one pole of the Bloch sphere to the other, <strong>adiabatic rapid passage</strong>. Clarence Zener and, independently, Lev Landau calculated in 1932 the probability of following when two levels are swept past each other. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The faster the sweep, the more likely the system is left behind; when it is slow enough, transfer is nearly complete and insensitive to the exact field strength.</p>
+            <figure class="fig" data-fig="fig-lz9-rap">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. π pulse against adiabatic passage.</strong> Transfer against field strength for the two methods. Change the sweep rate and field strength.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Coherent Control Today</h2>
+            <p>Les Allen and Joseph Eberly’s 1975 book set out the optical theory of two-level atoms, from Rabi oscillations to self-induced transparency. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> The same ideas now run through modern technology. MRI scanners use π and π/2 pulses and echoes to image water in the body. Trapped-ion and neutral-atom quantum computers apply laser pulses whose areas are controlled to a fraction of a percent. Optical atomic clocks interrogate atoms with carefully timed pulses (Part 10). Shaped laser pulses can even steer chemical reactions, a field known as coherent control.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: π pulse duration</div>
+              <p>Ω/2π = 1 MHz. How long is a π pulse?</p>
+              <details><summary>Show solution</summary>
+              <p>Ωt = π → t = 1/(2 × 1 MHz) = 0.5 µs.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Detuned amplitude</div>
+              <p>Δ = Ω. What is the maximum excited probability?</p>
+              <details><summary>Show solution</summary>
+              <p>Ω²/(Ω² + Δ²) = 1/2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Scaling with power</div>
+              <p>Laser power is quadrupled. How does Ω change?</p>
+              <details><summary>Show solution</summary>
+              <p>Field doubles, so Ω doubles.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Echo time</div>
+              <p>The π pulse comes 20 µs after the π/2 pulse. When is the echo?</p>
+              <details><summary>Show solution</summary>
+              <p>At 40 µs.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Echo decay</div>
+              <p>T₂ = 100 µs. Echo height at 2τ = 50 µs relative to τ → 0?</p>
+              <details><summary>Show solution</summary>
+              <p>exp(−0.5) ≈ 0.61.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Pulse error</div>
+              <p>A π pulse is 10% too strong. What fraction is transferred?</p>
+              <details><summary>Show solution</summary>
+              <p>sin²(1.1π/2) ≈ 0.976.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Error rates.</strong> How can gate errors be pushed below one in a million at scale?</li>
+                <li><strong>Strong coupling.</strong> What happens when atoms are driven faster than their own transition frequency?</li>
+                <li><strong>Controlling chemistry.</strong> How far can shaped pulses steer molecular reactions?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Back to rates.</strong> In Figure 3, raise dephasing until oscillations vanish.</li>
+                <li><strong>Missing the pole.</strong> In Figure 4, apply a π pulse with Δ = Ω.</li>
+                <li><strong>Lost echo.</strong> In Figure 5, set T₂ to 5 and see the echo shrink.</li>
+                <li><strong>Robustness.</strong> In Figure 6, find the sweep rate that tolerates a 50% field error.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Light can excite at most half of a group of atoms. <strong>Reality:</strong> That holds for incoherent pumping; a π pulse excites them all.</li>
+                <li><strong>Myth:</strong> Superpositions are just mixtures. <strong>Reality:</strong> They have phases that echoes reveal.</li>
+                <li><strong>Myth:</strong> Decay is always irreversible. <strong>Reality:</strong> Inhomogeneous dephasing can be undone.</li>
+                <li><strong>Myth:</strong> Faster is always better for control. <strong>Reality:</strong> Slow, adiabatic sweeps are more robust.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Coherently driven atoms Rabi-oscillate at Ω ∝ field.</li>
+                <li>The Bloch sphere represents any two-level state; pulses rotate it.</li>
+                <li>Pulse area sets the rotation: π inverts, π/2 makes superpositions.</li>
+                <li>Echoes reverse inhomogeneous dephasing and measure T₂.</li>
+                <li>Adiabatic passage gives robust population transfer.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Isidor Rabi</td>
+                <td style="padding:0.6rem 0.8rem;">1898–1988<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Rabi formula (1937)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed magnetic resonance; Nobel Prize 1944.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Felix Bloch</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1983<br>Switzerland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Bloch equations (1946)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-founded nuclear magnetic resonance; Nobel Prize 1952.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Erwin Hahn</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Spin echo (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">Discovered spin echoes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Feynman</td>
+                <td style="padding:0.6rem 0.8rem;">1918–1988<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Geometric picture (1957)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed the Bloch-vector picture of two-level systems.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Clarence Zener</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1993<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Level crossing (1932)</td>
+                <td style="padding:0.6rem 0.8rem;">Calculated non-adiabatic transitions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Eberly</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Optical resonance (1975)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-wrote the standard text on two-level atoms.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on coherent light–atom dynamics.</p>
+            <figure class="fig" data-fig="fig-quiz-lz9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Rabi, I. I.</strong> (1937). "Space quantization in a gyrating magnetic field." <em>Physical Review</em>, 51: 652–654.</li>
+              <li id="ref-2"><strong>Bloch, F.</strong> (1946). "Nuclear induction." <em>Physical Review</em>, 70: 460–474.</li>
+              <li id="ref-3"><strong>Feynman, R. P., Vernon, F. L. &amp; Hellwarth, R. W.</strong> (1957). "Geometrical representation of the Schrödinger equation for solving maser problems." <em>Journal of Applied Physics</em>, 28: 49–52.</li>
+              <li id="ref-4"><strong>Hahn, E. L.</strong> (1950). "Spin echoes." <em>Physical Review</em>, 80: 580–594.</li>
+              <li id="ref-5"><strong>Kurnit, N. A., Abella, I. D. &amp; Hartmann, S. R.</strong> (1964). "Observation of a photon echo." <em>Physical Review Letters</em>, 13: 567–568.</li>
+              <li id="ref-6"><strong>Zener, C.</strong> (1932). "Non-adiabatic crossing of energy levels." <em>Proceedings of the Royal Society of London A</em>, 137: 696–702.</li>
+              <li id="ref-7"><strong>Allen, L. &amp; Eberly, J. H.</strong> (1975). <em>Optical Resonance and Two-Level Atoms</em>. New York: Wiley.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/lasers-and-light-matter-series.html">Lasers and Light–Matter Interaction</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="semiconductor-lasers.html">← Part 8: Semiconductor Lasers</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/rabi-oscillations-and-coherent-control.js"></script>
+</body>
+</html>
