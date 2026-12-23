@@ -14085,5 +14085,17 @@ window.RNLEARN_GLOSSARY = [
   [
    "atomic clocks"
   ]
+ ],
+ [
+  "Magnetic moment",
+  "A measure of the strength of a small magnet.",
+  [
+   "magnetic moments"
+  ]
+ ],
+ [
+  "Larmor frequency",
+  "The frequency at which a spin precesses in a magnetic field.",
+  []
  ]
 ];
