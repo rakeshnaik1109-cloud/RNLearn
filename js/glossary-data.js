@@ -15090,5 +15090,32 @@ window.RNLEARN_GLOSSARY = [
   "Cauchy distribution",
   "A heavy-tailed distribution with no mean, whose averages never settle.",
   []
+ ],
+ [
+  "Population",
+  "The whole group about which conclusions are drawn.",
+  []
+ ],
+ [
+  "Random sample",
+  "A sample in which every member of the population has a known chance of selection.",
+  [
+   "random samples"
+  ]
+ ],
+ [
+  "Margin of error",
+  "About 1.96 standard errors: the half-width of a 95% interval for random sampling error.",
+  []
+ ],
+ [
+  "Student’s t distribution",
+  "The distribution of a standardised mean when the standard deviation is estimated from a small sample.",
+  []
+ ],
+ [
+  "Weighting",
+  "Adjusting a sample so that its make-up matches the population.",
+  []
  ]
 ];
