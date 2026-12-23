@@ -15616,5 +15616,39 @@ window.RNLEARN_GLOSSARY = [
   [
    "dendritic spikes"
   ]
+ ],
+ [
+  "Neural code",
+  "The relationship between stimuli or actions and the patterns of spikes that represent them.",
+  []
+ ],
+ [
+  "Rate code",
+  "Representing information by the number of spikes per unit time.",
+  [
+   "rate coding"
+  ]
+ ],
+ [
+  "Tuning curve",
+  "A neuron’s mean firing rate as a function of a stimulus property.",
+  [
+   "tuning curves"
+  ]
+ ],
+ [
+  "Population vector",
+  "A decoded direction formed by summing neurons’ preferred directions weighted by their activity.",
+  []
+ ],
+ [
+  "Latency code",
+  "Representing information by the time of a neuron’s first spike after a stimulus.",
+  []
+ ],
+ [
+  "Efficient coding hypothesis",
+  "The idea that sensory neurons represent inputs so as to remove redundancy and save resources.",
+  []
  ]
 ];

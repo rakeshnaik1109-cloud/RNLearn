@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Neural Code — RNLearn</title>
+  <meta name="description" content="Adrian’s rate coding, tuning curves, spike timing and latency codes, population vectors, single neurons versus behaviour, bits per spike and efficient coding.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-neural-code.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Neural Code — RNLearn">
+  <meta property="og:description" content="Adrian’s rate coding, tuning curves, spike timing and latency codes, population vectors, single neurons versus behaviour, bits per spike and efficient coding.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-neural-code.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Neural Code — RNLearn">
+  <meta name="twitter:description" content="Adrian’s rate coding, tuning curves, spike timing and latency codes, population vectors, single neurons versus behaviour, bits per spike and efficient coding.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Neural Code",
+    "description": "Adrian’s rate coding, tuning curves, spike timing and latency codes, population vectors, single neurons versus behaviour, bits per spike and efficient coding.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-neural-code.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Neural Code</h1>
+        <p class="article-standfirst">
+          Neurons speak in clicks. The message lies in how many, exactly when, and which neurons fire together.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="synapses-and-dendritic-computation.html">← Part 4: Synapses and Dendritic Computation</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Cracking the Code</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Rate Coding</a></li>
+              <li><a class="toc-link" href="#section-4">4. Speed and Timing</a></li>
+              <li><a class="toc-link" href="#section-5">5. Population Codes</a></li>
+              <li><a class="toc-link" href="#section-6">6. Neurons and Behaviour</a></li>
+              <li><a class="toc-link" href="#section-7">7. Bits per Spike</a></li>
+              <li><a class="toc-link" href="#section-8">8. Efficient Coding</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> if neurons talk in spikes, what do the spikes mean? We meet Adrian’s discovery of rate coding, the case for precise spike timing, population codes in which many broadly tuned neurons vote, the comparison of single neurons with whole animals, the information theory that measures how many bits a spike carries, and Barlow’s idea that sensory systems code efficiently.</p>
+            <p><strong>You need:</strong> Part 3 (spikes and their variability). For the mathematics of information, see <a href="entropy-as-information.html">Entropy as Information</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: rate coding, a latency code, the population vector, and discriminating two stimuli, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Cracking the Code</h2>
+            <p>Listen to a neuron through a loudspeaker and you hear clicks: irregular trains of identical spikes. Somewhere in their timing and number lies information about the world, or about a movement about to be made. The <strong>neural code</strong> is the mapping between stimuli or actions and these spike patterns. Is the message in how many spikes there are, exactly when they occur, or which neurons fire together? The answer turns out to be “all of these, in different places”, and measuring it requires statistics and information theory.</p>
+            <figure class="fig" data-fig="fig-br-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 opens the section on coding and perception. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-br5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From rate coding to rapid vision, 1926 to 1996.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Rate Coding</h2>
+            <p>In 1926 Edgar Adrian and Yngve Zotterman recorded from a single sensory fibre of a frog muscle’s stretch receptor. Heavier weights produced not bigger spikes but more frequent ones. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Adrian’s book <em>The Basis of Sensation</em> generalised the principle: sensory intensity is signalled by firing rate. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> A neuron’s <strong>tuning curve</strong> describes its mean rate as a function of a stimulus property, such as pressure, light intensity or the orientation of an edge. Because spikes are irregular, rates must be estimated by counting over time or across many neurons.</p>
+            <figure class="fig" data-fig="fig-br5-rate">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Rate coding.</strong> Spike rasters and the tuning curve. Change the stimulus strength.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Speed and Timing</h2>
+            <p>Counting spikes takes time. Simon Thorpe, Denis Fize and Catherine Marlot found in 1996 that people can decide whether a briefly flashed photograph contains an animal, with brain signals distinguishing the two cases by about 150 ms. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> With roughly ten processing stages, each neuron has time for perhaps one spike, too few to estimate a rate. Information may then be carried by <strong>spike timing</strong>: which neurons fire first, or the phase of spikes relative to ongoing brain rhythms. In the auditory system, timing precise to microseconds lets us locate sounds.</p>
+            <figure class="fig" data-fig="fig-br5-lat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A latency code.</strong> First-spike times for eight inputs of different intensity. Change the timing jitter.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Population Codes</h2>
+            <p>Most quantities are represented not by one neuron but by many, each broadly tuned. Neurons in the motor cortex fire most for arm movements in a preferred direction and less for others. In 1986 Apostolos Georgopoulos, Andrew Schwartz and Ronald Kettner showed that a <strong>population vector</strong>, the sum of preferred directions weighted by activity, predicts the direction of movement accurately. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Population codes are robust: losing a few neurons barely matters, and averaging over many reduces noise. Modern brain–computer interfaces decode intended movements from populations in just this way.</p>
+            <figure class="fig" data-fig="fig-br5-pop">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The population vector.</strong> Decoding movement direction from noisy, broadly tuned neurons. Change the direction and the number of neurons.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Neurons and Behaviour</h2>
+            <p>How does one neuron’s reliability compare with the animal’s? Kenneth Britten, Michael Shadlen, William Newsome and Anthony Movshon trained monkeys to report the direction of moving dots while recording from neurons in the motion area MT. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Treating each neuron’s spike counts as evidence for an ideal observer, they found that many single neurons discriminated direction about as well as the monkey. This raised a puzzle, since the brain has many such neurons: their noise must be partly shared, limiting how much averaging helps. Signal detection theory, from Chance and Evidence, is the tool.</p>
+            <figure class="fig" data-fig="fig-br5-disc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Discriminating two stimuli.</strong> Spike-count distributions and the best guessing rule. Change the rates and the window.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Bits per Spike</h2>
+            <p>Claude Shannon’s 1948 theory of communication defined information as the reduction of uncertainty, measured in bits. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Donald MacKay and Warren McCulloch soon asked how much a nerve fibre could carry, and concluded that precise spike timing could convey far more than rate alone. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Later experiments, summarised in the book <em>Spikes: Exploring the Neural Code</em>, measured information rates in sensory neurons of flies and frogs, often finding a few bits per spike, close to theoretical limits. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Information theory lets the question “rate or timing?” be answered by measurement rather than argument.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Efficient Coding</h2>
+            <p>Why are neurons tuned the way they are? Horace Barlow proposed in 1961 that sensory systems should remove redundancy, the predictable structure in natural inputs, so that each spike carries as much new information as possible. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Combined with the energy limits of Part 1, this <strong>efficient coding hypothesis</strong> predicts sparse codes in which few neurons fire for any input, and it explains features of receptive fields in the retina and visual cortex, the subject of Part 6. It also links brains to data compression and to how artificial networks learn useful features.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Expected count</div>
+              <p>A neuron fires at 40 Hz. How many spikes do you expect in 250 ms, and with what standard deviation if it is Poisson?</p>
+              <details><summary>Show solution</summary>
+              <p>Mean 10, standard deviation √10 ≈ 3.2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: d′</div>
+              <p>Two stimuli give mean counts 16 and 25 (Poisson). Estimate d′.</p>
+              <details><summary>Show solution</summary>
+              <p>(25 − 16)/√20.5 ≈ 2.0.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Population averaging</div>
+              <p>One neuron gives a direction error of 40°. Roughly what error might 16 independent neurons give?</p>
+              <details><summary>Show solution</summary>
+              <p>40/√16 = 10°.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Bits</div>
+              <p>A neuron reliably distinguishes 8 equally likely stimuli. How many bits does it convey?</p>
+              <details><summary>Show solution</summary>
+              <p>log₂8 = 3 bits.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Cosine tuning</div>
+              <p>A neuron fires 10 + 8 cos(θ − 90°) Hz. What is its rate for movements at 0° and at 90°?</p>
+              <details><summary>Show solution</summary>
+              <p>10 Hz at 0°, 18 Hz at 90°.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Time per stage</div>
+              <p>Recognition takes 150 ms through 10 stages. If neurons fire at 50 Hz, how many spikes can each emit per stage?</p>
+              <details><summary>Show solution</summary>
+              <p>15 ms × 50 Hz ≈ 0.75 spikes.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Correlated noise.</strong> How do shared fluctuations limit what populations can encode?</li>
+                <li><strong>Neural manifolds.</strong> Is activity in large populations best described by low-dimensional patterns?</li>
+                <li><strong>Codes in the deep brain.</strong> How are abstract variables, such as value or confidence, encoded?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Steepest slope.</strong> In Figure 3, find where small stimulus changes alter the rate most.</li>
+                <li><strong>Window trade-off.</strong> In Figure 6, find the window needing 90% accuracy for 20 versus 25 Hz.</li>
+                <li><strong>Neuron count.</strong> In Figure 5, compare typical errors with 8 and 64 neurons.</li>
+                <li><strong>Jitter tolerance.</strong> In Figure 4, find the jitter at which the order code breaks down.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Each neuron represents one thing, like a “grandmother cell”. <strong>Reality:</strong> Most information is spread over populations.</li>
+                <li><strong>Myth:</strong> Neural noise means neurons are sloppy. <strong>Reality:</strong> Many approach the limits of their inputs.</li>
+                <li><strong>Myth:</strong> Rate and timing codes are rivals. <strong>Reality:</strong> Different systems use both.</li>
+                <li><strong>Myth:</strong> More spikes always means more information. <strong>Reality:</strong> Efficient codes use few spikes.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Firing rate encodes intensity; tuning curves describe selectivity.</li>
+                <li>Spike counts are noisy; longer windows or more neurons improve accuracy.</li>
+                <li>Spike timing can carry information when speed matters.</li>
+                <li>Population vectors decode broadly tuned populations.</li>
+                <li>Information theory measures codes; efficient coding explains them.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edgar Adrian</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1977<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Rate coding (1926)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed nerves signal intensity by firing rate.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Claude Shannon</td>
+                <td style="padding:0.6rem 0.8rem;">1916–2001<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Information theory (1948)</td>
+                <td style="padding:0.6rem 0.8rem;">Defined information in bits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Horace Barlow</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2020<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Efficient coding (1961)</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed that sensory neurons remove redundancy.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Apostolos Georgopoulos</td>
+                <td style="padding:0.6rem 0.8rem;">Greece/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Population vector (1986)</td>
+                <td style="padding:0.6rem 0.8rem;">Decoded movement direction from motor cortex.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Newsome</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Neurons and perception (1992)</td>
+                <td style="padding:0.6rem 0.8rem;">Linked single-neuron signals to perceptual decisions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Simon Thorpe</td>
+                <td style="padding:0.6rem 0.8rem;">France</td>
+                <td style="padding:0.6rem 0.8rem;">Speed of vision (1996)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how quickly the visual system works.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the neural code.</p>
+            <figure class="fig" data-fig="fig-quiz-br5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Adrian, E. D. &amp; Zotterman, Y.</strong> (1926). "The impulses produced by sensory nerve-endings. Part 2. The response of a single end-organ." <em>Journal of Physiology</em>, 61: 151–171.</li>
+              <li id="ref-2"><strong>Adrian, E. D.</strong> (1928). <em>The Basis of Sensation: The Action of the Sense Organs</em>. London: Christophers.</li>
+              <li id="ref-3"><strong>Thorpe, S., Fize, D. &amp; Marlot, C.</strong> (1996). "Speed of processing in the human visual system." <em>Nature</em>, 381: 520–522.</li>
+              <li id="ref-4"><strong>Georgopoulos, A. P., Schwartz, A. B. &amp; Kettner, R. E.</strong> (1986). "Neuronal population coding of movement direction." <em>Science</em>, 233: 1416–1419.</li>
+              <li id="ref-5"><strong>Britten, K. H., Shadlen, M. N., Newsome, W. T. &amp; Movshon, J. A.</strong> (1992). "The analysis of visual motion: a comparison of neuronal and psychophysical performance." <em>Journal of Neuroscience</em>, 12: 4745–4765.</li>
+              <li id="ref-6"><strong>Shannon, C. E.</strong> (1948). "A mathematical theory of communication." <em>Bell System Technical Journal</em>, 27: 379–423.</li>
+              <li id="ref-7"><strong>MacKay, D. M. &amp; McCulloch, W. S.</strong> (1952). "The limiting information capacity of a neuronal link." <em>Bulletin of Mathematical Biophysics</em>, 14: 127–135.</li>
+              <li id="ref-8"><strong>Rieke, F., Warland, D., de Ruyter van Steveninck, R. &amp; Bialek, W.</strong> (1997). <em>Spikes: Exploring the Neural Code</em>. Cambridge, MA: MIT Press.</li>
+              <li id="ref-9"><strong>Barlow, H. B.</strong> (1961). "Possible principles underlying the transformations of sensory messages." In W. A. Rosenblith (ed.), <em>Sensory Communication</em>, pp. 217–234. Cambridge, MA: MIT Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="synapses-and-dendritic-computation.html">← Part 4: Synapses and Dendritic Computation</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-neural-code.js"></script>
+</body>
+</html>
