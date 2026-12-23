@@ -15117,5 +15117,15 @@ window.RNLEARN_GLOSSARY = [
   "Weighting",
   "Adjusting a sample so that its make-up matches the population.",
   []
+ ],
+ [
+  "Multiple comparisons",
+  "Running many tests, which inflates the chance of false positives.",
+  []
+ ],
+ [
+  "Preregistration",
+  "Recording hypotheses and analysis plans before collecting data.",
+  []
  ]
 ];
