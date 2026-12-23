@@ -14658,5 +14658,24 @@ window.RNLEARN_GLOSSARY = [
    "CPML",
    "convolutional PML"
   ]
+ ],
+ [
+  "Total-field/scattered-field method",
+  "A way of injecting a plane wave into an FDTD grid: a box holds the total field and the region around it holds only the scattered field, with the known incident field added or subtracted where updates cross the box boundary.",
+  [
+   "TF/SF",
+   "TFSF",
+   "total-field/scattered-field",
+   "total-field/scattered-field source"
+  ]
+ ],
+ [
+  "Modulated Gaussian pulse",
+  "A Gaussian envelope on a sinusoidal carrier, whose spectrum is a Gaussian centred on the carrier frequency; used to excite a chosen band of frequencies in one simulation.",
+  [
+   "modulated Gaussian",
+   "modulated Gaussians",
+   "modulated Gaussian pulses"
+  ]
  ]
 ];
