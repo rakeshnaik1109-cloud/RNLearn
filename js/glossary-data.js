@@ -15257,5 +15257,22 @@ window.RNLEARN_GLOSSARY = [
   "Limiting reagent",
   "The reactant that runs out first and limits the amount of product.",
   []
+ ],
+ [
+  "Periodic table",
+  "The arrangement of elements by atomic number so that chemical families fall in columns.",
+  []
+ ],
+ [
+  "Valence electrons",
+  "The outermost electrons of an atom, which take part in bonding.",
+  [
+   "valence electron"
+  ]
+ ],
+ [
+  "Electronegativity",
+  "How strongly an atom attracts the electrons in a bond.",
+  []
  ]
 ];
