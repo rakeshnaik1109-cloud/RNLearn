@@ -14811,5 +14811,35 @@ window.RNLEARN_GLOSSARY = [
   "Optical theorem",
   "The extinction cross-section of a scatterer equals a constant times the real (or imaginary, by convention) part of its forward scattering amplitude, because extinction is the interference of the forward scattered wave with the incident wave.",
   []
+ ],
+ [
+  "Fröhlich condition",
+  "The condition Re ε = −2ε_m under which a small metal sphere in a medium of permittivity ε_m has its dipole surface plasmon resonance.",
+  [
+   "Frohlich condition",
+   "Fröhlich frequency"
+  ]
+ ],
+ [
+  "Gans theory",
+  "The extension of the dipole (quasi-static) theory of small spheres to spheroids, with a shape factor for each axis; it explains the two plasmons of nanorods.",
+  [
+   "Gans theory of spheroids"
+  ]
+ ],
+ [
+  "Modified long-wavelength approximation",
+  "A correction to the dipole polarisability of a small particle that adds radiation damping and the phase delay across the particle, improving predictions for particles tens of nanometres across.",
+  [
+   "MLWA"
+  ]
+ ],
+ [
+  "Staircasing",
+  "Representing a curved surface on a rectangular grid by whole cells, which gives it steps and corners; for metals the corners can create resonances of their own.",
+  [
+   "staircase approximation",
+   "staircased"
+  ]
  ]
 ];
