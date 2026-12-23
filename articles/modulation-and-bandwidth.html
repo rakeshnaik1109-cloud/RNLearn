@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulation and Bandwidth — RNLearn</title>
+  <meta name="description" content="AM, FM and PM, sidebands and Carson’s rule, I–Q constellations from BPSK to 16-QAM in noise, Nyquist pulse shaping, frequency hopping and OFDM.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/modulation-and-bandwidth.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Modulation and Bandwidth — RNLearn">
+  <meta property="og:description" content="AM, FM and PM, sidebands and Carson’s rule, I–Q constellations from BPSK to 16-QAM in noise, Nyquist pulse shaping, frequency hopping and OFDM.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/modulation-and-bandwidth.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Modulation and Bandwidth — RNLearn">
+  <meta name="twitter:description" content="AM, FM and PM, sidebands and Carson’s rule, I–Q constellations from BPSK to 16-QAM in noise, Nyquist pulse shaping, frequency hopping and OFDM.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Modulation and Bandwidth",
+    "description": "AM, FM and PM, sidebands and Carson’s rule, I–Q constellations from BPSK to 16-QAM in noise, Nyquist pulse shaping, frequency hopping and OFDM.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/modulation-and-bandwidth.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Modulation and Bandwidth</h1>
+        <p class="article-standfirst">
+          Every radio link is a bargain between bandwidth, power and noise, struck by choosing how to wiggle a carrier.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="noise-and-the-matched-filter.html">← Part 6: Noise and the Matched Filter</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Riding a Carrier</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. AM, FM and PM</a></li>
+              <li><a class="toc-link" href="#section-4">4. Sidebands</a></li>
+              <li><a class="toc-link" href="#section-5">5. FM Bandwidth</a></li>
+              <li><a class="toc-link" href="#section-6">6. Digital Constellations</a></li>
+              <li><a class="toc-link" href="#section-7">7. Pulse Shaping and the Nyquist Limit</a></li>
+              <li><a class="toc-link" href="#section-8">8. Sharing the Spectrum</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how messages ride on radio waves. We compare amplitude, frequency and phase modulation, read their spectra with sidebands, Bessel functions and Carson’s rule, move to digital constellations from BPSK to 16-QAM in noise, shape pulses to fit Nyquist’s bandwidth limit, and see how spread spectrum and OFDM share the airwaves.</p>
+            <p><strong>You need:</strong> Parts 3, 4 and 6; <a href="electromagnetic-waves-from-maxwell.html">Electromagnetic Waves from Maxwell</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: AM, FM and PM waveforms, their spectra, constellations in noise, and pulse shaping, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Riding a Carrier</h2>
+            <p>Speech contains frequencies from about 100 Hz to a few kilohertz, far too low to radiate from a practical antenna, and every speaker would occupy the same band. Modulation solves both problems: the message varies some property of a high-frequency <strong>carrier</strong>, moving the message to a chosen slot in the spectrum. Radio, television, Wi-Fi, mobile phones and satellite links all depend on it. The central questions are how much bandwidth each method needs and how well it survives noise.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 opens the section on communication and information. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From single sideband to OFDM, 1915 to 1971.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. AM, FM and PM</h2>
+            <p>A carrier A cos(2πf<sub>c</sub>t + φ) has three things to vary. <strong>Amplitude modulation</strong> varies A, <strong>frequency modulation</strong> varies the instantaneous frequency, and <strong>phase modulation</strong> varies φ. AM was used for the first radio broadcasts because a crystal and an earpiece can demodulate it. FM and PM keep the amplitude constant, so a receiver can clip away amplitude noise and the transmitter can run its amplifier at full power.</p>
+            <figure class="fig" data-fig="fig-si7-mod">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. AM, FM and PM.</strong> A tone message and the modulated carrier. Choose a method and change the modulation index.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Sidebands</h2>
+            <p>Multiplying a message by a carrier shifts the message spectrum up to the carrier frequency, producing an upper and a lower <strong>sideband</strong> that mirror each other. AM therefore needs twice the message bandwidth. Because the two sidebands carry the same information, John Carson at AT&amp;T patented single-sideband transmission in 1915, which halves the bandwidth and removes the power-hungry carrier; it remains standard for long-distance voice radio.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. FM Bandwidth</h2>
+            <p>Early engineers hoped that FM with a small frequency swing would need less bandwidth than AM. Carson showed in 1922 that it could not. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The spectrum of FM with index β has sidebands at every multiple of the message frequency, with amplitudes given by Bessel functions, and most of the power lies within about 2(β + 1) times the message frequency, now called <strong>Carson’s rule</strong>. Edwin Armstrong turned the argument around: by using a <em>wide</em> swing, FM spends extra bandwidth to buy a large improvement in signal-to-noise ratio. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> FM broadcasting uses a swing of ±75 kHz for audio of 15 kHz.</p>
+            <figure class="fig" data-fig="fig-si7-spec">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Spectra of AM and FM.</strong> Spectral lines around the carrier, with Carson’s bandwidth shaded for FM. Choose a method and change the index.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Digital Constellations</h2>
+            <p>Any carrier can be written as the sum of a cosine and a sine with amplitudes I and Q, the in-phase and quadrature components. Digital modulation chooses (I, Q) from a fixed set of points called a <strong>constellation</strong>. BPSK uses two points, QPSK four, and quadrature amplitude modulation (QAM), described for digital data by C. R. Campopiano and B. G. Glazer in 1962, uses grids of 16, 64, 256 or more. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> More points carry more bits per symbol in the same bandwidth, but they lie closer together, so noise causes more errors unless the signal is stronger.</p>
+            <figure class="fig" data-fig="fig-si7-const">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Constellations in noise.</strong> Received symbols with decision boundaries. Choose a constellation and change the signal-to-noise ratio.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Pulse Shaping and the Nyquist Limit</h2>
+            <p>How fast can symbols be sent through a channel of bandwidth B? Harry Nyquist showed in 1928 that the answer is 2B symbols per second, provided each pulse is shaped so that it is zero at every other symbol instant and successive symbols do not interfere. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The ideal sinc pulse reaches this limit but rings forever; the <strong>raised-cosine</strong> family trades a little extra bandwidth, set by a roll-off factor, for pulses that die away quickly. Combined with the constellation, this sets a system’s <strong>spectral efficiency</strong> in bits per second per hertz.</p>
+            <figure class="fig" data-fig="fig-si7-pulse">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Pulse shaping.</strong> Rectangular and raised-cosine pulses and their spectra. Change the roll-off.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Sharing the Spectrum</h2>
+            <p>In 1942 the actress Hedy Lamarr and the composer George Antheil patented a frequency-hopping system in which transmitter and receiver jump between frequencies in step, to make radio-guided torpedoes hard to jam. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Spread-spectrum ideas of this kind underlie Bluetooth and GPS. Another approach divides a wide channel into many narrow, overlapping but orthogonal subcarriers: Robert Chang described this <strong>orthogonal frequency-division multiplexing</strong> (OFDM) in 1966, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> and S. B. Weinstein and P. M. Ebert showed in 1971 that an FFT could generate it. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> OFDM is now used in Wi-Fi, 4G and 5G, and digital television.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: AM bandwidth</div>
+              <p>An AM station transmits audio up to 5 kHz. What bandwidth does it occupy?</p>
+              <details><summary>Show solution</summary>
+              <p>10 kHz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Carson’s rule</div>
+              <p>FM with peak deviation 75 kHz and audio up to 15 kHz: what bandwidth?</p>
+              <details><summary>Show solution</summary>
+              <p>β = 5, so 2(5 + 1) × 15 = 180 kHz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Carrier power</div>
+              <p>In AM with μ = 1, what fraction of power is in the sidebands?</p>
+              <details><summary>Show solution</summary>
+              <p>Sidebands: 2 × (1/2)² = 1/2 relative to carrier 1, so 1/3 of the total.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Bit rate</div>
+              <p>64-QAM at 1 million symbols per second carries how many bits per second?</p>
+              <details><summary>Show solution</summary>
+              <p>6 bits per symbol, so 6 Mbit/s.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Bandwidth</div>
+              <p>1 million symbols per second with raised-cosine α = 0.2: what baseband bandwidth?</p>
+              <details><summary>Show solution</summary>
+              <p>(1 + 0.2) × 10⁶/2 = 600 kHz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Spectral efficiency</div>
+              <p>What is the spectral efficiency of Problems 4 and 5 combined (64-QAM, α = 0.2, passband bandwidth 1.2 MHz)?</p>
+              <details><summary>Show solution</summary>
+              <p>6 Mbit/s ÷ 1.2 MHz = 5 bit/s/Hz.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Crowded spectrum.</strong> How can radios share frequencies dynamically without interference?</li>
+                <li><strong>Higher bands.</strong> How can terahertz links overcome absorption and blocking?</li>
+                <li><strong>Learned waveforms.</strong> Can machine learning design better constellations and receivers?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Overmodulate.</strong> In Figure 3, push AM past μ = 1.</li>
+                <li><strong>Vanishing carrier.</strong> In Figure 4, set the FM index to 2.4.</li>
+                <li><strong>Error threshold.</strong> In Figure 5, find the Eb/N0 where 16-QAM errors fall below 1%.</li>
+                <li><strong>Tight spectrum.</strong> In Figure 6, lower α and watch the pulse ring.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Narrow-swing FM saves bandwidth. <strong>Reality:</strong> Carson showed it needs at least as much as AM.</li>
+                <li><strong>Myth:</strong> More constellation points are always faster. <strong>Reality:</strong> Only if the signal-to-noise ratio supports them.</li>
+                <li><strong>Myth:</strong> Digital radio needs no analogue ideas. <strong>Reality:</strong> It still modulates a sinusoidal carrier.</li>
+                <li><strong>Myth:</strong> Bandwidth and bit rate are the same. <strong>Reality:</strong> Bits per hertz depends on modulation and SNR.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Modulation moves a message to a carrier by varying amplitude, frequency or phase.</li>
+                <li>AM needs twice the message bandwidth; FM needs about 2(β + 1)f<sub>m</sub> by Carson’s rule.</li>
+                <li>Digital symbols are points in the I–Q plane; denser constellations need more SNR.</li>
+                <li>Nyquist: R symbols per second need at least R/2 of bandwidth; raised-cosine pulses approach this.</li>
+                <li>Frequency hopping and OFDM let many users share the spectrum.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Reginald Fessenden</td>
+                <td style="padding:0.6rem 0.8rem;">1866–1932<br>Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Radio telephony</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered the transmission of speech by amplitude-modulated radio.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John R. Carson</td>
+                <td style="padding:0.6rem 0.8rem;">1886–1940<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Single sideband (1915)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented single-sideband transmission and analysed FM bandwidth.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harry Nyquist</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1976<br>Sweden/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Telegraph signalling (1928)</td>
+                <td style="padding:0.6rem 0.8rem;">Found the maximum symbol rate for a given bandwidth.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edwin H. Armstrong</td>
+                <td style="padding:0.6rem 0.8rem;">1890–1954<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Wideband FM (1933)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented wideband FM and the superheterodyne receiver.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hedy Lamarr</td>
+                <td style="padding:0.6rem 0.8rem;">1914–2000<br>Austria/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Frequency hopping (1942)</td>
+                <td style="padding:0.6rem 0.8rem;">Actress and inventor who co-patented frequency hopping.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Antheil</td>
+                <td style="padding:0.6rem 0.8rem;">1900–1959<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Frequency hopping (1942)</td>
+                <td style="padding:0.6rem 0.8rem;">Composer who co-patented frequency hopping.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on modulation.</p>
+            <figure class="fig" data-fig="fig-quiz-si7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Carson, J. R.</strong> (1922). "Notes on the theory of modulation." <em>Proceedings of the IRE</em>, 10: 57–64.</li>
+              <li id="ref-2"><strong>Armstrong, E. H.</strong> (1936). "A method of reducing disturbances in radio signaling by a system of frequency modulation." <em>Proceedings of the IRE</em>, 24: 689–740.</li>
+              <li id="ref-3"><strong>Campopiano, C. N. &amp; Glazer, B. G.</strong> (1962). "A coherent digital amplitude and phase modulation scheme." <em>IRE Transactions on Communications Systems</em>, 10: 90–95.</li>
+              <li id="ref-4"><strong>Nyquist, H.</strong> (1928). "Certain topics in telegraph transmission theory." <em>Transactions of the AIEE</em>, 47: 617–644.</li>
+              <li id="ref-5"><strong>Markey, H. K. &amp; Antheil, G.</strong> (1942). "Secret communication system." US Patent 2,292,387.</li>
+              <li id="ref-6"><strong>Chang, R. W.</strong> (1966). "Synthesis of band-limited orthogonal signals for multichannel data transmission." <em>Bell System Technical Journal</em>, 45: 1775–1796.</li>
+              <li id="ref-7"><strong>Weinstein, S. B. &amp; Ebert, P. M.</strong> (1971). "Data transmission by frequency-division multiplexing using the discrete Fourier transform." <em>IEEE Transactions on Communication Technology</em>, 19: 628–634.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="noise-and-the-matched-filter.html">← Part 6: Noise and the Matched Filter</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/modulation-and-bandwidth.js"></script>
+</body>
+</html>

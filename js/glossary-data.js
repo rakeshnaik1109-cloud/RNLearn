@@ -16171,5 +16171,37 @@ window.RNLEARN_GLOSSARY = [
   "Matched filter",
   "The linear filter that maximises signal-to-noise ratio for a known pulse in white noise.",
   []
+ ],
+ [
+  "Carrier",
+  "A high-frequency sinusoid whose amplitude, frequency or phase is varied to carry a message.",
+  []
+ ],
+ [
+  "Sideband",
+  "Spectral components above and below a carrier produced by modulation.",
+  [
+   "sidebands"
+  ]
+ ],
+ [
+  "Carson’s rule",
+  "FM bandwidth ≈ 2(β + 1) times the message frequency.",
+  []
+ ],
+ [
+  "Constellation",
+  "The set of I–Q points used as symbols in digital modulation.",
+  []
+ ],
+ [
+  "QAM",
+  "Quadrature amplitude modulation: digital symbols varying both amplitude and phase.",
+  []
+ ],
+ [
+  "OFDM",
+  "Orthogonal frequency-division multiplexing: data sent on many overlapping orthogonal subcarriers.",
+  []
  ]
 ];
