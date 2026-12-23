@@ -15735,5 +15735,28 @@ window.RNLEARN_GLOSSARY = [
   "Speed–accuracy trade-off",
   "Slower, more cautious decisions are more accurate; faster ones make more errors.",
   []
+ ],
+ [
+  "Credit assignment",
+  "Deciding which connections are responsible for an outcome and should change.",
+  []
+ ],
+ [
+  "Predictive coding",
+  "The theory that higher brain areas predict lower-level activity and only prediction errors are passed forward.",
+  []
+ ],
+ [
+  "Neuromorphic",
+  "Hardware that computes with spiking, event-driven circuits inspired by nervous systems.",
+  []
+ ],
+ [
+  "Brain–computer interface",
+  "A device that decodes brain signals to control external devices.",
+  [
+   "brain–computer interfaces",
+   "BCI"
+  ]
  ]
 ];
