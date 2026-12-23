@@ -15010,5 +15010,30 @@ window.RNLEARN_GLOSSARY = [
   "Big Freeze",
   "The fate of endless expansion into a cold, dark universe.",
   []
+ ],
+ [
+  "Sample space",
+  "The set of all possible outcomes of a random experiment.",
+  []
+ ],
+ [
+  "Event",
+  "A set of outcomes to which a probability is assigned.",
+  []
+ ],
+ [
+  "Mutually exclusive",
+  "Events that cannot both happen.",
+  []
+ ],
+ [
+  "Complement",
+  "The event that a given event does not happen; its probability is one minus the event’s.",
+  []
+ ],
+ [
+  "Problem of points",
+  "How to divide the stakes of an interrupted game, solved by Pascal and Fermat.",
+  []
  ]
 ];

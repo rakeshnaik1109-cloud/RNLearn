@@ -194,6 +194,12 @@ SERIES = {
         "label": "FDTD Part",
         "lede": "A fourteen-part series on the finite-difference time-domain (FDTD) method, from Maxwell’s equations and the Yee cell to stability, absorbing boundaries, 2D and 3D simulations, dispersive metals, periodic structures, far fields, plasmonic nanoparticles and SERS hotspots in silver nanorod arrays, with interactive simulations and tested Python code in every part.",
     },
+    "chance-and-evidence-series": {
+        "title": "Chance and Evidence",
+        "parts": 10,
+        "label": "Chance and Evidence Part",
+        "lede": "A ten-part series on probability and statistical reasoning, from the rules of chance, Bayes’ rule and the bell curve to sampling, hypothesis tests, the replication crisis, Bayesian inference, causation and decisions under risk, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -672,6 +678,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Electricity and Magnetism: a ten-part series on electricity and magnetism, from static charge, fields and circuits to magnets, induction, the grid, electromagnetic waves and lightning and nerves."
             if any((x.get("series") or {}).get("id") == "expanding-universe-series" for x in posts):
                 lede += " The Expanding Universe: a ten-part series on the universe, from distances, starlight and stars to galaxies, the Big Bang, dark matter, dark energy and the cosmic web."
+            if any((x.get("series") or {}).get("id") == "chance-and-evidence-series" for x in posts):
+                lede += " Chance and Evidence: a ten-part series on probability and evidence, from the rules of chance and Bayes’ rule to sampling, tests, causation and risk."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
