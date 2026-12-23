@@ -15880,5 +15880,30 @@ window.RNLEARN_GLOSSARY = [
   "Mode competition",
   "The struggle between laser modes for shared gain, often leaving one dominant.",
   []
+ ],
+ [
+  "Beam waist",
+  "The narrowest point of a Gaussian beam, with radius w₀.",
+  []
+ ],
+ [
+  "M² factor",
+  "A measure of beam quality comparing a beam’s spreading with an ideal Gaussian’s.",
+  []
+ ],
+ [
+  "Hermite–Gaussian mode",
+  "A transverse laser mode with rectangular nodal lines, TEMₘₙ.",
+  []
+ ],
+ [
+  "Gouy phase",
+  "The extra phase a focused beam acquires relative to a plane wave.",
+  []
+ ],
+ [
+  "Orbital angular momentum",
+  "Angular momentum carried by beams whose phase winds around the axis.",
+  []
  ]
 ];
