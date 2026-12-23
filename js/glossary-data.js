@@ -13925,5 +13925,53 @@ window.RNLEARN_GLOSSARY = [
   "Airborne fraction",
   "The share of emitted carbon dioxide that remains in the atmosphere.",
   []
+ ],
+ [
+  "Ice age",
+  "A long period with large ice sheets; also used for a single glacial period within it.",
+  [
+   "ice ages"
+  ]
+ ],
+ [
+  "Interglacial",
+  "A warm period between glacial periods, such as the present one.",
+  [
+   "interglacials"
+  ]
+ ],
+ [
+  "Eccentricity",
+  "How elongated the Earth’s orbit is; varies over about 100,000 and 400,000 years.",
+  []
+ ],
+ [
+  "Obliquity",
+  "The tilt of the Earth’s axis; varies between about 22° and 24.5° over 41,000 years.",
+  []
+ ],
+ [
+  "Insolation",
+  "Incoming sunlight per unit area at a given place and time.",
+  []
+ ],
+ [
+  "Oxygen isotopes",
+  "Oxygen-16 and oxygen-18, whose ratio in shells and ice records ice volume and temperature.",
+  []
+ ],
+ [
+  "Ice core",
+  "A cylinder of ice drilled from a glacier or ice sheet, preserving past snow and air.",
+  [
+   "ice cores"
+  ]
+ ],
+ [
+  "Termination",
+  "The rapid end of a glacial period.",
+  [
+   "terminations"
+  ]
  ]
 ];
