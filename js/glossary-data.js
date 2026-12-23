@@ -13973,5 +13973,44 @@ window.RNLEARN_GLOSSARY = [
   [
    "terminations"
   ]
+ ],
+ [
+  "Great Oxidation Event",
+  "The rise of free oxygen in the atmosphere about 2.4 billion years ago.",
+  []
+ ],
+ [
+  "Cyanobacteria",
+  "Bacteria that photosynthesise, releasing oxygen.",
+  []
+ ],
+ [
+  "Banded iron formation",
+  "Layered rock of iron oxides and silica, formed in oceans with dissolved iron.",
+  [
+   "banded iron formations"
+  ]
+ ],
+ [
+  "Gaia hypothesis",
+  "The idea that life helps regulate the Earth’s surface environment.",
+  []
+ ],
+ [
+  "Snowball Earth",
+  "Episodes, about 720 and 640 million years ago, when ice reached the tropics.",
+  []
+ ],
+ [
+  "Mass extinction",
+  "A geologically brief loss of a large fraction of species.",
+  [
+   "mass extinctions"
+  ]
+ ],
+ [
+  "Anthropocene",
+  "A proposed name for the time in which humans became a dominant force on the Earth system.",
+  []
  ]
 ];
