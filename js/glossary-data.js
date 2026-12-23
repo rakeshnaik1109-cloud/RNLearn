@@ -15274,5 +15274,41 @@ window.RNLEARN_GLOSSARY = [
   "Electronegativity",
   "How strongly an atom attracts the electrons in a bond.",
   []
+ ],
+ [
+  "Valence",
+  "The number of bonds an atom typically forms.",
+  [
+   "valences"
+  ]
+ ],
+ [
+  "Octet rule",
+  "The tendency of atoms to gain, lose or share electrons to have eight in their outer shell.",
+  []
+ ],
+ [
+  "Ionic bond",
+  "The attraction between oppositely charged ions formed by electron transfer.",
+  [
+   "ionic bonds"
+  ]
+ ],
+ [
+  "Bond energy",
+  "The energy needed to break a bond, usually per mole of bonds.",
+  []
+ ],
+ [
+  "Polar covalent bond",
+  "A covalent bond in which electrons are shared unequally, giving partial charges.",
+  [
+   "polar covalent"
+  ]
+ ],
+ [
+  "VSEPR",
+  "Valence shell electron pair repulsion: predicting molecular shapes from repelling electron pairs.",
+  []
  ]
 ];
