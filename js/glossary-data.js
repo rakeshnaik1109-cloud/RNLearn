@@ -15990,5 +15990,35 @@ window.RNLEARN_GLOSSARY = [
   "Adiabatic rapid passage",
   "Population transfer by sweeping a field slowly through resonance.",
   []
+ ],
+ [
+  "Laser cooling",
+  "Reducing the motion of atoms using momentum exchange with laser light.",
+  []
+ ],
+ [
+  "Optical molasses",
+  "Opposing red-detuned laser beams that exert a friction force on atoms.",
+  []
+ ],
+ [
+  "Doppler limit",
+  "The lowest temperature of simple Doppler cooling, ħΓ/2k_B.",
+  []
+ ],
+ [
+  "Magneto-optical trap",
+  "A trap combining laser beams and a magnetic field gradient to confine and cool atoms.",
+  []
+ ],
+ [
+  "Ramsey fringes",
+  "Interference fringes from two separated pulses, whose width shrinks with the time between them.",
+  []
+ ],
+ [
+  "Optical lattice clock",
+  "An atomic clock using many atoms held in a standing wave of light at a magic wavelength.",
+  []
  ]
 ];
