@@ -14869,5 +14869,27 @@ window.RNLEARN_GLOSSARY = [
    "gap plasmons",
    "coupled plasmon"
   ]
+ ],
+ [
+  "Verification and validation",
+  "Two separate checks of a simulation: verification asks whether the equations are solved correctly (against exact answers, refinement and other codes); validation asks whether they describe the real experiment.",
+  [
+   "verification",
+   "validation",
+   "V&V"
+  ]
+ ],
+ [
+  "Order of convergence",
+  "The power p in error ∝ h^p, where h is the cell size: a second-order method cuts the error fourfold when the cells are halved.",
+  [
+   "convergence order",
+   "rate of convergence"
+  ]
+ ],
+ [
+  "Richardson extrapolation",
+  "Combining results at two resolutions, using the known order of the method, to estimate the answer at zero cell size.",
+  []
  ]
 ];
