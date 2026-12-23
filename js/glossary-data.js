@@ -14978,5 +14978,37 @@ window.RNLEARN_GLOSSARY = [
   "Big Rip",
   "A possible fate in which growing dark energy tears all structures apart.",
   []
+ ],
+ [
+  "Cosmic web",
+  "The large-scale pattern of galaxies in filaments, sheets and clusters around voids.",
+  []
+ ],
+ [
+  "Inflation",
+  "A proposed brief period of exponential expansion in the very early universe.",
+  []
+ ],
+ [
+  "Horizon problem",
+  "Why regions never in causal contact have the same temperature.",
+  []
+ ],
+ [
+  "Flatness problem",
+  "Why the universe is so close to spatially flat.",
+  []
+ ],
+ [
+  "E-fold",
+  "Growth by a factor of e ≈ 2.718.",
+  [
+   "e-folds"
+  ]
+ ],
+ [
+  "Big Freeze",
+  "The fate of endless expansion into a cold, dark universe.",
+  []
  ]
 ];
