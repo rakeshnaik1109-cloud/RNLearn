@@ -15364,5 +15364,37 @@ window.RNLEARN_GLOSSARY = [
   [
    "standard enthalpies of formation"
   ]
+ ],
+ [
+  "Rate law",
+  "An equation relating reaction rate to reactant concentrations, found by experiment.",
+  [
+   "rate laws"
+  ]
+ ],
+ [
+  "Rate constant",
+  "The proportionality constant k in a rate law, depending on temperature.",
+  []
+ ],
+ [
+  "Arrhenius equation",
+  "k = A e^(−Eₐ/RT), relating the rate constant to temperature.",
+  []
+ ],
+ [
+  "Transition state",
+  "The highest-energy arrangement along a reaction path.",
+  [
+   "transition states"
+  ]
+ ],
+ [
+  "Catalyst",
+  "A substance that speeds a reaction by a lower-energy route without being used up.",
+  [
+   "catalysts",
+   "catalysis"
+  ]
  ]
 ];
