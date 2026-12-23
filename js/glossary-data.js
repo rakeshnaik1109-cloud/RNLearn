@@ -15850,5 +15850,35 @@ window.RNLEARN_GLOSSARY = [
   [
    "stable resonators"
   ]
+ ],
+ [
+  "Laser threshold",
+  "The pump level at which round-trip gain equals round-trip loss and oscillation begins.",
+  []
+ ],
+ [
+  "Gain clamping",
+  "The fixing of the gain at its threshold value when a laser operates above threshold.",
+  []
+ ],
+ [
+  "Slope efficiency",
+  "The increase in laser output per unit increase in pump power above threshold.",
+  []
+ ],
+ [
+  "Relaxation oscillations",
+  "Damped oscillations of output and inversion after a laser is disturbed or switched on.",
+  []
+ ],
+ [
+  "Spontaneous emission factor",
+  "The fraction β of spontaneous emission that enters the lasing mode.",
+  []
+ ],
+ [
+  "Mode competition",
+  "The struggle between laser modes for shared gain, often leaving one dominant.",
+  []
  ]
 ];
