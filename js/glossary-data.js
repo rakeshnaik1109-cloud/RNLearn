@@ -15925,5 +15925,41 @@ window.RNLEARN_GLOSSARY = [
   "Pulse train",
   "A regular sequence of pulses, such as the output of a mode-locked laser.",
   []
+ ],
+ [
+  "Quasi-Fermi level",
+  "The Fermi level describing the occupation of one band when a semiconductor is driven out of equilibrium.",
+  [
+   "quasi-Fermi levels"
+  ]
+ ],
+ [
+  "Transparency",
+  "The carrier density at which a semiconductor neither absorbs nor amplifies light at a given energy.",
+  []
+ ],
+ [
+  "Double heterostructure",
+  "A thin active layer sandwiched between wider-gap layers that confine carriers and light.",
+  []
+ ],
+ [
+  "Quantum well",
+  "A layer thin enough that carrier motion across it is quantised.",
+  [
+   "quantum wells"
+  ]
+ ],
+ [
+  "VCSEL",
+  "A vertical-cavity surface-emitting laser, which emits perpendicular to the wafer.",
+  [
+   "VCSELs"
+  ]
+ ],
+ [
+  "Quantum cascade laser",
+  "A semiconductor laser using transitions between subbands, with wavelength set by layer design.",
+  []
  ]
 ];
