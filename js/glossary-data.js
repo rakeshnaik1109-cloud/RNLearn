@@ -15396,5 +15396,27 @@ window.RNLEARN_GLOSSARY = [
    "catalysts",
    "catalysis"
   ]
+ ],
+ [
+  "Dynamic equilibrium",
+  "A state where forward and backward reactions proceed at equal rates, so concentrations stay constant.",
+  []
+ ],
+ [
+  "Reaction quotient",
+  "The same ratio as K but for current concentrations, showing which way a reaction will move.",
+  []
+ ],
+ [
+  "Le Chatelier’s principle",
+  "A system at equilibrium shifts to counteract an imposed change.",
+  []
+ ],
+ [
+  "Haber process",
+  "The industrial synthesis of ammonia from nitrogen and hydrogen over an iron catalyst.",
+  [
+   "Haber–Bosch process"
+  ]
  ]
 ];
