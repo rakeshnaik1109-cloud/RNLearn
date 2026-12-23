@@ -14452,5 +14452,51 @@ window.RNLEARN_GLOSSARY = [
    "motor",
    "motors"
   ]
+ ],
+ [
+  "Magnetic flux",
+  "Magnetic field times the area it passes through, measured in webers.",
+  [
+   "flux"
+  ]
+ ],
+ [
+  "Faraday’s law",
+  "The induced voltage equals the rate of change of magnetic flux.",
+  []
+ ],
+ [
+  "Lenz’s law",
+  "An induced current flows so as to oppose the change that caused it.",
+  []
+ ],
+ [
+  "Eddy current",
+  "A swirling current induced in a conductor by a changing magnetic field.",
+  [
+   "eddy currents"
+  ]
+ ],
+ [
+  "Generator",
+  "A machine that converts motion into electricity by induction.",
+  [
+   "generators",
+   "dynamo"
+  ]
+ ],
+ [
+  "Alternating current",
+  "Current that reverses direction regularly, usually as a sine wave.",
+  [
+   "AC"
+  ]
+ ],
+ [
+  "Self-inductance",
+  "A coil’s opposition to changes in its own current, measured in henries.",
+  [
+   "inductance"
+  ]
  ]
 ];
