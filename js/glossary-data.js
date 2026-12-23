@@ -15905,5 +15905,25 @@ window.RNLEARN_GLOSSARY = [
   "Orbital angular momentum",
   "Angular momentum carried by beams whose phase winds around the axis.",
   []
+ ],
+ [
+  "Q-switching",
+  "Producing an intense laser pulse by holding cavity losses high while the inversion builds, then suddenly lowering them.",
+  []
+ ],
+ [
+  "Giant pulse",
+  "The intense nanosecond pulse produced by a Q-switched laser.",
+  []
+ ],
+ [
+  "Kerr-lens mode-locking",
+  "Passive mode-locking using intensity-dependent self-focusing in the gain medium.",
+  []
+ ],
+ [
+  "Pulse train",
+  "A regular sequence of pulses, such as the output of a mode-locked laser.",
+  []
  ]
 ];
