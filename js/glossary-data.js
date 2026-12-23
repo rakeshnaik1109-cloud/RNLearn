@@ -14167,5 +14167,26 @@ window.RNLEARN_GLOSSARY = [
   "Density functional theory",
   "A method for computing molecules and materials from their electron density.",
   []
+ ],
+ [
+  "Energy band",
+  "A continuous range of allowed electron energies in a crystal.",
+  [
+   "energy bands"
+  ]
+ ],
+ [
+  "Bloch wave",
+  "An electron wave that travels through a perfect crystal without scattering.",
+  [
+   "Bloch waves"
+  ]
+ ],
+ [
+  "Hole",
+  "A vacancy in a nearly full band that behaves like a positive charge carrier.",
+  [
+   "holes"
+  ]
  ]
 ];
