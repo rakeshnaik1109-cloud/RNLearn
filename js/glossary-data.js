@@ -14277,5 +14277,52 @@ window.RNLEARN_GLOSSARY = [
   [
    "insulators"
   ]
+ ],
+ [
+  "Electric field",
+  "The force per unit charge that a small test charge would feel at a point.",
+  []
+ ],
+ [
+  "Field line",
+  "A line drawn along the direction of a field, crowded where the field is strong.",
+  [
+   "field lines",
+   "lines of force"
+  ]
+ ],
+ [
+  "Electric flux",
+  "The amount of electric field passing through a surface.",
+  [
+   "flux"
+  ]
+ ],
+ [
+  "Gauss’s law",
+  "The electric flux out of a closed surface is proportional to the charge enclosed.",
+  []
+ ],
+ [
+  "Electric potential",
+  "The electrical energy per unit charge at a point.",
+  []
+ ],
+ [
+  "Voltage",
+  "The difference in electric potential between two points, measured in volts.",
+  []
+ ],
+ [
+  "Equipotential",
+  "A surface or line on which the potential is the same everywhere.",
+  [
+   "equipotentials"
+  ]
+ ],
+ [
+  "Faraday cage",
+  "A conducting enclosure that shields its interior from external electric fields.",
+  []
  ]
 ];
