@@ -16020,5 +16020,34 @@ window.RNLEARN_GLOSSARY = [
   "Optical lattice clock",
   "An atomic clock using many atoms held in a standing wave of light at a magic wavelength.",
   []
+ ],
+ [
+  "Signal",
+  "A varying quantity that carries information, such as a voltage, sound pressure or pixel brightness.",
+  [
+   "signals"
+  ]
+ ],
+ [
+  "LTI system",
+  "A system that is both linear and time-invariant.",
+  [
+   "LTI systems"
+  ]
+ ],
+ [
+  "Impulse response",
+  "The output of a system when the input is a single brief impulse.",
+  []
+ ],
+ [
+  "Frequency response",
+  "The complex gain H(f) by which an LTI system multiplies a sinusoid of frequency f.",
+  []
+ ],
+ [
+  "Quantisation",
+  "Rounding sample values to a finite set of levels.",
+  []
  ]
 ];

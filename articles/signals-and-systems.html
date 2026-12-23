@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signals and Systems — RNLearn</title>
+  <meta name="description" content="Continuous, discrete and digital signals, linearity and time invariance, the impulse response, sinusoids as eigenfunctions, frequency response and feedback.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/signals-and-systems.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Signals and Systems — RNLearn">
+  <meta property="og:description" content="Continuous, discrete and digital signals, linearity and time invariance, the impulse response, sinusoids as eigenfunctions, frequency response and feedback.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/signals-and-systems.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Signals and Systems — RNLearn">
+  <meta name="twitter:description" content="Continuous, discrete and digital signals, linearity and time invariance, the impulse response, sinusoids as eigenfunctions, frequency response and feedback.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Signals and Systems",
+    "description": "Continuous, discrete and digital signals, linearity and time invariance, the impulse response, sinusoids as eigenfunctions, frequency response and feedback.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/signals-and-systems.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Signals and Systems</h1>
+        <p class="article-standfirst">
+          A heartbeat, a song and a photograph are all signals; one impulse response tells you what any linear system will do to them.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 1 of 10)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. What Is a Signal?</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Continuous, Discrete and Digital</a></li>
+              <li><a class="toc-link" href="#section-4">4. Linear, Time-Invariant Systems</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Impulse Response</a></li>
+              <li><a class="toc-link" href="#section-6">6. Sinusoids In, Sinusoids Out</a></li>
+              <li><a class="toc-link" href="#section-7">7. Feedback</a></li>
+              <li><a class="toc-link" href="#section-8">8. Signals, Systems and Information</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> what do a heartbeat, a radio broadcast and a photograph have in common? All are signals, and the machines that process them are systems. We distinguish continuous, discrete and digital signals, define linear and time-invariant systems, show that one impulse response captures everything about an LTI system, see why sinusoids pass through unchanged in frequency, and meet feedback, the idea behind amplifiers, thermostats and control.</p>
+            <p><strong>You need:</strong> basic trigonometry; <a href="fourier-series.html">Fourier Series</a> and <a href="electricity-and-circuits.html">Electricity and Circuits</a> help.</p>
+            <p><strong>Try:</strong> four interactive figures: kinds of signal, testing linearity, building outputs from impulse responses, and sinusoids through a filter, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. What Is a Signal?</h2>
+            <p>A <strong>signal</strong> is any quantity that varies and carries information: the pressure of a sound wave, the voltage on an electrocardiogram, the brightness of each pixel in an image, the daily temperature. A <strong>system</strong> is anything that transforms one signal into another: a loudspeaker, an amplifier, a camera lens, the ear, a smartphone’s noise-cancelling software. Signal processing studies how systems shape signals; information theory, later in the series, asks how much a signal can tell us. The mathematics is the same whether the signal is electrical, acoustic, optical or financial.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 1 opens the section on signals and spectra. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si1-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Fourier to the digital signal processor, 1822 to 1982.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Continuous, Discrete and Digital</h2>
+            <p>Signals come in three kinds. A <strong>continuous-time</strong> signal x(t) has a value at every instant. A <strong>discrete-time</strong> signal x[n] exists only at sample times, n = 0, 1, 2, …. A <strong>digital</strong> signal is discrete in time and also rounded to a finite set of levels, so it can be stored as numbers. Most modern processing is digital: an analogue-to-digital converter samples and quantises, a processor computes, and a digital-to-analogue converter returns a continuous signal. Since the early 1980s dedicated digital signal processor chips have made this possible in real time.</p>
+            <figure class="fig" data-fig="fig-si1-signals">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Kinds of signal.</strong> The same signal as continuous, sampled and quantised. Choose a view and change the sampling rate and bit depth.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Linear, Time-Invariant Systems</h2>
+            <p>Two properties make a system easy to analyse. It is <strong>linear</strong> if scaling the input scales the output and the response to a sum of inputs is the sum of the responses, the principle of superposition. It is <strong>time-invariant</strong> if delaying the input merely delays the output. Systems with both properties are called <strong>LTI systems</strong>. Resistor–capacitor circuits, springs and dashpots, acoustic rooms, telephone lines and most digital filters are LTI to a good approximation. Oliver Heaviside’s operator methods of the 1890s treated electrical circuits this way long before the theory was formalised. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-si1-lti">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Testing linearity and time invariance.</strong> Response to two pulses together and separately. Choose a system and change the input delay.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Impulse Response</h2>
+            <p>Strike a bell once and listen: the ringing sound is its <strong>impulse response</strong>. For an LTI system this single response determines everything. Any input can be built from a succession of brief impulses; each produces a shifted, scaled copy of the impulse response, and by superposition the output is their sum. This operation, <strong>convolution</strong>, is the central computation of signal processing (Part 4). Acoustic engineers measure the impulse response of a concert hall with a single loud click, then use it to make any recording sound as if played in that hall. Oppenheim and Willsky’s textbook develops the theory. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-si1-imp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Building the output.</strong> Each input impulse launches a copy of the impulse response. Choose a response and change its time constant.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Sinusoids In, Sinusoids Out</h2>
+            <p>Sinusoids are special. Pass a sine wave through any LTI system and a sine wave of the same frequency emerges, changed only in amplitude and phase. In mathematical language, complex exponentials e<sup>j2πft</sup> are the <strong>eigenfunctions</strong> of LTI systems, and the complex factor by which each is multiplied is the <strong>frequency response</strong> H(f). Joseph Fourier showed in 1822 that very general functions can be written as sums of sines and cosines. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Combining the two ideas, a system’s effect on any signal is found by splitting the signal into frequencies, multiplying each by H(f), and adding them back, which is why spectra (Part 3; see also <a href="fourier-transform-and-fft.html">The Fourier Transform and the FFT</a>) are so useful.</p>
+            <figure class="fig" data-fig="fig-si1-sine">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Sinusoids through a filter.</strong> Input and output of an RC low-pass filter. Change the input frequency.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Feedback</h2>
+            <p>Feeding part of a system’s output back to its input changes its behaviour dramatically. In 1927 Harold Black conceived the negative-feedback amplifier, published in 1934: by sacrificing gain, it made telephone repeater amplifiers stable and distortion-free enough for long cables. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Feedback can also cause oscillation, as anyone who has heard a microphone howl knows. Harry Nyquist’s 1932 stability criterion tells, from the frequency response alone, whether a feedback loop will oscillate. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Thermostats, cruise control, operational amplifiers and the regulation of blood sugar all rely on feedback.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Signals, Systems and Information</h2>
+            <p>In 1948 two books and papers framed the modern field. Norbert Wiener’s <em>Cybernetics</em> treated communication and control in animals and machines as one subject, including the optimal filtering of noisy signals. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Claude Shannon’s “A mathematical theory of communication” defined information mathematically and found the ultimate limits of communication over noisy channels. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> In 1965 James Cooley and John Tukey published the fast Fourier transform, which made digital spectral analysis practical. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> This series follows that path: from sampling and spectra, through filters and noise, to modulation, information, coding and estimation.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Linearity</div>
+              <p>Is y(t) = 3x(t) + 2 linear?</p>
+              <details><summary>Show solution</summary>
+              <p>No: zero input gives output 2, and doubling the input does not double the output. It is “affine”.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Time invariance</div>
+              <p>Is y(t) = t·x(t) time-invariant?</p>
+              <details><summary>Show solution</summary>
+              <p>No: a delayed input is multiplied by different values of t.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Superposition</div>
+              <p>An LTI system turns x₁ into y₁ and x₂ into y₂. What does 2x₁ − x₂ give?</p>
+              <details><summary>Show solution</summary>
+              <p>2y₁ − y₂.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Data rate</div>
+              <p>CD audio uses 44 100 samples per second, 16 bits, two channels. What is the bit rate?</p>
+              <details><summary>Show solution</summary>
+              <p>44 100 × 16 × 2 ≈ 1.41 Mbit/s.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Low-pass gain</div>
+              <p>An RC low-pass has f<sub>c</sub> = 1 kHz. What is its gain at 10 kHz?</p>
+              <details><summary>Show solution</summary>
+              <p>1/√(1 + 100) ≈ 0.10, about −20 dB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Corner frequency</div>
+              <p>R = 10 kΩ, C = 100 nF. What is f<sub>c</sub> = 1/(2πRC)?</p>
+              <details><summary>Show solution</summary>
+              <p>1/(2π × 10⁻³) ≈ 159 Hz.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Nonlinear systems.</strong> How much of LTI theory can be extended to strongly nonlinear systems?</li>
+                <li><strong>Signals on graphs.</strong> How should filtering work for data on networks rather than time lines?</li>
+                <li><strong>Learned processing.</strong> When should neural networks replace designed filters?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Coarse audio.</strong> In Figure 3, set 1 bit and see the digital signal.</li>
+                <li><strong>Break linearity.</strong> In Figure 4, compare the smoother and the squarer.</li>
+                <li><strong>Memory.</strong> In Figure 5, set a 3 s time constant and watch responses overlap.</li>
+                <li><strong>Phase lag.</strong> In Figure 6, find the frequency with 45° lag.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Digital means perfect. <strong>Reality:</strong> Sampling and quantisation introduce errors.</li>
+                <li><strong>Myth:</strong> Filters change frequencies. <strong>Reality:</strong> LTI filters only change amplitude and phase.</li>
+                <li><strong>Myth:</strong> A straight-line graph means a linear system. <strong>Reality:</strong> Linearity also requires zero output for zero input.</li>
+                <li><strong>Myth:</strong> Feedback always stabilises. <strong>Reality:</strong> Too much loop gain causes oscillation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Signals can be continuous, discrete-time or digital.</li>
+                <li>LTI systems obey superposition and do not change with time.</li>
+                <li>The impulse response characterises an LTI system completely.</li>
+                <li>Sinusoids are eigenfunctions; the frequency response gives gain and phase.</li>
+                <li>Feedback stabilises amplifiers but can cause oscillation.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Fourier</td>
+                <td style="padding:0.6rem 0.8rem;">1768–1830<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Fourier series (1822)</td>
+                <td style="padding:0.6rem 0.8rem;">Represented functions as sums of sinusoids.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Oliver Heaviside</td>
+                <td style="padding:0.6rem 0.8rem;">1850–1925<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Operational calculus (1893)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed operator methods for circuits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harry Nyquist</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1976<br>Sweden/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Stability criterion (1932)</td>
+                <td style="padding:0.6rem 0.8rem;">Founded feedback and sampling theory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harold Black</td>
+                <td style="padding:0.6rem 0.8rem;">1898–1983<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Feedback amplifier (1934)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented the negative-feedback amplifier.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Norbert Wiener</td>
+                <td style="padding:0.6rem 0.8rem;">1894–1964<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Cybernetics (1948)</td>
+                <td style="padding:0.6rem 0.8rem;">Unified communication and control; optimal filtering.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alan Oppenheim</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Signals and Systems</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered digital signal processing education.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on signals and systems.</p>
+            <figure class="fig" data-fig="fig-quiz-si1">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Heaviside, O.</strong> (1893). <em>Electromagnetic Theory</em>, Vol. 1. London: The Electrician Printing and Publishing Company.</li>
+              <li id="ref-2"><strong>Oppenheim, A. V., Willsky, A. S. &amp; Nawab, S. H.</strong> (1997). <em>Signals and Systems</em>, 2nd ed. Upper Saddle River, NJ: Prentice Hall.</li>
+              <li id="ref-3"><strong>Fourier, J.</strong> (1822). <em>Théorie analytique de la chaleur</em>. Paris: Firmin Didot.</li>
+              <li id="ref-4"><strong>Black, H. S.</strong> (1934). "Stabilized feedback amplifiers." <em>Bell System Technical Journal</em>, 13: 1–18.</li>
+              <li id="ref-5"><strong>Nyquist, H.</strong> (1932). "Regeneration theory." <em>Bell System Technical Journal</em>, 11: 126–147.</li>
+              <li id="ref-6"><strong>Wiener, N.</strong> (1948). <em>Cybernetics: Or Control and Communication in the Animal and the Machine</em>. Cambridge, MA: MIT Press.</li>
+              <li id="ref-7"><strong>Shannon, C. E.</strong> (1948). "A mathematical theory of communication." <em>Bell System Technical Journal</em>, 27: 379–423, 623–656.</li>
+              <li id="ref-8"><strong>Cooley, J. W. &amp; Tukey, J. W.</strong> (1965). "An algorithm for the machine calculation of complex Fourier series." <em>Mathematics of Computation</em>, 19: 297–301.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 1 of 10)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/signals-and-systems.js"></script>
+</body>
+</html>
