@@ -14112,5 +14112,60 @@ window.RNLEARN_GLOSSARY = [
   "Chandrasekhar limit",
   "The maximum mass of a white dwarf, about 1.4 solar masses.",
   []
+ ],
+ [
+  "Covalent bond",
+  "A chemical bond formed by sharing a pair of electrons between atoms.",
+  [
+   "covalent bonds"
+  ]
+ ],
+ [
+  "Molecular orbital",
+  "An orbital spread over a whole molecule, built from atomic orbitals.",
+  [
+   "molecular orbitals"
+  ]
+ ],
+ [
+  "Antibonding orbital",
+  "A molecular orbital with a node between the nuclei, raising the energy.",
+  []
+ ],
+ [
+  "Hybrid orbital",
+  "A mixture of atomic orbitals on one atom pointing in a particular direction.",
+  [
+   "hybrid orbitals"
+  ]
+ ],
+ [
+  "Lone pair",
+  "A pair of outer electrons on an atom that is not shared in a bond.",
+  [
+   "lone pairs"
+  ]
+ ],
+ [
+  "Bond angle",
+  "The angle between two bonds from the same atom.",
+  []
+ ],
+ [
+  "Greenhouse gas",
+  "A gas whose molecules absorb and emit infrared radiation.",
+  [
+   "greenhouse gases"
+  ]
+ ],
+ [
+  "Conjugated chain",
+  "A chain of alternating single and double bonds along which electrons can move.",
+  []
+ ],
+ [
+  "Density functional theory",
+  "A method for computing molecules and materials from their electron density.",
+  []
  ]
 ];
