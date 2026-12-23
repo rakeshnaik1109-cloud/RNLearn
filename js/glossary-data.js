@@ -15803,5 +15803,30 @@ window.RNLEARN_GLOSSARY = [
   "Cross section",
   "The effective area an atom presents for absorbing or emitting a photon.",
   []
+ ],
+ [
+  "Rate equations",
+  "Equations tracking level populations under pumping, decay and stimulated transitions.",
+  []
+ ],
+ [
+  "Three-level laser",
+  "A laser whose transition ends on the ground state, needing more than half the atoms excited.",
+  []
+ ],
+ [
+  "Four-level laser",
+  "A laser whose lower level lies above the ground state and empties quickly.",
+  []
+ ],
+ [
+  "Gain coefficient",
+  "The fractional increase in intensity per unit length, g = σ(N₂ − N₁).",
+  []
+ ],
+ [
+  "Saturation intensity",
+  "The intensity at which stimulated emission halves the gain, hν/(στ).",
+  []
  ]
 ];
