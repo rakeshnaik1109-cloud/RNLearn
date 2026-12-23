@@ -14097,5 +14097,20 @@ window.RNLEARN_GLOSSARY = [
   "Larmor frequency",
   "The frequency at which a spin precesses in a magnetic field.",
   []
+ ],
+ [
+  "Identical particles",
+  "Particles of the same kind, which quantum mechanics treats as impossible to tell apart.",
+  []
+ ],
+ [
+  "Exclusion principle",
+  "Pauli’s rule that no two identical fermions can occupy the same quantum state.",
+  []
+ ],
+ [
+  "Chandrasekhar limit",
+  "The maximum mass of a white dwarf, about 1.4 solar masses.",
+  []
  ]
 ];
