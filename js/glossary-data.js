@@ -14051,5 +14051,39 @@ window.RNLEARN_GLOSSARY = [
   "Gamow peak",
   "The narrow range of energies at which nuclear fusion mostly occurs in a star.",
   []
+ ],
+ [
+  "Fraunhofer lines",
+  "Dark absorption lines in the spectrum of sunlight.",
+  []
+ ],
+ [
+  "Energy level",
+  "One of the discrete energies an electron in an atom can have.",
+  [
+   "energy levels"
+  ]
+ ],
+ [
+  "Balmer series",
+  "Hydrogen’s spectral lines from jumps down to n = 2, four of them visible.",
+  []
+ ],
+ [
+  "Fine structure",
+  "Small splittings of spectral lines caused by relativistic and spin effects.",
+  []
+ ],
+ [
+  "Lamb shift",
+  "A tiny shift of hydrogen’s levels caused by vacuum fluctuations of the electromagnetic field.",
+  []
+ ],
+ [
+  "Atomic clock",
+  "A clock regulated by the frequency of an atomic transition.",
+  [
+   "atomic clocks"
+  ]
  ]
 ];
