@@ -14766,5 +14766,48 @@ window.RNLEARN_GLOSSARY = [
   [
    "white dwarfs"
   ]
+ ],
+ [
+  "Hydrostatic equilibrium",
+  "The balance between gravity and pressure in a star.",
+  []
+ ],
+ [
+  "Proton–proton chain",
+  "The fusion reactions that turn hydrogen into helium in the Sun.",
+  []
+ ],
+ [
+  "CNO cycle",
+  "Hydrogen fusion catalysed by carbon, nitrogen and oxygen; dominant in heavier stars.",
+  []
+ ],
+ [
+  "Red giant",
+  "A swollen, cool, luminous star that has exhausted the hydrogen in its core.",
+  [
+   "red giants"
+  ]
+ ],
+ [
+  "Neutron star",
+  "The collapsed core of a massive star, made mostly of neutrons and about 12 km in radius.",
+  [
+   "neutron stars"
+  ]
+ ],
+ [
+  "Pulsar",
+  "A spinning, magnetised neutron star seen as regular pulses.",
+  [
+   "pulsars"
+  ]
+ ],
+ [
+  "Black hole",
+  "A region of space from which nothing, not even light, can escape.",
+  [
+   "black holes"
+  ]
  ]
 ];
