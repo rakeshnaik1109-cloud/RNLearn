@@ -215,7 +215,7 @@
 
   /* Series map */
   var SER_PART = 9;
-  var SER_SLUGS = ['light-in-packets', 'matter-waves-and-the-double-slit', 'the-wavefunction-at-work', 'quantum-tunnelling-from-nuclei-to-microscopes', 'atoms-and-their-spectra', 'spin-and-magnetism', 'identical-particles-and-the-exclusion-principle', 'molecules-and-the-chemical-bond', 'quantum-solids-bands-and-semiconductors', null, null, null];
+  var SER_SLUGS = ['light-in-packets', 'matter-waves-and-the-double-slit', 'the-wavefunction-at-work', 'quantum-tunnelling-from-nuclei-to-microscopes', 'atoms-and-their-spectra', 'spin-and-magnetism', 'identical-particles-and-the-exclusion-principle', 'molecules-and-the-chemical-bond', 'quantum-solids-bands-and-semiconductors', 'superconductors-and-superfluids', null, null];
   var SER_PARTS = [
     ['Light in Packets', 'Black-body radiation, Planck’s quanta, the photoelectric effect and Compton scattering.'],
     ['Matter Waves and the Double Slit', 'De Broglie waves, electron diffraction, the double slit one particle at a time, and electron microscopes.'],
@@ -478,8 +478,8 @@
       { question: 'Silicon’s band gap is about…', options: ['1.1 eV', '11 eV', '0.01 eV', '110 eV'], answer: 0, explanation: 'At 300 K, 1.12 eV.' },
       { question: 'The Fermi energy is…', options: ['The top of the filled states at absolute zero', 'The band gap', 'The ionisation energy', 'The work function'], answer: 0, explanation: '3.24 eV in sodium.' },
       { question: 'Doping with phosphorus adds…', options: ['Extra electrons', 'Holes', 'Photons', 'Protons'], answer: 0, explanation: 'n-type.' },
-      { question: 'Raising temperature in a pure semiconductor…', options: ['Increases free carriers steeply', 'Removes all carriers', 'Has no effect', 'Makes it a metal'], answer: 0, explanation: 'Exponential in −E_g/2kT.' },
-      { question: 'An LED’s colour is set mainly by…', options: ['Its band gap', 'Its size', 'Its voltage alone', 'Its temperature'], answer: 0, explanation: 'λ ≈ 1240/E_g nm.' },
+      { question: 'Raising temperature in a pure semiconductor…', options: ['Increases free carriers steeply', 'Removes all carriers', 'Has no effect', 'Makes it a metal'], answer: 0, explanation: 'Exponential in −Eg/2kT.' },
+      { question: 'An LED’s colour is set mainly by…', options: ['Its band gap', 'Its size', 'Its voltage alone', 'Its temperature'], answer: 0, explanation: 'λ ≈ 1240/Eg nm.' },
       { question: 'Silicon is poor at emitting light because…', options: ['Its gap is indirect', 'It has no gap', 'It is a metal', 'It absorbs all light'], answer: 0, explanation: 'Momentum must be supplied by vibrations.' },
       { question: 'The first transistor was made in…', options: ['1947', '1900', '1980', '1929'], answer: 0, explanation: 'Bardeen and Brattain at Bell Labs.' }
     ]);

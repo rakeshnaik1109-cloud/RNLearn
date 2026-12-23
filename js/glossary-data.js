@@ -14188,5 +14188,44 @@ window.RNLEARN_GLOSSARY = [
   [
    "holes"
   ]
+ ],
+ [
+  "Superconductivity",
+  "A state of some materials, below a critical temperature, with zero electrical resistance and expulsion of magnetic fields.",
+  []
+ ],
+ [
+  "Meissner effect",
+  "The expulsion of magnetic fields from a superconductor.",
+  []
+ ],
+ [
+  "Cooper pair",
+  "Two electrons bound together in a superconductor.",
+  [
+   "Cooper pairs"
+  ]
+ ],
+ [
+  "BCS theory",
+  "The 1957 theory of superconductivity by Bardeen, Cooper and Schrieffer.",
+  []
+ ],
+ [
+  "Lambda point",
+  "The temperature, 2.17 K, at which liquid helium-4 becomes superfluid.",
+  []
+ ],
+ [
+  "Josephson junction",
+  "Two superconductors separated by a thin barrier through which Cooper pairs tunnel.",
+  [
+   "Josephson junctions"
+  ]
+ ],
+ [
+  "SQUID",
+  "A superconducting ring with Josephson junctions, used to detect tiny magnetic fields.",
+  []
  ]
 ];
