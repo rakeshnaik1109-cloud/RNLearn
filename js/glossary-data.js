@@ -15758,5 +15758,15 @@ window.RNLEARN_GLOSSARY = [
    "brain–computer interfaces",
    "BCI"
   ]
+ ],
+ [
+  "Spontaneous emission",
+  "Random emission of a photon by an excited atom in the absence of applied light.",
+  []
+ ],
+ [
+  "Einstein coefficients",
+  "The A and B coefficients giving the rates of spontaneous emission, absorption and stimulated emission.",
+  []
  ]
 ];

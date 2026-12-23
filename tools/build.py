@@ -212,6 +212,12 @@ SERIES = {
         "label": "How Brains Compute Part",
         "lede": "A ten-part series on computational neuroscience, from the electrical life of neurons, spikes, synapses and dendrites to the neural code, vision, learning rules, memory networks, reward and decisions, and what brains and machines can learn from each other, with interactive simulations and worked problems in every part.",
     },
+    "lasers-and-light-matter-series": {
+        "title": "Lasers and Light–Matter Interaction",
+        "parts": 10,
+        "label": "Lasers and Light–Matter Interaction Part",
+        "lede": "A ten-part series on how light and atoms exchange energy and how lasers exploit it, from Einstein’s coefficients, spectral lines and population inversion to optical resonators, laser dynamics, Gaussian beams, pulsed and semiconductor lasers, Rabi oscillations and laser cooling, with interactive simulations and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -696,6 +702,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Chemistry of Everything: a ten-part series on chemistry, from atoms and bonds to energy, equilibrium, acids, batteries and carbon."
             if any((x.get("series") or {}).get("id") == "how-brains-compute-series" for x in posts):
                 lede += " How Brains Compute: a ten-part series on how neurons and networks compute, from spikes and synapses to learning, memory and decisions."
+            if any((x.get("series") or {}).get("id") == "lasers-and-light-matter-series" for x in posts):
+                lede += " Lasers and Light–Matter Interaction: a ten-part series on light–matter interaction and laser physics, from stimulated emission to laser cooling."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
