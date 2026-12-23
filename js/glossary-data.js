@@ -15489,5 +15489,52 @@ window.RNLEARN_GLOSSARY = [
   "Faraday constant",
   "The charge on one mole of electrons, 96 485 coulombs.",
   []
+ ],
+ [
+  "Organic chemistry",
+  "The chemistry of carbon compounds.",
+  []
+ ],
+ [
+  "Alkane",
+  "A hydrocarbon with only single bonds, formula CₙH₂ₙ₊₂.",
+  [
+   "alkanes"
+  ]
+ ],
+ [
+  "Functional group",
+  "A group of atoms that gives a molecule its characteristic reactions.",
+  [
+   "functional groups"
+  ]
+ ],
+ [
+  "Structural isomer",
+  "A compound with the same formula as another but atoms joined differently.",
+  [
+   "structural isomers"
+  ]
+ ],
+ [
+  "Chiral",
+  "Not superimposable on its mirror image, like a hand.",
+  [
+   "chirality"
+  ]
+ ],
+ [
+  "Polymer",
+  "A large molecule made of many repeating units joined by covalent bonds.",
+  [
+   "polymers"
+  ]
+ ],
+ [
+  "Macromolecule",
+  "A very large molecule, such as a polymer or protein.",
+  [
+   "macromolecules"
+  ]
  ]
 ];
