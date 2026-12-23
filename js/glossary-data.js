@@ -15521,5 +15521,119 @@ window.RNLEARN_GLOSSARY = [
   "Equivalence point",
   "The point in a titration where acid and base are present in exactly reacting amounts.",
   []
+ ],
+ [
+  "Redox",
+  "A reaction in which electrons transfer: one species is oxidised and another reduced.",
+  []
+ ],
+ [
+  "Oxidation state",
+  "The charge an atom would have if all its bonds were ionic; used to track electron transfer.",
+  [
+   "oxidation states"
+  ]
+ ],
+ [
+  "Galvanic cell",
+  "A cell that turns a spontaneous redox reaction into electric current.",
+  [
+   "galvanic cells"
+  ]
+ ],
+ [
+  "Anode",
+  "The electrode where oxidation occurs.",
+  []
+ ],
+ [
+  "Cathode",
+  "The electrode where reduction occurs.",
+  []
+ ],
+ [
+  "Standard electrode potential",
+  "The voltage of a half-cell relative to the standard hydrogen electrode.",
+  []
+ ],
+ [
+  "Faraday constant",
+  "The charge on one mole of electrons, 96 485 coulombs.",
+  []
+ ],
+ [
+  "Organic chemistry",
+  "The chemistry of carbon compounds.",
+  []
+ ],
+ [
+  "Alkane",
+  "A hydrocarbon with only single bonds, formula CₙH₂ₙ₊₂.",
+  [
+   "alkanes"
+  ]
+ ],
+ [
+  "Functional group",
+  "A group of atoms that gives a molecule its characteristic reactions.",
+  [
+   "functional groups"
+  ]
+ ],
+ [
+  "Structural isomer",
+  "A compound with the same formula as another but atoms joined differently.",
+  [
+   "structural isomers"
+  ]
+ ],
+ [
+  "Chiral",
+  "Not superimposable on its mirror image, like a hand.",
+  [
+   "chirality"
+  ]
+ ],
+ [
+  "Polymer",
+  "A large molecule made of many repeating units joined by covalent bonds.",
+  [
+   "polymers"
+  ]
+ ],
+ [
+  "Macromolecule",
+  "A very large molecule, such as a polymer or protein.",
+  [
+   "macromolecules"
+  ]
+ ],
+ [
+  "Computational neuroscience",
+  "The study of how the nervous system processes information, using mathematical models and simulation.",
+  []
+ ],
+ [
+  "Neuron doctrine",
+  "The principle that the nervous system is made of separate cells, neurons, that communicate at synapses.",
+  []
+ ],
+ [
+  "McCulloch–Pitts neuron",
+  "An idealised neuron that fires when the weighted sum of binary inputs reaches a threshold.",
+  []
+ ],
+ [
+  "Sparse code",
+  "A representation in which only a small fraction of neurons are active at any time.",
+  [
+   "sparse codes",
+   "sparse coding"
+  ]
+ ],
+ [
+  "Marr’s levels",
+  "Computational, algorithmic and implementational levels of explaining an information-processing system.",
+  []
  ]
 ];
