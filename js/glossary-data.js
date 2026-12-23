@@ -16064,5 +16064,32 @@ window.RNLEARN_GLOSSARY = [
   "Pulse-code modulation",
   "Representing a signal as a sequence of sampled, quantised numbers.",
   []
+ ],
+ [
+  "Periodogram",
+  "An estimate of a signal’s power spectrum from the squared magnitude of its Fourier transform.",
+  []
+ ],
+ [
+  "Spectral leakage",
+  "The spreading of a tone’s energy into other frequencies because of a finite record.",
+  []
+ ],
+ [
+  "Window function",
+  "A taper applied to a record before a Fourier transform to reduce leakage.",
+  [
+   "windows"
+  ]
+ ],
+ [
+  "Zero-padding",
+  "Appending zeros to a record to evaluate its spectrum at more frequencies.",
+  []
+ ],
+ [
+  "Frequency resolution",
+  "The smallest frequency separation at which two tones can be distinguished, about 1/T.",
+  []
  ]
 ];
