@@ -16113,5 +16113,41 @@ window.RNLEARN_GLOSSARY = [
   "Corner frequency",
   "The frequency at which a first-order filter’s gain has fallen by 3 dB.",
   []
+ ],
+ [
+  "z-transform",
+  "The transform X(z) = Σ x[n] z⁻ⁿ that turns difference equations into algebra.",
+  []
+ ],
+ [
+  "Difference equation",
+  "A rule computing each output sample from current and past inputs and outputs.",
+  []
+ ],
+ [
+  "Pole",
+  "A value of z where a transfer function becomes infinite; poles shape resonances and stability.",
+  [
+   "poles"
+  ]
+ ],
+ [
+  "FIR filter",
+  "A digital filter without feedback, whose impulse response has finite length.",
+  [
+   "FIR filters"
+  ]
+ ],
+ [
+  "IIR filter",
+  "A digital filter with feedback, whose impulse response continues indefinitely.",
+  [
+   "IIR filters"
+  ]
+ ],
+ [
+  "Notch filter",
+  "A filter that removes a narrow band around one frequency.",
+  []
  ]
 ];
