@@ -14849,5 +14849,29 @@ window.RNLEARN_GLOSSARY = [
   "Local Group",
   "The small group of galaxies including the Milky Way and Andromeda.",
   []
+ ],
+ [
+  "Hubble–Lemaître law",
+  "Recession velocity is proportional to distance: v = H₀d.",
+  [
+   "Hubble’s law"
+  ]
+ ],
+ [
+  "Megaparsec",
+  "A million parsecs, about 3.26 million light years.",
+  [
+   "Mpc"
+  ]
+ ],
+ [
+  "Scale factor",
+  "The relative size of the universe compared with today.",
+  []
+ ],
+ [
+  "Hubble tension",
+  "The disagreement between local and early-universe measurements of the Hubble constant.",
+  []
  ]
 ];
