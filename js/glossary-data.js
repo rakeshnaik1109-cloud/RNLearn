@@ -15450,5 +15450,44 @@ window.RNLEARN_GLOSSARY = [
   "Equivalence point",
   "The point in a titration where acid and base are present in exactly reacting amounts.",
   []
+ ],
+ [
+  "Redox",
+  "A reaction in which electrons transfer: one species is oxidised and another reduced.",
+  []
+ ],
+ [
+  "Oxidation state",
+  "The charge an atom would have if all its bonds were ionic; used to track electron transfer.",
+  [
+   "oxidation states"
+  ]
+ ],
+ [
+  "Galvanic cell",
+  "A cell that turns a spontaneous redox reaction into electric current.",
+  [
+   "galvanic cells"
+  ]
+ ],
+ [
+  "Anode",
+  "The electrode where oxidation occurs.",
+  []
+ ],
+ [
+  "Cathode",
+  "The electrode where reduction occurs.",
+  []
+ ],
+ [
+  "Standard electrode potential",
+  "The voltage of a half-cell relative to the standard hydrogen electrode.",
+  []
+ ],
+ [
+  "Faraday constant",
+  "The charge on one mole of electrons, 96 485 coulombs.",
+  []
  ]
 ];
