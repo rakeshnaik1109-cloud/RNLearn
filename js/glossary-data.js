@@ -14422,5 +14422,35 @@ window.RNLEARN_GLOSSARY = [
   "Ferromagnetism",
   "Strong magnetism in which atomic magnets spontaneously align, as in iron.",
   []
+ ],
+ [
+  "Right-hand rule",
+  "Thumb along the current, fingers curl in the direction of the magnetic field.",
+  []
+ ],
+ [
+  "Biot–Savart law",
+  "The rule giving the magnetic field produced by each small piece of a current.",
+  []
+ ],
+ [
+  "Electromagnet",
+  "A coil, usually with an iron core, that is magnetic only while current flows.",
+  [
+   "electromagnets"
+  ]
+ ],
+ [
+  "Commutator",
+  "A split ring that reverses the current in a motor’s coil every half turn.",
+  []
+ ],
+ [
+  "Electric motor",
+  "A machine that uses the force on currents in a magnetic field to produce rotation.",
+  [
+   "motor",
+   "motors"
+  ]
  ]
 ];
