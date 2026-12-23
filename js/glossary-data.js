@@ -16230,5 +16230,35 @@ window.RNLEARN_GLOSSARY = [
   "Lempel–Ziv compression",
   "Universal dictionary methods that replace repeated strings with references.",
   []
+ ],
+ [
+  "Mutual information",
+  "The reduction in uncertainty about one variable from observing another, I(X;Y) = H(Y) − H(Y|X).",
+  []
+ ],
+ [
+  "Channel capacity",
+  "The maximum rate at which information can be sent over a channel with arbitrarily small error.",
+  []
+ ],
+ [
+  "Binary symmetric channel",
+  "A channel that flips each bit independently with probability p.",
+  []
+ ],
+ [
+  "Shannon–Hartley theorem",
+  "C = B log₂(1 + S/N) for a bandwidth-limited channel with Gaussian noise.",
+  []
+ ],
+ [
+  "Syndrome",
+  "The pattern of failed parity checks that locates errors in a received word.",
+  []
+ ],
+ [
+  "Coding gain",
+  "The reduction in signal power a code allows for the same error rate.",
+  []
  ]
 ];
