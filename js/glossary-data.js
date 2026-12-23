@@ -14012,5 +14012,12 @@ window.RNLEARN_GLOSSARY = [
   "Anthropocene",
   "A proposed name for the time in which humans became a dominant force on the Earth system.",
   []
+ ],
+ [
+  "Black body",
+  "An ideal object that absorbs all light falling on it; its glow depends only on its temperature.",
+  [
+   "black bodies"
+  ]
  ]
 ];
