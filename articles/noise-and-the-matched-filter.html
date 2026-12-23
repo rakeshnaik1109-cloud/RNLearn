@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noise and the Matched Filter — RNLearn</title>
+  <meta name="description" content="Thermal and shot noise, averaging and the √N rule, white, pink and brown noise, the matched filter and pulse compression, detection theory and ROC curves.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-and-the-matched-filter.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Noise and the Matched Filter — RNLearn">
+  <meta property="og:description" content="Thermal and shot noise, averaging and the √N rule, white, pink and brown noise, the matched filter and pulse compression, detection theory and ROC curves.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-and-the-matched-filter.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Noise and the Matched Filter — RNLearn">
+  <meta name="twitter:description" content="Thermal and shot noise, averaging and the √N rule, white, pink and brown noise, the matched filter and pulse compression, detection theory and ROC curves.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Noise and the Matched Filter",
+    "description": "Thermal and shot noise, averaging and the √N rule, white, pink and brown noise, the matched filter and pulse compression, detection theory and ROC curves.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-and-the-matched-filter.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Noise and the Matched Filter</h1>
+        <p class="article-standfirst">
+          Noise is random and the signal is not. Knowing the shape of what you seek is the most powerful filter there is.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-z-transform-and-digital-filters.html">← Part 5: The z-Transform and Digital Filters</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Signals in Noise</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Where Noise Comes From</a></li>
+              <li><a class="toc-link" href="#section-4">4. Averaging</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Colours of Noise</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Matched Filter</a></li>
+              <li><a class="toc-link" href="#section-7">7. Detection and the ROC</a></li>
+              <li><a class="toc-link" href="#section-8">8. Optimal Filters</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> every measurement is limited by noise. We meet its physical sources, see why averaging improves signal-to-noise ratio as √N, compare white, pink and brown noise, derive the matched filter that finds a known pulse in noise, and use detection theory and the ROC curve to describe the unavoidable trade-off between hits and false alarms.</p>
+            <p><strong>You need:</strong> Parts 3 and 4; <a href="fluctuations-random-walks-and-noise.html">Fluctuations, Random Walks and Noise</a> for the physics of fluctuations.</p>
+            <p><strong>Try:</strong> four interactive figures: signal averaging, colours of noise, the matched filter, and detection with an ROC curve, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Signals in Noise</h2>
+            <p>A radar echo from a distant aircraft, a gravitational wave, the electrical response of the brain to a flash of light and a mobile phone signal at the edge of a cell are all weaker than the noise around them. They can still be detected, because noise is random and the signal is not. This part shows how to use what we know about the signal, whether that it repeats, its frequency band or its exact shape, to pull it out of noise, and how to state precisely what remains uncertain.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 completes the section on filters and noise. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From shot noise to detection theory, 1918 to 1966.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Where Noise Comes From</h2>
+            <p>Some noise is fundamental. In 1918 Walter Schottky showed that current made of discrete electrons fluctuates, giving <strong>shot noise</strong> proportional to the square root of the current. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> In 1928 John B. Johnson measured a noise voltage across every resistor that grows with temperature and resistance, <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> and Harry Nyquist explained it from thermodynamics: its power per unit bandwidth is 4kTR. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Other noise, such as interference, vibration and mains pickup, comes from the environment and can in principle be removed by shielding and design.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Averaging</h2>
+            <p>If a signal can be repeated, the trials can be averaged. The signal adds coherently, growing in proportion to the number of trials N, while independent noise adds randomly and grows only as √N. The signal-to-noise ratio therefore improves as √N. This is how event-related brain potentials, a few microvolts in size, are recovered from electroencephalograms with tens of microvolts of background activity, and how spectrometers and telescopes reach faint sources by integrating for longer.</p>
+            <figure class="fig" data-fig="fig-si6-avg">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Signal averaging.</strong> A hidden response emerging as noisy trials are averaged. Change the number of trials.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Colours of Noise</h2>
+            <p>Noise is described by its <strong>power spectral density</strong>. White noise has a flat spectrum; pink noise falls as 1/f, with equal power in each octave; brown noise falls as 1/f², like a random walk. Thermal and shot noise are white over very wide bands, but almost every real instrument also has 1/f noise at low frequencies, from slow drifts in materials, temperature and electronics. Because averaging longer does not beat 1/f noise, precise instruments move the signal to a quiet frequency by modulating it, then demodulate after amplification.</p>
+            <figure class="fig" data-fig="fig-si6-col">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Colours of noise.</strong> A sample waveform and the power spectrum of white, pink and brown noise. Choose a colour.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Matched Filter</h2>
+            <p>When the shape of the signal is known, as for a radar pulse, there is a best possible linear filter. Dwight North at RCA showed in 1943 that, in white noise, the filter that maximises the output signal-to-noise ratio has an impulse response equal to the expected pulse reversed in time; it correlates the input with a template of the signal. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> J. H. Van Vleck and David Middleton reached the same result independently. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The peak signal-to-noise ratio depends only on the pulse energy divided by the noise density, so a long, low-power pulse is as detectable as a short, intense one. With a chirp, the output peak is also sharp: this is pulse compression.</p>
+            <figure class="fig" data-fig="fig-si6-mf">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The matched filter.</strong> A pulse hidden in noise and the filter output. Choose a pulse and change its amplitude.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Detection and the ROC</h2>
+            <p>Detection ends with a decision: is the signal there or not? Any threshold gives some <strong>false alarms</strong> when only noise is present and some <strong>misses</strong> when the signal is present. W. W. Peterson, T. G. Birdsall and W. C. Fox formalised this in 1954 as the theory of signal detectability, with the <strong>receiver operating characteristic</strong> (ROC) showing the hit rate against the false-alarm rate as the threshold varies. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> David Green and John Swets applied the theory to human perception, separating sensitivity from willingness to say yes. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Today the ROC is standard for judging medical tests and classifiers.</p>
+            <figure class="fig" data-fig="fig-si6-roc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Detection and the ROC.</strong> Noise and signal distributions with a threshold, and the resulting ROC curve. Change the separation and threshold.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Optimal Filters</h2>
+            <p>The matched filter detects a known signal. When the task is instead to estimate an unknown signal from noisy data, Norbert Wiener showed during the Second World War that the best linear filter, in the least-squares sense, weights each frequency by the ratio of signal power to signal plus noise power. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Frequencies where the signal dominates pass; frequencies where the noise dominates are suppressed. The Wiener filter needs the spectra of signal and noise; Part 10 shows how the Kalman filter extends the idea to signals that change over time.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Averaging</div>
+              <p>A signal has SNR 0.2 per trial. How many trials give SNR 5?</p>
+              <details><summary>Show solution</summary>
+              <p>√N = 25, so N = 625.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Thermal noise</div>
+              <p>Find the r.m.s. noise voltage of 1 MΩ at 300 K in a 10 kHz bandwidth (k = 1.38 × 10⁻²³ J/K).</p>
+              <details><summary>Show solution</summary>
+              <p>√(4kTRB) = √(4 × 1.38×10⁻²³ × 300 × 10⁶ × 10⁴) ≈ 13 μV.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Decibels</div>
+              <p>A signal-to-noise ratio of 100 in power is how many dB?</p>
+              <details><summary>Show solution</summary>
+              <p>20 dB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Matched filter gain</div>
+              <p>A pulse of amplitude 0.5σ lasts 64 samples in white noise. What is the matched-filter output SNR?</p>
+              <details><summary>Show solution</summary>
+              <p>0.5 × √64 = 4 (in units of noise σ).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: False alarms</div>
+              <p>Gaussian noise, threshold at 3σ. What fraction of noise samples exceed it?</p>
+              <details><summary>Show solution</summary>
+              <p>About 0.13%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Hit rate</div>
+              <p>With d′ = 3 and threshold at 3σ, what is the hit rate?</p>
+              <details><summary>Show solution</summary>
+              <p>50%: the threshold sits at the centre of the signal distribution.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Origins of 1/f noise.</strong> Why is 1/f noise found in so many different systems?</li>
+                <li><strong>Non-Gaussian noise.</strong> How should detectors handle bursts and glitches, as in gravitational-wave data?</li>
+                <li><strong>Quantum limits.</strong> How far can squeezed light push measurement below shot noise?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Emerging signal.</strong> In Figure 3, find how many trials reveal the dip.</li>
+                <li><strong>Drift.</strong> In Figure 4, compare white and brown traces.</li>
+                <li><strong>Detection limit.</strong> In Figure 5, find the smallest amplitude still detected.</li>
+                <li><strong>Trade-off.</strong> In Figure 6, set d′ = 1 and slide the threshold.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A signal below the noise cannot be detected. <strong>Reality:</strong> Averaging and matched filtering recover it.</li>
+                <li><strong>Myth:</strong> Averaging longer always helps. <strong>Reality:</strong> Not against 1/f drift.</li>
+                <li><strong>Myth:</strong> A good detector has no false alarms. <strong>Reality:</strong> Fewer false alarms always means more misses.</li>
+                <li><strong>Myth:</strong> Noise can be engineered away entirely. <strong>Reality:</strong> Thermal and shot noise are physical limits.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Thermal and shot noise are fundamental; their power is set by temperature and current.</li>
+                <li>Averaging N trials improves SNR by √N for independent noise.</li>
+                <li>White, pink and brown noise differ in spectral slope; 1/f noise defeats averaging.</li>
+                <li>The matched filter correlates with the expected pulse; its SNR depends on pulse energy.</li>
+                <li>Thresholds trade hits against false alarms along the ROC curve.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Walter Schottky</td>
+                <td style="padding:0.6rem 0.8rem;">1886–1976<br>Switzerland/Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Shot noise (1918)</td>
+                <td style="padding:0.6rem 0.8rem;">Predicted current noise from discrete electrons.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John B. Johnson</td>
+                <td style="padding:0.6rem 0.8rem;">1887–1970<br>Sweden/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Thermal noise (1928)</td>
+                <td style="padding:0.6rem 0.8rem;">Measured noise from thermal agitation in conductors.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harry Nyquist</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1976<br>Sweden/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Thermal noise theory (1928)</td>
+                <td style="padding:0.6rem 0.8rem;">Derived the thermal noise formula.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Dwight O. North</td>
+                <td style="padding:0.6rem 0.8rem;">1909–1998<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Matched filter (1943)</td>
+                <td style="padding:0.6rem 0.8rem;">Derived the SNR-maximising filter for radar.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Norbert Wiener</td>
+                <td style="padding:0.6rem 0.8rem;">1894–1964<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Optimal filtering (1949)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed least-squares filtering of random signals.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John A. Swets</td>
+                <td style="padding:0.6rem 0.8rem;">1928–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Signal detection theory (1966)</td>
+                <td style="padding:0.6rem 0.8rem;">Applied detection theory to perception and diagnosis.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on noise and detection.</p>
+            <figure class="fig" data-fig="fig-quiz-si6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Schottky, W.</strong> (1918). "Über spontane Stromschwankungen in verschiedenen Elektrizitätsleitern." <em>Annalen der Physik</em>, 57: 541–567.</li>
+              <li id="ref-2"><strong>Johnson, J. B.</strong> (1928). "Thermal agitation of electricity in conductors." <em>Physical Review</em>, 32: 97–109.</li>
+              <li id="ref-3"><strong>Nyquist, H.</strong> (1928). "Thermal agitation of electric charge in conductors." <em>Physical Review</em>, 32: 110–113.</li>
+              <li id="ref-4"><strong>North, D. O.</strong> (1963). "An analysis of the factors which determine signal/noise discrimination in pulsed-carrier systems." <em>Proceedings of the IEEE</em>, 51: 1016–1027. (Reprint of a 1943 RCA report.)</li>
+              <li id="ref-5"><strong>Van Vleck, J. H. &amp; Middleton, D.</strong> (1946). "A theoretical comparison of the visual, aural, and meter reception of pulsed signals in the presence of noise." <em>Journal of Applied Physics</em>, 17: 940–971.</li>
+              <li id="ref-6"><strong>Peterson, W. W., Birdsall, T. G. &amp; Fox, W. C.</strong> (1954). "The theory of signal detectability." <em>Transactions of the IRE Professional Group on Information Theory</em>, 4: 171–212.</li>
+              <li id="ref-7"><strong>Green, D. M. &amp; Swets, J. A.</strong> (1966). <em>Signal Detection Theory and Psychophysics</em>. New York: Wiley.</li>
+              <li id="ref-8"><strong>Wiener, N.</strong> (1949). <em>Extrapolation, Interpolation, and Smoothing of Stationary Time Series</em>. Cambridge, MA: MIT Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-z-transform-and-digital-filters.html">← Part 5: The z-Transform and Digital Filters</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/noise-and-the-matched-filter.js"></script>
+</body>
+</html>

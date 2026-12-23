@@ -16149,5 +16149,27 @@ window.RNLEARN_GLOSSARY = [
   "Notch filter",
   "A filter that removes a narrow band around one frequency.",
   []
+ ],
+ [
+  "Thermal noise",
+  "Noise voltage across a resistor caused by thermal motion of charges; also Johnson–Nyquist noise.",
+  []
+ ],
+ [
+  "Power spectral density",
+  "How the power of a random signal is distributed over frequency.",
+  []
+ ],
+ [
+  "Pink noise",
+  "Noise whose power spectral density falls as 1/f.",
+  [
+   "1/f noise"
+  ]
+ ],
+ [
+  "Matched filter",
+  "The linear filter that maximises signal-to-noise ratio for a known pulse in white noise.",
+  []
  ]
 ];
