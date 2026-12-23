@@ -15708,5 +15708,32 @@ window.RNLEARN_GLOSSARY = [
   "Continuous attractor",
   "A network with a continuum of stable states, able to hold a continuous value.",
   []
+ ],
+ [
+  "Prediction error",
+  "The difference between the outcome received and the outcome predicted.",
+  []
+ ],
+ [
+  "Temporal-difference learning",
+  "Learning predictions of future reward from the difference between successive predictions.",
+  [
+   "TD learning"
+  ]
+ ],
+ [
+  "Dopamine",
+  "A neuromodulator released by midbrain neurons, signalling reward prediction error among other roles.",
+  []
+ ],
+ [
+  "Drift-diffusion model",
+  "A model in which noisy evidence accumulates until it reaches one of two decision bounds.",
+  []
+ ],
+ [
+  "Speed–accuracy trade-off",
+  "Slower, more cautious decisions are more accurate; faster ones make more errors.",
+  []
  ]
 ];
