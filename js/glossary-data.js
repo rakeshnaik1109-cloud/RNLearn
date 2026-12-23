@@ -14019,5 +14019,22 @@ window.RNLEARN_GLOSSARY = [
   [
    "black bodies"
   ]
+ ],
+ [
+  "Electron diffraction",
+  "The spreading of electron waves by a crystal or slits, producing a pattern of peaks or rings.",
+  []
+ ],
+ [
+  "Interference fringes",
+  "Alternating bright and dark bands formed where waves add or cancel.",
+  []
+ ],
+ [
+  "Electron microscope",
+  "A microscope that uses electron waves, focused by magnetic lenses, to image tiny structures.",
+  [
+   "electron microscopes"
+  ]
  ]
 ];
