@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod — RNLearn</title>
+  <meta name="description" content="TE and TM waves on the 2D Yee grid, anisotropy measured from a point source, the convolutional PML built and tuned, and a glass rod checked against the exact Bessel series, in Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-two-dimensions.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod — RNLearn">
+  <meta property="og:description" content="TE and TM waves on the 2D Yee grid, anisotropy measured from a point source, the convolutional PML built and tuned, and a glass rod checked against the exact Bessel series, in Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-two-dimensions.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod — RNLearn">
+  <meta name="twitter:description" content="TE and TM waves on the 2D Yee grid, anisotropy measured from a point source, the convolutional PML built and tuned, and a glass rod checked against the exact Bessel series, in Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod",
+    "description": "TE and TM waves on the 2D Yee grid, anisotropy measured from a point source, the convolutional PML built and tuned, and a glass rod checked against the exact Bessel series, in Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-two-dimensions.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod</h1>
+        <p class="article-standfirst">
+          In two dimensions light can finally bend around an object, focus behind it and spread out in circles. Here we split Maxwell’s equations into their two polarisations, build the convolutional perfectly matched layer that modern codes rely on, and scatter a plane wave off a glass rod to within one per cent of the exact answer.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>19 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 6 of 14)</div>
+  <div class="series-banner-links">
+    <a href="sources-and-measurements.html">← Part 5: Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From a Line to a Plane</a></li>
+              <li><a class="toc-link" href="#section-2">2. Two Polarisations: TM and TE</a></li>
+              <li><a class="toc-link" href="#section-3">3. The 2D Yee Grid</a></li>
+              <li><a class="toc-link" href="#section-4">4. Stability and Anisotropy in 2D</a></li>
+              <li><a class="toc-link" href="#section-5">5. Why the 1D Layer Is Not Enough</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Convolutional PML</a></li>
+              <li><a class="toc-link" href="#section-7">7. CPML in Python</a></li>
+              <li><a class="toc-link" href="#section-8">8. Grading and Tuning the CPML</a></li>
+              <li><a class="toc-link" href="#section-9">9. An Exact Answer: Scattering by a Rod</a></li>
+              <li><a class="toc-link" href="#section-10">10. A Glass Rod in FDTD</a></li>
+              <li><a class="toc-link" href="#section-11">11. The Other Polarisation</a></li>
+              <li><a class="toc-link" href="#section-12">12. Practical Rules</a></li>
+              <li><a class="toc-link" href="#section-13">13. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-14">14. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-15">15. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-17">17. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-18">18. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-19">19. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-20">20. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> FDTD on a plane. We split Maxwell’s equations into the two independent polarisations of a 2D problem, TM and TE, lay out the 2D Yee grid for each, and check the grid’s speed in every direction against an exact point-source solution. Then we build the convolutional perfectly matched layer (CPML), the absorbing boundary used by almost every modern code, tune it, and put everything together to scatter a plane wave off a glass rod, checked against the exact Bessel-function series in both polarisations.</p>
+            <p><strong>You need:</strong> <a href="stability-and-numerical-dispersion.html">Part 3</a> (stability and grid anisotropy), <a href="absorbing-boundaries-mur-and-pml.html">Part 4</a> (the PML in 1D and the idea of coordinate stretching) and <a href="sources-and-measurements.html">Part 5</a> (the TF/SF source and running Fourier transforms).</p>
+            <p><strong>Try:</strong> four interactive figures: explore the TM and TE grids component by component, watch a pulse spread from a point on a coarse grid, compare metal walls, Mur edges and a tunable CPML on a log scale, and scatter light off a rod in your browser against the exact answer. Four Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. From a Line to a Plane</h2>
+            <p>One dimension taught us the method; it cannot show us scattering. Light bouncing off a slab goes back the way it came, but light meeting a particle goes everywhere, and that sideways light is what a Raman spectrometer collects from a SERS substrate. Two dimensions are the first place where waves bend around objects, focus, cast shadows and spread out in circles.</p>
+            <p>A 2D simulation describes a structure that is the same all the way along one direction, say <em>z</em>: an optical fibre, a long nanowire, a groove in a grating, or the cross-section of a waveguide. Many real structures are close enough to that to learn from, and a 2D run costs a few seconds where the same problem in 3D takes hours. Even when the final answer has to come from 3D, as it will for silver nanorods in Part 13, 2D is where we test ideas, boundaries and resolution cheaply.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 opens the teal group: two and three dimensions.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. Two Polarisations: TM and TE</h2>
+            <p>If nothing changes along <em>z</em>, every ∂/∂<em>z</em> in Maxwell’s curl equations is zero. The six field components then fall into two groups that never talk to each other. Writing them in the normalised units of Parts 2–5, with η<sub>0</sub><em>H</em> written simply as <em>H</em> and time measured as <em>ct</em>:</p>
+            <div class="eq-box">
+              <div class="eq-name">TM (TM<sub>z</sub>): E along the axis, H in the plane</div>
+              $$\frac{\partial H_x}{\partial t} = -\frac{\partial E_z}{\partial y}, \qquad \frac{\partial H_y}{\partial t} = \frac{\partial E_z}{\partial x}, \qquad \varepsilon_r\frac{\partial E_z}{\partial t} = \frac{\partial H_y}{\partial x} - \frac{\partial H_x}{\partial y}$$
+            </div>
+            <div class="eq-box">
+              <div class="eq-name">TE (TE<sub>z</sub>): H along the axis, E in the plane</div>
+              $$\frac{\partial H_z}{\partial t} = -\left(\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y}\right), \qquad \varepsilon_r\frac{\partial E_x}{\partial t} = \frac{\partial H_z}{\partial y}, \qquad \varepsilon_r\frac{\partial E_y}{\partial t} = -\frac{\partial H_z}{\partial x}$$
+            </div>
+            <p>Any field in a 2D structure is a sum of the two, so each can be simulated on its own and the results added. The names are a notorious trap. “TM<sub>z</sub>” means the magnetic field is transverse to <em>z</em>; FDTD books use this convention, but some optics texts and waveguide books call the same case “TE” or “E-polarised”, and the s and p of thin-film optics refer to the plane of incidence instead. Always check which field points along the axis.</p>
+            <p>The difference matters physically. In TM, <em>E</em> is parallel to every surface of a rod, so it is continuous everywhere and no charge collects on the surface. In TE, <em>E</em> crosses the surface, its normal component jumps by the ratio of permittivities, and surface charge appears. That is exactly what a surface plasmon is made of. So the transverse plasmon of a silver nanowire, or of a glancing-angle-deposited nanorod lit across its axis, lives in TE. With <em>E</em> along the wire, charge simply flows along its length and no such resonance appears in the cross-section. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The 2D Yee Grid</h2>
+            <p>Yee’s staggering carries over directly. For TM, <em>E</em><sub>z</sub> sits at the corners of the square cells, <em>H</em><sub>x</sub> halfway up the vertical edges and <em>H</em><sub>y</sub> halfway along the horizontal edges, so each <em>E</em><sub>z</sub> is ringed by four <em>H</em> values and each <em>H</em> sits between two <em>E</em><sub>z</sub>. TE is the mirror image: <em>H</em><sub>z</sub> at the cell centres and <em>E</em><sub>x</sub>, <em>E</em><sub>y</sub> on the edges. With square cells of side Δ and <em>S</em> = <em>c</em>Δ<em>t</em>/Δ, the TM updates are</p>
+            <div class="eq-box">
+              <div class="eq-name">The 2D TM update equations</div>
+              $$\begin{aligned} H_x\big|_{i,\,j+\frac12}^{n+\frac12} &= H_x\big|_{i,\,j+\frac12}^{n-\frac12} - S\left(E_z\big|_{i,\,j+1}^{n} - E_z\big|_{i,\,j}^{n}\right) \\ H_y\big|_{i+\frac12,\,j}^{n+\frac12} &= H_y\big|_{i+\frac12,\,j}^{n-\frac12} + S\left(E_z\big|_{i+1,\,j}^{n} - E_z\big|_{i,\,j}^{n}\right) \\ E_z\big|_{i,\,j}^{n+1} &= E_z\big|_{i,\,j}^{n} + \frac{S}{\varepsilon_r}\left[\left(H_y\big|_{i+\frac12,\,j} - H_y\big|_{i-\frac12,\,j}\right) - \left(H_x\big|_{i,\,j+\frac12} - H_x\big|_{i,\,j-\frac12}\right)\right]^{n+\frac12} \end{aligned}$$
+            </div>
+            <p>In NumPy each line is one array expression, as in the Part 5 preview. Two practical consequences of the layout are worth noticing now. Materials are sampled where the electric field lives: at the corners for TM and on the edges for TE, so the same round rod is staircased slightly differently in the two cases. And a metal wall is a line where the tangential <em>E</em> is zero, which on the TM grid means simply never updating the <em>E</em><sub>z</sub> nodes along the edge.</p>
+            <figure class="fig" data-fig="fig-fdtd6-grid">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. The 2D Yee grid.</strong> Switch between TM and TE, and pick a component to see which neighbours its update uses. Red marks electric components and blue magnetic ones; ⊙ means pointing out of the page.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Stability and Anisotropy in 2D</h2>
+            <p>Part 3 derived the 2D stability limit and the 2D numerical dispersion relation. For square cells,</p>
+            <div class="eq-box">
+              <div class="eq-name">Stability and numerical dispersion in 2D</div>
+              $$S \le \frac{1}{\sqrt 2}, \qquad \left(\frac{\sin(\omega\Delta t/2)}{S}\right)^{2} = \sin^{2}\!\left(\frac{k_x\Delta}{2}\right) + \sin^{2}\!\left(\frac{k_y\Delta}{2}\right)$$
+            </div>
+            <p>The second formula says that the wavelength the grid actually carries depends on the direction of travel. Part 3 suggested measuring it; now we can. The program drops a continuous line source in the middle of a TM grid at a deliberately coarse 10 cells per wavelength, records the steady-state field along an axis and along a diagonal with running Fourier transforms (Part 5), and fits each with the exact 2D outgoing wave, the Hankel function <em>H</em><sub>0</sub><sup>(2)</sup>(<em>kr</em>), whose phase includes the near-field correction close to the source.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import hankel2
+
+# A 2D TMz grid (Ez, Hx, Hy), normalised so H means eta0*H, with square cells and S = 0.5.
+# A line source at the centre radiates a continuous wave of 10 cells per wavelength (coarse on
+# purpose). We measure the wavelength the grid really carries along an axis and along a diagonal
+# with a running Fourier transform, and compare with the exact 2D field, a Hankel function, and
+# with the 2D numerical dispersion relation from Part 3.
+N, S, lam = 401, 0.5, 10.0
+c = N // 2
+w = 2 * np.pi * S / lam                    # omega * dt (radians per step)
+period = round(lam / S)                    # 20 steps
+steps, start = 560, 280                    # DFT over steps 280-559: 14 whole periods, before
+                                           # anything reflected from the edges is back at r &lt;= 80
+ez, hx, hy = np.zeros((N, N)), np.zeros((N, N - 1)), np.zeros((N - 1, N))
+r_ax = np.arange(15, 81)                   # sample points along +x ...
+d_ax = np.arange(11, 57)                   # ... and along the diagonal (r = d * sqrt 2)
+F_ax, F_dg = np.zeros(r_ax.size, complex), np.zeros(d_ax.size, complex)
+for n in range(steps):
+    hx -= S * (ez[:, 1:] - ez[:, :-1])
+    hy += S * (ez[1:, :] - ez[:-1, :])
+    ez[1:-1, 1:-1] += S * ((hy[1:, 1:-1] - hy[:-1, 1:-1]) - (hx[1:-1, 1:] - hx[1:-1, :-1]))
+    ramp = min(1.0, n / (3 * period))
+    ez[c, c] += ramp * np.sin(w * (n + 1))  # a soft line source, ramped over three periods
+    if n &gt;= start:                          # running DFT of Ez, stored at time n + 1
+        ph = np.exp(-1j * w * (n + 1))
+        F_ax += ez[c + r_ax, c] * ph
+        F_dg += ez[c + d_ax, c + d_ax] * ph
+
+def k_numerical(theta):
+    """Solve (sin(w/2)/S)^2 = sin(kx/2)^2 + sin(ky/2)^2 for k (in radians per cell)."""
+    k = 2 * np.pi / lam
+    for _ in range(50):                    # Newton's method
+        f = np.sin(k * np.cos(theta) / 2) ** 2 + np.sin(k * np.sin(theta) / 2) ** 2 - (np.sin(w / 2) / S) ** 2
+        df = (np.cos(theta) * np.sin(k * np.cos(theta)) + np.sin(theta) * np.sin(k * np.sin(theta))) / 2
+        k -= f / df
+    return k
+
+k0 = 2 * np.pi / lam
+for name, r, F, theta in [("axis", r_ax.astype(float), F_ax, 0.0),
+                          ("diagonal", d_ax * np.sqrt(2), F_dg, np.pi / 4)]:
+    # Fit the measured phase with the phase of H0(2)(k r), which carries the exact 2D wavefront
+    ks = np.linspace(0.97 * k0, 1.03 * k0, 6001)
+    err = [np.std(np.unwrap(np.angle(F / hankel2(0, k * r)))) for k in ks]
+    k_fit = ks[int(np.argmin(err))]
+    print(f"{name:8s}: grid wavelength {2 * np.pi / k_fit:.4f} cells (fit), "
+          f"{2 * np.pi / k_numerical(theta):.4f} from the dispersion relation; "
+          f"phase speed {k0 / k_fit:.4f} c")
+    # amplitude falls as 1/sqrt(r): |F| sqrt(r) should be flat
+    a = np.abs(F) * np.sqrt(r)
+    print(f"          |E| sqrt(r) varies by {100 * (a.max() - a.min()) / a.mean():.2f}% over r = {r[0]:.0f}-{r[-1]:.0f} cells")
+    if name == "axis":
+        kfa = k_fit
+    else:
+        kfd = k_fit
+
+lag = 100 * lam * (kfa - kfd) / (2 * np.pi)   # extra phase on the axis over 100 wavelengths, in cycles
+print(f"over 100 wavelengths of travel the axis wave falls {lag:.2f} of a wavelength "
+      f"({360 * lag:.0f} degrees) behind the diagonal one")
+
+plt.figure(figsize=(7, 3.6))
+plt.imshow(ez.T, origin="lower", cmap="RdBu_r", vmin=-0.15, vmax=0.15,
+           extent=[-c, c, -c, c])
+plt.xlim(-100, 100); plt.ylim(-100, 100)
+for rr in [40, 80]:
+    plt.gca().add_patch(plt.Circle((0, 0), rr, fill=False, ls="--", color="k", lw=0.6))
+plt.title("Ez from a line source, 10 cells per wavelength, S = 0.5", fontsize=9)
+plt.xlabel("x (cells)"); plt.ylabel("y (cells)")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>Along the axis the grid wavelength is 9.8722 cells, against 9.8726 from the dispersion relation; along the diagonal it is 9.9588 against 9.9582. The waves are slowed by 1.28 per cent and 0.41 per cent, and the simulation agrees with the formula to a few parts in 10<sup>5</sup>. The amplitude falls as 1/√<em>r</em>, as a cylindrical wave must, to within 0.08 per cent. Small as the difference between directions looks, it adds up: over 100 wavelengths of travel the wave along the axis falls 0.88 of a wavelength, 317°, behind the one along the diagonal. That is why long-distance or high-<em>Q</em> simulations need finer grids than a single wavelength of propagation would suggest.</p>
+            <figure class="fig" data-fig="fig-fdtd6-point">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A pulse from a point source.</strong> A short pulse spreads from the centre of a TM grid; the dashed circle is where a perfect circular wave would be. At 4–6 cells per wavelength the ring trails the circle along the axes and turns slightly square, and ripples of short wavelength fall behind; at 20 cells it keeps up in every direction.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Why the 1D Layer Is Not Enough</h2>
+            <p>Part 4 built a perfectly matched layer in 1D by giving a slab both electric and magnetic conductivity, so that its impedance equals that of free space. In 2D that layer is matched only for waves arriving straight on. A wave arriving at an angle has a field component along the boundary, which the layer would also absorb, and it reflects. Bérenger’s answer, splitting each field into two parts and absorbing only the one that travels into the layer, works but doubles the fields to store. The modern view, due to Chew and Weedon, is cleaner: inside the layer, stretch the coordinate normal to it into the complex plane. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>, <a class="cite" href="#ref-4">4</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Stretched coordinates</div>
+              $$\frac{\partial}{\partial x} \;\longrightarrow\; \frac{1}{s_x}\frac{\partial}{\partial x}, \qquad s_x = 1 + \frac{\sigma_x}{j\omega\varepsilon_0}$$
+            </div>
+            <p>A plane wave <em>e</em><sup>−<em>jk</em><sub>x</sub><em>x</em></sup> becomes <em>e</em><sup>−<em>jk</em><sub>x</sub><em>x</em></sup><em>e</em><sup>−<em>k</em><sub>x</sub>σ<em>x</em>/(ωε<sub>0</sub>)</sup>: it oscillates exactly as before and also decays. Nothing about the wave along <em>y</em> changes, so a wave at any angle and any frequency enters without reflection, in the continuum. Only the grid’s discreteness, and the grading needed to tame it, leave anything behind. Edges stretch one coordinate; corners stretch both.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Convolutional PML</h2>
+            <p>The complex-frequency-shifted (CFS) stretching of Kuzuoglu and Mittra adds two parameters: a real stretch κ ≥ 1, which makes evanescent fields decay faster, and a frequency shift α, which stops the stretching from growing without limit as ω → 0. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">CFS stretching and its inverse in time</div>
+              $$s_x = \kappa_x + \frac{\sigma_x}{\alpha_x + j\omega\varepsilon_0}, \qquad \frac{1}{s_x} \;\longleftrightarrow\; \frac{\delta(t)}{\kappa_x} - \frac{\sigma_x}{\varepsilon_0\kappa_x^2}\,e^{-\left(\frac{\sigma_x}{\kappa_x} + \alpha_x\right)\frac{t}{\varepsilon_0}}\,u(t)$$
+            </div>
+            <p>Dividing by <em>s</em><sub>x</sub> in frequency is a convolution in time, and convolving with a decaying exponential needs no history: it can be carried forward one step at a time. Roden and Gedney turned this into the <strong>convolutional PML</strong>. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Every derivative across the layer becomes the plain derivative divided by κ plus an auxiliary variable ψ, which is updated once per step:</p>
+            <div class="eq-box">
+              <div class="eq-name">The CPML recursion</div>
+              $$\frac{\partial F}{\partial x} \to \frac{1}{\kappa_x}\frac{\partial F}{\partial x} + \psi_x, \qquad \psi_x^{\,n} = b_x\,\psi_x^{\,n-1} + a_x \left(\frac{\partial F}{\partial x}\right)^{n}$$
+              $$b_x = e^{-\left(\sigma_x/\kappa_x + \alpha_x\right)\Delta t/\varepsilon_0}, \qquad a_x = \frac{\sigma_x}{\sigma_x\kappa_x + \kappa_x^{2}\alpha_x}\,(b_x - 1)$$
+            </div>
+            <p>For TM there are four such variables, one for each derivative in the three update equations: ψ for ∂<em>E</em><sub>z</sub>/∂<em>y</em> in the <em>H</em><sub>x</sub> update, for ∂<em>E</em><sub>z</sub>/∂<em>x</em> in <em>H</em><sub>y</sub>, and for ∂<em>H</em><sub>y</sub>/∂<em>x</em> and ∂<em>H</em><sub>x</sub>/∂<em>y</em> in <em>E</em><sub>z</sub>. Outside the layer <em>a</em> = 0 and κ = 1, so the update is the ordinary one. Nothing is split, the fields keep their meaning everywhere, and the same few lines work in any material, including the dispersive metals of Parts 8 and 9. In normalised units σΔ<em>t</em>/ε<sub>0</sub> = <em>S</em> ση<sub>0</sub>Δ, so we measure σ and α in units of 1/(η<sub>0</sub>Δ).</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. CPML in Python</h2>
+            <p>The standard test for an absorbing boundary is to run the same simulation twice, once with the boundary and once on a grid so large that nothing comes back within the run, and take the difference at a probe close to the edge. The program does this for a pulse in a 100 × 100 cell region, with the probe 5 cells from the left edge, for first-order Mur edges (as in the Part 5 preview) and for CPMLs of 5, 10 and 20 cells. For clarity it keeps ψ arrays over the whole grid; real codes store them only in the layer. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>, <a class="cite" href="#ref-7">7</a>]</span></p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A 2D TMz grid with a convolutional PML (CPML) on all four sides, S = 0.5, H means eta0*H.
+# Inside the layer each spatial derivative d/dx becomes (1/kappa) d/dx + psi, where psi is a
+# running (recursive) convolution: psi = b * psi + a * d/dx, updated once per step.
+# sigma and alpha are normalised by eta0*dx, so sigma_opt = 0.8 (m + 1).
+S, inner, steps = 0.5, 100, 1000
+
+def profiles(N, npml, sig_ratio, kmax, amax, m=3, shift=0.0):
+    """b, a and 1/kappa at E nodes (shift 0, N points) or H nodes (shift 0.5, N - 1 points)."""
+    x = np.arange(N - (shift &gt; 0)) + shift
+    d = np.maximum((npml - x) / max(npml, 1), (x - (N - 1 - npml)) / max(npml, 1))
+    d = np.clip(d, 0, 1)                         # depth into the layer, 0 to 1
+    sig = sig_ratio * 0.8 * (m + 1) * d ** m
+    kap = 1 + (kmax - 1) * d ** m
+    alp = amax * (1 - d) * (d &gt; 0)               # alpha is largest at the inner edge of the layer
+    b = np.exp(-S * (sig / kap + alp))
+    a = np.where(sig &gt; 0, sig / (sig * kap + kap ** 2 * alp + 1e-30) * (b - 1), 0.0)
+    return b, a, 1 / kap
+
+def run(npml, sig_ratio=1.0, kmax=1.0, amax=0.0, boundary="cpml", pad=0, src_gap=50, probe_gap=5):
+    """Ez at a probe probe_gap cells inside the inner region's edge, after a pulse at src_gap."""
+    N = inner + 2 * npml + 2 * pad
+    o = npml + pad                               # first cell of the inner region
+    be, ae, ike = profiles(N, npml, sig_ratio, kmax, amax)            # at Ez nodes
+    bh, ah, ikh = profiles(N, npml, sig_ratio, kmax, amax, shift=0.5)   # at H nodes, half a cell on
+    ez, hx, hy = np.zeros((N, N)), np.zeros((N, N - 1)), np.zeros((N - 1, N))
+    p_hx, p_hy = np.zeros_like(hx), np.zeros_like(hy)
+    p_ezx, p_ezy = np.zeros((N - 2, N - 2)), np.zeros((N - 2, N - 2))
+    si, sj = o + src_gap, o + inner // 2         # the source ...
+    pi, pj = o + probe_gap, o + inner // 2 + 30  # ... and the probe, near the left edge
+    k = (S - 1) / (S + 1)
+    trace = np.zeros(steps)
+    for n in range(steps):
+        dy = ez[:, 1:] - ez[:, :-1]
+        p_hx = bh[None, :] * p_hx + ah[None, :] * dy
+        hx -= S * (dy * ikh[None, :] + p_hx)
+        dx = ez[1:, :] - ez[:-1, :]
+        p_hy = bh[:, None] * p_hy + ah[:, None] * dx
+        hy += S * (dx * ikh[:, None] + p_hy)
+        if boundary == "mur":
+            old = ez[[0, 1, -1, -2], :].copy(), ez[:, [0, 1, -1, -2]].copy()
+        dxh = hy[1:, 1:-1] - hy[:-1, 1:-1]
+        dyh = hx[1:-1, 1:] - hx[1:-1, :-1]
+        p_ezx = be[1:-1, None] * p_ezx + ae[1:-1, None] * dxh
+        p_ezy = be[None, 1:-1] * p_ezy + ae[None, 1:-1] * dyh
+        ez[1:-1, 1:-1] += S * ((dxh * ike[1:-1, None] + p_ezx) - (dyh * ike[None, 1:-1] + p_ezy))
+        if boundary == "mur":                    # first-order Mur on the outer edges, as in Part 5
+            ez[0, :] = old[0][1] + k * (ez[1, :] - old[0][0])
+            ez[-1, :] = old[0][3] + k * (ez[-2, :] - old[0][2])
+            ez[:, 0] = old[1][:, 1] + k * (ez[:, 1] - old[1][:, 0])
+            ez[:, -1] = old[1][:, 3] + k * (ez[:, -2] - old[1][:, 2])
+        t = (n - 40) / 10                        # a Gaussian-derivative pulse, about 20 cells
+        ez[si, sj] += -2 * t * np.exp(-t * t)    # per wavelength at its spectral peak
+        trace[n] = ez[pi, pj]
+    return trace
+
+ref = run(0, pad=270)                            # a grid big enough that nothing comes back in time
+peak = np.abs(ref).max()
+err = lambda tr: np.abs(tr - ref) / peak
+dB = lambda tr: 20 * np.log10(err(tr).max())
+
+print(f"first-order Mur edges:            worst error {dB(run(0, boundary='mur')):6.1f} dB")
+cases = {}
+for npml in [5, 10, 20]:
+    cases[npml] = run(npml)
+    print(f"CPML {npml:2d} cells, sigma_opt:         worst error {dB(cases[npml]):6.1f} dB")
+
+# The source 2 cells from the layer: evanescent near fields and the slow 2D tail reach it.
+near = dict(src_gap=2, probe_gap=2)
+ref_near = run(0, pad=270, **near)
+pk = np.abs(ref_near).max()
+for kmax, amax in [(1, 0.0), (5, 0.0), (1, 0.05), (5, 0.05)]:
+    e = np.abs(run(10, kmax=kmax, amax=amax, **near) - ref_near).max() / pk
+    print(f"source 2 cells from a 10-cell CPML, kappa_max {kmax}, alpha_max {amax:4.2f}: "
+          f"worst error {20 * np.log10(e):6.1f} dB")
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
+col = {5: "tab:orange", 10: "tab:green", 20: "tab:red"}
+axs[0].semilogy(err(run(0, boundary="mur")) + 1e-12, color="tab:blue", label="Mur, first order")
+for npml in [5, 10, 20]:
+    axs[0].semilogy(err(cases[npml]) + 1e-12, color=col[npml], label=f"CPML, {npml} cells")
+axs[0].set_xlabel("time step"); axs[0].set_ylabel("|error| / peak field at probe")
+axs[0].set_ylim(1e-8, 1); axs[0].legend(fontsize=8); axs[0].set_title("Error at a probe 5 cells from the edge", fontsize=9)
+ratios = np.logspace(-1, 1, 13)
+for npml in [5, 10, 20]:
+    R = [dB(run(npml, sig_ratio=r)) for r in ratios]
+    best = int(np.argmin(R))
+    print(f"CPML {npml:2d} cells: best {R[best]:6.1f} dB at sigma_max = {ratios[best]:.2f} sigma_opt")
+    axs[1].semilogx(ratios, R, "o-", ms=3, color=col[npml], label=f"{npml} cells")
+axs[1].set_xlabel("sigma_max / sigma_opt"); axs[1].set_ylabel("worst error (dB)")
+axs[1].legend(title="CPML thickness", fontsize=8); axs[1].set_title("Tuning the conductivity", fontsize=9)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>Mur edges leave an error of −21.6 dB, about 8 per cent of the pulse. A CPML of 5 cells reaches −59.8 dB, 10 cells −92.1 dB and 20 cells −110 dB, a few parts in a million of the pulse. That is the difference between an artefact you can see and one below the noise of any measurement. With the source only 2 cells from a 10-cell layer, where near fields and the slow tail that every 2D pulse leaves behind reach the layer, the shift α<sub>max</sub> = 0.05 improves the result from −77 dB to −90 dB. A real stretch κ<sub>max</sub> = 5 makes this test worse, near −69 dB: κ is worth having when strongly evanescent fields touch the layer, as at the end of a waveguide, but it adds reflection for ordinary outgoing waves unless the layer is thicker.</p>
+            <figure class="fig" data-fig="fig-fdtd6-cpml">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Boundaries in 2D.</strong> A pulse leaves a 120 × 120 cell region. On the logarithmic colour scale, faint colour is a millionth of the field shown in full colour, so every reflection is visible. Compare metal walls, Mur edges and the CPML, and change its thickness, σ<sub>max</sub> and α<sub>max</sub>; the readout gives the error at the black dot against a reference run. The faint glow left inside with a good CPML is not a reflection: it is the slowly fading tail that every pulse leaves behind in 2D.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Grading and Tuning the CPML</h2>
+            <p>As in 1D, the parameters rise smoothly from the inner edge of the layer, depth <em>d</em> = 0, to the metal wall behind it, <em>d</em> = <em>D</em>. The usual choices are polynomial grading for σ and κ and the opposite grading for α, which matters most where waves enter: <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Grading the CPML</div>
+              $$\sigma(d) = \sigma_{\max}\left(\frac{d}{D}\right)^{m}, \quad \kappa(d) = 1 + (\kappa_{\max} - 1)\left(\frac{d}{D}\right)^{m}, \quad \alpha(d) = \alpha_{\max}\left(1 - \frac{d}{D}\right), \qquad \sigma_{\text{opt}} = \frac{0.8\,(m+1)}{\eta_0\,\Delta}$$
+            </div>
+            <p>With <em>m</em> = 3 the right-hand plot of the program shows the familiar trade-off of Part 4: too little conductivity and waves reach the wall and come back; too much and the steep profile reflects them on the way in. The best values were σ<sub>max</sub> = 1.0 σ<sub>opt</sub> for 5 cells (−59.8 dB), 0.68 σ<sub>opt</sub> for 10 cells (−95.5 dB) and 0.46 σ<sub>opt</sub> for 20 cells (−117 dB). The thicker the layer, the gentler the best grading, but σ<sub>opt</sub> is within about 7 dB of the best everywhere, which is why it is the standard starting point.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. An Exact Answer: Scattering by a Rod</h2>
+            <p>To trust a 2D code with a scatterer we need a scatterer whose answer is known exactly. The circular rod is the 2D counterpart of the sphere of Mie theory. Lord Rayleigh solved it in 1918, and James Wait extended it to oblique incidence in 1955. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>, <a class="cite" href="#ref-9">9</a>]</span> Outside the rod the fields are expanded in outgoing cylindrical waves, inside in Bessel functions, and each angular order <em>n</em> is matched separately at the surface <em>r</em> = <em>a</em>. With size parameter <em>x</em> = <em>ka</em>, relative index <em>m</em>, incidence along +<em>x</em> and time dependence <em>e</em><sup><em>j</em>ω<em>t</em></sup>, the scattered field (<em>E</em><sub>z</sub> for TM, <em>H</em><sub>z</sub> for TE) is</p>
+            <div class="eq-box">
+              <div class="eq-name">Scattering by a circular rod</div>
+              $$F_s(r, \phi) = F_0\sum_{n=-\infty}^{\infty} (-j)^n\,c_n\,H_n^{(2)}(kr)\,e^{jn\phi}$$
+              $$c_n^{\text{TM}} = \frac{m J_n'(mx)J_n(x) - J_n(mx)J_n'(x)}{J_n(mx)H_n^{(2)\prime}(x) - mJ_n'(mx)H_n^{(2)}(x)}, \qquad c_n^{\text{TE}} = \frac{J_n'(mx)J_n(x) - mJ_n(mx)J_n'(x)}{mJ_n(mx)H_n^{(2)\prime}(x) - J_n'(mx)H_n^{(2)}(x)}$$
+            </div>
+            <p>The only difference between the two is where <em>m</em> appears, because TM matches <em>E</em><sub>z</sub> and its radial derivative, while TE matches <em>H</em><sub>z</sub> and (1/ε) times its derivative. For <em>m</em> = 1 every coefficient vanishes, as it should. The series needs a few more terms than <em>mx</em>; SciPy provides the Bessel and Hankel functions. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. A Glass Rod in FDTD</h2>
+            <p>Now every piece comes together: the 2D TM grid, a TF/SF box (Part 5) around the rod, a 12-cell CPML around the whole grid, a continuous wave ramped on over three periods, and running Fourier transforms over the last two periods to give the steady state. The rod has <em>n</em> = 1.5 and a radius of half a wavelength, so <em>ka</em> = π; at 633 nm that is a glass fibre 633 nm across. The scattered field is compared with the series on a circle of radius 2<em>a</em>, outside the TF/SF box, at three resolutions.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import jv, jvp, hankel2, h2vp
+
+# Scattering of a TM plane wave (Ez along the axis of the rod) by a glass rod, n = 1.5, radius
+# half a wavelength (ka = pi). A TF/SF box (Part 5) injects a continuous wave travelling in +x,
+# a 2D CPML absorbs what leaves, and running Fourier transforms give the steady-state scattered
+# field on a circle outside the box. The exact answer is the series of Bessel functions.
+S, n_rod, npml = 0.5, 1.5, 12
+
+def cpml(N, shift):
+    m, d_n = 3, np.arange(N - (shift &gt; 0)) + shift
+    d = np.clip(np.maximum((npml - d_n) / npml, (d_n - (N - 1 - npml)) / npml), 0, 1)
+    sig, alp = 0.8 * (m + 1) * d ** m, 0.05 * (1 - d) * (d &gt; 0)
+    b = np.exp(-S * (sig + alp))                       # kappa = 1 here
+    a = np.where(sig &gt; 0, sig / (sig + alp + 1e-30) * (b - 1), 0.0)
+    return b, a
+
+def fdtd_tm(lam, periods=30):
+    rad = lam / 2                                       # rod radius in cells
+    half = int(round(2 * rad + lam / 4)) + npml         # from the centre to the outer wall
+    N, c = 2 * half + 1, half
+    ia, ib = c - int(1.25 * rad), c + int(1.25 * rad)   # total-field box (square, both axes)
+    X, Y = np.meshgrid(np.arange(N) - c, np.arange(N) - c, indexing="ij")
+    ce = np.where(X ** 2 + Y ** 2 &lt; rad ** 2, S / n_rod ** 2, S)   # staircased rod
+    be, ae_ = cpml(N, 0.0); bh, ah_ = cpml(N, 0.5)
+    ez, hx, hy = np.zeros((N, N)), np.zeros((N, N - 1)), np.zeros((N - 1, N))
+    phx, phy = np.zeros_like(hx), np.zeros_like(hy)
+    pex, pey = np.zeros((N - 2, N - 2)), np.zeros((N - 2, N - 2))
+    w, T = 2 * np.pi * S / lam, int(round(lam / S))     # omega*dt and steps per period
+    steps = periods * T
+    inc_e, inc_h = np.zeros(N + steps), np.zeros(N + steps - 1)   # 1D auxiliary grid
+    F, Finc = np.zeros((N, N), complex), 0j
+    for n in range(steps):
+        inc_h += S * (inc_e[1:] - inc_e[:-1])
+        dy = ez[:, 1:] - ez[:, :-1]; phx = bh * phx + ah_ * dy; hx -= S * (dy + phx)
+        dx = ez[1:, :] - ez[:-1, :]; phy = bh[:, None] * phy + ah_[:, None] * dx; hy += S * (dx + phy)
+        hy[ia - 1, ia:ib + 1] -= S * inc_e[ia]          # TF/SF corrections, as in Part 5
+        hy[ib, ia:ib + 1] += S * inc_e[ib]
+        hx[ia:ib + 1, ia - 1] += S * inc_e[ia:ib + 1]
+        hx[ia:ib + 1, ib] -= S * inc_e[ia:ib + 1]
+        inc_e[1:-1] += S * (inc_h[1:] - inc_h[:-1])
+        inc_e[0] = min(1.0, n / (3 * T)) * np.sin(w * (n + 1))   # three-period ramp
+        dxh = hy[1:, 1:-1] - hy[:-1, 1:-1]; pex = be[1:-1, None] * pex + ae_[1:-1, None] * dxh
+        dyh = hx[1:-1, 1:] - hx[1:-1, :-1]; pey = be[1:-1] * pey + ae_[1:-1] * dyh
+        ez[1:-1, 1:-1] += ce[1:-1, 1:-1] * ((dxh + pex) - (dyh + pey))
+        ez[ia, ia:ib + 1] -= S * inc_h[ia - 1]
+        ez[ib, ia:ib + 1] += S * inc_h[ib]
+        if n &gt;= steps - 2 * T:                          # DFT over the last two periods
+            ph = np.exp(-1j * w * (n + 1))
+            F += ez * ph
+            Finc += inc_e[c] * ph                       # incident field at the rod's centre
+    return F / Finc, c, rad
+
+def exact_tm(ka, m, kr, phi, nmax=40):
+    """Scattered Ez / incident Ez at the centre, for incidence along +x (time factor e^{jwt})."""
+    out = np.zeros_like(phi, complex)
+    for n in range(-nmax, nmax + 1):
+        a_n = ((m * jvp(n, m * ka) * jv(n, ka) - jv(n, m * ka) * jvp(n, ka))
+               / (jv(n, m * ka) * h2vp(n, ka) - m * jvp(n, m * ka) * hankel2(n, ka)))
+        out += (-1j) ** n * a_n * hankel2(n, kr) * np.exp(1j * n * phi)
+    return out
+
+def on_circle(F, c, R, phi):
+    """Bilinear interpolation of the grid field at radius R (cells)."""
+    x, y = c + R * np.cos(phi), c + R * np.sin(phi)
+    i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = x - i, y - j
+    return ((1 - fx) * (1 - fy) * F[i, j] + fx * (1 - fy) * F[i + 1, j]
+            + (1 - fx) * fy * F[i, j + 1] + fx * fy * F[i + 1, j + 1])
+
+phi = np.linspace(0, 2 * np.pi, 361)
+for lam in [20, 40, 80]:
+    F, c, rad = fdtd_tm(lam)
+    R = 2 * rad                                         # a circle outside the TF/SF box
+    k = 2 * np.pi / lam
+    ex = exact_tm(k * rad, n_rod, k * R, phi)
+    fd = on_circle(F, c, R, phi)
+    err = np.abs(fd - ex).max() / np.abs(ex).max()
+    print(f"{lam:3d} cells per wavelength (grid {2 * c + 1} x {2 * c + 1}): "
+          f"|Es| forward {abs(fd[0]):.4f} (exact {abs(ex[0]):.4f}), "
+          f"backward {abs(fd[180]):.4f} (exact {abs(ex[180]):.4f}); largest error {100 * err:.2f}%")
+    if lam == 40:
+        keep = (fd, ex, F, c, rad)
+
+fd, ex, F, c, rad = keep
+fig, axs = plt.subplots(1, 2, figsize=(10, 3.9))
+axs[0].plot(np.degrees(phi), np.abs(ex), "k-", lw=1.2, label="exact series")
+axs[0].plot(np.degrees(phi[::6]), np.abs(fd[::6]), "o", ms=3.5, color="tab:red", label="FDTD, 40 cells/λ")
+axs[0].set_xlabel("scattering angle φ (degrees)"); axs[0].set_ylabel("|Es| / |Einc| at r = 2a")
+axs[0].set_xlim(0, 360); axs[0].legend(fontsize=8); axs[0].set_title("Glass rod, ka = π, TM", fontsize=9)
+axs[1].imshow(np.abs(F).T, origin="lower", cmap="magma", vmin=0, vmax=2)
+axs[1].add_patch(plt.Circle((c, c), rad, fill=False, color="w", lw=0.8))
+axs[1].set_title("|Ez|: total inside the box, scattered outside", fontsize=9)
+axs[1].set_xticks([]); axs[1].set_yticks([])
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>At 40 cells per wavelength the FDTD pattern follows the series closely, with the largest difference 1.2 per cent of the strongest scattered field. Straight ahead the scattered field is 2.198 times the incident one against the exact 2.210: the rod acts as a lens and focuses light just behind itself. The error falls from 2.8 to 1.2 to 0.5 per cent as the resolution doubles from 20 to 40 to 80 cells per wavelength, by a factor of about 2.5 each time. That is the signature of the staircase: a round surface drawn in square cells is wrong by up to half a cell, and only refining the grid, or the subpixel averaging of Part 14, reduces it. With nothing in the box the field outside stays below 10<sup>−16</sup>, so the TF/SF source contributes nothing to the error.</p>
+          </section>
+
+          <section id="section-11">
+            <h2>11. The Other Polarisation</h2>
+            <p>The TE program has the same structure with the fields rearranged: <em>H</em><sub>z</sub> at cell centres, so the rod is centred on an <em>H</em><sub>z</sub> node; <em>E</em><sub>x</sub> and <em>E</em><sub>y</sub> on the edges, each with its own staircased permittivity; and TF/SF corrections on all four sides, because the incident <em>H</em><sub>z</sub> is not zero along the top and bottom of the box.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import jv, jvp, hankel2, h2vp
+
+# The same glass rod in the other polarisation: TE, with Hz along the axis and E in the plane
+# (Ex, Ey). Hz lives at cell centres, Ex and Ey on cell edges. The rod is centred on an Hz node,
+# and the plane wave (Ey, eta0*Hz) again comes from a 1D auxiliary grid through a TF/SF box.
+S, n_rod, npml = 0.5, 1.5, 12
+
+def cpml(N, shift):
+    m, d_n = 3, np.arange(N - (shift &gt; 0)) + shift
+    d = np.clip(np.maximum((npml - d_n) / npml, (d_n - (N - 1 - npml)) / npml), 0, 1)
+    sig, alp = 0.8 * (m + 1) * d ** m, 0.05 * (1 - d) * (d &gt; 0)
+    b = np.exp(-S * (sig + alp))
+    a = np.where(sig &gt; 0, sig / (sig + alp + 1e-30) * (b - 1), 0.0)
+    return b, a
+
+def fdtd_te(lam, periods=30):
+    rad = lam / 2
+    half = int(round(2 * rad + lam / 4)) + npml
+    N, c = 2 * half + 2, half                           # rod centre at (c + 1/2, c + 1/2)
+    L = int(1.25 * rad)
+    ia, ib = c - L, c + 1 + L                           # box edges, on Ey (x) and Ex (y) nodes
+    inside = lambda x, y: (x - c - 0.5) ** 2 + (y - c - 0.5) ** 2 &lt; rad ** 2
+    I, J = np.meshgrid(np.arange(N), np.arange(N), indexing="ij")
+    cex = np.where(inside(I[:-1] + 0.5, J[:-1]), S / n_rod ** 2, S)       # Ex at (i+1/2, j)
+    cey = np.where(inside(I[:, :-1], J[:, :-1] + 0.5), S / n_rod ** 2, S)  # Ey at (i, j+1/2)
+    be, ae_ = cpml(N, 0.0); bh, ah_ = cpml(N, 0.5)
+    hz, ex, ey = np.zeros((N - 1, N - 1)), np.zeros((N - 1, N)), np.zeros((N, N - 1))
+    phx, phy = np.zeros_like(hz), np.zeros_like(hz)
+    pex, pey = np.zeros((N - 1, N - 2)), np.zeros((N - 2, N - 1))
+    w, T = 2 * np.pi * S / lam, int(round(lam / S))
+    steps = periods * T
+    inc_e, inc_h = np.zeros(N + steps), np.zeros(N + steps - 1)   # Ey at i, eta0*Hz at i + 1/2
+    F, Finc = np.zeros((N - 1, N - 1), complex), 0j
+    r = slice(ia, ib)                                   # Hz cells, and the edge nodes, of the box
+    for n in range(steps):
+        inc_h -= S * (inc_e[1:] - inc_e[:-1])
+        dx = ey[1:, :] - ey[:-1, :]; phx = bh[:, None] * phx + ah_[:, None] * dx
+        dy = ex[:, 1:] - ex[:, :-1]; phy = bh * phy + ah_ * dy
+        hz -= S * ((dx + phx) - (dy + phy))
+        hz[ia - 1, r] += S * inc_e[ia]                  # left: Ey there is a total-field value
+        hz[ib, r] -= S * inc_e[ib]                      # right (incident Ex = 0: no top/bottom)
+        inc_e[1:-1] -= S * (inc_h[1:] - inc_h[:-1])
+        inc_e[0] = min(1.0, n / (3 * T)) * np.sin(w * (n + 1))
+        dyh = hz[:, 1:] - hz[:, :-1]; pex = be[1:-1] * pex + ae_[1:-1] * dyh
+        ex[:, 1:-1] += cex[:, 1:-1] * (dyh + pex)
+        dxh = hz[1:, :] - hz[:-1, :]; pey = be[1:-1, None] * pey + ae_[1:-1, None] * dxh
+        ey[1:-1, :] -= cey[1:-1, :] * (dxh + pey)
+        ey[ia, r] += S * inc_h[ia - 1]                  # Hz just outside is scattered-field
+        ey[ib, r] -= S * inc_h[ib]
+        ex[r, ia] -= S * inc_h[r]                       # bottom and top: incident Hz is not zero
+        ex[r, ib] += S * inc_h[r]
+        if n &gt;= steps - 2 * T:                          # Hz is stored at time n + 1/2
+            ph = np.exp(-1j * w * (n + 0.5))
+            F += hz * ph
+            Finc += inc_h[c] * ph                       # incident Hz at the rod's centre
+    return F / Finc, c, rad
+
+def exact_te(ka, m, kr, phi, nmax=40):
+    out = np.zeros_like(phi, complex)
+    for n in range(-nmax, nmax + 1):
+        b_n = ((jvp(n, m * ka) * jv(n, ka) - m * jv(n, m * ka) * jvp(n, ka))
+               / (m * jv(n, m * ka) * h2vp(n, ka) - jvp(n, m * ka) * hankel2(n, ka)))
+        out += (-1j) ** n * b_n * hankel2(n, kr) * np.exp(1j * n * phi)
+    return out
+
+def on_circle(F, c, R, phi):                            # F[i, j] sits at (i + 1/2, j + 1/2)
+    x, y = c + R * np.cos(phi), c + R * np.sin(phi)
+    i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = x - i, y - j
+    return ((1 - fx) * (1 - fy) * F[i, j] + fx * (1 - fy) * F[i + 1, j]
+            + (1 - fx) * fy * F[i, j + 1] + fx * fy * F[i + 1, j + 1])
+
+phi = np.linspace(0, 2 * np.pi, 361)
+for lam in [20, 40, 80]:
+    F, c, rad = fdtd_te(lam)
+    R, k = 2 * rad, 2 * np.pi / lam
+    ex_ = exact_te(k * rad, n_rod, k * R, phi)
+    fd = on_circle(F, c, R, phi)
+    err = np.abs(fd - ex_).max() / np.abs(ex_).max()
+    print(f"{lam:3d} cells per wavelength: |Hs| forward {abs(fd[0]):.4f} (exact {abs(ex_[0]):.4f}), "
+          f"backward {abs(fd[180]):.4f} (exact {abs(ex_[180]):.4f}); largest error {100 * err:.2f}%")
+    if lam == 40:
+        keep = (fd, ex_, F, c, rad)
+
+fd, ex_, F, c, rad = keep
+fig, axs = plt.subplots(1, 2, figsize=(10, 3.9))
+axs[0].plot(np.degrees(phi), np.abs(ex_), "k-", lw=1.2, label="exact series")
+axs[0].plot(np.degrees(phi[::6]), np.abs(fd[::6]), "o", ms=3.5, color="tab:blue", label="FDTD, 40 cells/λ")
+axs[0].set_xlabel("scattering angle φ (degrees)"); axs[0].set_ylabel("|Hs| / |Hinc| at r = 2a")
+axs[0].set_xlim(0, 360); axs[0].legend(fontsize=8); axs[0].set_title("Glass rod, ka = π, TE", fontsize=9)
+axs[1].imshow(np.abs(F).T, origin="lower", cmap="magma", vmin=0, vmax=2)
+axs[1].add_patch(plt.Circle((c, c), rad, fill=False, color="w", lw=0.8))
+axs[1].set_title("|Hz|: total inside the box, scattered outside", fontsize=9)
+axs[1].set_xticks([]); axs[1].set_yticks([])
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The error is 4.9 per cent at 20 cells per wavelength, 0.9 per cent at 40 and 0.23 per cent at 80. The backward field is the most sensitive quantity in both polarisations, because it is small and comes from interference between waves reflected at the front and back of the rod. Notice that TE and TM give different patterns for the same rod: in TE the normal component of <em>E</em> drops by a factor <em>n</em>² as it crosses into the rod, and the backward scattering is about half as strong (0.148 of the incident field against 0.279 in TM). For a silver wire in TE this same discontinuity becomes a plasmon resonance, which we will simulate once metals have a Drude model in Part 8.</p>
+            <figure class="fig" data-fig="fig-fdtd6-cyl">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A rod in your browser.</strong> Each change runs a full FDTD simulation of the rod, with a TF/SF source, a 10-cell CPML and running Fourier transforms, and draws it against the exact series. Try a high-index rod (<em>n</em> = 3) at 15 and then 45 cells per wavelength and watch the error fall.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Practical Rules</h2>
+            <ul>
+              <li><strong>Polarisation:</strong> decide which field points along the axis before writing any code, and check the convention of every book you borrow from. For plasmons across a wire or rod, you need TE (TE<sub>z</sub>).</li>
+              <li><strong>Resolution:</strong> count cells per wavelength inside the densest material, not in air; 15–20 is a minimum for a few per cent, and curved surfaces and high indices need more.</li>
+              <li><strong>Time step:</strong> <em>S</em> = 0.5 is a safe default in 2D, well inside the limit 1/√2.</li>
+              <li><strong>CPML:</strong> 10–12 cells with <em>m</em> = 3, σ<sub>max</sub> ≈ σ<sub>opt</sub>, κ<sub>max</sub> = 1 and α<sub>max</sub> ≈ 0.05 (in units of 1/(η<sub>0</sub>Δ)) is a good default; raise κ for waveguides that run into the layer, and keep sources and scatterers a few cells or more from it.</li>
+              <li><strong>Steady state:</strong> for a continuous wave, compare Fourier amplitudes taken after different numbers of periods; for the rod here, 30 and 50 periods gave the same forward field to seven digits.</li>
+              <li><strong>Validation:</strong> before simulating anything new, reproduce a case with an exact answer, such as the rod series, at two resolutions.</li>
+            </ul>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: The 2D time step</div>
+              <p>A 2D grid has square cells of 5 nm. What is the largest stable time step, and what is Δ<em>t</em> at <em>S</em> = 0.5?</p>
+              <details><summary>Show solution</summary>
+              <p>Δ<em>t</em><sub>max</sub> = Δ/(<em>c</em>√2) = 5 × 10⁻⁹/(2.998 × 10⁸ × 1.414) = 11.8 as. At <em>S</em> = 0.5, Δ<em>t</em> = 8.34 as, the same as in Part 5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Which polarisation?</div>
+              <p>A long silver nanowire lies along <em>z</em>, and a laser beam travels along <em>x</em>, polarised along <em>y</em>. Which 2D polarisation should you simulate to see its transverse plasmon, and which fields does the code store?</p>
+              <details><summary>Show solution</summary>
+              <p><em>E</em> is along <em>y</em>, across the wire, so <em>H</em> is along <em>z</em>: this is TE (TE<sub>z</sub>), with <em>H</em><sub>z</sub>, <em>E</em><sub>x</sub> and <em>E</em><sub>y</sub>. The other polarisation, with <em>E</em> along the wire, does not excite the transverse plasmon.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Anisotropy</div>
+              <p>At 10 cells per wavelength and <em>S</em> = 0.5 the grid slows waves by 1.28 per cent along the axes and 0.41 per cent along the diagonals. After how many wavelengths of travel are the two out of step by half a wavelength?</p>
+              <details><summary>Show solution</summary>
+              <p>The phases differ by 0.0128 − 0.0041 = 0.0087 of a cycle per wavelength, so half a cycle takes 0.5/0.0087 ≈ 57 wavelengths. A pulse crossing a 60-wavelength grid would look visibly square.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: CPML coefficients</div>
+              <p>At the back of a 10-cell layer with <em>m</em> = 3, σ = σ<sub>opt</sub>, κ = 1 and α = 0, find <em>b</em> and <em>a</em> at <em>S</em> = 0.5.</p>
+              <details><summary>Show solution</summary>
+              <p>ση<sub>0</sub>Δ = 0.8 × 4 = 3.2, so <em>b</em> = <em>e</em><sup>−0.5 × 3.2</sup> = <em>e</em><sup>−1.6</sup> = 0.202 and <em>a</em> = (<em>b</em> − 1)/κ = −0.798. The effective derivative is about one fifth of the plain one after a single step, and ψ forgets its past by a factor of five each step.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Memory</div>
+              <p>A 2D TM grid of 2000 × 2000 cells has a 12-cell CPML. Compare the memory for the fields with the memory for ψ if ψ is stored only in the layer.</p>
+              <details><summary>Show solution</summary>
+              <p>Fields: 3 × 4 × 10⁶ × 8 bytes = 96 MB. Each ψ needs only a strip 12 cells deep on two sides: 2 × 12 × 2000 = 48 000 values, so four ψ arrays need about 1.5 MB, under 2 per cent of the fields. Keeping them over the whole grid, as our teaching code does, would cost 128 MB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: How many terms?</div>
+              <p>For a glass rod (<em>m</em> = 1.5) with <em>ka</em> = π, roughly how many terms of the series are needed, and why does a silver rod need more care?</p>
+              <details><summary>Show solution</summary>
+              <p>Terms fall off rapidly once |<em>n</em>| exceeds <em>mx</em> ≈ 4.7, so about |<em>n</em>| ≤ 4.7 + 4(4.7)<sup>1/3</sup> + 2 ≈ 13 is ample. A silver rod has a complex index, so the Bessel functions take complex arguments, and near a plasmon resonance a single term can dominate and be very sensitive to the permittivity.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Absorbing everything.</strong> No single set of CPML parameters is best for propagating waves, evanescent fields and very low frequencies at once; higher-order and multi-pole CFS layers, and automatic tuning, are still studied.</li>
+                <li><strong>Long-time stability.</strong> PMLs in some anisotropic and dispersive media can become unstable over very long runs; which combinations are safe, and why, is not fully settled.</li>
+                <li><strong>When is 2D good enough?</strong> A rod whose length is a few times its width, like a GLAD nanorod, is not infinite. How well a 2D cross-section predicts the fields and SERS enhancement of a finite rod is a question Part 13 returns to.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Measure anisotropy at the stability limit.</strong> In the point-source program, set <em>S</em> = 0.7 and check that the diagonal wave is almost exactly at <em>c</em>, as Part 3 predicted for <em>S</em> = 1/√2.</li>
+                <li><strong>Find the corners.</strong> In the CPML program, move the probe into a corner of the inner region. Which parameter matters most there?</li>
+                <li><strong>A metal rod.</strong> Replace the glass with a perfect conductor (set <em>E</em><sub>z</sub> = 0 inside the rod) and compare with the series coefficient <em>c</em><sub>n</sub> = −<em>J</em><sub>n</sub>(<em>x</em>)/<em>H</em><sub>n</sub><sup>(2)</sup>(<em>x</em>).</li>
+                <li><strong>Average the permittivity.</strong> Give each cell on the rod’s edge the area-weighted average of 1 and <em>n</em>² and see how much the error at 20 cells per wavelength improves.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-16">
+            <h2>16. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> TE and TM mean the same thing in every book. <strong>Reality:</strong> FDTD texts name the field transverse to the axis; many optics and waveguide texts name the opposite one. Always check which field points along the axis.</li>
+                <li><strong>Myth:</strong> The 1D PML can simply be used on each side of a 2D grid. <strong>Reality:</strong> It is matched only at normal incidence; the angle-independent layer needs split fields or coordinate stretching.</li>
+                <li><strong>Myth:</strong> A thicker or more lossy PML always absorbs better. <strong>Reality:</strong> Too much conductivity reflects at the grading; there is an optimum, near σ<sub>opt</sub>, for each thickness.</li>
+                <li><strong>Myth:</strong> A 2D simulation is a cheap 3D simulation. <strong>Reality:</strong> It models a structure infinitely long in one direction, with its own physics: cylindrical waves fall as 1/√<em>r</em> and every pulse leaves a slowly decaying tail.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-17">
+            <h2>17. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>In 2D the fields split into TM (E<sub>z</sub>, H<sub>x</sub>, H<sub>y</sub>) and TE (H<sub>z</sub>, E<sub>x</sub>, E<sub>y</sub>); plasmons across a wire or rod need TE.</li>
+                <li>The 2D Yee grid needs S ≤ 1/√2, and its speed depends on direction, exactly as the 2D dispersion relation predicts.</li>
+                <li>The CPML replaces each derivative across the layer by (1/κ)∂ + ψ, with ψ updated by a one-line recursion; with α it also absorbs slow and near fields.</li>
+                <li>A 10-cell CPML at σ<sub>opt</sub> reached −92 dB where Mur edges gave −22 dB.</li>
+                <li>Validate against an exact answer: a staircased glass rod matched the Bessel series to about 1 per cent at 40 cells per wavelength, improving as the grid is refined.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-18">
+            <h2>18. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lord Rayleigh (John William Strutt)</td>
+                <td style="padding:0.6rem 0.8rem;">England, 1918</td>
+                <td style="padding:0.6rem 0.8rem;">The scattering of light by a dielectric cylinder</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the exact series that 2D codes are still checked against.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James R. Wait</td>
+                <td style="padding:0.6rem 0.8rem;">Canada, 1955</td>
+                <td style="padding:0.6rem 0.8rem;">Scattering by a dielectric cylinder at oblique incidence</td>
+                <td style="padding:0.6rem 0.8rem;">Extended the rod solution to any angle, where TE and TM mix.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Mustafa Kuzuoglu and Raj Mittra</td>
+                <td style="padding:0.6rem 0.8rem;">Turkey and USA, 1996</td>
+                <td style="padding:0.6rem 0.8rem;">The complex-frequency-shifted (CFS) stretching</td>
+                <td style="padding:0.6rem 0.8rem;">Added κ and α, so that PMLs absorb evanescent and low-frequency fields.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">J. Alan Roden and Stephen Gedney</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 2000</td>
+                <td style="padding:0.6rem 0.8rem;">The convolutional PML (CPML)</td>
+                <td style="padding:0.6rem 0.8rem;">Made the CFS layer a few lines of code in any medium; the default absorber in FDTD today.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-19">
+            <h2>19. Test Yourself</h2>
+            <p>Ten quick questions on 2D FDTD and the CPML.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-20">
+            <h2>20. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bohren, C. F. &amp; Huffman, D. R.</strong> (1983). <em>Absorption and Scattering of Light by Small Particles</em>, chapter 8. New York: Wiley.</li>
+              <li id="ref-2"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition, chapters 3 and 7. Norwood, MA: Artech House.</li>
+              <li id="ref-3"><strong>Bérenger, J.-P.</strong> (1994). "A perfectly matched layer for the absorption of electromagnetic waves." <em>Journal of Computational Physics</em>, 114(2): 185–200.</li>
+              <li id="ref-4"><strong>Chew, W. C. &amp; Weedon, W. H.</strong> (1994). "A 3D perfectly matched medium from modified Maxwell’s equations with stretched coordinates." <em>Microwave and Optical Technology Letters</em>, 7(13): 599–604.</li>
+              <li id="ref-5"><strong>Kuzuoglu, M. &amp; Mittra, R.</strong> (1996). "Frequency dependence of the constitutive parameters of causal perfectly matched anisotropic absorbers." <em>IEEE Microwave and Guided Wave Letters</em>, 6(12): 447–449.</li>
+              <li id="ref-6"><strong>Roden, J. A. &amp; Gedney, S. D.</strong> (2000). "Convolution PML (CPML): an efficient FDTD implementation of the CFS-PML for arbitrary media." <em>Microwave and Optical Technology Letters</em>, 27(5): 334–339.</li>
+              <li id="ref-7"><strong>Schneider, J. B.</strong> (2010). <em>Understanding the Finite-Difference Time-Domain Method</em>, chapters 8 and 11. Free online textbook, Washington State University.</li>
+              <li id="ref-8"><strong>Rayleigh, Lord</strong> (1918). "The dispersal of light by a dielectric cylinder." <em>Philosophical Magazine</em>, 36: 365–376.</li>
+              <li id="ref-9"><strong>Wait, J. R.</strong> (1955). "Scattering of a plane wave from a circular dielectric cylinder at oblique incidence." <em>Canadian Journal of Physics</em>, 33: 189–195.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-two-dimensions.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-two-dimensions.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026fdtd,
+  author = {Naik, Rakesh},
+  title  = {FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-two-dimensions.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 6 of 14)</div>
+  <div class="series-banner-links">
+    <a href="sources-and-measurements.html">← Part 5: Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/fdtd-in-two-dimensions.js"></script>
+</body>
+</html>
