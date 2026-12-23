@@ -14358,5 +14358,35 @@ window.RNLEARN_GLOSSARY = [
   "Ragone chart",
   "A plot of power per kilogram against energy per kilogram for energy stores.",
   []
+ ],
+ [
+  "Electric current",
+  "A flow of electric charge, measured in amperes.",
+  [
+   "current"
+  ]
+ ],
+ [
+  "Ampere",
+  "The unit of current: one coulomb per second.",
+  [
+   "amperes",
+   "amps"
+  ]
+ ],
+ [
+  "Resistance",
+  "The ratio of voltage to current, measured in ohms.",
+  []
+ ],
+ [
+  "Kirchhoff’s rules",
+  "Currents at a junction balance and voltages round a loop add to zero.",
+  []
+ ],
+ [
+  "Kilowatt-hour",
+  "The energy of one kilowatt for one hour, 3.6 million joules.",
+  []
  ]
 ];
