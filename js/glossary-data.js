@@ -14570,6 +14570,149 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Yee cell",
+  "The building block of an FDTD grid: a small box with electric field components on its edges and magnetic field components at the centres of its faces, so each is surrounded by a loop of the other.",
+  [
+   "Yee cells",
+   "Yee grid",
+   "Yee lattice",
+   "Yee scheme",
+   "Yee algorithm"
+  ]
+ ],
+ [
+  "Staggered grid",
+  "A grid on which different quantities are stored at points offset by half a cell, so that central differences of one land exactly where the other is stored.",
+  [
+   "staggered grids"
+  ]
+ ],
+ [
+  "Leapfrog scheme",
+  "A way of stepping two coupled quantities in time by updating them alternately at half-step offsets, each from the newest value of the other. It conserves energy for oscillators and waves.",
+  [
+   "leapfrog",
+   "leapfrog method",
+   "leapfrog integration"
+  ]
+ ],
+ [
+  "Central difference",
+  "An estimate of a derivative from the values a half step either side of a point, (f(x + h/2) − f(x − h/2))/h, whose error falls as h².",
+  [
+   "central differences",
+   "centred difference",
+   "centered difference"
+  ]
+ ],
+ [
+  "Courant number",
+  "The ratio S = cΔt/Δx of how far light travels in one time step to the size of a grid cell. An explicit FDTD simulation is stable only if S is small enough: 1 in 1D, 1/√2 in 2D and 1/√3 in 3D for square cells.",
+  [
+   "Courant condition",
+   "Courant limit",
+   "CFL condition",
+   "Courant–Friedrichs–Lewy condition"
+  ]
+ ],
+ [
+  "Numerical dispersion",
+  "The error that makes waves on a computational grid travel at slightly the wrong speed, by an amount that depends on wavelength and direction. It shrinks as the square of the cell size.",
+  [
+   "grid dispersion",
+   "numerical phase velocity"
+  ]
+ ],
+ [
+  "Von Neumann stability analysis",
+  "A test of a time-stepping scheme in which a single Fourier mode is followed for one step; the scheme is stable only if no mode is amplified.",
+  [
+   "von Neumann analysis"
+  ]
+ ],
+ [
+  "Absorbing boundary condition",
+  "A rule applied at the edge of a computational grid that lets outgoing waves leave with little reflection, imitating open space.",
+  [
+   "absorbing boundary conditions",
+   "absorbing boundary",
+   "absorbing boundaries"
+  ]
+ ],
+ [
+  "Mur boundary condition",
+  "An absorbing boundary condition for FDTD, published by Gerrit Mur in 1981, based on a one-way wave equation applied at the edge of the grid.",
+  [
+   "Mur boundary",
+   "Mur’s boundary",
+   "Mur's boundary",
+   "Mur condition"
+  ]
+ ],
+ [
+  "Perfectly matched layer",
+  "An artificial absorbing layer, introduced by Jean-Pierre Bérenger in 1994, whose impedance matches the medium it borders, so that waves enter it without reflection at any angle or frequency and then decay.",
+  [
+   "PML",
+   "perfectly matched layers",
+   "CPML",
+   "convolutional PML"
+  ]
+ ],
+ [
+  "Total-field/scattered-field method",
+  "A way of injecting a plane wave into an FDTD grid: a box holds the total field and the region around it holds only the scattered field, with the known incident field added or subtracted where updates cross the box boundary.",
+  [
+   "TF/SF",
+   "TFSF",
+   "total-field/scattered-field",
+   "total-field/scattered-field source"
+  ]
+ ],
+ [
+  "Modulated Gaussian pulse",
+  "A Gaussian envelope on a sinusoidal carrier, whose spectrum is a Gaussian centred on the carrier frequency; used to excite a chosen band of frequencies in one simulation.",
+  [
+   "modulated Gaussian",
+   "modulated Gaussians",
+   "modulated Gaussian pulses"
+  ]
+ ],
+ [
+  "Complex-frequency-shifted PML",
+  "A perfectly matched layer whose coordinate stretching s = κ + σ/(α + jωε₀) includes a real stretch κ and a frequency shift α, so that it also absorbs evanescent and low-frequency fields; usually implemented as the convolutional PML.",
+  [
+   "CFS-PML",
+   "CFS PML",
+   "complex-frequency-shifted PML"
+  ]
+ ],
+ [
+  "Hankel function",
+  "A combination of Bessel functions, H = J ± jY, that describes an outgoing or incoming cylindrical wave; the exact field of a line source and of light scattered by a rod are written with Hankel functions.",
+  [
+   "Hankel functions"
+  ]
+ ],
+ [
+  "Mie theory",
+  "The exact solution, published by Gustav Mie in 1908, for the scattering and absorption of a plane wave by a homogeneous sphere, written as a series of vector spherical harmonics with coefficients a_n and b_n for each multipole order.",
+  [
+   "Mie series",
+   "Mie solution",
+   "Mie coefficients"
+  ]
+ ],
+ [
+  "Subgridding",
+  "Embedding a finer FDTD grid, with a shorter time step, inside a coarser one around a small region, so that small features can be resolved without refining the whole grid.",
+  [
+   "subgrid",
+   "subgrids",
+   "local grid refinement"
+  ]
+ ],
+ [
   "Light year",
   "The distance light travels in a year, about 9.46 trillion km.",
   [

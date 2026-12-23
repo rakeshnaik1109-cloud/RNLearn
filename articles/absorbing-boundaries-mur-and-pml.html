@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer — RNLearn</title>
+  <meta name="description" content="Letting waves leave an FDTD grid: one-way wave equations, Mur’s absorbing boundary, reflection against angle, and Bérenger’s perfectly matched layer built and tuned in 1D Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/absorbing-boundaries-mur-and-pml.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer — RNLearn">
+  <meta property="og:description" content="Letting waves leave an FDTD grid: one-way wave equations, Mur’s absorbing boundary, reflection against angle, and Bérenger’s perfectly matched layer built and tuned in 1D Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/absorbing-boundaries-mur-and-pml.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer — RNLearn">
+  <meta name="twitter:description" content="Letting waves leave an FDTD grid: one-way wave equations, Mur’s absorbing boundary, reflection against angle, and Bérenger’s perfectly matched layer built and tuned in 1D Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer",
+    "description": "Letting waves leave an FDTD grid: one-way wave equations, Mur’s absorbing boundary, reflection against angle, and Bérenger’s perfectly matched layer built and tuned in 1D Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/absorbing-boundaries-mur-and-pml.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer</h1>
+        <p class="article-standfirst">
+          A computer’s memory ends somewhere, but the universe does not. Absorbing boundaries let waves leave the grid as if it went on for ever, and the best of them, the perfectly matched layer, reflects less than one part in a million.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>15 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 4 of 14)</div>
+  <div class="series-banner-links">
+    <a href="stability-and-numerical-dispersion.html">← Part 3: Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be</a>
+    <a href="sources-and-measurements.html">Part 5: Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Edge of the World</a></li>
+              <li><a class="toc-link" href="#section-2">2. How Badly Do Edges Reflect?</a></li>
+              <li><a class="toc-link" href="#section-3">3. One-Way Wave Equations</a></li>
+              <li><a class="toc-link" href="#section-4">4. Mur’s Boundary</a></li>
+              <li><a class="toc-link" href="#section-5">5. Reflection Against Angle</a></li>
+              <li><a class="toc-link" href="#section-6">6. A Layer That Absorbs Without Reflecting</a></li>
+              <li><a class="toc-link" href="#section-7">7. Grading and Tuning the PML</a></li>
+              <li><a class="toc-link" href="#section-8">8. From PML to CPML, and Practical Rules</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how to end a grid without a wall. Most problems in optics are open: light scattered by a nanoparticle should fly away for ever. A finite grid must imitate that. We build two solutions in one dimension and measure how well they work: Gerrit Mur’s absorbing boundary condition, from a one-way wave equation, and Jean-Pierre Bérenger’s perfectly matched layer, a slab of artificial material that swallows waves without reflecting them.</p>
+            <p><strong>You need:</strong> <a href="fdtd-in-one-dimension.html">Part 2</a> (the 1D code and lossy materials) and <a href="stability-and-numerical-dispersion.html">Part 3</a> (numerical dispersion).</p>
+            <p><strong>Try:</strong> three interactive figures: send a pulse into four kinds of boundary and measure the echo, compare reflection against angle for Mur boundaries and the PML, and tune a real PML’s conductivity. Three Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Edge of the World</h2>
+            <p>A silver nanorod scatters light in every direction. In the laboratory that light leaves and never returns. In a simulation the grid has to stop somewhere, and whatever rule we apply at its edge decides whether the scattered light leaves or bounces back to interfere with the very fields we want to compute. A reflection of 1 per cent in amplitude can shift a computed resonance or invent a fake one. The task of an <strong>absorbing boundary</strong> is to make the edge of the grid invisible.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 completes the basic one-dimensional toolkit.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. How Badly Do Edges Reflect?</h2>
+            <p>Measuring reflection needs care, because the incident and reflected pulses overlap near the boundary. The clean way is the same trick as for the spectra of Part 2: run the simulation twice, once with the boundary being tested and once with the grid made so long that its far edges are never reached in the time available. At a probe point, the difference between the two runs is exactly what the boundary sent back. We quote it in decibels, 20 log<sub>10</sub> of the amplitude ratio: −20 dB is 10 per cent, −60 dB is one part in a thousand, −100 dB is one part in a hundred thousand.</p>
+            <p>Throughout this part we use <em>S</em> = 0.5, as a 2D or 3D code must, so the “copy the neighbour” trick of Part 2, exact only at <em>S</em> = 1, no longer works.</p>
+            <figure class="fig" data-fig="fig-fdtd4-live">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Four ways to end a grid.</strong> A pulse is launched in the middle of a short grid at <em>S</em> = 0.5. Choose the boundary; the readout gives the strongest echo as a fraction of the pulse, measured against a reference run. Narrow the pulse to make Mur’s boundary struggle.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. One-Way Wave Equations</h2>
+            <p>The 1D wave equation can be factored into two pieces, one for each direction of travel:</p>
+            <div class="eq-box">
+              <div class="eq-name">Factoring the wave equation</div>
+              $$\left(\frac{\partial^2}{\partial x^2} - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}\right)E = \left(\frac{\partial}{\partial x} - \frac{1}{c}\frac{\partial}{\partial t}\right)\left(\frac{\partial}{\partial x} + \frac{1}{c}\frac{\partial}{\partial t}\right)E = 0$$
+            </div>
+            <p>Any wave moving to the right, <em>E</em> = <em>f</em>(<em>x</em> − <em>ct</em>), satisfies ∂<em>E</em>/∂<em>x</em> + (1/<em>c</em>)∂<em>E</em>/∂<em>t</em> = 0 exactly, and a wave moving to the left does not. So if we impose this <strong>one-way wave equation</strong> at the right edge, right-moving waves pass out freely and nothing can come back in. Björn Engquist and Andrew Majda put this idea on a firm mathematical footing in 1977. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>In two dimensions a wave can hit the boundary at an angle θ, and the exact one-way equation then involves √(1 − sin²θ), which cannot be written with a finite number of derivatives. Engquist and Majda approximated the square root: by 1 (first order, exact only at normal incidence) and by a rational (Padé) approximation (second order, good to larger angles). For a plane wave meeting a continuous boundary at angle θ, these give reflection coefficients</p>
+            <div class="eq-box">
+              <div class="eq-name">Reflection of first- and second-order absorbing boundaries</div>
+              $$R_1(\theta) = \left|\frac{\cos\theta - 1}{\cos\theta + 1}\right|, \qquad R_2(\theta) = R_1(\theta)^2$$
+            </div>
+            <p>Both vanish at normal incidence and both approach 1 as the wave grazes the boundary. That is a fundamental weakness: no local boundary condition built from a few derivatives absorbs waves at every angle.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Mur’s Boundary</h2>
+            <p>In 1981 Gerrit Mur, at Delft University of Technology in the Netherlands, showed how to discretise these conditions on the Yee grid so that they fit seamlessly with the FDTD updates. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The trick is to write the one-way equation at the point halfway between the last two <em>E</em> nodes, half a step in the future, and to average in space and time so that every derivative is a central difference. Solving for the new edge value gives</p>
+            <div class="eq-box">
+              <div class="eq-name">Mur’s first-order boundary (right edge, node N)</div>
+              $$E_N^{\,n+1} = E_{N-1}^{\,n} + \frac{S - 1}{S + 1}\,\Big(E_{N-1}^{\,n+1} - E_N^{\,n}\Big)$$
+            </div>
+            <p>At <em>S</em> = 1 the bracket disappears and this is exactly the copy trick of Part 2. At other values of <em>S</em> it corrects for the wave not moving a whole cell per step. It needs only the edge values from the previous step, and it costs nothing.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# How much does each grid edge reflect? 1D, S = 0.5 (so the "copy the neighbour" trick is no longer exact).
+S, N, steps = 0.5, 600, 1400
+src, probe = 300, 400
+width = 20.0                                   # pulse width in time steps (10 cells at S = 0.5)
+k_mur = (S - 1) / (S + 1)
+
+def run(boundary, n_cells=N):
+    ez, hy = np.zeros(n_cells), np.zeros(n_cells - 1)
+    trace = np.zeros(steps)
+    old = {"l0": 0.0, "l1": 0.0, "r0": 0.0, "r1": 0.0}
+    for n in range(steps):
+        hy += S * (ez[1:] - ez[:-1])
+        # remember edge values before the E update (Mur needs time level n)
+        old["l0"], old["l1"], old["r0"], old["r1"] = ez[0], ez[1], ez[-1], ez[-2]
+        ez[1:-1] += S * (hy[1:] - hy[:-1])
+        if boundary == "copy":                      # the S = 1 trick, used at the wrong S
+            ez[0], ez[-1] = old["l1"], old["r1"]
+        elif boundary == "mur":                     # Mur's first-order absorbing boundary
+            ez[0] = old["l1"] + k_mur * (ez[1] - old["l0"])
+            ez[-1] = old["r1"] + k_mur * (ez[-2] - old["r0"])
+        # "pec": leave ez[0] = ez[-1] = 0
+        ez[src] += np.exp(-((n - 4 * width) / width) ** 2)
+        trace[n] = ez[probe]
+    return trace
+
+ref = run("pec", n_cells=N + 4000)             # right edge so far away that nothing returns in time
+inc = np.abs(ref).max()
+for b in ["pec", "copy", "mur"]:
+    tr = run(b)
+    refl = np.abs(tr - ref).max() / inc
+    print(f"{b:5s}: reflected / incident = {refl:.2e}  ({20 * np.log10(refl):6.1f} dB)")
+    plt.plot(tr - ref, label=b)
+plt.xlabel("time step")
+plt.ylabel("reflected field at the probe")
+plt.legend()
+plt.title("Mur's boundary at S = 0.5 reflects far less than a wall or the S = 1 trick")
+plt.tight_layout()
+plt.show()
+
+# Mur's condition is exact only for a wave moving at exactly the speed it assumes.
+# On the grid, short wavelengths move slower (Part 3), so they reflect more:
+for width in [10.0, 20.0, 40.0, 80.0]:
+    globals()["width"] = width
+    ref = run("pec", n_cells=N + 4000)
+    tr = run("mur")
+    print(f"pulse width {width * S:4.0f} cells: Mur reflection {20 * np.log10(np.abs(tr - ref).max() / np.abs(ref).max()):6.1f} dB")</code></pre>
+            <p>At <em>S</em> = 0.5, a metal wall sends back 99 per cent of the pulse (−0.0 dB, the sign flipped), and the copy trick, used at the wrong <em>S</em>, sends back a third of it (−9.6 dB). Mur’s condition sends back 0.09 per cent (−60.7 dB) for a pulse 10 cells wide. The remaining reflection comes from numerical dispersion. Mur’s condition assumes waves travel at exactly <em>c</em>; on the grid, short waves travel slower (Part 3) and are partly reflected. So narrow pulses reflect more: −50.7 dB for a pulse 5 cells wide, improving to −84.6 dB at 40 cells. In 1D, then, Mur’s boundary is excellent. Its problem is angles.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Reflection Against Angle</h2>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Reflection of a plane wave hitting an absorbing boundary at angle theta (continuous-space theory).
+theta = np.radians(np.linspace(0, 89, 300))
+c = np.cos(theta)
+
+R_mur1 = np.abs((c - 1) / (c + 1))          # first-order Engquist-Majda / Mur
+R_mur2 = R_mur1**2                           # second-order (Pade) version
+
+# A graded PML of d cells with sigma(x) = sigma_max (x/d)^m, backed by a perfect conductor:
+#   R(theta) = exp(-2 eta0 sigma_max d dx cos(theta) / (m + 1))
+m, d = 3, 10
+sigma_dx = 0.8 * (m + 1)                     # eta0 * sigma_max * dx at the usual "optimum"
+R_pml = np.exp(-2 * sigma_dx * d * c / (m + 1))
+
+for deg in [0, 30, 45, 60, 75, 85]:
+    k = np.argmin(np.abs(np.degrees(theta) - deg))
+    to_db = lambda r: "     none" if r &lt; 1e-12 else f"{20 * np.log10(r):6.1f} dB"
+    print(f"{deg:2d} deg: Mur-1 {to_db(R_mur1[k])}, Mur-2 {to_db(R_mur2[k])}, PML (theory) {to_db(R_pml[k])}")
+
+with np.errstate(divide="ignore"):
+    for R, name in [(R_mur1, "Mur, first order"), (R_mur2, "Mur, second order"), (R_pml, f"PML theory, {d} cells, m = {m}")]:
+        plt.plot(np.degrees(theta), 20 * np.log10(R), label=name)
+plt.ylim(-160, 0)
+plt.xlabel("angle of incidence (degrees)")
+plt.ylabel("reflection (dB)")
+plt.legend()
+plt.title("Local absorbing conditions fail at grazing angles; a PML (in theory) does not")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>At 30° a first-order boundary reflects −22.8 dB, already worse than Mur in 1D by a factor of a thousand in amplitude; at 60°, −9.5 dB, a third of the wave; at 85°, almost everything. The second-order version doubles the decibels but has the same weakness at grazing angles. For scattering problems, where waves hit the boundary at every angle, this is not good enough, and refinements such as higher-order and Liao boundaries only push the problem further out. The real cure is not a better condition at the edge but a better material beyond it.</p>
+            <figure class="fig" data-fig="fig-fdtd4-angle">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Reflection against angle.</strong> First- and second-order Mur boundaries, and the continuum theory of a graded PML. Change the PML’s thickness, grading power and conductivity.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. A Layer That Absorbs Without Reflecting</h2>
+            <p>An obvious idea is to surround the grid with an absorbing material, a lossy layer like those of Part 2, backed by a metal wall. Any wave that enters is attenuated on the way in and again on the way back out. The trouble is getting in. A material with electric conductivity σ has a different impedance from vacuum, so the wave partly reflects at its surface, and the more absorbing the layer, the stronger that reflection. Our program finds that a 10-cell layer with only electric conductivity reflects as strongly as a metal wall.</p>
+            <p>The fix is to give the layer a <strong>magnetic</strong> conductivity σ<sub>m</sub> as well, an unphysical but perfectly computable term −σ<sub>m</sub><em>H</em> in Faraday’s law. The impedance of a lossy medium is</p>
+            <div class="eq-box">
+              <div class="eq-name">Impedance of a medium with electric and magnetic losses</div>
+              $$\eta = \sqrt{\frac{j\omega\mu_0 + \sigma_m}{j\omega\varepsilon_0 + \sigma}} = \eta_0\sqrt{\frac{1 + \sigma_m/(j\omega\mu_0)}{1 + \sigma/(j\omega\varepsilon_0)}}$$
+            </div>
+            <p>If σ<sub>m</sub>/μ<sub>0</sub> = σ/ε<sub>0</sub>, the two brackets are equal and η = η<sub>0</sub> exactly, at every frequency. The wave enters with no reflection at all, then decays as exp(−ση<sub>0</sub><em>x</em>). In 1D this is the <strong>perfectly matched layer</strong>. In normalised units the matching condition has a pleasant form: the <em>E</em> and <em>H</em> updates get identical loss coefficients, σΔ<em>t</em>/(2ε<sub>0</sub>) = ση<sub>0</sub>Δ<em>x</em><em>S</em>/2, each evaluated at its own staggered position.</p>
+            <p>In two and three dimensions the matching must also hold for waves arriving at an angle, which the simple layer above does not do. Jean-Pierre Bérenger’s 1994 insight was to split each field component into two parts, one for each transverse direction, and apply the loss only to the part travelling into the layer. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The result is reflectionless, in the continuum, for every angle and every frequency. Weng Cho Chew and William Weedon soon showed that the same layer can be seen as a <strong>stretching of the coordinate</strong> normal to the boundary into the complex plane, <em>x</em> → <em>x</em>(1 + σ/(<em>j</em>ωε<sub>0</sub>)), which turns oscillating waves into decaying ones without changing anything else about them. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> That picture is how PMLs are understood and generalised today. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Grading and Tuning the PML</h2>
+            <p>The continuum PML is perfect; the discretised one is not. A sudden jump in σ from zero to a large value is a sudden change in the update coefficients, and the grid reflects at it. So σ is switched on gradually across the layer, usually as a polynomial, σ(<em>x</em>) = σ<sub>max</sub>(<em>x</em>/<em>d</em>)<sup>m</sup> with <em>m</em> = 3 or 4, where <em>x</em> is the depth into a layer of thickness <em>d</em>. A wave that crosses the layer, reflects from the metal wall behind it and crosses back is reduced to</p>
+            <div class="eq-box">
+              <div class="eq-name">Theoretical reflection of a graded PML</div>
+              $$R(\theta) = \exp\!\left(-\frac{2\,\eta_0\,\sigma_{\max}\,d\cos\theta}{m + 1}\right), \qquad \sigma_{\text{opt}} \approx \frac{0.8\,(m+1)}{\eta_0\,\Delta x}$$
+            </div>
+            <p>The theoretical reflection can be made as small as we like by raising σ<sub>max</sub>. In practice, too large a σ<sub>max</sub> makes the grading so steep from cell to cell that discretisation reflections take over. The best value balances the two. A widely used rule of thumb, σ<sub>opt</sub> above, comes from many numerical experiments. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A 1D perfectly matched layer: a graded layer with electric conductivity sigma and magnetic
+# conductivity sigma_m = sigma * mu0/eps0. Its impedance equals eta0, so in the continuum a wave
+# enters without reflection and decays. On the grid, small reflections come from the grading.
+S, inner, steps = 0.5, 400, 2000
+src, probe = 150, 250
+
+def run(n_pml, ratio, m=3, matched=True, pad=0):
+    """ratio = sigma_max / sigma_opt, with sigma_opt = 0.8 (m + 1) / (eta0 dx)."""
+    N = inner + 2 * n_pml + 2 * pad              # pad: extra empty cells on both sides
+    off = n_pml + pad
+    x_e = np.arange(N, dtype=float)              # Ez positions (in cells)
+    x_h = x_e[:-1] + 0.5                         # Hy positions
+    def depth(x):                                # how far into a PML, as a fraction of its thickness
+        left = np.clip((n_pml - x) / max(n_pml, 1), 0, 1)
+        right = np.clip((x - (N - 1 - n_pml)) / max(n_pml, 1), 0, 1)
+        return np.maximum(left, right)
+    # loss per half step: sigma dt / (2 eps0) = eta0 sigma dx S / 2
+    l_max = 0.5 * S * ratio * 0.8 * (m + 1)
+    le = l_max * depth(x_e) ** m
+    lh = l_max * depth(x_h) ** m if matched else np.zeros(N - 1)
+    ca, cb = (1 - le) / (1 + le), S / (1 + le)
+    da, db = (1 - lh) / (1 + lh), S / (1 + lh)
+    ez, hy = np.zeros(N), np.zeros(N - 1)
+    trace = np.zeros(steps)
+    for n in range(steps):
+        hy = da * hy + db * (ez[1:] - ez[:-1])
+        ez[1:-1] = ca[1:-1] * ez[1:-1] + cb[1:-1] * (hy[1:] - hy[:-1])
+        ez[off + src] += np.exp(-((n - 50) / 12) ** 2)
+        trace[n] = ez[off + probe]
+    return trace
+
+ref = run(0, 0, pad=3000)                         # no PML, walls too far away to matter
+inc = np.abs(ref).max()
+db = lambda tr: 20 * np.log10(np.abs(tr - ref).max() / inc)
+
+# Without the magnetic loss the layer is badly mismatched and acts almost like a metal wall:
+print(f"10-cell layer, electric conductivity only:  {db(run(10, 1.0, matched=False)):6.1f} dB")
+ratios = np.logspace(-1, 1, 25)
+for n_pml in [5, 10, 20]:
+    R = [db(run(n_pml, r)) for r in ratios]
+    plt.semilogx(ratios, R, "o-", ms=3, label=f"{n_pml} cells")
+    best = int(np.argmin(R))
+    print(f"matched PML, {n_pml:2d} cells: at sigma_opt {db(run(n_pml, 1.0)):6.1f} dB; "
+          f"best {R[best]:6.1f} dB at {ratios[best]:.2f} x sigma_opt")
+plt.xlabel("sigma_max / sigma_opt")
+plt.ylabel("reflection (dB)")
+plt.legend(title="PML thickness")
+plt.title("Too little loss or too much: both reflect")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The measured curves are U-shaped: too little loss and the wave survives the round trip; too much and the layer itself reflects. A 5-cell PML reaches −57 dB at σ<sub>opt</sub> (−65 dB at its best); 10 cells reach −86 dB; 20 cells reach −104 dB, better than one part in a hundred thousand, with the best values within a factor of two of σ<sub>opt</sub>. Compare Mur’s −61 dB in 1D, and remember that, unlike Mur’s condition, the PML works at almost any angle in 2D and 3D.</p>
+            <figure class="fig" data-fig="fig-fdtd4-pml">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Tuning a PML.</strong> Each point is a real 1D simulation run in your browser: the strongest echo from a graded PML (<em>m</em> = 3) as its maximum conductivity is varied. The dashed line is the continuum theory, which ignores the grid.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. From PML to CPML, and Practical Rules</h2>
+            <p>Bérenger’s split fields double the memory in the layer and absorb some waves poorly. Two problems matter most. <strong>Evanescent waves</strong>, which decay rather than travel, as near a nanoparticle or in a waveguide, are not attenuated by the stretching factor σ/(<em>j</em>ωε<sub>0</sub>), which only acts on oscillation. And <strong>very low frequencies</strong> see an enormous stretching that causes late-time reflections. The <em>complex-frequency-shifted</em> stretching of Kuzuoglu and Mittra, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Complex-frequency-shifted (CFS) stretching</div>
+              $$s_x = \kappa_x + \frac{\sigma_x}{\alpha_x + j\omega\varepsilon_0}$$
+            </div>
+            <p>adds a real stretch κ that speeds the decay of evanescent waves and a shift α that tames low frequencies. Roden and Gedney showed in 2000 how to implement it with a running convolution that needs only a few extra arrays in the layer: the <strong>convolutional PML</strong> or CPML. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> An alternative, the uniaxial PML of Sacks and colleagues, treats the layer as a real anisotropic material. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> We build the CPML in 2D in Part 6. Meanwhile, rules that hold for all of them:</p>
+            <ul>
+              <li><strong>Thickness:</strong> 8–20 cells is typical; thicker for low frequencies or strongly evanescent fields.</li>
+              <li><strong>Distance:</strong> keep sources and scatterers some distance from the PML, often half a wavelength or more, so that their evanescent near fields have decayed before reaching it.</li>
+              <li><strong>Materials:</strong> anything that touches the PML, such as a substrate or a waveguide, must continue straight through it, or its end will reflect.</li>
+              <li><strong>Stability:</strong> PMLs can become unstable over long runs in some anisotropic or dispersive materials; CPML with α &gt; 0 avoids most of these problems.</li>
+            </ul>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Decibels</div>
+              <p>A boundary reflects −40 dB. What fraction of the amplitude, and of the power, comes back?</p>
+              <details><summary>Show solution</summary>
+              <p>Amplitude ratio 10<sup>−40/20</sup> = 0.01, 1 per cent. Power is the square, 10⁻⁴.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Mur at the magic step</div>
+              <p>Show that Mur’s first-order condition reduces to the copy trick of Part 2 when <em>S</em> = 1.</p>
+              <details><summary>Show solution</summary>
+              <p>(<em>S</em> − 1)/(<em>S</em> + 1) = 0, so <em>E</em><sub>N</sub><sup>n+1</sup> = <em>E</em><sub>N−1</sub><sup>n</sup>: the edge takes its neighbour’s previous value.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Mur at 45°</div>
+              <p>What does a first-order Mur boundary reflect for a plane wave at 45°?</p>
+              <details><summary>Show solution</summary>
+              <p>cos 45° = 0.707, so <em>R</em><sub>1</sub> = 0.293/1.707 = 0.172, about 17 per cent in amplitude, or −15.3 dB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Theoretical PML reflection</div>
+              <p>A 10-cell PML with <em>m</em> = 3 uses σ<sub>max</sub> = σ<sub>opt</sub>. What is its continuum reflection at normal incidence and at 60°?</p>
+              <details><summary>Show solution</summary>
+              <p>η<sub>0</sub>σ<sub>max</sub><em>d</em> = 0.8 × 4 × 10 = 32, so <em>R</em>(0) = exp(−2 × 32/4) = e<sup>−16</sup> = 1.1 × 10⁻⁷, or −139 dB. At 60°, cos θ = 0.5 and <em>R</em> = e<sup>−8</sup> = 3.4 × 10⁻⁴, or −69 dB. The measured 1D value, −86 dB, is limited by the grid, not by the theory.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The matching condition</div>
+              <p>A PML cell has electric conductivity σ = 10⁷ S/m. What magnetic conductivity matches it?</p>
+              <details><summary>Show solution</summary>
+              <p>σ<sub>m</sub> = σμ<sub>0</sub>/ε<sub>0</sub> = ση<sub>0</sub>² = 10⁷ × 377² ≈ 1.4 × 10¹² Ω/m. Such a material does not exist; it is a mathematical device that works only inside a simulation.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: The cost of a PML</div>
+              <p>A 3D grid of 200 × 200 × 200 cells is surrounded by a 12-cell PML on every side. What fraction of all cells are in the PML?</p>
+              <details><summary>Show solution</summary>
+              <p>The total is 224³ = 11.24 million cells, of which 8 million are interior, so 29 per cent of the cells are PML. For small simulations the PML can be the largest part of the grid, which is why its thickness is worth tuning.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>PMLs that fail.</strong> In some anisotropic media, periodic structures and photonic crystal waveguides, no PML is reflectionless, because the waves’ energy and phase travel in different directions. Adiabatic absorbers and other alternatives are studied for these cases.</li>
+                <li><strong>Long-time stability.</strong> Proving that a PML stays stable for arbitrarily long runs in general dispersive media remains difficult.</li>
+                <li><strong>Thinner layers.</strong> Optimised profiles and machine-learned boundary conditions aim to absorb as well with fewer cells.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Grading power.</strong> In the PML program, try <em>m</em> = 1, 2, 3 and 4 for a 10-cell layer and see which gives the deepest minimum.</li>
+                <li><strong>A dielectric PML.</strong> Fill the grid and the PML with glass (ε<sub>r</sub> = 2.25). What must change in the matching condition? (Hint: the impedance is now η<sub>0</sub>/1.5.)</li>
+                <li><strong>A PML on one side only.</strong> Put metal on the left and a PML on the right, and use the left wall as a mirror to measure the PML’s reflection spectrum with the Fourier method of Part 2.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A PML is a physical absorbing material. <strong>Reality:</strong> It is an artificial medium, with magnetic losses or complex coordinates, that exists only in the simulation.</li>
+                <li><strong>Myth:</strong> More absorption always means less reflection. <strong>Reality:</strong> Too steep a loss profile reflects from the grid itself; there is an optimum.</li>
+                <li><strong>Myth:</strong> A PML is perfect, so its placement does not matter. <strong>Reality:</strong> Evanescent fields reaching it, materials ending inside it and grazing waves all spoil it.</li>
+                <li><strong>Myth:</strong> Mur’s boundary is obsolete. <strong>Reality:</strong> In 1D and for waves arriving nearly head-on it is simple, cheap and good to −60 dB or better.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Measure a boundary’s reflection by subtracting a reference run with distant edges.</li>
+                <li>Mur’s condition applies a one-way wave equation at the edge; it is excellent head-on and poor at grazing angles.</li>
+                <li>A layer with electric and magnetic losses in the ratio σ/ε₀ = σ_m/μ₀ has the impedance of free space and absorbs without reflecting.</li>
+                <li>Grade the PML’s conductivity, typically as a cubic or quartic, and choose σ_max near 0.8(m + 1)/(η₀Δx).</li>
+                <li>The CFS-PML, implemented as the CPML, handles evanescent and low-frequency waves; it is the standard in modern codes.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Björn Engquist and Andrew Majda</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 1977</td>
+                <td style="padding:0.6rem 0.8rem;">Absorbing boundary conditions from one-way wave equations</td>
+                <td style="padding:0.6rem 0.8rem;">Gave absorbing boundaries a mathematical foundation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gerrit Mur</td>
+                <td style="padding:0.6rem 0.8rem;">Delft University of Technology, the Netherlands, 1981</td>
+                <td style="padding:0.6rem 0.8rem;">Absorbing boundaries for the Yee grid</td>
+                <td style="padding:0.6rem 0.8rem;">Made open-region FDTD practical for a decade.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jean-Pierre Bérenger</td>
+                <td style="padding:0.6rem 0.8rem;">France, 1994</td>
+                <td style="padding:0.6rem 0.8rem;">The perfectly matched layer</td>
+                <td style="padding:0.6rem 0.8rem;">Invented the absorber now used in almost every wave simulation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Weng Cho Chew</td>
+                <td style="padding:0.6rem 0.8rem;">University of Illinois, USA, 1994</td>
+                <td style="padding:0.6rem 0.8rem;">With William Weedon, PML as complex coordinate stretching</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the PML the form in which it is now understood and generalised.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on absorbing boundaries.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Engquist, B. &amp; Majda, A.</strong> (1977). "Absorbing boundary conditions for the numerical simulation of waves." <em>Mathematics of Computation</em>, 31(139): 629–651.</li>
+              <li id="ref-2"><strong>Mur, G.</strong> (1981). "Absorbing boundary conditions for the finite-difference approximation of the time-domain electromagnetic-field equations." <em>IEEE Transactions on Electromagnetic Compatibility</em>, 23(4): 377–382.</li>
+              <li id="ref-3"><strong>Bérenger, J.-P.</strong> (1994). "A perfectly matched layer for the absorption of electromagnetic waves." <em>Journal of Computational Physics</em>, 114(2): 185–200.</li>
+              <li id="ref-4"><strong>Chew, W. C. &amp; Weedon, W. H.</strong> (1994). "A 3D perfectly matched medium from modified Maxwell’s equations with stretched coordinates." <em>Microwave and Optical Technology Letters</em>, 7(13): 599–604.</li>
+              <li id="ref-5"><strong>Sacks, Z. S., Kingsland, D. M., Lee, R. &amp; Lee, J.-F.</strong> (1995). "A perfectly matched anisotropic absorber for use as an absorbing boundary condition." <em>IEEE Transactions on Antennas and Propagation</em>, 43(12): 1460–1463.</li>
+              <li id="ref-6"><strong>Kuzuoglu, M. &amp; Mittra, R.</strong> (1996). "Frequency dependence of the constitutive parameters of causal perfectly matched anisotropic absorbers." <em>IEEE Microwave and Guided Wave Letters</em>, 6(12): 447–449.</li>
+              <li id="ref-7"><strong>Roden, J. A. &amp; Gedney, S. D.</strong> (2000). "Convolution PML (CPML): an efficient FDTD implementation of the CFS-PML for arbitrary media." <em>Microwave and Optical Technology Letters</em>, 27(5): 334–339.</li>
+              <li id="ref-8"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition, chapters 6 and 7. Norwood, MA: Artech House.</li>
+              <li id="ref-9"><strong>Johnson, S. G.</strong> (2008, revised 2021). "Notes on perfectly matched layers (PMLs)." MIT lecture notes, arXiv:2108.05348.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/absorbing-boundaries-mur-and-pml.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/absorbing-boundaries-mur-and-pml.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026absorbing,
+  author = {Naik, Rakesh},
+  title  = {Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/absorbing-boundaries-mur-and-pml.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 4 of 14)</div>
+  <div class="series-banner-links">
+    <a href="stability-and-numerical-dispersion.html">← Part 3: Stability and Numerical Dispersion: The Courant Limit and How Fine a Grid Must Be</a>
+    <a href="sources-and-measurements.html">Part 5: Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/absorbing-boundaries-mur-and-pml.js"></script>
+</body>
+</html>

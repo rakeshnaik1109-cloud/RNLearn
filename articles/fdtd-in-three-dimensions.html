@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory — RNLearn</title>
+  <meta name="description" content="The 3D Yee cube and its six updates, the 3D Courant limit checked on a metal box, memory and run time and how to cut them, the 3D CPML, and a glass sphere checked against Mie theory.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-three-dimensions.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory — RNLearn">
+  <meta property="og:description" content="The 3D Yee cube and its six updates, the 3D Courant limit checked on a metal box, memory and run time and how to cut them, the 3D CPML, and a glass sphere checked against Mie theory.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-three-dimensions.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory — RNLearn">
+  <meta name="twitter:description" content="The 3D Yee cube and its six updates, the 3D Courant limit checked on a metal box, memory and run time and how to cut them, the 3D CPML, and a glass sphere checked against Mie theory.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory",
+    "description": "The 3D Yee cube and its six updates, the 3D Courant limit checked on a metal box, memory and run time and how to cut them, the 3D CPML, and a glass sphere checked against Mie theory.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-three-dimensions.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory</h1>
+        <p class="article-standfirst">
+          Silver nanorods, gaps and tips live in three dimensions, and so must the simulations that explain them. The Yee cube handles all six field components with the same few lines as before; what changes is the cost, which grows as the fourth power of the resolution. We build a 3D code, ring a metal box to check its every index, learn where the time goes, and scatter light off a glass sphere to within a fifth of a per cent of Mie theory.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>20 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 7 of 14)</div>
+  <div class="series-banner-links">
+    <a href="fdtd-in-two-dimensions.html">← Part 6: FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From a Plane to Space</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Yee Cube</a></li>
+              <li><a class="toc-link" href="#section-3">3. Six Update Equations</a></li>
+              <li><a class="toc-link" href="#section-4">4. Stability and Dispersion in 3D</a></li>
+              <li><a class="toc-link" href="#section-5">5. Ringing a Metal Box</a></li>
+              <li><a class="toc-link" href="#section-6">6. What Three Dimensions Cost</a></li>
+              <li><a class="toc-link" href="#section-7">7. Making It Fast: Vectorised Updates</a></li>
+              <li><a class="toc-link" href="#section-8">8. Keeping the Cost Manageable</a></li>
+              <li><a class="toc-link" href="#section-9">9. The CPML in Three Dimensions</a></li>
+              <li><a class="toc-link" href="#section-10">10. An Exact Answer: Mie Theory</a></li>
+              <li><a class="toc-link" href="#section-11">11. A Glass Sphere in FDTD</a></li>
+              <li><a class="toc-link" href="#section-12">12. Toward Silver Nanorods</a></li>
+              <li><a class="toc-link" href="#section-13">13. Practical Rules</a></li>
+              <li><a class="toc-link" href="#section-14">14. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-15">15. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-16">16. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-17">17. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-18">18. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-19">19. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-20">20. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-21">21. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> FDTD in full 3D. We build the complete Yee cube with its six field components and six update equations, check the 3D stability limit and numerical dispersion by ringing a metal box and comparing its resonances with exact formulas, measure what a 3D run costs in memory and time and how to bring that cost down, carry the convolutional PML into three dimensions, and finish with a glass sphere lit by a plane wave, checked against the exact Mie series using a grid one quarter of the full size.</p>
+            <p><strong>You need:</strong> <a href="stability-and-numerical-dispersion.html">Part 3</a> (the Courant limit and numerical dispersion), <a href="sources-and-measurements.html">Part 5</a> (the TF/SF source and running Fourier transforms) and <a href="fdtd-in-two-dimensions.html">Part 6</a> (the 2D grids, the CPML and the rod checked against its exact series).</p>
+            <p><strong>Try:</strong> four interactive figures: turn a Yee cube and see which neighbours each component uses, ring a metal box in your browser and push the time step past the limit, estimate the memory and run time of real 3D problems, and scatter light off a sphere in a 3D simulation that runs in your browser against Mie theory. Four Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. From a Plane to Space</h2>
+            <p>The rod of Part 6 was infinitely long. Real things are not. A glancing-angle-deposited silver nanorod is perhaps 50 nm wide and a few hundred nanometres tall, it leans at an angle, and its neighbours stand a few tens of nanometres away. The hot spots that give SERS its enhancement sit at its tip and in the gaps between rods, and both depend on the rod’s length and shape in all three directions. A 2D cross-section cannot show them; only a 3D simulation can.</p>
+            <p>The method does not change. The same Yee staggering, the same leapfrog, the same TF/SF source and the same CPML all carry over; there are simply three more field components to store and three more directions to difference. What changes is the cost. A grid that needed a million cells in 2D needs a billion in 3D, and that, more than any new idea, shapes how 3D simulations are planned. This part builds a 3D code, checks it twice against exact answers, and shows where the time and memory go.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 closes the teal group: two and three dimensions.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Yee Cube</h2>
+            <p>Kane Yee’s 1966 paper was a 3D scheme from the start; the 1D and 2D grids of Parts 2–6 are slices of it. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The name “finite-difference time-domain” came later, from Allen Taflove in 1980. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Each cell is a cube of side Δ. The electric components sit at the midpoints of the cube’s edges, each pointing along its edge: <em>E</em><sub>x</sub> at (<em>i</em>+½, <em>j</em>, <em>k</em>), <em>E</em><sub>y</sub> at (<em>i</em>, <em>j</em>+½, <em>k</em>) and <em>E</em><sub>z</sub> at (<em>i</em>, <em>j</em>, <em>k</em>+½). The magnetic components sit at the centres of the faces, each pointing out of its face: <em>H</em><sub>x</sub> at (<em>i</em>, <em>j</em>+½, <em>k</em>+½), <em>H</em><sub>y</sub> at (<em>i</em>+½, <em>j</em>, <em>k</em>+½) and <em>H</em><sub>z</sub> at (<em>i</em>+½, <em>j</em>+½, <em>k</em>).</p>
+            <p>The result is the one we met in 1D and 2D, now in every direction. Each <em>H</em> component is ringed by the four <em>E</em> components on the edges of its face, which is the loop that Faraday’s law integrates around, and each <em>E</em> component is ringed by four <em>H</em> components in the four cells that share its edge, the loop of Ampère’s law. Turn the cube in Figure 2 and pick a component to see its loop. Look at <em>E</em><sub>z</sub> and <em>H</em><sub>z</sub>: their updates are exactly the TM and TE updates of Part 6, because a 2D grid is what is left of the cube when nothing changes along <em>z</em>.</p>
+            <figure class="fig" data-fig="fig-fdtd7-cube">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. The 3D Yee cube.</strong> Pick a component to see the four neighbours its update uses and the curl that connects them. Red arrows are electric components on the edges; blue arrows are magnetic components at the face centres.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Six Update Equations</h2>
+            <p>In the normalised units of Parts 2–6 (<em>H</em> stands for η<sub>0</sub><em>H</em>, and <em>S</em> = <em>c</em>Δ<em>t</em>/Δ for cubic cells), Faraday’s law gives three <em>H</em> updates and Ampère’s law three <em>E</em> updates. Two of them, written out in full, are</p>
+            <div class="eq-box">
+              <div class="eq-name">The 3D Yee updates for H<sub>x</sub> and E<sub>x</sub></div>
+              $$\begin{aligned} H_x\big|_{i,\,j+\frac12,\,k+\frac12}^{n+\frac12} &= H_x\big|_{i,\,j+\frac12,\,k+\frac12}^{n-\frac12} - S\Big[\big(E_z\big|_{i,\,j+1,\,k+\frac12} - E_z\big|_{i,\,j,\,k+\frac12}\big) - \big(E_y\big|_{i,\,j+\frac12,\,k+1} - E_y\big|_{i,\,j+\frac12,\,k}\big)\Big]^{n} \\ E_x\big|_{i+\frac12,\,j,\,k}^{n+1} &= E_x\big|_{i+\frac12,\,j,\,k}^{n} + \frac{S}{\varepsilon_r}\Big[\big(H_z\big|_{i+\frac12,\,j+\frac12,\,k} - H_z\big|_{i+\frac12,\,j-\frac12,\,k}\big) - \big(H_y\big|_{i+\frac12,\,j,\,k+\frac12} - H_y\big|_{i+\frac12,\,j,\,k-\frac12}\big)\Big]^{n+\frac12} \end{aligned}$$
+            </div>
+            <p>The other four follow by cycling the letters <em>x</em> → <em>y</em> → <em>z</em> → <em>x</em> and the indices with them. In NumPy each update is one line, because the half-integer positions become simple offsets between arrays of slightly different shapes: <em>E</em><sub>x</sub> has one fewer point than <em>E</em><sub>y</sub> and <em>E</em><sub>z</sub> along <em>x</em>, and so on. Each <em>E</em> component carries its own permittivity, sampled at its own position, which is why a curved surface is staircased slightly differently for each component, as it was for TE and TM in Part 6. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p>A metal wall is the plane where the tangential <em>E</em> vanishes. In the code it is simply the set of tangential <em>E</em> nodes on the outer faces of the grid that are never updated. That is the whole boundary condition for a closed metal box, which makes the box the natural first test of a 3D code.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Stability and Dispersion in 3D</h2>
+            <p>Part 3 derived the general results; in 3D with cubic cells they read</p>
+            <div class="eq-box">
+              <div class="eq-name">The 3D Courant limit and numerical dispersion</div>
+              $$S \le \frac{1}{\sqrt 3} \approx 0.577, \qquad \left(\frac{\sin(\omega\Delta t/2)}{S}\right)^{2} = \sin^{2}\!\left(\frac{k_x\Delta}{2}\right) + \sin^{2}\!\left(\frac{k_y\Delta}{2}\right) + \sin^{2}\!\left(\frac{k_z\Delta}{2}\right)$$
+            </div>
+            <p>The limit comes from the most demanding pattern the grid can hold, a checkerboard that flips sign from every cell to the next in all three directions, for which each sine on the right is 1. In 3D light needs a shorter time step to cross a cell diagonally than in 1D, so every simulation takes √3 times as many steps for the same physical time as a 1D run with the same cells. The dispersion relation says, as in 2D, that the grid slows waves by an amount that depends on direction, least along the body diagonals and most along the axes.</p>
+            <p>A metal box is a perfect test of both, because its resonant frequencies are known exactly. For a box of sides <em>L</em><sub>x</sub>, <em>L</em><sub>y</sub>, <em>L</em><sub>z</sub> the modes have wavevectors <em>k</em><sub>x</sub> = <em>m</em>π/<em>L</em><sub>x</sub>, <em>k</em><sub>y</sub> = <em>p</em>π/<em>L</em><sub>y</sub>, <em>k</em><sub>z</sub> = <em>q</em>π/<em>L</em><sub>z</sub>, with at most one of the integers <em>m</em>, <em>p</em>, <em>q</em> equal to zero:</p>
+            <div class="eq-box">
+              <div class="eq-name">Resonances of a rectangular metal cavity</div>
+              $$f_{mpq} = \frac{c}{2}\sqrt{\left(\frac{m}{L_x}\right)^{2} + \left(\frac{p}{L_y}\right)^{2} + \left(\frac{q}{L_z}\right)^{2}}$$
+            </div>
+            <p>On the Yee grid the same wavevectors fit the box exactly, because the walls fall on the nodes, so the grid’s frequencies are given by the numerical dispersion relation above with these <em>k</em>. An FDTD code should reproduce the grid frequencies almost perfectly and the exact ones only to second order in Δ. That is a sharp test: any mistake in an index or a sign shows up as a shifted or missing peak. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Ringing a Metal Box</h2>
+            <p>The program builds a box of 21 × 17 × 13 cells, sizes chosen so that few modes share a frequency, kicks it with a short current pulse in all three <em>E</em> components at one point, and records the field at another point for 2<sup>15</sup> steps. The box is lossless, so it rings for ever, and a Fourier transform of the record shows a sharp peak at every mode the pulse excited.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A 3D Yee grid inside a closed metal box. The six update equations are one NumPy line each,
+# and the tangential E on the walls is simply never updated. A short pulse rings the box, and
+# the spectrum at a probe shows its resonant modes, which we check against the exact formula
+# and against the 3D numerical dispersion relation. Units: cell size 1, c = 1, dt = S.
+NX, NY, NZ = 21, 17, 13                  # box size in cells, chosen so few modes coincide
+
+def run(S, steps, probe=(5, 4, 3), src=(13, 11, 8)):
+    ex = np.zeros((NX, NY + 1, NZ + 1)); hx = np.zeros((NX + 1, NY, NZ))
+    ey = np.zeros((NX + 1, NY, NZ + 1)); hy = np.zeros((NX, NY + 1, NZ))
+    ez = np.zeros((NX + 1, NY + 1, NZ)); hz = np.zeros((NX, NY, NZ + 1))
+    rec, peak = np.zeros(steps), np.zeros(steps)
+    for n in range(steps):
+        hx -= S * ((ez[:, 1:, :] - ez[:, :-1, :]) - (ey[:, :, 1:] - ey[:, :, :-1]))
+        hy -= S * ((ex[:, :, 1:] - ex[:, :, :-1]) - (ez[1:, :, :] - ez[:-1, :, :]))
+        hz -= S * ((ey[1:, :, :] - ey[:-1, :, :]) - (ex[:, 1:, :] - ex[:, :-1, :]))
+        ex[:, 1:-1, 1:-1] += S * ((hz[:, 1:, 1:-1] - hz[:, :-1, 1:-1]) - (hy[:, 1:-1, 1:] - hy[:, 1:-1, :-1]))
+        ey[1:-1, :, 1:-1] += S * ((hx[1:-1, :, 1:] - hx[1:-1, :, :-1]) - (hz[1:, :, 1:-1] - hz[:-1, :, 1:-1]))
+        ez[1:-1, 1:-1, :] += S * ((hy[1:, 1:-1, :] - hy[:-1, 1:-1, :]) - (hx[1:-1, 1:, :] - hx[1:-1, :-1, :]))
+        t = (n - 12) / 3.0                   # a short, zero-mean current pulse in all three components
+        for f in (ex, ey, ez):
+            f[src] += -2 * t * np.exp(-t * t)
+        rec[n] = ex[probe] + ey[probe] + ez[probe]
+        peak[n] = max(np.abs(ex).max(), np.abs(ey).max(), np.abs(ez).max())
+    return rec, peak
+
+def mode_list(S, fmax):
+    """Exact and grid (numerical-dispersion) frequencies of the box's modes, in units of c/cell."""
+    out = []
+    for m in range(NX):
+        for p in range(NY):
+            for q in range(NZ):
+                if (m == 0) + (p == 0) + (q == 0) &gt; 1:
+                    continue                 # a cavity mode needs at least two nonzero indices
+                kx, ky, kz = np.pi * m / NX, np.pi * p / NY, np.pi * q / NZ
+                f_exact = np.sqrt(kx**2 + ky**2 + kz**2) / (2 * np.pi)
+                s2 = np.sin(kx / 2)**2 + np.sin(ky / 2)**2 + np.sin(kz / 2)**2
+                f_grid = 2 * np.arcsin(S * np.sqrt(s2)) / (2 * np.pi * S)
+                if f_exact &lt; fmax:
+                    out.append((f_exact, f_grid, (m, p, q)))
+    return sorted(out)
+
+# 1. Ring the box for 2^15 steps at S = 0.5 and find the spectral peaks
+S, steps = 0.5, 2**15
+rec, _ = run(S, steps)
+spec = np.abs(np.fft.rfft(rec * np.hanning(steps), 16 * steps))
+freq = np.fft.rfftfreq(16 * steps, d=S)
+def peak_near(f0):                           # parabolic interpolation of the log spectrum
+    i = np.argmin(np.abs(freq - f0)); i = i - 40 + np.argmax(spec[i - 40:i + 41])
+    a, b, c = np.log(spec[i - 1:i + 2])
+    return freq[i] + 0.5 * (a - c) / (a - 2 * b + c) * (freq[1] - freq[0])
+
+modes = mode_list(S, 0.075)
+seen = []
+for fe, fg, idx in modes:
+    if seen and abs(fg - seen[-1][1]) &lt; 1e-9:
+        continue                             # TE and TM modes with the same indices coincide
+    seen.append((fe, fg, idx, peak_near(fg)))
+print(f"Box {NX} x {NY} x {NZ} cells, S = {S}: the lowest {len(seen)} distinct modes")
+print("  (m,p,q)     cells/λ   exact f   grid formula   FDTD      FDTD-grid   grid vs exact")
+for fe, fg, idx, fm in seen:
+    print(f"  {str(idx):11s} {1/fe:7.2f}  {fe:.6f}  {fg:.6f}     {fm:.6f}  {fm - fg:+.1e}    {100 * (fg / fe - 1):+.3f}%")
+dev = max(abs(fm - fg) / fg for fe, fg, idx, fm in seen)
+print(f"Largest FDTD vs grid-formula difference: {dev:.1e} (relative)")
+
+# 2. The 3D Courant limit: 1% under and 1% over S = 1/sqrt(3)
+for k in (0.99, 1.01):
+    _, peak = run(k / np.sqrt(3), 400)
+    print(f"S = {k:.2f}/√3: largest |E| after 100 steps {peak[99]:.2e}, after 400 steps {peak[-1]:.2e}")
+
+fig, ax = plt.subplots(figsize=(8, 3.6))
+ax.semilogy(freq, spec / spec.max(), color="tab:red", lw=0.9, label="FDTD spectrum at the probe")
+for fe, fg, idx, fm in seen:
+    ax.axvline(fe, color="k", lw=0.6, ls=":")
+ax.plot([], [], "k:", lw=0.8, label="exact mode frequencies")
+ax.set_xlim(0, 0.075); ax.set_ylim(1e-6, 2)
+ax.set_xlabel("frequency (c / cell)"); ax.set_ylabel("spectrum (normalised)")
+ax.set_title(f"Modes of a {NX} × {NY} × {NZ}-cell metal box", fontsize=9); ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The ten lowest distinct modes all appear, and every FDTD peak agrees with the grid formula to better than 5 parts in 10<sup>7</sup>, the precision of the spectral analysis. Against the exact frequencies the grid is low by between 0.06 and 0.34 per cent: the lowest mode, at 26 cells per wavelength, is low by 0.064 per cent, and the (1, 2, 0) mode, at 16 cells per wavelength and travelling mostly along an axis, by 0.34 per cent. That is numerical dispersion, measured, and it obeys the formula to the digit.</p>
+            <p>The second test runs the same box at 1 per cent below and 1 per cent above <em>S</em> = 1/√3. Below the limit the field stays at the size of the pulse, 0.05, after 400 steps. Above it the largest field reaches 10<sup>23</sup>: the checkerboard mode, which should not exist, grows by up to 1.22 times at every step.</p>
+            <figure class="fig" data-fig="fig-fdtd7-cavity">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Ringing a metal box.</strong> Each change runs a full 3D simulation of the box in your browser, 8192 steps, and draws the spectrum at a probe against the exact mode frequencies (dotted). The readout compares the lowest five measured peaks with the grid formula and the exact values. Make the box coarser and the peaks fall further below the dotted lines; push S × √3 above 1 and the run explodes.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. What Three Dimensions Cost</h2>
+            <p>A cube of side <em>L</em> divided into cells of side Δ has (<em>L</em>/Δ)<sup>3</sup> cells, each holding six field values, and the Courant limit ties the time step to the cell, so simulating a fixed time <em>T</em> takes about √3<em>cT</em>/Δ steps. Together:</p>
+            <div class="eq-box">
+              <div class="eq-name">Memory and work for a 3D run</div>
+              $$\text{memory} \approx 6\left(\frac{L}{\Delta}\right)^{3}\times(\text{bytes per number}), \qquad \text{work} \propto \left(\frac{L}{\Delta}\right)^{3}\cdot\frac{\sqrt 3\,cT}{\Delta} \;\propto\; \frac{1}{\Delta^{4}}$$
+            </div>
+            <p>Halving the cell size multiplies the memory by 8 and the run time by 16. That one fact explains most of the craft of 3D FDTD. It is why a resolution study that costs minutes in 2D costs a day in 3D, why the cheaper 2D runs of Part 6 are worth doing first, and why it pays to use every saving there is. Real codes also store a material coefficient for each <em>E</em> component and the ψ arrays of the CPML, which roughly doubles the memory of the fields alone.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Making It Fast: Vectorised Updates</h2>
+            <p>The first saving is free. The program writes the six updates twice, as Python loops over every cell and as NumPy array expressions, checks that they give identical fields, and times both, in double and in single precision.</p>
+<pre><code class="language-python">import time
+import numpy as np
+import matplotlib.pyplot as plt
+
+# How fast is a 3D Yee update, and how much memory does it need? We time the same six update
+# equations written as Python loops and as NumPy array expressions, in double and single
+# precision, and turn the measured speed into run times for real problems.
+S = 0.5
+
+def make(N, dtype):
+    shapes = [(N, N + 1, N + 1), (N + 1, N, N + 1), (N + 1, N + 1, N),   # Ex, Ey, Ez
+              (N + 1, N, N), (N, N + 1, N), (N, N, N + 1)]                # Hx, Hy, Hz
+    rng = np.random.default_rng(1)
+    return [rng.standard_normal(s).astype(dtype) * 1e-3 for s in shapes]
+
+def step_numpy(ex, ey, ez, hx, hy, hz):
+    hx -= S * ((ez[:, 1:, :] - ez[:, :-1, :]) - (ey[:, :, 1:] - ey[:, :, :-1]))
+    hy -= S * ((ex[:, :, 1:] - ex[:, :, :-1]) - (ez[1:, :, :] - ez[:-1, :, :]))
+    hz -= S * ((ey[1:, :, :] - ey[:-1, :, :]) - (ex[:, 1:, :] - ex[:, :-1, :]))
+    ex[:, 1:-1, 1:-1] += S * ((hz[:, 1:, 1:-1] - hz[:, :-1, 1:-1]) - (hy[:, 1:-1, 1:] - hy[:, 1:-1, :-1]))
+    ey[1:-1, :, 1:-1] += S * ((hx[1:-1, :, 1:] - hx[1:-1, :, :-1]) - (hz[1:, :, 1:-1] - hz[:-1, :, 1:-1]))
+    ez[1:-1, 1:-1, :] += S * ((hy[1:, 1:-1, :] - hy[:-1, 1:-1, :]) - (hx[1:-1, 1:, :] - hx[1:-1, :-1, :]))
+
+def step_loops(ex, ey, ez, hx, hy, hz):
+    N = ex.shape[0]
+    for i in range(N + 1):
+        for j in range(N):
+            for k in range(N):
+                hx[i, j, k] -= S * ((ez[i, j + 1, k] - ez[i, j, k]) - (ey[i, j, k + 1] - ey[i, j, k]))
+    for i in range(N):
+        for j in range(N + 1):
+            for k in range(N):
+                hy[i, j, k] -= S * ((ex[i, j, k + 1] - ex[i, j, k]) - (ez[i + 1, j, k] - ez[i, j, k]))
+    for i in range(N):
+        for j in range(N):
+            for k in range(N + 1):
+                hz[i, j, k] -= S * ((ey[i + 1, j, k] - ey[i, j, k]) - (ex[i, j + 1, k] - ex[i, j, k]))
+    for i in range(N):
+        for j in range(1, N):
+            for k in range(1, N):
+                ex[i, j, k] += S * ((hz[i, j, k] - hz[i, j - 1, k]) - (hy[i, j, k] - hy[i, j, k - 1]))
+    for i in range(1, N):
+        for j in range(N):
+            for k in range(1, N):
+                ey[i, j, k] += S * ((hx[i, j, k] - hx[i, j, k - 1]) - (hz[i, j, k] - hz[i - 1, j, k]))
+    for i in range(1, N):
+        for j in range(1, N):
+            for k in range(N):
+                ez[i, j, k] += S * ((hy[i, j, k] - hy[i - 1, j, k]) - (hx[i, j, k] - hx[i, j - 1, k]))
+
+def speed(step, N, dtype, steps):
+    f = make(N, dtype)
+    step(*f)                                  # warm up
+    t0 = time.perf_counter()
+    for _ in range(steps):
+        step(*f)
+    return N**3 * steps / (time.perf_counter() - t0) / 1e6   # million cell-updates per second
+
+# 1. The same physics, three ways: the loops and NumPy give identical fields
+a, b = make(12, np.float64), make(12, np.float64)
+for _ in range(5):
+    step_loops(*a); step_numpy(*b)
+print(f"Loops vs NumPy after 5 steps: largest difference {max(np.abs(x - y).max() for x, y in zip(a, b)):.1e}")
+loops = speed(step_loops, 16, np.float64, 2)
+print(f"Python loops,   16^3 cells: {loops:8.3f} million cells per second")
+sizes, res = [32, 64, 128, 192], {}
+for dtype, name in [(np.float64, "double"), (np.float32, "single")]:
+    res[name] = [speed(step_numpy, N, dtype, max(3, int(4e7 / N**3))) for N in sizes]
+    for N, v in zip(sizes, res[name]):
+        print(f"NumPy, {name}, {N:3d}^3 cells: {v:8.2f} million cells per second ({v / loops:5.0f}x the loops)")
+
+# 2. Memory and run time for real problems, at the measured single-precision speed
+rate = res["single"][-1] * 1e6
+def hm(sec):
+    return f"{sec / 3600:5.1f} h" if sec &gt; 3600 else f"{sec / 60:5.1f} min"
+print("\nProblem                              cells     memory (6 fields)   steps   run time here")
+for name, size_nm, cell_nm, t_fs in [
+        ("Glass bead, 633 nm, in air          ", (1500, 1500, 1500), 20, 60),
+        ("Silver sphere, 60 nm, 1 nm cells    ", (300, 300, 300), 1, 60),
+        ("GLAD Ag nanorod cell, 2 nm cells    ", (200, 200, 1200), 2, 100),
+        ("Same with 1 nm cells                ", (200, 200, 1200), 1, 100)]:
+    cells = np.prod([s / cell_nm for s in size_nm])
+    dt = 0.99 * cell_nm * 1e-9 / (2.998e8 * np.sqrt(3))
+    steps = t_fs * 1e-15 / dt
+    print(f"{name} {cells:9.2e}   {cells * 6 * 4 / 1e9:7.2f} GB (float32)  {steps:7.0f}   "
+          f"{hm(cells * steps / rate)}")
+
+fig, ax = plt.subplots(figsize=(6.5, 3.4))
+ax.loglog(sizes, res["double"], "o-", color="tab:blue", label="NumPy, double precision")
+ax.loglog(sizes, res["single"], "s-", color="tab:red", label="NumPy, single precision")
+ax.axhline(loops, color="k", ls=":", label="Python loops")
+ax.set_xlabel("grid size N (N³ cells)"); ax.set_ylabel("million cell-updates per second")
+ax.set_xticks(sizes); ax.set_xticklabels([str(s) for s in sizes]); ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The loops and the array expressions give exactly the same fields, as they must, since they do the same arithmetic in the same order. The difference is where it is done. The loops crawl along at 0.27 million cell-updates per second, because the Python interpreter handles every single addition. NumPy hands each whole array to compiled code: in double precision it managed 49 million updates per second on a 32³ grid and 16 million on a 192³ grid, 59 to 182 times faster than the loops; in single precision, 104 and 59 million, up to almost 400 times faster. Large grids are slower per cell because the arrays no longer fit in the processor’s cache, so the speed is set by how fast memory can be read, which is also why halving the size of each number helps so much. These figures are for the computer used to test this article and will differ on yours, but the ratios will be similar.</p>
+            <p>The table at the end turns these speeds into the cost of real problems. A 633 nm glass bead in air, at 20 nm cells, is a few seconds’ work, or a quarter of a minute here without symmetry. A 60 nm silver sphere needs cells of about 1 nm to follow its surface fields; at that resolution even a small box holds 27 million cells and takes hours in NumPy. The unit cell of a glancing-angle-deposited silver nanorod array, 200 × 200 × 1200 nm, takes under an hour at 2 nm cells but about half a day at 1 nm. These are exactly the cases Parts 12 and 13 will need.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Keeping the Cost Manageable</h2>
+            <p>Beyond vectorising, the main ways to cut the cost of a 3D run are these, roughly in the order they are worth trying:</p>
+            <ul>
+              <li><strong>Symmetry.</strong> If the structure and the source are both symmetric under a mirror, the field is either even or odd across the mirror plane, and the plane can be replaced by a metal wall (where the tangential <em>E</em> is odd, so zero) or a magnetic wall (where the tangential <em>H</em> is zero). Each mirror halves the grid, with no approximation at all. Two mirrors give a factor of 4 and three give 8. Periodic structures can be cut to one unit cell with Bloch boundaries, the subject of Part 10.</li>
+              <li><strong>Single precision.</strong> FDTD fields rarely need more than six or seven significant figures, and 4-byte numbers halve the memory and, here, made the updates two to four times faster.</li>
+              <li><strong>Absorbing layers only where needed.</strong> Store the CPML ψ arrays only inside the layers, and keep the layers thin, 8 to 12 cells, as Part 6 showed is enough.</li>
+              <li><strong>Nonuniform grids.</strong> Cells can be stretched gradually away from a small object, keeping 1 nm cells near a silver tip and 10 nm cells in empty space. The time step is then set by the smallest cell.</li>
+              <li><strong>Subgridding.</strong> A fine grid, often three times finer in space and time, is embedded inside a coarse one around a small region, and the two exchange fields at their interface. It saves far more than a stretched grid, but the interface must be designed carefully to avoid reflections and late-time instability. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></li>
+              <li><strong>Subpixel averaging.</strong> Averaging the permittivity of cells cut by a surface removes much of the staircasing error, so coarser cells give the same accuracy. Part 14 tests it.</li>
+              <li><strong>Parallel hardware.</strong> Every cell updates independently within a half step, so FDTD splits naturally across processor cores, cluster nodes and graphics cards. Open codes such as Meep run in parallel this way. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></li>
+            </ul>
+            <figure class="fig" data-fig="fig-fdtd7-cost">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. What a 3D run costs.</strong> Pick a problem, a cell size, the symmetry you can use and the precision; the readout gives the cells, the memory for the six fields, the number of steps and the run time at the speed measured in your browser a moment ago and at the NumPy speed of Section 7. The curve shows run time against cell size: the 1/Δ⁴ law on log scales.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. The CPML in Three Dimensions</h2>
+            <p>Nothing new is needed to absorb waves in 3D. Each of the twelve derivatives in the six update equations is replaced inside the layer by the CPML form of Part 6, stretched along the axis it differentiates:</p>
+            <div class="eq-box">
+              <div class="eq-name">The 3D CPML</div>
+              $$\frac{\partial F}{\partial u} \to \frac{1}{\kappa_u}\frac{\partial F}{\partial u} + \psi_u, \qquad \psi_u^{\,n} = b_u\,\psi_u^{\,n-1} + a_u\left(\frac{\partial F}{\partial u}\right)^{n}, \qquad u = x,\,y,\,z$$
+            </div>
+            <p>So the <em>H</em><sub>x</sub> update carries one ψ for ∂<em>E</em><sub>z</sub>/∂<em>y</em>, graded along <em>y</em>, and one for ∂<em>E</em><sub>y</sub>/∂<em>z</em>, graded along <em>z</em>; edges and corners of the grid, where two or three layers overlap, are handled automatically. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The program tests the layer as Part 6 did: a pulse from a small dipole leaves a 40-cell cube, and the field at probes 4 cells from a face and 4 cells from an edge is compared with the same run on a 180-cell cube whose walls are too far away to matter.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# The CPML of Part 6 in three dimensions: each of the 12 derivatives in the six update
+# equations gets its own psi variable, but only along the axis it differentiates. A pulse from
+# a small dipole leaves a 40-cell cube; the field at a probe near the edge is compared with the
+# same run on a cube so large that nothing returns in time.
+S, IN, STOP = 0.5, 40, 250
+
+def profile(N, npml, half):
+    """CPML b and a along one axis, at integer (E) or half-integer (H) positions."""
+    x = np.arange(N + (0 if half else 1)) + (0.5 if half else 0.0)
+    d = np.clip(np.maximum(npml - x, x - (N - npml)) / max(npml, 1), 0, 1) if npml else 0 * x
+    sig, alp = 0.8 * 4 * d**3, 0.05 * (1 - d) * (d &gt; 0)         # m = 3, sigma_max = sigma_opt
+    b = np.exp(-S * (sig + alp))
+    a = np.where(sig &gt; 0, sig / (sig + alp + 1e-30) * (b - 1), 0.0)
+    return b, a
+
+def run(npml, pad=0):
+    N, o = IN + 2 * npml + 2 * pad, npml + pad
+    be, ae = profile(N, npml, False); bh, ah = profile(N, npml, True)
+    E = lambda s: (bh if s else be)                    # pick half- or integer-position b
+    A = lambda s: (ah if s else ae)
+    def bc(v, axis, sl=slice(None)):                   # a 1D profile, shaped to broadcast
+        sh = [1, 1, 1]; v = v[sl]; sh[axis] = v.size; return v.reshape(sh)
+    ex = np.zeros((N, N + 1, N + 1)); hx = np.zeros((N + 1, N, N))
+    ey = np.zeros((N + 1, N, N + 1)); hy = np.zeros((N, N + 1, N))
+    ez = np.zeros((N + 1, N + 1, N)); hz = np.zeros((N, N, N + 1))
+    use = npml &gt; 0
+    psi = {}                                           # one psi per derivative, zero outside the layer
+    def d(name, diff, axis, half, sl=slice(None)):
+        if not use:
+            return diff
+        p = psi.get(name)
+        p = bc(E(half), axis, sl) * p + bc(A(half), axis, sl) * diff if p is not None else bc(A(half), axis, sl) * diff
+        psi[name] = p
+        return diff + p
+    i1 = slice(1, -1)
+    src, probes = (o + 20, o + 20, o + 20), {"face": (o + 4, o + 20, o + 20), "edge": (o + 4, o + 4, o + 20)}
+    rec = {k: np.zeros(STOP) for k in probes}
+    for n in range(STOP):
+        hx -= S * (d("hxy", ez[:, 1:, :] - ez[:, :-1, :], 1, True) - d("hxz", ey[:, :, 1:] - ey[:, :, :-1], 2, True))
+        hy -= S * (d("hyz", ex[:, :, 1:] - ex[:, :, :-1], 2, True) - d("hyx", ez[1:, :, :] - ez[:-1, :, :], 0, True))
+        hz -= S * (d("hzx", ey[1:, :, :] - ey[:-1, :, :], 0, True) - d("hzy", ex[:, 1:, :] - ex[:, :-1, :], 1, True))
+        ex[:, i1, i1] += S * (d("exy", hz[:, 1:, i1] - hz[:, :-1, i1], 1, False, i1) - d("exz", hy[:, i1, 1:] - hy[:, i1, :-1], 2, False, i1))
+        ey[i1, :, i1] += S * (d("eyz", hx[i1, :, 1:] - hx[i1, :, :-1], 2, False, i1) - d("eyx", hz[1:, :, i1] - hz[:-1, :, i1], 0, False, i1))
+        ez[i1, i1, :] += S * (d("ezx", hy[1:, i1, :] - hy[:-1, i1, :], 0, False, i1) - d("ezy", hx[i1, 1:, :] - hx[i1, :-1, :], 1, False, i1))
+        t = (n - 30) / 8.0
+        ez[src] += -2 * t * np.exp(-t * t)             # a zero-mean current pulse along z
+        for k, p in probes.items():
+            rec[k][n] = ez[p]
+    return rec
+
+ref = run(0, pad=70)                                   # 180^3 cells with metal walls far away
+print(f"Reference: {(IN + 140)**3 / 1e6:.1f} million cells")
+results = {}
+for name, npml in [("metal walls", 0), ("CPML 5 cells", 5), ("CPML 10 cells", 10), ("CPML 15 cells", 15)]:
+    rec = run(npml)
+    results[name] = rec
+    msg = ", ".join(f"{k} {20 * np.log10(np.abs(rec[k] - ref[k]).max() / np.abs(ref[k]).max()):6.1f} dB" for k in rec)
+    print(f"{name:14s} ({(IN + 2 * npml)**3 / 1e3:5.0f} thousand cells): largest error {msg}")
+
+fig, ax = plt.subplots(figsize=(7, 3.4))
+t = np.arange(STOP)
+ax.plot(t, ref["face"], "k-", lw=1.4, label="reference (no boundary in time)")
+for name, col in [("metal walls", "tab:grey"), ("CPML 10 cells", "tab:red")]:
+    ax.plot(t, results[name]["face"], "--", color=col, lw=1, label=name)
+ax.set_xlabel("time step"); ax.set_ylabel("Ez at a probe 4 cells from the edge"); ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>Plain metal walls send the whole pulse back: the error is larger than the pulse itself, +2.2 dB at the face probe. A CPML of 5 cells brings it to −55 dB, 10 cells to −91 dB and 15 cells to −102 dB at the face; near the edge, where waves meet two layers at grazing angles, each figure is 4–5 dB worse. These are the same numbers as in 2D, which is the point: the CPML parameters tuned in Part 6 can be used unchanged in 3D.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. An Exact Answer: Mie Theory</h2>
+            <p>The 3D counterpart of the rod series is the scattering of a plane wave by a sphere, solved by Gustav Mie in 1908 to explain the colours of gold colloids, which are plasmonic nanoparticles a century before the word existed. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The fields are expanded in vector spherical harmonics, and for each order <em>n</em> two coefficients follow from matching the tangential fields at the surface. With the incident wave travelling along +<em>z</em> and polarised along <em>x</em>, size parameter <em>x</em> = <em>ka</em>, relative index <em>m</em> and the time factor <em>e</em><sup>−<em>i</em>ω<em>t</em></sup> of Bohren and Huffman, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Mie scattering by a sphere</div>
+              $$\mathbf E_s = E_0\sum_{n=1}^{\infty} i^{n}\,\frac{2n+1}{n(n+1)}\Big(i\,a_n\,\mathbf N^{(3)}_{e1n} - b_n\,\mathbf M^{(3)}_{o1n}\Big)$$
+              $$a_n = \frac{m\,\psi_n(mx)\,\psi_n'(x) - \psi_n(x)\,\psi_n'(mx)}{m\,\psi_n(mx)\,\xi_n'(x) - \xi_n(x)\,\psi_n'(mx)}, \qquad b_n = \frac{\psi_n(mx)\,\psi_n'(x) - m\,\psi_n(x)\,\psi_n'(mx)}{\psi_n(mx)\,\xi_n'(x) - m\,\xi_n(x)\,\psi_n'(mx)}$$
+            </div>
+            <p>Here ψ<sub><em>n</em></sub>(ρ) = ρ<em>j</em><sub><em>n</em></sub>(ρ) and ξ<sub><em>n</em></sub>(ρ) = ρ<em>h</em><sub><em>n</em></sub><sup>(1)</sup>(ρ) are Riccati–Bessel functions, and the vector harmonics <strong>M</strong> and <strong>N</strong> are built from spherical Hankel functions and the angular functions π<sub><em>n</em></sub> and τ<sub><em>n</em></sub>, all given in Bohren and Huffman’s chapter 4. The <em>a</em><sub><em>n</em></sub> are the electric multipoles and the <em>b</em><sub><em>n</em></sub> the magnetic ones; for a small sphere <em>a</em><sub>1</sub> ≈ −<em>i</em>(2/3)<em>x</em><sup>3</sup>(<em>m</em><sup>2</sup> − 1)/(<em>m</em><sup>2</sup> + 2), the electric dipole whose resonance at <em>m</em><sup>2</sup> = −2 is the plasmon of a small silver sphere. The program evaluates the full near field at the exact position of every grid node it compares, and takes the complex conjugate to match the FDTD time factor <em>e</em><sup><em>j</em>ω<em>t</em></sup>.</p>
+          </section>
+
+          <section id="section-11">
+            <h2>11. A Glass Sphere in FDTD</h2>
+            <p>The sphere has <em>n</em> = 1.5 and a diameter of one wavelength, so <em>ka</em> = π, the 3D twin of the rod of Part 6. A TF/SF box injects the wave: with only <em>E</em><sub>x</sub> and <em>H</em><sub>y</sub> in the incident field, only four of the six updates need corrections: <em>E</em><sub>x</sub> and <em>H</em><sub>y</sub> on the faces normal to <em>z</em>, <em>E</em><sub>z</sub> on the faces normal to <em>x</em> and <em>H</em><sub>z</sub> on the faces normal to <em>y</em>. A 10-cell CPML surrounds the grid, a continuous wave is ramped on over three periods, and running Fourier transforms over the last two of fifteen periods give the steady state.</p>
+            <p>The problem has two mirror planes. The field is odd across <em>x</em> = 0 in its tangential <em>E</em>, so that plane becomes a metal wall, and odd across <em>y</em> = 0 in its tangential <em>H</em>, so that plane becomes a magnetic wall, written in the code as one row of “ghost” <em>H</em> values set to minus their mirror images. The program runs the quarter grid at three resolutions, and the full grid once to prove the mirrors are exact. The scattered field is compared with Mie theory on circles of radius 2<em>a</em> in the E-plane (<em>y</em> = 0, containing the polarisation) and the H-plane (<em>x</em> = 0).</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import spherical_jn, spherical_yn
+
+# A glass sphere (n = 1.5, diameter one wavelength, ka = pi) lit by a plane wave travelling in +z,
+# polarised along x. A TF/SF box injects the wave, a 10-cell CPML absorbs what leaves, and running
+# Fourier transforms give the scattered field on circles of radius 2a, checked against Mie theory.
+# The problem is mirror-symmetric, so only a quarter of space is simulated: x = 0 is a metal
+# (PEC) wall and y = 0 a magnetic (PMC) wall. One run on the full grid checks that this is exact.
+S, n_sph, npml = 0.5, 1.5, 10
+
+def cpml(lo, hi, open_lo, half):
+    """b and a along one axis from coordinate lo to hi, at integer or half-integer points."""
+    p = np.arange(lo, hi + (0 if half else 1)) + (0.5 if half else 0.0)
+    d = np.clip((p - (hi - npml)) / npml, 0, 1)
+    if open_lo:
+        d = np.maximum(d, np.clip((lo + npml - p) / npml, 0, 1))
+    sig, alp = 3.2 * d**3, 0.05 * (1 - d) * (d &gt; 0)
+    b = np.exp(-S * (sig + alp))
+    return b, np.where(sig &gt; 0, sig / (sig + alp + 1e-30) * (b - 1), 0.0)
+
+def sphere(lam, quarter=True, periods=15):
+    a = lam / 2                                       # radius in cells; the centre is a grid node
+    bx = int(np.ceil(1.2 * a))                        # TF/SF box from -bx to bx on every axis
+    X = int(np.ceil(2 * a)) + 4 + npml                # from the centre to the outer metal wall
+    lo = [0 if quarter else -X, -1 if quarter else -X, -X]   # quarter: y starts with a ghost row
+    N = [X - lo[0], X - lo[1], 2 * X]
+    op = [not quarter, not quarter, True]             # which low ends have a CPML
+    be = [cpml(lo[i], X, op[i], False) for i in range(3)]
+    bh = [cpml(lo[i], X, op[i], True) for i in range(3)]
+    def prof(t, ax, sl):
+        v = t[sl]; sh = [1, 1, 1]; sh[ax] = v.size; return v.reshape(sh)
+    shp = {"ex": (N[0], N[1] + 1, N[2] + 1), "ey": (N[0] + 1, N[1], N[2] + 1), "ez": (N[0] + 1, N[1] + 1, N[2]),
+           "hx": (N[0] + 1, N[1], N[2]), "hy": (N[0], N[1] + 1, N[2]), "hz": (N[0], N[1], N[2] + 1)}
+    f = {k: np.zeros(s) for k, s in shp.items()}
+    ex, ey, ez, hx, hy, hz = (f[k] for k in ("ex", "ey", "ez", "hx", "hy", "hz"))
+    ce = {}                                           # staircased sphere: eps at each E component's own nodes
+    for k, off in (("ex", (0.5, 0, 0)), ("ey", (0, 0.5, 0)), ("ez", (0, 0, 0.5))):
+        x, y, z = np.meshgrid(*[np.arange(shp[k][i]) + lo[i] + off[i] for i in range(3)], indexing="ij", sparse=True)
+        ce[k] = np.where(x**2 + y**2 + z**2 &lt; a**2, S / n_sph**2, S)
+    psi = {}
+    def d(name, diff, ax, half, sl=slice(None)):      # derivative with its CPML correction
+        t = (bh if half else be)[ax]
+        b, aa = prof(t[0], ax, sl), prof(t[1], ax, sl)
+        p = b * psi.get(name, 0.0) + aa * diff
+        psi[name] = p
+        return diff + p
+    i1 = slice(1, -1)
+    w, T = 2 * np.pi * S / lam, int(round(lam / S))
+    steps = periods * T
+    z0 = lo[2] - 1                                    # the 1D grid starts one cell below the 3D grid
+    inc_e, inc_h = np.zeros(2 * X + steps + 4), np.zeros(2 * X + steps + 3)
+    ie = lambda z: z - z0                             # index of Ex_inc at integer z, Hy_inc at z + 1/2
+    I = lambda c, ax: c - lo[ax]                      # index of coordinate c along an axis
+    jy0, ix0 = I(0, 1), I(0, 0)
+    sx = slice(I(-bx, 0) if not quarter else 0, I(bx, 0))         # half-integer x inside the box
+    sy = slice(I(-bx, 1) if not quarter else jy0, I(bx, 1) + 1)   # integer y inside
+    zi = np.arange(-bx, bx + 1); zh = np.arange(-bx, bx)
+    kz = lambda z: z - lo[2]
+    F = {"ex_y0": 0j, "ez_y0": 0j, "ex_x0": 0j}; Finc = 0j
+    for n in range(steps):
+        inc_h -= S * (inc_e[1:] - inc_e[:-1])
+        hx -= S * (d("hxy", ez[:, 1:, :] - ez[:, :-1, :], 1, True) - d("hxz", ey[:, :, 1:] - ey[:, :, :-1], 2, True))
+        hy -= S * (d("hyz", ex[:, :, 1:] - ex[:, :, :-1], 2, True) - d("hyx", ez[1:, :, :] - ez[:-1, :, :], 0, True))
+        hz -= S * (d("hzx", ey[1:, :, :] - ey[:-1, :, :], 0, True) - d("hzy", ex[:, 1:, :] - ex[:, :-1, :], 1, True))
+        # TF/SF corrections for H (the incident wave has only Ex and Hy)
+        hy[sx, sy, kz(-bx - 1)] += S * inc_e[ie(-bx)]
+        hy[sx, sy, kz(bx)] -= S * inc_e[ie(bx)]
+        hz[sx, I(bx, 1), kz(-bx):kz(bx) + 1] += S * inc_e[ie(zi)]
+        if not quarter:
+            hz[sx, I(-bx - 1, 1), kz(-bx):kz(bx) + 1] -= S * inc_e[ie(zi)]
+        else:                                         # PMC mirror at y = 0: H tangential is odd
+            hx[:, 0, :] = -hx[:, 1, :]
+            hz[:, 0, :] = -hz[:, 1, :]
+        inc_e[1:-1] -= S * (inc_h[1:] - inc_h[:-1])
+        inc_e[0] = min(1.0, n / (3 * T)) * np.sin(w * (n + 1))
+        ex[:, i1, i1] += ce["ex"][:, i1, i1] * (d("exy", hz[:, 1:, i1] - hz[:, :-1, i1], 1, False, i1) - d("exz", hy[:, i1, 1:] - hy[:, i1, :-1], 2, False, i1))
+        ey[i1, :, i1] += ce["ey"][i1, :, i1] * (d("eyz", hx[i1, :, 1:] - hx[i1, :, :-1], 2, False, i1) - d("eyx", hz[1:, :, i1] - hz[:-1, :, i1], 0, False, i1))
+        ez[i1, i1, :] += ce["ez"][i1, i1, :] * (d("ezx", hy[1:, i1, :] - hy[:-1, i1, :], 0, False, i1) - d("ezy", hx[i1, 1:, :] - hx[i1, :-1, :], 1, False, i1))
+        # TF/SF corrections for E
+        ex[sx, sy, kz(-bx)] += S * inc_h[ie(-bx - 1)]
+        ex[sx, sy, kz(bx)] -= S * inc_h[ie(bx)]
+        ez[I(bx, 0), sy, kz(-bx):kz(bx)] += S * inc_h[ie(zh)]
+        if not quarter:
+            ez[I(-bx, 0), sy, kz(-bx):kz(bx)] -= S * inc_h[ie(zh)]
+        if n &gt;= steps - 2 * T:                        # running DFT over the last two periods
+            ph = np.exp(-1j * w * (n + 1))
+            F["ex_y0"] = F["ex_y0"] + ex[:, jy0, :] * ph
+            F["ez_y0"] = F["ez_y0"] + ez[:, jy0, :] * ph
+            F["ex_x0"] = F["ex_x0"] + ex[ix0, :, :] * ph
+            Finc += inc_e[ie(0)] * ph                 # incident Ex at the centre of the sphere
+    return {k: v / Finc for k, v in F.items()}, lo, a, np.prod(N)
+
+def mie_E(m, ka, pts):
+    """Scattered E of Mie theory (Bohren &amp; Huffman, e^{-iwt}), incident x-polarised along +z, k = 1."""
+    nmax = int(ka + 4 * ka**(1 / 3) + 6)
+    nn = np.arange(1, nmax + 1)
+    h = lambda r, d=False: spherical_jn(nn, r, d) + 1j * spherical_yn(nn, r, d)
+    psi, dpsi = lambda r: r * spherical_jn(nn, r), lambda r: spherical_jn(nn, r) + r * spherical_jn(nn, r, True)
+    xi, dxi = lambda r: r * h(r), lambda r: h(r) + r * h(r, True)
+    an = (m * psi(m * ka) * dpsi(ka) - psi(ka) * dpsi(m * ka)) / (m * psi(m * ka) * dxi(ka) - xi(ka) * dpsi(m * ka))
+    bn = (psi(m * ka) * dpsi(ka) - m * psi(ka) * dpsi(m * ka)) / (psi(m * ka) * dxi(ka) - m * xi(ka) * dpsi(m * ka))
+    x, y, z = pts.T
+    r = np.sqrt(x**2 + y**2 + z**2); mu = z / r; st = np.sqrt(1 - mu**2); ph = np.arctan2(y, x)
+    Er, Et, Ep = (np.zeros(len(r), complex) for _ in range(3))
+    p0, p1 = np.zeros_like(r), np.ones_like(r)
+    for n in nn:
+        if n &gt; 1:
+            p0, p1 = p1, ((2 * n - 1) * mu * p1 - n * p0) / (n - 1)
+        tau = n * mu * p1 - (n + 1) * p0
+        zn = spherical_jn(n, r) + 1j * spherical_yn(n, r)
+        dz = zn + r * (spherical_jn(n, r, True) + 1j * spherical_yn(n, r, True))
+        En = 1j**n * (2 * n + 1) / (n * (n + 1))
+        Er += En * 1j * an[n - 1] * np.cos(ph) * n * (n + 1) * st * p1 * zn / r
+        Et += En * (1j * an[n - 1] * np.cos(ph) * tau * dz / r - bn[n - 1] * np.cos(ph) * p1 * zn)
+        Ep += En * (-1j * an[n - 1] * np.sin(ph) * p1 * dz / r + bn[n - 1] * np.sin(ph) * tau * zn)
+    ex = Er * st * np.cos(ph) + Et * mu * np.cos(ph) - Ep * np.sin(ph)
+    ey = Er * st * np.sin(ph) + Et * mu * np.sin(ph) + Ep * np.cos(ph)
+    ez = Er * mu - Et * st
+    return np.stack([ex, ey, ez], 1)
+
+def compare(F, lo, a, lam):
+    """Grid nodes nearest a circle of radius 2a in the E-plane (y = 0) and H-plane (x = 1/2)."""
+    k, R, rows = 2 * np.pi / lam, 2 * a, []
+    th = np.radians(np.arange(0, 181, 2))
+    for key, comp, off, plane in (("ex_y0", 0, (0.5, 0), "E"), ("ez_y0", 2, (0, 0.5), "E"), ("ex_x0", 0, (0, 0), "H")):
+        g = F[key]
+        if plane == "E":                                   # axes of the slice: x and z
+            u0, v0 = lo[0] + off[0], lo[2] + off[1]
+        else:                                              # x = 1/2 plane: axes y and z
+            u0, v0 = lo[1], lo[2]
+        for t in th:
+            i = int(np.floor(R * np.sin(t) - u0 + 0.5)); j = int(np.floor(R * np.cos(t) - v0 + 0.5))
+            u, v = i + u0, j + v0
+            pos = (u, 0.0, v) if plane == "E" else (0.5, u, v)
+            ex_ = np.conj(mie_E(n_sph, k * a, k * np.array([pos]))[0, comp])   # to e^{+jwt}
+            rows.append((plane, comp, np.degrees(t), g[i, j], ex_))
+    return rows
+
+import time
+runs = {}
+for lam, quarter in [(30, False), (30, True), (45, True), (60, True)]:
+    t0 = time.perf_counter()
+    F, lo, a, cells = runs[lam, quarter] = sphere(lam, quarter)
+    rows = compare(F, lo, a, lam)
+    err = max(abs(r[3] - r[4]) for r in rows) / max(abs(r[4]) for r in rows)
+    fw = [r for r in rows if r[0] == "E" and r[1] == 0 and r[2] == 0][0]
+    print(f"{lam} cells/λ, {'quarter' if quarter else 'full'} grid, {cells / 1e6:.2f} million cells, "
+          f"{time.perf_counter() - t0:.0f} s: forward |Ex,s| {abs(fw[3]):.4f} (Mie {abs(fw[4]):.4f}), "
+          f"largest error {100 * err:.2f}%")
+    if lam == 45:
+        plot_rows, plot_F, plot_lo, plot_a = rows, F, lo, a
+(full, flo, _, _), (quart, qlo, _, _) = runs[30, False], runs[30, True]
+o = qlo[0] - flo[0]                                   # x = 0 sits this many cells into the full grid
+d = max(np.abs(full[k][o:, :] - quart[k]).max() for k in ("ex_y0", "ez_y0"))
+print(f"Quarter grid against full grid at 30 cells/λ: largest difference {d:.1e}")
+
+fig, axs = plt.subplots(1, 3, figsize=(12, 3.8))
+for ax, (plane, comp, name) in zip(axs[:2], [("E", 0, "|Ex,s|, E-plane (y = 0)"), ("H", 0, "|Ex,s|, H-plane (x = 0)")]):
+    sel = [r for r in plot_rows if r[0] == plane and r[1] == comp]
+    ax.plot([r[2] for r in sel], [abs(r[4]) for r in sel], "k-", lw=1.2, label="Mie theory")
+    ax.plot([r[2] for r in sel][::3], [abs(r[3]) for r in sel][::3], "o", ms=3.5, color="tab:red", label="FDTD, 45 cells/λ")
+    ax.set_xlabel("scattering angle θ (degrees; 0 = forward)"); ax.set_title(name + " at r = 2a", fontsize=9)
+    ax.legend(fontsize=8)
+axs[2].imshow(np.abs(plot_F["ex_y0"]).T, origin="lower", cmap="magma", vmin=0, vmax=2.2,
+              extent=[plot_lo[0], plot_lo[0] + plot_F["ex_y0"].shape[0], plot_lo[2], plot_lo[2] + plot_F["ex_y0"].shape[1]])
+axs[2].add_patch(plt.Circle((0, 0), plot_a, fill=False, color="w", lw=0.8))
+axs[2].set_title("|Ex| in the plane y = 0 (quarter grid: x ≥ 0)", fontsize=9)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>At 30 cells per wavelength, a sphere of radius 15 cells, the largest difference from Mie theory on either circle is 0.82 per cent of the strongest scattered field, and straight ahead the scattered field is 1.7002 times the incident one against Mie’s 1.7001: like the rod, the sphere focuses light just behind itself. The error falls to 0.51 per cent at 45 cells and 0.18 per cent at 60, the staircase and the grid dispersion shrinking together. The full grid, four times the size and about four times slower, gives a scattered field identical to the quarter grid’s to the last digit: the mirror walls are not an approximation. Two further checks, not shown in the program, complete the picture: with no sphere the field outside the TF/SF box stays below 10<sup>−16</sup>, and running 25 periods instead of 15 changes the field by less than 5 × 10<sup>−4</sup>, so neither the source nor the run length limits the accuracy.</p>
+            <figure class="fig" data-fig="fig-fdtd7-sphere">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A sphere in your browser.</strong> Each change runs a full 3D FDTD simulation on a quarter grid, with a TF/SF source, an 8-cell CPML and running Fourier transforms, and draws the scattered field in the E-plane (red) and the H-plane (blue) against Mie theory. The map shows |<em>E</em><sub>x</sub>| in the plane <em>y</em> = 0, mirrored to show both halves. The browser’s grids are coarse, so expect a few per cent at 16–20 cells per wavelength; a high-index sphere needs more.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Toward Silver Nanorods</h2>
+            <p>Everything in a SERS simulation is now in place except the metal. A tilted GLAD nanorod lit at normal incidence keeps only one mirror plane, the plane of tilt if the light is polarised in or across it, so it can be simulated on half a grid. An array of rods is periodic, so one unit cell with Bloch boundaries replaces the whole film (Part 10). The near fields that matter vary over the radius of a tip or the width of a gap, a few nanometres, so cells of 1–2 nm are needed there and nonuniform grids or subgridding pay for themselves. And the field enhancement that SERS depends on, roughly |<em>E</em>|<sup>4</sup>, magnifies any error in |<em>E</em>| fourfold, so the convergence checks of this part matter even more.</p>
+            <p>What is still missing is silver itself. Its permittivity is negative and strongly frequency-dependent across the visible, so a single number such as the glass sphere’s 2.25 cannot describe it, and putting a negative ε<sub>r</sub> into the update makes it unstable. Part 8 adds the Drude model through an auxiliary differential equation, and Part 9 fits it to measured silver and gold.</p>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Practical Rules</h2>
+            <ul>
+              <li><strong>Time step:</strong> <em>S</em> = 0.5 is a safe default in 3D, about 87 per cent of the limit 1/√3. Nonuniform cells must use the smallest cell for the limit.</li>
+              <li><strong>Resolution:</strong> as in 2D, count cells per wavelength inside the densest material; 15–20 gives a few per cent, and doubling the resolution costs 16 times the run time, so decide the accuracy you need before you start.</li>
+              <li><strong>Test first:</strong> a closed metal box costs seconds and checks every index and sign through its resonances.</li>
+              <li><strong>Symmetry:</strong> look for mirror planes before anything else; each one halves the cost exactly. Check the source as well as the structure, because the polarisation decides whether each plane is a metal or a magnetic wall.</li>
+              <li><strong>Precision and memory:</strong> use single precision for production runs and estimate the memory first: six fields plus material and CPML arrays, roughly 40 bytes a cell in single precision.</li>
+              <li><strong>Validation:</strong> reproduce a Mie sphere at two resolutions with the same code, boundaries and source you will use for the real structure.</li>
+            </ul>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: The 3D time step</div>
+              <p>A 3D grid has cubic cells of 2 nm. What is the largest stable time step, and how many steps does 100 fs take at <em>S</em> = 0.5?</p>
+              <details><summary>Show solution</summary>
+              <p>Δ<em>t</em><sub>max</sub> = Δ/(<em>c</em>√3) = 2 × 10⁻⁹/(2.998 × 10⁸ × 1.732) = 3.85 as. At <em>S</em> = 0.5, Δ<em>t</em> = Δ/(2<em>c</em>) = 3.34 as, so 100 fs takes about 30 000 steps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: The lowest mode of a box</div>
+              <p>A metal box is 21 × 17 × 13 cells. Which mode has the lowest frequency, and what is it in units of <em>c</em> per cell?</p>
+              <details><summary>Show solution</summary>
+              <p>The lowest mode uses the two largest sides with one half-wave each: (<em>m</em>, <em>p</em>, <em>q</em>) = (1, 1, 0), with <em>f</em> = ½√(1/21² + 1/17²) = 0.03784 <em>c</em>/cell, a wavelength of 26.4 cells. A mode with only one nonzero index, such as (1, 0, 0), has every field component equal to zero, so it does not exist.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Memory</div>
+              <p>A simulation of a 1 µm cube at 2 nm cells adds a 10-cell CPML on every side. How much memory do the six fields need in single precision, and how much does one mirror plane save?</p>
+              <details><summary>Show solution</summary>
+              <p>500 + 20 = 520 cells a side, 520³ = 1.41 × 10⁸ cells, × 6 × 4 bytes = 3.4 GB. One mirror plane halves it to 1.7 GB, two to 0.84 GB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: The price of resolution</div>
+              <p>A run at 2 nm cells takes 50 minutes. Roughly how long does the same run take at 1 nm and at 0.5 nm?</p>
+              <details><summary>Show solution</summary>
+              <p>Each halving multiplies the work by 2⁴ = 16: about 13 hours at 1 nm and 9 days at 0.5 nm, and the memory grows 8 and 64 times. This is why fine cells are placed only where the fields demand them.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Which mirror?</div>
+              <p>A plane wave travels along −<em>z</em> onto a sphere, polarised along <em>y</em>. Which walls can replace the planes <em>x</em> = 0 and <em>y</em> = 0?</p>
+              <details><summary>Show solution</summary>
+              <p>The rule is the same with the axes swapped: the plane containing E (here <em>x</em> = 0, which contains <em>E</em><sub>y</sub>) is a magnetic wall, and the plane normal to E (<em>y</em> = 0) is a metal wall. Reversing the direction of travel changes nothing.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: A dipole check</div>
+              <p>For a sphere with <em>m</em> = 1.5 and <em>x</em> = 0.01, compare <em>a</em><sub>1</sub> with the small-sphere formula. What does it predict for a sphere with <em>m</em><sup>2</sup> = −2?</p>
+              <details><summary>Show solution</summary>
+              <p>−<em>i</em>(2/3)(10⁻⁶)(1.25/4.25) = −1.961 × 10⁻⁷ <em>i</em>, which the full formula reproduces to four digits. At <em>m</em><sup>2</sup> = −2 the denominator vanishes: the dipole resonance of a small metal sphere, near 350–400 nm for silver depending on its surroundings, which only a dispersive model (Part 8) can simulate.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Stable subgridding.</strong> Coupling a fine and a coarse grid without reflections and without slow instabilities over long runs, especially next to dispersive metals, is still an active field of research.</li>
+                <li><strong>Curved metal surfaces.</strong> Conformal and subpixel methods reduce staircasing for dielectrics very well, but for plasmonic metals, where the field is concentrated within a few nanometres of the surface, the best method is still debated.</li>
+                <li><strong>Error control.</strong> 3D runs are too costly for the resolution study done here at every step of a design; estimating the error of one run without repeating it at a finer grid remains largely unsolved.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-16">
+            <h2>16. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Find the checkerboard.</strong> In the cavity program, record the field after the run at <em>S</em> = 1.01/√3 and look at its sign from cell to cell.</li>
+                <li><strong>A cube.</strong> Make the box 15 × 15 × 15 cells and count how many modes now share each frequency.</li>
+                <li><strong>Single precision.</strong> Change the sphere program to float32 and see whether the error against Mie theory changes at 30 cells per wavelength.</li>
+                <li><strong>A metal sphere.</strong> Make the sphere a perfect conductor (never update E inside it) and compare with the Mie coefficients <em>a</em><sub><em>n</em></sub> = ψ<sub><em>n</em></sub>′(<em>x</em>)/ξ<sub><em>n</em></sub>′(<em>x</em>), <em>b</em><sub><em>n</em></sub> = ψ<sub><em>n</em></sub>(<em>x</em>)/ξ<sub><em>n</em></sub>(<em>x</em>).</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-17">
+            <h2>17. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> 3D FDTD needs a different algorithm from 1D and 2D. <strong>Reality:</strong> Yee’s scheme was 3D from the start; the lower-dimensional grids are slices of it, and the same CPML and TF/SF carry over directly.</li>
+                <li><strong>Myth:</strong> Twice the resolution costs twice the time. <strong>Reality:</strong> In 3D it costs 16 times: 8 times the cells and twice the steps.</li>
+                <li><strong>Myth:</strong> Using symmetry is an approximation. <strong>Reality:</strong> For a symmetric structure and source, metal and magnetic mirror walls are exact; this part’s quarter grid matched the full grid to the last digit.</li>
+                <li><strong>Myth:</strong> Double precision is always needed. <strong>Reality:</strong> The discretisation error, a fraction of a per cent here, is far larger than single-precision rounding for almost every FDTD run.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-18">
+            <h2>18. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>The 3D Yee cube holds E on its edges and H at its face centres; the six updates are one NumPy line each.</li>
+                <li>Stability needs S ≤ 1/√3; a metal box’s resonances matched the 3D numerical dispersion relation to better than 5 × 10⁻⁷ and sat 0.06–0.34 per cent below the exact values.</li>
+                <li>Memory grows as 1/Δ³ and run time as 1/Δ⁴; vectorising, single precision and symmetry are the first savings, then nonuniform grids, subgridding and parallel hardware.</li>
+                <li>The CPML carries over unchanged: −91 dB at 10 cells, as in 2D.</li>
+                <li>A glass sphere matched Mie theory to 0.8, 0.5 and 0.2 per cent at 30, 45 and 60 cells per wavelength, on a quarter grid that is exact.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-19">
+            <h2>19. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gustav Mie</td>
+                <td style="padding:0.6rem 0.8rem;">Germany, 1908</td>
+                <td style="padding:0.6rem 0.8rem;">The exact scattering of light by a sphere, applied to gold colloids</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the benchmark every 3D scattering code is tested against, and the first theory of plasmonic nanoparticles.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Kane S. Yee</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 1966</td>
+                <td style="padding:0.6rem 0.8rem;">The staggered 3D grid for Maxwell’s equations</td>
+                <td style="padding:0.6rem 0.8rem;">His cube, with E on the edges and H on the faces, is still the heart of every FDTD code.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Allen Taflove</td>
+                <td style="padding:0.6rem 0.8rem;">USA, from 1975</td>
+                <td style="padding:0.6rem 0.8rem;">Named the method “FDTD” (1980) and led its growth into 3D engineering and optics</td>
+                <td style="padding:0.6rem 0.8rem;">His textbook with Susan Hagness is the standard reference for the method.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Michal Okoniewski, Ewa Okoniewska and Maria Stuchly</td>
+                <td style="padding:0.6rem 0.8rem;">Canada, 1997</td>
+                <td style="padding:0.6rem 0.8rem;">A three-dimensional subgridding algorithm for FDTD</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to refine a 3D grid locally in space and time, the route to nanometre cells near small features.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ardavan Oskooi, Steven G. Johnson and colleagues</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 2010</td>
+                <td style="padding:0.6rem 0.8rem;">Meep, a free parallel FDTD package</td>
+                <td style="padding:0.6rem 0.8rem;">Made fast 3D FDTD with subpixel averaging available to anyone; Part 14 compares it with our code.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-20">
+            <h2>20. Test Yourself</h2>
+            <p>Ten quick questions on 3D FDTD.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-21">
+            <h2>21. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Yee, K. S.</strong> (1966). "Numerical solution of initial boundary value problems involving Maxwell’s equations in isotropic media." <em>IEEE Transactions on Antennas and Propagation</em>, 14(3): 302–307.</li>
+              <li id="ref-2"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition, chapters 3, 4 and 7. Norwood, MA: Artech House.</li>
+              <li id="ref-3"><strong>Mie, G.</strong> (1908). "Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen." <em>Annalen der Physik</em>, 330(3): 377–445.</li>
+              <li id="ref-4"><strong>Bohren, C. F. &amp; Huffman, D. R.</strong> (1983). <em>Absorption and Scattering of Light by Small Particles</em>, chapter 4. New York: Wiley.</li>
+              <li id="ref-5"><strong>Roden, J. A. &amp; Gedney, S. D.</strong> (2000). "Convolution PML (CPML): an efficient FDTD implementation of the CFS-PML for arbitrary media." <em>Microwave and Optical Technology Letters</em>, 27(5): 334–339.</li>
+              <li id="ref-6"><strong>Taflove, A.</strong> (1980). "Application of the finite-difference time-domain method to sinusoidal steady-state electromagnetic-penetration problems." <em>IEEE Transactions on Electromagnetic Compatibility</em>, 22(3): 191–202.</li>
+              <li id="ref-7"><strong>Okoniewski, M., Okoniewska, E. &amp; Stuchly, M. A.</strong> (1997). "Three-dimensional subgridding algorithm for FDTD." <em>IEEE Transactions on Antennas and Propagation</em>, 45(3): 422–429.</li>
+              <li id="ref-8"><strong>Oskooi, A. F., Roundy, D., Ibanescu, M., Bermel, P., Joannopoulos, J. D. &amp; Johnson, S. G.</strong> (2010). "MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method." <em>Computer Physics Communications</em>, 181(3): 687–702.</li>
+              <li id="ref-9"><strong>Schneider, J. B.</strong> (2010). <em>Understanding the Finite-Difference Time-Domain Method</em>, chapter 9. Free online textbook, Washington State University.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-three-dimensions.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-three-dimensions.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026fdtd,
+  author = {Naik, Rakesh},
+  title  = {FDTD in Three Dimensions: The Yee Cube, the Cost of 3D and a Sphere Checked Against Mie Theory},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fdtd-in-three-dimensions.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 7 of 14)</div>
+  <div class="series-banner-links">
+    <a href="fdtd-in-two-dimensions.html">← Part 6: FDTD in Two Dimensions: TE and TM Waves, the Convolutional PML and Scattering by a Rod</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/fdtd-in-three-dimensions.js"></script>
+</body>
+</html>

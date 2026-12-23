@@ -188,6 +188,12 @@ SERIES = {
         "label": "The Expanding Universe Part",
         "lede": "A ten-part series on astronomy and cosmology, from the cosmic distance ladder, starlight and the lives of stars to galaxies, Hubble’s law, the cosmic microwave background, the first three minutes, dark matter, dark energy and the cosmic web, with interactive figures and worked problems in every part.",
     },
+    "maxwell-on-a-grid": {
+        "title": "Maxwell on a Grid",
+        "parts": 14,
+        "label": "FDTD Part",
+        "lede": "A fourteen-part series on the finite-difference time-domain (FDTD) method, from Maxwell’s equations and the Yee cell to stability, absorbing boundaries, 2D and 3D simulations, dispersive metals, periodic structures, far fields, plasmonic nanoparticles and SERS hotspots in silver nanorod arrays, with interactive simulations and tested Python code in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -670,6 +676,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
                 lede += " Ultrafast Optics: a twelve-part series on femtosecond and attosecond light pulses, from what a short pulse is to mode-locking, nonlinear optics, frequency combs and attosecond science."
+            if any((x.get("series") or {}).get("id") == "maxwell-on-a-grid" for x in posts):
+                lede += " Maxwell on a Grid: a fourteen-part series on the FDTD method for simulating light, from the Yee cell, stability and absorbing boundaries to dispersive metals, plasmonic nanoparticles and SERS hotspots, with Python code."
             if any((x.get("series") or {}).get("id") == "reading-the-picture" for x in posts):
                 lede += " Reading the Picture: a twelve-part field guide to plots and charts, from the basics to advanced diagnostic and machine-learning plots, with interactive figures and Python code for every plot."
             if any((x.get("series") or {}).get("id") == "forests-of-light" for x in posts):
