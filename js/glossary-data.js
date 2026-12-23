@@ -14036,5 +14036,20 @@ window.RNLEARN_GLOSSARY = [
   [
    "electron microscopes"
   ]
+ ],
+ [
+  "Geiger–Nuttall law",
+  "The relation between the energy of alpha particles and the half-life of their emitter.",
+  []
+ ],
+ [
+  "Field emission",
+  "Electron emission from a cold surface by tunnelling in a strong electric field.",
+  []
+ ],
+ [
+  "Gamow peak",
+  "The narrow range of energies at which nuclear fusion mostly occurs in a star.",
+  []
  ]
 ];
