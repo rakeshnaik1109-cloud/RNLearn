@@ -15768,5 +15768,40 @@ window.RNLEARN_GLOSSARY = [
   "Einstein coefficients",
   "The A and B coefficients giving the rates of spontaneous emission, absorption and stimulated emission.",
   []
+ ],
+ [
+  "Natural linewidth",
+  "The minimum width of a spectral line, set by the finite lifetime of the states.",
+  []
+ ],
+ [
+  "Lorentzian",
+  "The line shape produced by exponential decay or collisions, with slowly falling wings.",
+  []
+ ],
+ [
+  "Doppler broadening",
+  "Broadening of a spectral line by the spread of atomic velocities, giving a Gaussian shape.",
+  []
+ ],
+ [
+  "Voigt profile",
+  "The convolution of a Gaussian and a Lorentzian line shape.",
+  []
+ ],
+ [
+  "Inhomogeneous broadening",
+  "Broadening in which different atoms have different centre frequencies.",
+  []
+ ],
+ [
+  "Spectral hole burning",
+  "Selective saturation of one frequency group within an inhomogeneous line.",
+  []
+ ],
+ [
+  "Cross section",
+  "The effective area an atom presents for absorbing or emitting a photon.",
+  []
  ]
 ];
