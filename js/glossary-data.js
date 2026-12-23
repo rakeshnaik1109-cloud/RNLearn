@@ -15154,5 +15154,49 @@ window.RNLEARN_GLOSSARY = [
   [
    "Bayes factors"
   ]
+ ],
+ [
+  "Confounder",
+  "A common cause of an exposure and an outcome that creates a non-causal association.",
+  [
+   "confounders",
+   "confounding"
+  ]
+ ],
+ [
+  "Randomised controlled trial",
+  "An experiment in which participants are randomly allocated to treatment or control.",
+  [
+   "randomised controlled trials",
+   "RCT"
+  ]
+ ],
+ [
+  "Random allocation",
+  "Assigning treatments by chance so that groups are balanced on average.",
+  [
+   "randomisation"
+  ]
+ ],
+ [
+  "Mediator",
+  "A variable on the causal path from exposure to outcome.",
+  [
+   "mediators"
+  ]
+ ],
+ [
+  "Collider",
+  "A variable caused by both exposure and outcome; adjusting for it creates bias.",
+  [
+   "colliders"
+  ]
+ ],
+ [
+  "Causal diagram",
+  "A graph of variables with arrows for direct causes, used to plan analyses.",
+  [
+   "causal diagrams"
+  ]
  ]
 ];
