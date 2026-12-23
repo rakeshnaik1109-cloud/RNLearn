@@ -13886,5 +13886,44 @@ window.RNLEARN_GLOSSARY = [
   [
    "neap tides"
   ]
+ ],
+ [
+  "Carbon cycle",
+  "The exchange of carbon between the atmosphere, living things, the ocean and rocks.",
+  []
+ ],
+ [
+  "Reservoir",
+  "A store of a substance, such as the atmosphere or the deep ocean for carbon.",
+  [
+   "reservoirs"
+  ]
+ ],
+ [
+  "Respiration",
+  "The release of energy by breaking down sugars, giving off carbon dioxide.",
+  []
+ ],
+ [
+  "Ocean acidification",
+  "The fall in seawater pH as the ocean absorbs carbon dioxide.",
+  []
+ ],
+ [
+  "Silicate weathering",
+  "The chemical breakdown of silicate rocks, which removes carbon dioxide from the air.",
+  [
+   "weathering"
+  ]
+ ],
+ [
+  "Keeling curve",
+  "The record of atmospheric carbon dioxide measured at Mauna Loa since 1958.",
+  []
+ ],
+ [
+  "Airborne fraction",
+  "The share of emitted carbon dioxide that remains in the atmosphere.",
+  []
  ]
 ];
