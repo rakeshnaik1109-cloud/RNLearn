@@ -15691,5 +15691,22 @@ window.RNLEARN_GLOSSARY = [
   "Synaptic scaling",
   "Homeostatic multiplication of all a neuron’s synaptic strengths to keep its firing in range.",
   []
+ ],
+ [
+  "Attractor",
+  "A stable state or set of states toward which a dynamical system evolves.",
+  [
+   "attractors"
+  ]
+ ],
+ [
+  "Basin of attraction",
+  "The set of starting states that evolve into a given attractor.",
+  []
+ ],
+ [
+  "Continuous attractor",
+  "A network with a continuum of stable states, able to hold a continuous value.",
+  []
  ]
 ];

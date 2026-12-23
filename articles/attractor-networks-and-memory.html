@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attractor Networks and Memory — RNLearn</title>
+  <meta name="description" content="Hopfield networks, energy landscapes and basins of attraction, storage capacity, place and grid cells, persistent activity, and ring attractors for working memory and direction.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/attractor-networks-and-memory.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Attractor Networks and Memory — RNLearn">
+  <meta property="og:description" content="Hopfield networks, energy landscapes and basins of attraction, storage capacity, place and grid cells, persistent activity, and ring attractors for working memory and direction.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/attractor-networks-and-memory.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Attractor Networks and Memory — RNLearn">
+  <meta name="twitter:description" content="Hopfield networks, energy landscapes and basins of attraction, storage capacity, place and grid cells, persistent activity, and ring attractors for working memory and direction.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Attractor Networks and Memory",
+    "description": "Hopfield networks, energy landscapes and basins of attraction, storage capacity, place and grid cells, persistent activity, and ring attractors for working memory and direction.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/attractor-networks-and-memory.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Attractor Networks and Memory</h1>
+        <p class="article-standfirst">
+          A memory can be a valley in a landscape of activity: give the network a fragment and it rolls into the whole.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="hebbian-learning-and-plasticity.html">← Part 7: Hebbian Learning and Plasticity</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Memory in a Network</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Hopfield Network</a></li>
+              <li><a class="toc-link" href="#section-4">4. Energy Landscapes</a></li>
+              <li><a class="toc-link" href="#section-5">5. How Many Memories?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Maps of Space</a></li>
+              <li><a class="toc-link" href="#section-7">7. Holding a Value in Mind</a></li>
+              <li><a class="toc-link" href="#section-8">8. Attractors Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how can a network of neurons hold a memory? We build Hopfield’s network, in which memories are valleys in an energy landscape and a partial cue rolls into the whole memory; find out how many memories fit; meet the place and grid cells that map space; and see how a ring of neurons can hold a continuous value, the basis of working memory and the sense of direction.</p>
+            <p><strong>You need:</strong> Part 7 (Hebbian learning). For the biology of memory systems, see <a href="memory-in-the-brain.html">Memory in the Brain</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: Hopfield recall, an energy landscape, storage capacity, and a ring attractor, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Memory in a Network</h2>
+            <p>A computer stores a memory at an address and retrieves it by that address. The brain works differently: a smell can bring back a whole childhood scene, and a fragment of a song calls up the rest. Memory is <strong>content-addressable</strong>. It also persists in the face of noise and the loss of neurons. Networks with recurrent connections, in which neurons feed back onto each other, provide a natural explanation: memories become stable patterns of activity, <strong>attractors</strong>, toward which the network falls.</p>
+            <figure class="fig" data-fig="fig-br-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 continues the section on learning, memory and decisions. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-br8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From place cells to the brain’s positioning system, 1971 to 2014.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Hopfield Network</h2>
+            <p>In 1982 the physicist John Hopfield described a network of binary neurons with symmetric connections set by a Hebbian rule: neurons active together in a stored pattern excite each other, and those in opposite states inhibit each other. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Each neuron repeatedly takes the sign of its weighted input. Started from a corrupted version of a stored pattern, the network corrects the errors one neuron at a time and settles on the original. Hopfield shared the 2024 Nobel Prize in Physics with Geoffrey Hinton for work that enabled machine learning with artificial neural networks.</p>
+            <figure class="fig" data-fig="fig-br8-hop">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Hopfield recall.</strong> A network of 100 neurons completes a corrupted letter. Choose a cue and change the corruption and the number of sweeps.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Energy Landscapes</h2>
+            <p>Hopfield’s key insight was that with symmetric connections there is an <strong>energy</strong> function, E = −½ Σ w<sub>ij</sub> s<sub>i</sub> s<sub>j</sub>, which never increases as neurons update. The network’s state is like a ball rolling downhill on a landscape, and stored patterns are the valleys. The set of starting states that lead to one valley is its <strong>basin of attraction</strong>. This picture, borrowed from the physics of magnets, turned questions about memory into questions about landscapes: how many valleys, how deep and how wide.</p>
+            <figure class="fig" data-fig="fig-br8-land">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. An energy landscape.</strong> Memories are valleys. Choose a starting state and let it settle.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. How Many Memories?</h2>
+            <p>Each stored pattern adds to every connection, and patterns interfere. In 1985 Daniel Amit, Hanoch Gutfreund and Haim Sompolinsky applied the statistical mechanics of spin glasses and showed that a large Hopfield network recalls random patterns reliably only up to about 0.138 patterns per neuron. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Beyond this, recall collapses suddenly into spurious mixtures. Real brains improve on this with sparse patterns, in which only a few neurons are active, and with learning rules that avoid overwriting.</p>
+            <figure class="fig" data-fig="fig-br8-cap">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Storage capacity.</strong> Recall quality against memory load. Change the size of the network.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Maps of Space</h2>
+            <p>In 1971 John O’Keefe and Jonathan Dostrovsky found neurons in the rat hippocampus that fired whenever the animal was in a particular part of its enclosure, which they called <strong>place cells</strong>. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The hippocampus, damaged in the famous patient H.M., is essential for forming new memories of events, and its dense recurrent connections in region CA3 look like an attractor network. In 2005 Torkel Hafting, Marianne Fyhn, Sturla Molden, May-Britt Moser and Edvard Moser found <strong>grid cells</strong> in the neighbouring entorhinal cortex, which fire at the vertices of a triangular lattice tiling the whole environment. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> O’Keefe and the Mosers shared the 2014 Nobel Prize.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Holding a Value in Mind</h2>
+            <p>Some memories last only seconds. Shintaro Funahashi, Charles Bruce and Patricia Goldman-Rakic recorded prefrontal neurons in monkeys remembering where a light had flashed; many kept firing through the delay, tuned to the remembered location. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Such persistent activity can arise in a <strong>continuous attractor</strong>: a ring of neurons with local excitation and broad inhibition sustains a bump of activity that can sit anywhere on the ring. Kechen Zhang proposed this model for the head-direction cells that track which way an animal faces. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Fruit flies were later found to have a literal ring of such neurons.</p>
+            <figure class="fig" data-fig="fig-br8-ring">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A ring attractor.</strong> A bump of activity that remembers a direction after the cue is removed. Set the cue, remove it, and change the noise.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Attractors Everywhere</h2>
+            <p>Attractor ideas reach beyond memory. Grid cells may form a two-dimensional continuous attractor that integrates the animal’s movement. Decisions can be modelled as competition between attractors, one per choice (Part 9). And modern machine learning has rediscovered Hopfield networks: versions with sharper energy functions store exponentially many patterns, and their update rule is closely related to the attention mechanism of transformer networks. Whether brain memories are truly attractors, and which kind, is tested by recording many neurons at once and watching how activity evolves.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Hebbian weight</div>
+              <p>Two patterns give neurons i and j the values (+1, +1) and (+1, −1). What is w<sub>ij</sub> before normalisation?</p>
+              <details><summary>Show solution</summary>
+              <p>(+1)(+1) + (+1)(−1) = 0.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Capacity</div>
+              <p>Roughly how many random patterns can a Hopfield network of 1000 neurons store?</p>
+              <details><summary>Show solution</summary>
+              <p>0.138 × 1000 ≈ 138.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Connections</div>
+              <p>How many connections does a fully connected network of 1000 neurons have (counting each pair once)?</p>
+              <details><summary>Show solution</summary>
+              <p>1000 × 999 / 2 ≈ 500 000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Update</div>
+              <p>A neuron receives weighted inputs summing to −0.4. What is its new state?</p>
+              <details><summary>Show solution</summary>
+              <p>−1, the sign of its input.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Inverted pattern</div>
+              <p>Why is the inverse of a stored pattern also stable?</p>
+              <details><summary>Show solution</summary>
+              <p>The energy depends on products s<sub>i</sub>s<sub>j</sub>, unchanged when all signs flip.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Drift</div>
+              <p>A bump drifts randomly with a spread of 2° after 1 s. Roughly what spread after 4 s?</p>
+              <details><summary>Show solution</summary>
+              <p>Diffusion grows as √t: about 4°.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Activity or synapses?</strong> Is working memory held in persistent firing or in short-term synaptic changes?</li>
+                <li><strong>Grid cell origins.</strong> Are grid cells a continuous attractor, or do they arise another way?</li>
+                <li><strong>Memory and attention.</strong> What does the link between Hopfield networks and transformers mean for brains?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Breaking point.</strong> In Figure 3, raise the corruption until recall fails.</li>
+                <li><strong>Basins.</strong> In Figure 4, find the boundaries between the basins.</li>
+                <li><strong>Capacity.</strong> In Figure 5, compare network sizes near 0.14.</li>
+                <li><strong>Drift.</strong> In Figure 6, remove the cue with high noise and watch the bump wander.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Each memory sits in one neuron. <strong>Reality:</strong> It is spread across many connections.</li>
+                <li><strong>Myth:</strong> Memory capacity is unlimited. <strong>Reality:</strong> Interference limits how much a network can store.</li>
+                <li><strong>Myth:</strong> Recall replays a perfect copy. <strong>Reality:</strong> It reconstructs, and can fall into the wrong attractor.</li>
+                <li><strong>Myth:</strong> Hopfield networks are just history. <strong>Reality:</strong> Modern versions underpin attention in AI.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Recurrent Hebbian networks store memories as attractors.</li>
+                <li>An energy function makes recall a downhill roll into the nearest memory.</li>
+                <li>Capacity is about 0.14 random patterns per neuron.</li>
+                <li>Place and grid cells form the brain’s map of space.</li>
+                <li>Continuous attractors hold values like direction in working memory.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Hopfield</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Hopfield network (1982)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed memories can be energy minima of a network.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daniel Amit</td>
+                <td style="padding:0.6rem 0.8rem;">1938–2007<br>Israel</td>
+                <td style="padding:0.6rem 0.8rem;">Capacity (1985)</td>
+                <td style="padding:0.6rem 0.8rem;">Applied spin-glass physics to neural memory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John O’Keefe</td>
+                <td style="padding:0.6rem 0.8rem;">United States/United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Place cells (1971)</td>
+                <td style="padding:0.6rem 0.8rem;">Discovered the hippocampal map of space.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">May-Britt Moser</td>
+                <td style="padding:0.6rem 0.8rem;">Norway</td>
+                <td style="padding:0.6rem 0.8rem;">Grid cells (2005)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-discovered grid cells.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edvard Moser</td>
+                <td style="padding:0.6rem 0.8rem;">Norway</td>
+                <td style="padding:0.6rem 0.8rem;">Grid cells (2005)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-discovered grid cells.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Patricia Goldman-Rakic</td>
+                <td style="padding:0.6rem 0.8rem;">1937–2003<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Working memory (1989)</td>
+                <td style="padding:0.6rem 0.8rem;">Found persistent prefrontal activity.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on attractor networks.</p>
+            <figure class="fig" data-fig="fig-quiz-br8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Hopfield, J. J.</strong> (1982). "Neural networks and physical systems with emergent collective computational abilities." <em>Proceedings of the National Academy of Sciences USA</em>, 79: 2554–2558.</li>
+              <li id="ref-2"><strong>Amit, D. J., Gutfreund, H. &amp; Sompolinsky, H.</strong> (1985). "Storing infinite numbers of patterns in a spin-glass model of neural networks." <em>Physical Review Letters</em>, 55: 1530–1533.</li>
+              <li id="ref-3"><strong>O’Keefe, J. &amp; Dostrovsky, J.</strong> (1971). "The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat." <em>Brain Research</em>, 34: 171–175.</li>
+              <li id="ref-4"><strong>Hafting, T., Fyhn, M., Molden, S., Moser, M.-B. &amp; Moser, E. I.</strong> (2005). "Microstructure of a spatial map in the entorhinal cortex." <em>Nature</em>, 436: 801–806.</li>
+              <li id="ref-5"><strong>Funahashi, S., Bruce, C. J. &amp; Goldman-Rakic, P. S.</strong> (1989). "Mnemonic coding of visual space in the monkey’s dorsolateral prefrontal cortex." <em>Journal of Neurophysiology</em>, 61: 331–349.</li>
+              <li id="ref-6"><strong>Zhang, K.</strong> (1996). "Representation of spatial orientation by the intrinsic dynamics of the head-direction cell ensemble: a theory." <em>Journal of Neuroscience</em>, 16: 2112–2126.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="hebbian-learning-and-plasticity.html">← Part 7: Hebbian Learning and Plasticity</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/attractor-networks-and-memory.js"></script>
+</body>
+</html>
