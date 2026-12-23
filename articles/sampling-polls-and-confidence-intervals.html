@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sampling, Polls and Confidence Intervals — RNLearn</title>
+  <meta name="description" content="Random samples and the Literary Digest fiasco, margins of error, Neyman’s confidence intervals, Efron’s bootstrap, Student’s t and polling in practice.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sampling-polls-and-confidence-intervals.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sampling, Polls and Confidence Intervals — RNLearn">
+  <meta property="og:description" content="Random samples and the Literary Digest fiasco, margins of error, Neyman’s confidence intervals, Efron’s bootstrap, Student’s t and polling in practice.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sampling-polls-and-confidence-intervals.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sampling, Polls and Confidence Intervals — RNLearn">
+  <meta name="twitter:description" content="Random samples and the Literary Digest fiasco, margins of error, Neyman’s confidence intervals, Efron’s bootstrap, Student’s t and polling in practice.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sampling, Polls and Confidence Intervals",
+    "description": "Random samples and the Literary Digest fiasco, margins of error, Neyman’s confidence intervals, Efron’s bootstrap, Student’s t and polling in practice.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sampling-polls-and-confidence-intervals.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Sampling, Polls and Confidence Intervals</h1>
+        <p class="article-standfirst">
+          A thousand people can tell us about a nation, if they are chosen at random. Confidence intervals say how sure we can be.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-law-of-large-numbers-and-the-central-limit-theorem.html">← Part 4: The Law of Large Numbers and the Central Limit Theorem</a>
+    <a href="testing-hypotheses-fisher-neyman-and-pearson.html">Part 6: Testing Hypotheses: Fisher, Neyman and Pearson →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From Sample to Population</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Random Samples</a></li>
+              <li><a class="toc-link" href="#section-4">4. Margins of Error</a></li>
+              <li><a class="toc-link" href="#section-5">5. Confidence Intervals</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Bootstrap</a></li>
+              <li><a class="toc-link" href="#section-7">7. Small Samples: Student’s t</a></li>
+              <li><a class="toc-link" href="#section-8">8. Polling in Practice</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> we rarely measure everyone, so we measure a sample and generalise. That only works if the sample is chosen at random, and even then the answer comes with uncertainty. Here we see why random sampling beats sheer size, how margins of error and confidence intervals express uncertainty, how to cope with small samples, and how computers estimate uncertainty by resampling.</p>
+            <p><strong>You need:</strong> Part 4 (the √n law, the central limit theorem).</p>
+            <p><strong>Try:</strong> five interactive figures: a huge biased poll against a small random one, margins of error, fifty confidence intervals, the bootstrap, and Student’s t, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. From Sample to Population</h2>
+            <p>Polls ask a thousand people and describe a nation. Clinical trials treat a few hundred patients and guide treatment for millions. Quality inspectors test a handful of items from a batch. In each case we infer something about a large <strong>population</strong> from a small <strong>sample</strong>. This part begins the section on statistical inference: how to make such leaps honestly, and how to say how sure we are.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 opens the section on statistical inference. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the representative method to modern polling, 1895 to 2015.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Random Samples</h2>
+            <p>In 1936 the <em>Literary Digest</em> mailed ten million ballots, drawn largely from telephone directories and car registrations, and received over two million replies. It predicted that Alf Landon would beat Franklin Roosevelt easily. Roosevelt won 46 of 48 states. Analysis later showed that both the sampling lists and the low response rate skewed the result. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> George Gallup, with a much smaller but better-designed sample, called the winner. Two years earlier Jerzy Neyman had shown mathematically that only random selection, possibly within subgroups or strata, allows valid inference with calculable error. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> A random sample gives everyone a known chance of selection, so chance, not the pollster’s habits, decides who is in.</p>
+            <figure class="fig" data-fig="fig-ce5-bias">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Big but biased.</strong> Estimates from a large biased sample and a small random one, compared with the truth. Change the bias and the sample size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Margins of Error</h2>
+            <p>Even a perfect random sample will not match the population exactly. By the central limit theorem, a sample proportion is approximately normal around the true proportion, with standard error √(p(1 − p)/n). About 95% of samples fall within 1.96 standard errors, which gives the familiar “margin of error”: about ±3 percentage points for a poll of 1000. Two facts surprise people: the margin barely depends on the population size, and it shrinks only with the square root of the sample size. The margin also describes only random error. It says nothing about biased samples, misleading questions or people who refuse to answer.</p>
+            <figure class="fig" data-fig="fig-ce5-moe">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The margin of error.</strong> The 95% margin of error against sample size. Change the sample size and the true share.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Confidence Intervals</h2>
+            <p>In 1937 Neyman formalised the <strong>confidence interval</strong>: a range computed from the data by a procedure that, in repeated sampling, captures the true value a stated fraction of the time. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> A 95% interval for a mean is roughly the sample mean plus or minus two standard errors. The interpretation is subtle and often garbled. It is not true that “there is a 95% chance the true value lies in this interval”: in Neyman’s framework the true value is fixed, and a particular interval either contains it or not. The 95% describes the long-run success rate of the method. (Bayesian credible intervals, in Part 8, do allow the more intuitive statement.)</p>
+            <figure class="fig" data-fig="fig-ce5-ci">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Confidence intervals.</strong> Intervals from fifty repeated samples; those missing the true mean are red. Change the confidence level and the sample size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Bootstrap</h2>
+            <p>Formulas for standard errors exist for means and proportions, but not for many other statistics, such as medians, ratios or correlations in complicated data. In 1979 Bradley Efron proposed a startlingly simple alternative: treat the sample as if it were the population, draw many new samples from it with replacement, and see how much the statistic varies. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> He called it the <strong>bootstrap</strong>, after the impossible idea of pulling yourself up by your own bootstraps. With fast computers it has become one of the most widely used tools in statistics, though it can fail for very small samples and for extreme statistics such as the maximum.</p>
+            <figure class="fig" data-fig="fig-ce5-boot">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The bootstrap.</strong> A sample of 30 incomes and the medians of many resamples. Resample.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Small Samples: Student’s t</h2>
+            <p>William Sealy Gosset was a chemist at the Guinness brewery in Dublin, where experiments on barley and yeast often had only a handful of measurements. Using the sample’s own standard deviation in place of the unknown true one adds uncertainty, and the normal curve then understates the error. In 1908, publishing under the pen name “Student” because Guinness restricted its staff from publishing, he worked out the correct distribution, now called Student’s t. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> It is wider than the normal for small samples and approaches it as the sample grows. The t-test, built on it, is among the most used statistical tests in science.</p>
+            <figure class="fig" data-fig="fig-ce5-t">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 7. Student’s t.</strong> The t distribution compared with the normal. Change the sample size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Polling in Practice</h2>
+            <p>Real polls face problems that margins of error ignore. Response rates to telephone polls have fallen to a few per cent, so the people who answer may differ from those who do not. Pollsters correct by <strong>weighting</strong>: giving more weight to under-represented groups, such as young people or those without degrees, so the sample matches the population. Weighting only works if the right variables are used. In the 2015 British general election, polls underestimated the Conservative lead; an official inquiry found the main cause was unrepresentative samples, not late changes of mind. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Averaging many polls reduces random error but not errors they share.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Margin of error</div>
+              <p>A poll of 2500 finds 40% support. What is the 95% margin of error?</p>
+              <details><summary>Show solution</summary>
+              <p>1.96 × √(0.4 × 0.6/2500) ≈ 1.9 percentage points.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Sample size</div>
+              <p>What sample gives a ±2% margin at 50%?</p>
+              <details><summary>Show solution</summary>
+              <p>n = (1.96/0.02)² × 0.25 ≈ 2400.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Interval for a mean</div>
+              <p>36 people have mean height 172 cm, SD 6 cm. Give a 95% confidence interval.</p>
+              <details><summary>Show solution</summary>
+              <p>Standard error 1 cm; 172 ± 2 cm (using t ≈ 2.03, about ±2.0).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Coverage</div>
+              <p>If 20 researchers each compute a 95% interval, how many are expected to miss?</p>
+              <details><summary>Show solution</summary>
+              <p>One on average.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Small sample</div>
+              <p>With n = 5, what multiplier replaces 1.96 for a 95% interval?</p>
+              <details><summary>Show solution</summary>
+              <p>t with 4 degrees of freedom: 2.78.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Weighting</div>
+              <p>Young people are 30% of voters but 15% of a sample. What weight should each young respondent get?</p>
+              <details><summary>Show solution</summary>
+              <p>0.30/0.15 = 2; older respondents get 0.70/0.85 ≈ 0.82.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Non-response.</strong> How to poll accurately when almost nobody answers.</li>
+                <li><strong>Online panels.</strong> Whether non-random samples can be corrected reliably.</li>
+                <li><strong>Big data.</strong> Massive but unrepresentative data sets repeat the Literary Digest risk.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Sample a jar.</strong> Estimate the share of red beads from handfuls of different sizes.</li>
+                <li><strong>Read a poll.</strong> Find its sample size, method and margin of error.</li>
+                <li><strong>Bootstrap by hand.</strong> Write 10 numbers on cards and draw with replacement.</li>
+                <li><strong>Check coverage.</strong> Simulate confidence intervals in a spreadsheet.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A bigger sample is always better. <strong>Reality:</strong> A biased sample stays wrong however large it is.</li>
+                <li><strong>Myth:</strong> A country needs a bigger sample than a town. <strong>Reality:</strong> The margin hardly depends on population size.</li>
+                <li><strong>Myth:</strong> A 95% interval has a 95% chance of containing the truth. <strong>Reality:</strong> 95% of such intervals do, in the long run.</li>
+                <li><strong>Myth:</strong> The margin of error covers all mistakes. <strong>Reality:</strong> Only random sampling error.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Random sampling matters more than sample size.</li>
+                <li>Margin of error ≈ 1.96 × standard error; about ±3% for 1000 people.</li>
+                <li>Confidence intervals describe the long-run success of a method.</li>
+                <li>Student’s t widens intervals for small samples.</li>
+                <li>The bootstrap estimates uncertainty by resampling the data.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Anders Kiær</td>
+                <td style="padding:0.6rem 0.8rem;">1838–1919<br>Norway</td>
+                <td style="padding:0.6rem 0.8rem;">Representative method (1895)</td>
+                <td style="padding:0.6rem 0.8rem;">Argued samples could replace censuses.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Sealy Gosset</td>
+                <td style="padding:0.6rem 0.8rem;">1876–1937<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Student’s t (1908)</td>
+                <td style="padding:0.6rem 0.8rem;">Solved the small-sample problem at Guinness.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jerzy Neyman</td>
+                <td style="padding:0.6rem 0.8rem;">1894–1981<br>Poland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sampling and confidence intervals</td>
+                <td style="padding:0.6rem 0.8rem;">Founded the theory of random sampling and intervals.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Gallup</td>
+                <td style="padding:0.6rem 0.8rem;">1901–1984<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Scientific polling (1936)</td>
+                <td style="padding:0.6rem 0.8rem;">Called the 1936 election with a modest sample.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Morris Hansen</td>
+                <td style="padding:0.6rem 0.8rem;">1910–1990<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Survey sampling</td>
+                <td style="padding:0.6rem 0.8rem;">Built sampling into the US Census Bureau’s work.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Bradley Efron</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">The bootstrap (1979)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented resampling estimates of uncertainty.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on sampling and confidence intervals.</p>
+            <figure class="fig" data-fig="fig-quiz-ce5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Squire, P.</strong> (1988). "Why the 1936 Literary Digest poll failed." <em>Public Opinion Quarterly</em>, 52: 125–133.</li>
+              <li id="ref-2"><strong>Neyman, J.</strong> (1934). "On the two different aspects of the representative method: the method of stratified sampling and the method of purposive selection." <em>Journal of the Royal Statistical Society</em>, 97: 558–625.</li>
+              <li id="ref-3"><strong>Neyman, J.</strong> (1937). "Outline of a theory of statistical estimation based on the classical theory of probability." <em>Philosophical Transactions of the Royal Society of London A</em>, 236: 333–380.</li>
+              <li id="ref-4"><strong>Efron, B.</strong> (1979). "Bootstrap methods: another look at the jackknife." <em>Annals of Statistics</em>, 7: 1–26.</li>
+              <li id="ref-5"><strong>Student</strong> (1908). "The probable error of a mean." <em>Biometrika</em>, 6: 1–25.</li>
+              <li id="ref-6"><strong>Sturgis, P. et al.</strong> (2016). <em>Report of the Inquiry into the 2015 British General Election Opinion Polls</em>. London: Market Research Society and British Polling Council.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-law-of-large-numbers-and-the-central-limit-theorem.html">← Part 4: The Law of Large Numbers and the Central Limit Theorem</a>
+    <a href="testing-hypotheses-fisher-neyman-and-pearson.html">Part 6: Testing Hypotheses: Fisher, Neyman and Pearson →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/sampling-polls-and-confidence-intervals.js"></script>
+</body>
+</html>

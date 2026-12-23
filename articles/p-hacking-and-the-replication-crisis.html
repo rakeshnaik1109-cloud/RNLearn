@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P-hacking and the Replication Crisis — RNLearn</title>
+  <meta name="description" content="Multiple comparisons, why most findings can be false, optional stopping and forking paths, publication bias and funnel plots, failed replications and the reforms.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/p-hacking-and-the-replication-crisis.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="P-hacking and the Replication Crisis — RNLearn">
+  <meta property="og:description" content="Multiple comparisons, why most findings can be false, optional stopping and forking paths, publication bias and funnel plots, failed replications and the reforms.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/p-hacking-and-the-replication-crisis.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P-hacking and the Replication Crisis — RNLearn">
+  <meta name="twitter:description" content="Multiple comparisons, why most findings can be false, optional stopping and forking paths, publication bias and funnel plots, failed replications and the reforms.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "P-hacking and the Replication Crisis",
+    "description": "Multiple comparisons, why most findings can be false, optional stopping and forking paths, publication bias and funnel plots, failed replications and the reforms.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/p-hacking-and-the-replication-crisis.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">P-hacking and the Replication Crisis</h1>
+        <p class="article-standfirst">
+          Many published findings do not repeat. The causes are mostly ordinary statistical habits, and the fixes are changing how science is done.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="testing-hypotheses-fisher-neyman-and-pearson.html">← Part 6: Testing Hypotheses: Fisher, Neyman and Pearson</a>
+    <a href="bayesian-inference-from-prior-to-posterior.html">Part 8: Bayesian Inference: From Prior to Posterior →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. When Results Do Not Repeat</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Many Tests</a></li>
+              <li><a class="toc-link" href="#section-4">4. How Many Findings Are True?</a></li>
+              <li><a class="toc-link" href="#section-5">5. P-hacking and Forking Paths</a></li>
+              <li><a class="toc-link" href="#section-6">6. Publication Bias</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Crisis Breaks</a></li>
+              <li><a class="toc-link" href="#section-8">8. Fixing Science</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> in the 2010s many scientists discovered that famous results in their fields could not be repeated. The causes were not mainly fraud, but the ordinary misuse of significance tests: running many tests, analysing data flexibly until something worked, and publishing only the hits. We see how each practice manufactures false positives, why most findings in a field can be false, and how science is reforming itself.</p>
+            <p><strong>You need:</strong> Part 6 (p-values, power) and Part 2 (base rates).</p>
+            <p><strong>Try:</strong> four interactive figures: many tests at once, what share of findings are true, optional stopping, and a funnel plot with publication bias, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. When Results Do Not Repeat</h2>
+            <p>Science advances when results can be checked. Yet attempts to repeat published studies in psychology, medicine, economics and cancer biology have found that many do not hold up. This is the <strong>replication crisis</strong>. Understanding it requires the tools of the last few parts: p-values, power and base rates. It also shows how small, individually innocent choices can add up to a literature full of false claims.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 continues the section on statistical inference. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the file drawer to registered reports, 1979 to the 2010s.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Many Tests</h2>
+            <p>A 5% significance level means that one in twenty tests of a true null hypothesis comes out “significant” by chance. Test twenty foods against an illness, twenty genes against a trait, or twenty subgroups of patients, and a false positive is more likely than not. Such <strong>multiple comparisons</strong> are everywhere, often hidden. The simplest correction, named after Carlo Bonferroni, divides the significance threshold by the number of tests. Genome studies, which test a million genetic variants at once, use a threshold of 5 × 10⁻⁸ for exactly this reason. Less strict methods control the false discovery rate instead.</p>
+            <figure class="fig" data-fig="fig-ce7-multi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Many tests.</strong> Results of many tests when every effect is truly zero. Change the number of tests, run new studies and apply a correction.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. How Many Findings Are True?</h2>
+            <p>In 2005 John Ioannidis published a paper with a provocative title: “Why most published research findings are false”. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The argument is Bayes’ rule. What fraction of significant results are true depends not only on α but on power and on how many of the hypotheses being tested are true to begin with. In exploratory fields that test many long shots with small samples, false positives can outnumber true ones, even if every researcher is honest. Add bias and flexible analysis, and the share of true findings falls further.</p>
+            <figure class="fig" data-fig="fig-ce7-ppv">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. How many findings are true?</strong> 1000 hypotheses coloured by whether they are true and whether a study found them. Change the share of true hypotheses, the power and the significance level.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. P-hacking and Forking Paths</h2>
+            <p>In 2011 Joseph Simmons, Leif Nelson and Uri Simonsohn showed how easily researchers can find significance where there is none. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Collecting more data until p &lt; 0.05, trying several outcome measures, adding or dropping control variables, and excluding some participants are each defensible on their own, but used together and chosen after seeing the data, they can push the false-positive rate from 5% to over 60%. In a mock study they “showed” that listening to a Beatles song made people younger. Andrew Gelman and Eric Loken pointed out that the problem arises even without conscious fishing: analysis choices that depend on the data form a “garden of forking paths”. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-ce7-stop">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Optional stopping.</strong> P-values of experiments with no real effect, each stopped as soon as p falls below 0.05. Change when the researcher gives up.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Publication Bias</h2>
+            <p>Journals have long preferred positive, significant results. In 1979 Robert Rosenthal named the <strong>file drawer problem</strong>: for every published significant result, how many null results lie unpublished? <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> When only successes are published, the literature overstates effects, and even a meta-analysis that pools every published study inherits the bias. A <strong>funnel plot</strong> can reveal it: if small studies with null or negative results are missing, the funnel is lopsided. In 1997 Matthias Egger and colleagues proposed a simple test of this asymmetry. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Trial registries, which list studies before they start, make missing results visible.</p>
+            <figure class="fig" data-fig="fig-ce7-fun">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Publication bias.</strong> A funnel plot of 80 studies and their pooled estimate. Change the true effect, and publish only significant results.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Crisis Breaks</h2>
+            <p>In 2011 the <em>Journal of Personality and Social Psychology</em> published nine experiments by Daryl Bem reporting evidence that people could sense future events. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The studies used standard methods and passed peer review, which led many to ask what else those standard methods might let through. In 2015 the Open Science Collaboration, led by Brian Nosek, repeated 100 published psychology experiments. Only about 36% produced significant results again, and the effects found were on average about half the original size. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Similar projects in cancer biology, economics and other fields found replication rates that varied but were often disappointing.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Fixing Science</h2>
+            <p>The response has changed how much research is done. <strong>Preregistration</strong> records hypotheses and analysis plans before data are collected, so confirmatory tests can be told apart from exploration. <strong>Registered reports</strong> go further: journals review and accept a study on its question and methods before the results exist, removing the incentive to find significance. Researchers increasingly share data and code, run larger studies with adequate power, and replicate their own findings before publishing. Some fields have moved from p-values towards estimation and Bayesian methods (Part 8). None of these is a cure, but together they make false findings much less likely.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Ten tests</div>
+              <p>What is the chance of at least one false positive in 10 independent tests at 0.05?</p>
+              <details><summary>Show solution</summary>
+              <p>1 − 0.95¹⁰ ≈ 40%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Bonferroni</div>
+              <p>What threshold keeps the family-wise error at 5% for 50 tests?</p>
+              <details><summary>Show solution</summary>
+              <p>0.05/50 = 0.001.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Ioannidis</div>
+              <p>10% of hypotheses true, power 35%, α = 5%. What share of significant findings are true?</p>
+              <details><summary>Show solution</summary>
+              <p>Of 1000: 35 true positives, 45 false positives; 35/80 ≈ 44%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Better power</div>
+              <p>Same field with power 80%?</p>
+              <details><summary>Show solution</summary>
+              <p>80 true, 45 false: 64%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Genome-wide</div>
+              <p>Why use 5 × 10⁻⁸ for a million tests?</p>
+              <details><summary>Show solution</summary>
+              <p>0.05/10⁶ = 5 × 10⁻⁸: Bonferroni for about a million independent variants.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Winner’s curse</div>
+              <p>A study with 20% power finds a significant effect. Why is the estimate likely too large?</p>
+              <details><summary>Show solution</summary>
+              <p>Only estimates that happened to be large clear the threshold, so significant results overestimate the effect.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>What counts as replication?</strong> Same direction, same size, or significant again.</li>
+                <li><strong>Incentives.</strong> How to reward careful work over exciting claims.</li>
+                <li><strong>Hidden moderators.</strong> When differences between labs explain failed replications.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Find a preregistration.</strong> Browse a public registry of planned studies.</li>
+                <li><strong>Hack random data.</strong> Generate random numbers and try analyses until one is significant.</li>
+                <li><strong>Read a replication.</strong> Compare an original study with its replication.</li>
+                <li><strong>Check a headline.</strong> Ask how many things were tested before this one was found.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The replication crisis is about fraud. <strong>Reality:</strong> Mostly about ordinary flexible analysis and selective publication.</li>
+                <li><strong>Myth:</strong> A significant result has a 95% chance of being true. <strong>Reality:</strong> It depends on power and prior plausibility.</li>
+                <li><strong>Myth:</strong> Only psychology is affected. <strong>Reality:</strong> Medicine, biology and economics face similar problems.</li>
+                <li><strong>Myth:</strong> A failed replication proves the original was wrong. <strong>Reality:</strong> It is evidence, weighed with the original.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Many tests produce false positives unless corrected.</li>
+                <li>With low power and unlikely hypotheses, most significant findings can be false.</li>
+                <li>Flexible analysis and optional stopping inflate false positives.</li>
+                <li>Publication bias inflates effects in the literature.</li>
+                <li>Preregistration, registered reports and replication are the remedies.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Rosenthal</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">File drawer problem (1979)</td>
+                <td style="padding:0.6rem 0.8rem;">Asked how many null results go unpublished.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Ioannidis</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Most findings false (2005)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how false findings can dominate.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Simmons</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">False-positive psychology (2011)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed flexible analysis manufactures significance.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daryl Bem</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Feeling the future (2011)</td>
+                <td style="padding:0.6rem 0.8rem;">Reported precognition with standard methods.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Brian Nosek</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Reproducibility Project (2015)</td>
+                <td style="padding:0.6rem 0.8rem;">Led the mass replication of psychology studies.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrew Gelman</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Forking paths (2014)</td>
+                <td style="padding:0.6rem 0.8rem;">Described data-dependent analysis choices.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on p-hacking and replication.</p>
+            <figure class="fig" data-fig="fig-quiz-ce7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Ioannidis, J. P. A.</strong> (2005). "Why most published research findings are false." <em>PLoS Medicine</em>, 2: e124.</li>
+              <li id="ref-2"><strong>Simmons, J. P., Nelson, L. D. &amp; Simonsohn, U.</strong> (2011). "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant." <em>Psychological Science</em>, 22: 1359–1366.</li>
+              <li id="ref-3"><strong>Gelman, A. &amp; Loken, E.</strong> (2014). "The statistical crisis in science." <em>American Scientist</em>, 102: 460–465.</li>
+              <li id="ref-4"><strong>Rosenthal, R.</strong> (1979). "The file drawer problem and tolerance for null results." <em>Psychological Bulletin</em>, 86: 638–641.</li>
+              <li id="ref-5"><strong>Egger, M., Davey Smith, G., Schneider, M. &amp; Minder, C.</strong> (1997). "Bias in meta-analysis detected by a simple, graphical test." <em>BMJ</em>, 315: 629–634.</li>
+              <li id="ref-6"><strong>Bem, D. J.</strong> (2011). "Feeling the future: experimental evidence for anomalous retroactive influences on cognition and affect." <em>Journal of Personality and Social Psychology</em>, 100: 407–425.</li>
+              <li id="ref-7"><strong>Open Science Collaboration</strong> (2015). "Estimating the reproducibility of psychological science." <em>Science</em>, 349: aac4716.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="testing-hypotheses-fisher-neyman-and-pearson.html">← Part 6: Testing Hypotheses: Fisher, Neyman and Pearson</a>
+    <a href="bayesian-inference-from-prior-to-posterior.html">Part 8: Bayesian Inference: From Prior to Posterior →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/p-hacking-and-the-replication-crisis.js"></script>
+</body>
+</html>
