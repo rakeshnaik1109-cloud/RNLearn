@@ -15418,5 +15418,37 @@ window.RNLEARN_GLOSSARY = [
   [
    "Haber–Bosch process"
   ]
+ ],
+ [
+  "Brønsted acid",
+  "A substance that donates a proton (H⁺).",
+  []
+ ],
+ [
+  "Conjugate base",
+  "What remains of an acid after it donates a proton.",
+  []
+ ],
+ [
+  "pH",
+  "Minus the base-10 logarithm of the hydrogen ion concentration.",
+  []
+ ],
+ [
+  "Acid dissociation constant",
+  "Kₐ, the equilibrium constant for an acid giving up its proton; pKₐ = −log₁₀Kₐ.",
+  []
+ ],
+ [
+  "Buffer",
+  "A mixture of a weak acid and its conjugate base that resists changes in pH.",
+  [
+   "buffers"
+  ]
+ ],
+ [
+  "Equivalence point",
+  "The point in a titration where acid and base are present in exactly reacting amounts.",
+  []
  ]
 ];
