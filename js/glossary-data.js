@@ -14746,5 +14746,41 @@ window.RNLEARN_GLOSSARY = [
    "Kretschmann geometry",
    "Kretschmann–Raether configuration"
   ]
+ ],
+ [
+  "Bloch’s theorem",
+  "The statement that a wave in a periodic structure is a periodic function times a plane wave, so the field one period away equals the field here times a phase factor exp(ik·a).",
+  [
+   "Bloch theorem",
+   "Bloch's theorem",
+   "Bloch mode",
+   "Bloch modes"
+  ]
+ ],
+ [
+  "Bloch boundary condition",
+  "A boundary for a simulation of one unit cell of a periodic structure: fields beyond one edge are taken from the opposite edge times the Bloch phase exp(ik·a).",
+  [
+   "Bloch boundary",
+   "Bloch boundaries",
+   "Bloch-periodic boundary"
+  ]
+ ],
+ [
+  "Plane-wave expansion",
+  "A method for computing the band structure of a photonic crystal by writing the field and the permittivity as Fourier series over the reciprocal lattice, which turns Maxwell’s equations into a matrix eigenvalue problem.",
+  [
+   "plane-wave expansion method",
+   "PWE"
+  ]
+ ],
+ [
+  "Sub-pixel averaging",
+  "Giving each grid node an averaged permittivity where an interface cuts its cell, instead of the value at a single point, which removes most of the error of a staircased surface.",
+  [
+   "subpixel averaging",
+   "sub-pixel smoothing",
+   "subpixel smoothing"
+  ]
  ]
 ];
