@@ -14324,5 +14324,39 @@ window.RNLEARN_GLOSSARY = [
   "Faraday cage",
   "A conducting enclosure that shields its interior from external electric fields.",
   []
+ ],
+ [
+  "Capacitance",
+  "The charge a capacitor stores per volt, measured in farads.",
+  []
+ ],
+ [
+  "Dielectric",
+  "An insulator placed between capacitor plates, which is polarised by the field.",
+  [
+   "dielectrics"
+  ]
+ ],
+ [
+  "Relative permittivity",
+  "The factor by which a material increases capacitance compared with vacuum.",
+  []
+ ],
+ [
+  "Time constant",
+  "For an RC circuit, the product RC: the time to charge to 63%.",
+  []
+ ],
+ [
+  "Supercapacitor",
+  "A capacitor storing charge in ion layers on high-surface-area electrodes.",
+  [
+   "supercapacitors"
+  ]
+ ],
+ [
+  "Ragone chart",
+  "A plot of power per kilogram against energy per kilogram for energy stores.",
+  []
  ]
 ];
