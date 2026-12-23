@@ -14809,5 +14809,45 @@ window.RNLEARN_GLOSSARY = [
   [
    "black holes"
   ]
+ ],
+ [
+  "Galaxy",
+  "A huge system of stars, gas, dust and dark matter bound by gravity.",
+  [
+   "galaxies"
+  ]
+ ],
+ [
+  "Interstellar dust",
+  "Tiny solid grains between the stars that dim and redden starlight.",
+  []
+ ],
+ [
+  "Island universe",
+  "An old name for a galaxy outside the Milky Way.",
+  [
+   "island universes"
+  ]
+ ],
+ [
+  "Spiral galaxy",
+  "A galaxy with a rotating disc and spiral arms around a central bulge.",
+  [
+   "spiral galaxies",
+   "spirals"
+  ]
+ ],
+ [
+  "Elliptical galaxy",
+  "A smooth, oval galaxy of mostly old stars.",
+  [
+   "elliptical galaxies",
+   "ellipticals"
+  ]
+ ],
+ [
+  "Local Group",
+  "The small group of galaxies including the Milky Way and Andromeda.",
+  []
  ]
 ];
