@@ -16049,5 +16049,20 @@ window.RNLEARN_GLOSSARY = [
   "Quantisation",
   "Rounding sample values to a finite set of levels.",
   []
+ ],
+ [
+  "Anti-alias filter",
+  "A low-pass filter that removes frequencies above the Nyquist frequency before sampling.",
+  []
+ ],
+ [
+  "Dither",
+  "Small random noise added before quantisation to decorrelate the error from the signal.",
+  []
+ ],
+ [
+  "Pulse-code modulation",
+  "Representing a signal as a sequence of sampled, quantised numbers.",
+  []
  ]
 ];
