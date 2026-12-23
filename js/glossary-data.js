@@ -14388,5 +14388,39 @@ window.RNLEARN_GLOSSARY = [
   "Kilowatt-hour",
   "The energy of one kilowatt for one hour, 3.6 million joules.",
   []
+ ],
+ [
+  "Magnetic pole",
+  "One of the two ends of a magnet, north or south, where its field is strongest.",
+  [
+   "poles"
+  ]
+ ],
+ [
+  "Magnetic field",
+  "The field around magnets and currents that exerts forces on moving charges and magnets.",
+  []
+ ],
+ [
+  "Tesla",
+  "The unit of magnetic field strength.",
+  []
+ ],
+ [
+  "Magnetic dip",
+  "The angle of the Earth’s field below the horizontal.",
+  [
+   "dip"
+  ]
+ ],
+ [
+  "Lorentz force",
+  "The force on a charge in electric and magnetic fields, q(E + v × B).",
+  []
+ ],
+ [
+  "Ferromagnetism",
+  "Strong magnetism in which atomic magnets spontaneously align, as in iron.",
+  []
  ]
 ];
