@@ -15650,5 +15650,34 @@ window.RNLEARN_GLOSSARY = [
   "Efficient coding hypothesis",
   "The idea that sensory neurons represent inputs so as to remove redundancy and save resources.",
   []
+ ],
+ [
+  "Centre–surround",
+  "A receptive field with a central region and an antagonistic surrounding ring.",
+  []
+ ],
+ [
+  "Lateral inhibition",
+  "Inhibition of neighbouring neurons, which enhances contrast and edges.",
+  []
+ ],
+ [
+  "Mach bands",
+  "Illusory light and dark stripes seen beside a luminance ramp, caused by lateral inhibition.",
+  []
+ ],
+ [
+  "Simple cell",
+  "A V1 neuron with separate excitatory and inhibitory subregions, tuned to edge orientation and position.",
+  [
+   "simple cells"
+  ]
+ ],
+ [
+  "Complex cell",
+  "A V1 neuron tuned to orientation but tolerant to the exact position of the edge.",
+  [
+   "complex cells"
+  ]
  ]
 ];
