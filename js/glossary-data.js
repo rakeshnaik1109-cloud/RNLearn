@@ -16260,5 +16260,32 @@ window.RNLEARN_GLOSSARY = [
   "Coding gain",
   "The reduction in signal power a code allows for the same error rate.",
   []
+ ],
+ [
+  "Kalman gain",
+  "The weight given to a new measurement relative to the prediction in a Kalman filter.",
+  []
+ ],
+ [
+  "State-space model",
+  "A description of a system by a state vector that evolves in time and is partly observed through measurements.",
+  []
+ ],
+ [
+  "Kalman filter",
+  "The optimal recursive estimator for linear systems with Gaussian noise, alternating prediction and update.",
+  []
+ ],
+ [
+  "Covariance matrix",
+  "A matrix of variances and covariances describing the uncertainty of a vector estimate.",
+  []
+ ],
+ [
+  "Particle filter",
+  "A recursive estimator that represents uncertainty by weighted random samples.",
+  [
+   "particle filters"
+  ]
  ]
 ];
