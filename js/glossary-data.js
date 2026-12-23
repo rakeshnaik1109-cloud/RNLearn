@@ -14227,5 +14227,19 @@ window.RNLEARN_GLOSSARY = [
   "SQUID",
   "A superconducting ring with Josephson junctions, used to detect tiny magnetic fields.",
   []
+ ],
+ [
+  "Bell inequality",
+  "A limit on correlations obeyed by any local hidden-variable theory.",
+  [
+   "Bell’s inequality"
+  ]
+ ],
+ [
+  "Loophole",
+  "A gap in a Bell test that could let a local theory explain the results.",
+  [
+   "loopholes"
+  ]
  ]
 ];
