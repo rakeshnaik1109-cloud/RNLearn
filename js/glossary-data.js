@@ -16091,5 +16091,27 @@ window.RNLEARN_GLOSSARY = [
   "Frequency resolution",
   "The smallest frequency separation at which two tones can be distinguished, about 1/T.",
   []
+ ],
+ [
+  "Bode plot",
+  "Plots of a system’s gain in decibels and phase against logarithmic frequency.",
+  [
+   "Bode plots"
+  ]
+ ],
+ [
+  "Convolution theorem",
+  "Convolution in one domain corresponds to multiplication in the Fourier domain.",
+  []
+ ],
+ [
+  "Butterworth filter",
+  "A filter design with a maximally flat passband.",
+  []
+ ],
+ [
+  "Corner frequency",
+  "The frequency at which a first-order filter’s gain has fallen by 3 dB.",
+  []
  ]
 ];

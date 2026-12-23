@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convolution and Linear Filters — RNLearn</title>
+  <meta name="description" content="Convolution step by step, smoothing with moving-average, exponential and Savitzky–Golay filters, Bode plots, the convolution theorem and classic filter families.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/convolution-and-linear-filters.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Convolution and Linear Filters — RNLearn">
+  <meta property="og:description" content="Convolution step by step, smoothing with moving-average, exponential and Savitzky–Golay filters, Bode plots, the convolution theorem and classic filter families.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/convolution-and-linear-filters.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convolution and Linear Filters — RNLearn">
+  <meta name="twitter:description" content="Convolution step by step, smoothing with moving-average, exponential and Savitzky–Golay filters, Bode plots, the convolution theorem and classic filter families.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Convolution and Linear Filters",
+    "description": "Convolution step by step, smoothing with moving-average, exponential and Savitzky–Golay filters, Bode plots, the convolution theorem and classic filter families.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/convolution-and-linear-filters.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Convolution and Linear Filters</h1>
+        <p class="article-standfirst">
+          Every linear filter is a weighted average of the past, and the same filter is a set of volume knobs, one for each frequency.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="spectral-analysis-and-windowing.html">← Part 3: Spectral Analysis and Windowing</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Shaping Signals</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Convolution Step by Step</a></li>
+              <li><a class="toc-link" href="#section-4">4. Smoothing</a></li>
+              <li><a class="toc-link" href="#section-5">5. Frequency Response and Bode Plots</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Convolution Theorem</a></li>
+              <li><a class="toc-link" href="#section-7">7. Classic Filter Families</a></li>
+              <li><a class="toc-link" href="#section-8">8. Filters Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> every LTI system computes a convolution. We work through convolution step by step, use it to smooth noisy data, read filters through Bode plots of gain and phase, apply the convolution theorem to see a filter acting on each harmonic of a square wave, and meet the classic filter families from Campbell’s wave filters to Butterworth and active filters.</p>
+            <p><strong>You need:</strong> Parts 1 and 3; <a href="electricity-and-circuits.html">Electricity and Circuits</a> for RC circuits.</p>
+            <p><strong>Try:</strong> four interactive figures: flip-and-slide convolution, smoothing noisy data, Bode plots, and a square wave through a filter, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Shaping Signals</h2>
+            <p>The tone controls on an amplifier, the blur of a camera lens, the echo of a cathedral, the smoothing of a stock chart and the way a seismometer responds to the ground are all linear filters. Each takes an input signal and produces an output in which some frequencies are emphasised and others suppressed. Part 1 showed that any LTI system is described by its impulse response; this part shows how to compute with it, in time through convolution and in frequency through multiplication.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 opens the section on filters and noise. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From wave filters to fast convolution, 1915 to 1966.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Convolution Step by Step</h2>
+            <p>The output of an LTI system is the <strong>convolution</strong> of the input with the impulse response, y(t) = ∫ x(u) h(t − u) du. Graphically: flip h, slide it to time t, multiply by the input, and take the area. The flipped impulse response acts as a set of weights saying how much each past input contributes to the present output. For discrete signals the integral becomes a sum, y[n] = Σ x[k] h[n − k], the core operation of digital signal processing. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Convolution is commutative, associative and distributive, so filters in series can be combined into one.</p>
+            <figure class="fig" data-fig="fig-si4-conv">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Flip and slide.</strong> Convolution of a pulse train with an exponential response. Change the output time and filter time constant.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Smoothing</h2>
+            <p>The simplest filters average neighbouring samples to suppress noise. A <strong>moving average</strong> uses equal weights; an <strong>exponential</strong> filter weights the past by a decaying exponential and can run in real time with one multiplication per sample. Both blur sharp features. In 1964 Abraham Savitzky and Marcel Golay showed that fitting a low-order polynomial to each window by least squares gives a convolution with fixed weights that smooths noise while preserving the heights and widths of spectral peaks. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Their paper became one of the most cited in analytical chemistry.</p>
+            <figure class="fig" data-fig="fig-si4-smooth">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Smoothing noisy data.</strong> Three smoothing filters on synthetic data. Choose a filter and change the window length.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Frequency Response and Bode Plots</h2>
+            <p>A filter is just as well described by its frequency response H(f), the Fourier transform of its impulse response. Hendrik Bode’s 1945 book popularised plotting its magnitude in decibels and its phase against logarithmic frequency. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> On these axes, each first-order section contributes a slope of 20 dB per decade beyond its corner frequency, and the overall response can be sketched with straight lines. Second-order sections add 40 dB per decade and, depending on their quality factor Q, a resonant peak near the corner.</p>
+            <figure class="fig" data-fig="fig-si4-bode">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Bode plots.</strong> Gain and phase of common filters. Choose a filter type and change Q.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Convolution Theorem</h2>
+            <p>The Fourier transform turns convolution into multiplication: if y = x ∗ h, then Y(f) = X(f)H(f). A filter simply rescales and phase-shifts each frequency component of the input independently. A square wave, made of odd harmonics, loses its high harmonics in a low-pass filter and its corners become rounded. The theorem is also a computational shortcut: Thomas Stockham showed in 1966 that long convolutions are much faster when done by FFT, multiplication and inverse FFT, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> the method used today for reverberation effects and large image filters.</p>
+            <figure class="fig" data-fig="fig-si4-sq">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A square wave through a filter.</strong> Waveforms and harmonic amplitudes before and after an RC filter. Change the corner frequency.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Classic Filter Families</h2>
+            <p>Telephone engineers needed filters to separate many conversations on one line. George Campbell and Karl Willy Wagner independently invented the electric wave filter around 1915, and Campbell published its theory in 1922. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In 1930 Stephen Butterworth described filters whose passband is as flat as possible, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> while Chebyshev and elliptic designs trade ripple for steeper cut-offs. Inductors are bulky, so in 1955 R. P. Sallen and E. L. Key showed how to build second-order filters from resistors, capacitors and an amplifier alone. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Active filters of this kind are found in nearly every analogue circuit.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Filters Everywhere</h2>
+            <p>Low-pass filters remove hiss and prevent aliasing; high-pass filters remove slow drifts and mains hum harmonics; band-pass filters pick out one radio station or one brain rhythm; notch filters remove a single interfering frequency. Images are filtered in two dimensions: blurring is low-pass, sharpening and edge detection are high-pass. A filter that removes noise always distorts the signal somewhat, because any frequency it removes from the noise it also removes from the signal. Part 6 shows how to choose the filter that best separates a known signal from noise.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Discrete convolution</div>
+              <p>Convolve x = [1, 2, 3] with h = [1, 1].</p>
+              <details><summary>Show solution</summary>
+              <p>[1, 3, 5, 3].</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Output length</div>
+              <p>Signals of lengths 100 and 20 are convolved. How long is the result?</p>
+              <details><summary>Show solution</summary>
+              <p>100 + 20 − 1 = 119 samples.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Noise reduction</div>
+              <p>A 9-point moving average is applied to white noise. By what factor does the noise standard deviation fall?</p>
+              <details><summary>Show solution</summary>
+              <p>√9 = 3.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Roll-off</div>
+              <p>A 4th-order low-pass: how much attenuation one decade above the corner?</p>
+              <details><summary>Show solution</summary>
+              <p>About 80 dB.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Band-pass width</div>
+              <p>A band-pass filter centred at 1 kHz has Q = 20. What is its bandwidth?</p>
+              <details><summary>Show solution</summary>
+              <p>1000/20 = 50 Hz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Harmonic gain</div>
+              <p>A square wave at 100 Hz passes an RC filter with f<sub>c</sub> = 300 Hz. What is the gain on its 3rd harmonic?</p>
+              <details><summary>Show solution</summary>
+              <p>1/√2 ≈ 0.71 (−3 dB).</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Adaptive filtering.</strong> How fast can filters retune themselves to changing signals and noise?</li>
+                <li><strong>Nonlinear smoothing.</strong> When do median and other nonlinear filters beat linear ones?</li>
+                <li><strong>Learned filters.</strong> What do convolutional neural networks learn compared with designed filters?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Overlap.</strong> In Figure 3, place t where the flipped response overlaps both pulses.</li>
+                <li><strong>Keep the peak.</strong> In Figure 4, compare peak heights at window 21.</li>
+                <li><strong>Resonance.</strong> In Figure 5, raise Q to 10 on the 2nd-order low-pass.</li>
+                <li><strong>Sine from square.</strong> In Figure 6, lower the corner until only the fundamental remains.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Filters remove only noise. <strong>Reality:</strong> They affect the signal at the same frequencies.</li>
+                <li><strong>Myth:</strong> Convolution is just multiplication. <strong>Reality:</strong> It is multiplication only in the frequency domain.</li>
+                <li><strong>Myth:</strong> Steeper filters are always better. <strong>Reality:</strong> They ring and add phase distortion.</li>
+                <li><strong>Myth:</strong> Smoothing never changes peaks. <strong>Reality:</strong> Simple averages lower and broaden them.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>LTI outputs are convolutions of input and impulse response.</li>
+                <li>Smoothing filters trade noise reduction for blurring.</li>
+                <li>Bode plots show gain and phase; each order adds 20 dB/decade.</li>
+                <li>Convolution in time is multiplication in frequency.</li>
+                <li>Butterworth, Chebyshev and active filters realise these responses in circuits.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Campbell</td>
+                <td style="padding:0.6rem 0.8rem;">1870–1954<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Wave filter (1915)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-invented the electric wave filter.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Karl Willy Wagner</td>
+                <td style="padding:0.6rem 0.8rem;">1883–1953<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Wave filter (1915)</td>
+                <td style="padding:0.6rem 0.8rem;">Independently invented the wave filter.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stephen Butterworth</td>
+                <td style="padding:0.6rem 0.8rem;">1885–1958<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Butterworth filter (1930)</td>
+                <td style="padding:0.6rem 0.8rem;">Described maximally flat filters.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hendrik Bode</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1982<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Bode plots (1945)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed frequency-response methods for feedback design.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Abraham Savitzky</td>
+                <td style="padding:0.6rem 0.8rem;">1919–1999<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Smoothing filters (1964)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed least-squares smoothing.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Marcel Golay</td>
+                <td style="padding:0.6rem 0.8rem;">1902–1989<br>Switzerland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Smoothing filters (1964)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed least-squares smoothing; Golay codes.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on convolution and filters.</p>
+            <figure class="fig" data-fig="fig-quiz-si4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Oppenheim, A. V., Willsky, A. S. &amp; Nawab, S. H.</strong> (1997). <em>Signals and Systems</em>, 2nd ed. Upper Saddle River, NJ: Prentice Hall.</li>
+              <li id="ref-2"><strong>Savitzky, A. &amp; Golay, M. J. E.</strong> (1964). "Smoothing and differentiation of data by simplified least squares procedures." <em>Analytical Chemistry</em>, 36: 1627–1639.</li>
+              <li id="ref-3"><strong>Bode, H. W.</strong> (1945). <em>Network Analysis and Feedback Amplifier Design</em>. New York: Van Nostrand.</li>
+              <li id="ref-4"><strong>Stockham, T. G.</strong> (1966). "High-speed convolution and correlation." <em>Proceedings of the AFIPS Spring Joint Computer Conference</em>, 28: 229–233.</li>
+              <li id="ref-5"><strong>Campbell, G. A.</strong> (1922). "Physical theory of the electric wave-filter." <em>Bell System Technical Journal</em>, 1(2): 1–32.</li>
+              <li id="ref-6"><strong>Butterworth, S.</strong> (1930). "On the theory of filter amplifiers." <em>Experimental Wireless and the Wireless Engineer</em>, 7: 536–541.</li>
+              <li id="ref-7"><strong>Sallen, R. P. &amp; Key, E. L.</strong> (1955). "A practical method of designing RC active filters." <em>IRE Transactions on Circuit Theory</em>, 2: 74–85.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="spectral-analysis-and-windowing.html">← Part 3: Spectral Analysis and Windowing</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/convolution-and-linear-filters.js"></script>
+</body>
+</html>
