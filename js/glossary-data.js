@@ -14728,5 +14728,43 @@ window.RNLEARN_GLOSSARY = [
   "Distance ladder",
   "The chain of distance methods, each calibrated by the one below.",
   []
+ ],
+ [
+  "Wien’s law",
+  "The peak wavelength of a blackbody is inversely proportional to its temperature.",
+  []
+ ],
+ [
+  "Absorption line",
+  "A dark line in a spectrum where atoms absorb light of a particular wavelength.",
+  [
+   "absorption lines"
+  ]
+ ],
+ [
+  "Spectral class",
+  "A star’s place in the O B A F G K M temperature sequence.",
+  [
+   "spectral classes"
+  ]
+ ],
+ [
+  "Main sequence",
+  "The band on the HR diagram where stars burn hydrogen in their cores.",
+  []
+ ],
+ [
+  "Hertzsprung–Russell diagram",
+  "A plot of stellar luminosity against temperature or colour.",
+  [
+   "HR diagram"
+  ]
+ ],
+ [
+  "White dwarf",
+  "The hot, Earth-sized remnant core of a Sun-like star.",
+  [
+   "white dwarfs"
+  ]
  ]
 ];
