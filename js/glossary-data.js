@@ -14677,5 +14677,21 @@ window.RNLEARN_GLOSSARY = [
    "modulated Gaussians",
    "modulated Gaussian pulses"
   ]
+ ],
+ [
+  "Complex-frequency-shifted PML",
+  "A perfectly matched layer whose coordinate stretching s = κ + σ/(α + jωε₀) includes a real stretch κ and a frequency shift α, so that it also absorbs evanescent and low-frequency fields; usually implemented as the convolutional PML.",
+  [
+   "CFS-PML",
+   "CFS PML",
+   "complex-frequency-shifted PML"
+  ]
+ ],
+ [
+  "Hankel function",
+  "A combination of Bessel functions, H = J ± jY, that describes an outgoing or incoming cylindrical wave; the exact field of a line source and of light scattered by a rod are written with Hankel functions.",
+  [
+   "Hankel functions"
+  ]
  ]
 ];
