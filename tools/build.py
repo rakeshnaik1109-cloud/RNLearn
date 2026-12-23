@@ -200,6 +200,12 @@ SERIES = {
         "label": "Chance and Evidence Part",
         "lede": "A ten-part series on probability and statistical reasoning, from the rules of chance, Bayes’ rule and the bell curve to sampling, hypothesis tests, the replication crisis, Bayesian inference, causation and decisions under risk, with interactive figures and worked problems in every part.",
     },
+    "chemistry-of-everything-series": {
+        "title": "The Chemistry of Everything",
+        "parts": 10,
+        "label": "The Chemistry of Everything Part",
+        "lede": "A ten-part series on chemistry, from atoms, the mole and the periodic table to bonds, molecular shapes, states of matter, energy, rates, equilibrium, acids and bases, electrochemistry and carbon chemistry, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -680,6 +686,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Expanding Universe: a ten-part series on the universe, from distances, starlight and stars to galaxies, the Big Bang, dark matter, dark energy and the cosmic web."
             if any((x.get("series") or {}).get("id") == "chance-and-evidence-series" for x in posts):
                 lede += " Chance and Evidence: a ten-part series on probability and evidence, from the rules of chance and Bayes’ rule to sampling, tests, causation and risk."
+            if any((x.get("series") or {}).get("id") == "chemistry-of-everything-series" for x in posts):
+                lede += " The Chemistry of Everything: a ten-part series on chemistry, from atoms and bonds to energy, equilibrium, acids, batteries and carbon."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

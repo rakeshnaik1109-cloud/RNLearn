@@ -15237,5 +15237,25 @@ window.RNLEARN_GLOSSARY = [
   "Natural frequencies",
   "Risks stated as counts of people, such as 8 out of 1000.",
   []
+ ],
+ [
+  "Avogadro constant",
+  "The number of particles in one mole, exactly 6.022 140 76 × 10²³ per mole.",
+  []
+ ],
+ [
+  "Molar mass",
+  "The mass of one mole of a substance, in grams per mole.",
+  []
+ ],
+ [
+  "Stoichiometry",
+  "Calculating the amounts of substances that react and form, from balanced equations.",
+  []
+ ],
+ [
+  "Limiting reagent",
+  "The reactant that runs out first and limits the amount of product.",
+  []
  ]
 ];
