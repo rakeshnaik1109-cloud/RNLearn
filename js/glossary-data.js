@@ -14246,5 +14246,36 @@ window.RNLEARN_GLOSSARY = [
   "Logical qubit",
   "A qubit encoded in many physical qubits with error correction.",
   []
+ ],
+ [
+  "Electric charge",
+  "A property of matter that causes electric forces; it is positive or negative.",
+  [
+   "charge"
+  ]
+ ],
+ [
+  "Triboelectric series",
+  "A list of materials ordered by their tendency to become positive or negative when rubbed.",
+  []
+ ],
+ [
+  "Conservation of charge",
+  "The principle that the total electric charge of an isolated system never changes.",
+  []
+ ],
+ [
+  "Conductor",
+  "A material in which charges can move freely.",
+  [
+   "conductors"
+  ]
+ ],
+ [
+  "Insulator",
+  "A material in which charges cannot move freely.",
+  [
+   "insulators"
+  ]
  ]
 ];
