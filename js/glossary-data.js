@@ -14693,5 +14693,23 @@ window.RNLEARN_GLOSSARY = [
   [
    "Hankel functions"
   ]
+ ],
+ [
+  "Mie theory",
+  "The exact solution, published by Gustav Mie in 1908, for the scattering and absorption of a plane wave by a homogeneous sphere, written as a series of vector spherical harmonics with coefficients a_n and b_n for each multipole order.",
+  [
+   "Mie series",
+   "Mie solution",
+   "Mie coefficients"
+  ]
+ ],
+ [
+  "Subgridding",
+  "Embedding a finer FDTD grid, with a shorter time step, inside a coarser one around a small region, so that small features can be resolved without refining the whole grid.",
+  [
+   "subgrid",
+   "subgrids",
+   "local grid refinement"
+  ]
  ]
 ];
