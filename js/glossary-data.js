@@ -15127,5 +15127,32 @@ window.RNLEARN_GLOSSARY = [
   "Preregistration",
   "Recording hypotheses and analysis plans before collecting data.",
   []
+ ],
+ [
+  "Posterior",
+  "The updated distribution of an unknown after combining the prior with the data.",
+  [
+   "posteriors",
+   "posterior distribution"
+  ]
+ ],
+ [
+  "Likelihood",
+  "How probable the observed data are for each possible value of the unknown.",
+  []
+ ],
+ [
+  "Markov chain Monte Carlo",
+  "Methods that sample from a distribution by a random walk, used to compute posteriors.",
+  [
+   "MCMC"
+  ]
+ ],
+ [
+  "Bayes factor",
+  "The ratio of how well two hypotheses predict the observed data.",
+  [
+   "Bayes factors"
+  ]
  ]
 ];

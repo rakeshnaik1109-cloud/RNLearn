@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bayesian Inference: From Prior to Posterior — RNLearn</title>
+  <meta name="description" content="Bayes and Laplace, priors and likelihoods, the beta-binomial update, learning as data arrive, credible intervals, Markov chain Monte Carlo and Bayes factors.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/bayesian-inference-from-prior-to-posterior.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bayesian Inference: From Prior to Posterior — RNLearn">
+  <meta property="og:description" content="Bayes and Laplace, priors and likelihoods, the beta-binomial update, learning as data arrive, credible intervals, Markov chain Monte Carlo and Bayes factors.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/bayesian-inference-from-prior-to-posterior.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bayesian Inference: From Prior to Posterior — RNLearn">
+  <meta name="twitter:description" content="Bayes and Laplace, priors and likelihoods, the beta-binomial update, learning as data arrive, credible intervals, Markov chain Monte Carlo and Bayes factors.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Bayesian Inference: From Prior to Posterior",
+    "description": "Bayes and Laplace, priors and likelihoods, the beta-binomial update, learning as data arrive, credible intervals, Markov chain Monte Carlo and Bayes factors.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/bayesian-inference-from-prior-to-posterior.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Bayesian Inference: From Prior to Posterior</h1>
+        <p class="article-standfirst">
+          Bayesian inference treats unknowns as uncertain and updates beliefs about them with every new piece of data.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="p-hacking-and-the-replication-crisis.html">← Part 7: P-hacking and the Replication Crisis</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Probability as Belief</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Prior, Likelihood, Posterior</a></li>
+              <li><a class="toc-link" href="#section-4">4. Learning as Data Arrive</a></li>
+              <li><a class="toc-link" href="#section-5">5. Where Do Priors Come From?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Credible and Confidence Intervals</a></li>
+              <li><a class="toc-link" href="#section-7">7. Computing Posteriors: MCMC</a></li>
+              <li><a class="toc-link" href="#section-8">8. Comparing Hypotheses</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> Bayesian inference treats unknown quantities as uncertain and updates beliefs about them with Bayes’ rule. We see how a prior and the data combine into a posterior, how learning accumulates, why people with different priors come to agree, and how Markov chain Monte Carlo made Bayesian methods practical for real problems.</p>
+            <p><strong>You need:</strong> Part 2 (Bayes’ rule) and Part 5 (confidence intervals). For classification with Bayes’ rule, see <a href="neighbours-bayes-and-trees.html">Neighbours, Bayes and Trees</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: prior, likelihood and posterior, updating as data arrive, three priors converging, and a Metropolis random walk, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Probability as Belief</h2>
+            <p>Parts 5 and 6 used the <strong>frequentist</strong> approach: probabilities describe long-run frequencies of data, and unknown quantities such as a cure rate are fixed, not random. The <strong>Bayesian</strong> approach instead uses probability to describe uncertainty about anything, including the unknown quantity itself. It begins with a prior, observes data, and uses Bayes’ rule to produce a posterior. The result answers the question most people actually want answered: given what we have seen, how likely is each possible value?</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 completes the section on statistical inference. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Bayes’s essay to Bayes factors, 1763 to 1995.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Prior, Likelihood, Posterior</h2>
+            <p>Thomas Bayes’s essay, published by Richard Price in 1763, asked how to infer an unknown probability from the number of successes and failures observed. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Laplace developed the same idea independently in 1774 and used it widely. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The recipe is: <strong>posterior ∝ prior × likelihood</strong>. The prior gives the plausibility of each value before the data. The likelihood measures how well each value predicts the data actually seen. Their product, rescaled to total 1, is the posterior. For a success rate, a convenient prior is the beta distribution: a Beta(a, b) prior plus k successes in n trials gives a Beta(a + k, b + n − k) posterior. Laplace’s <strong>rule of succession</strong> follows: after k successes in n trials with a flat prior, the chance of success next time is (k + 1)/(n + 2).</p>
+            <figure class="fig" data-fig="fig-ce8-upd">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Prior × likelihood = posterior.</strong> Beliefs about a success rate before and after data. Change the prior and the data.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Learning as Data Arrive</h2>
+            <p>Bayesian updating is naturally sequential. Today’s posterior becomes tomorrow’s prior, and the final result is the same whether the data arrive one at a time or all at once. Leonard Savage’s <em>The Foundations of Statistics</em> (1954) argued that a rational agent’s beliefs should behave as probabilities and be updated this way. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> As data accumulate, the posterior concentrates around the true value; its width shrinks like 1/√n, just as a confidence interval does. Spam filters, medical diagnosis and robot navigation all use this kind of continual updating.</p>
+            <figure class="fig" data-fig="fig-ce8-seq">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Updating as data arrive.</strong> Posteriors after successive batches of trials. Add trials and change the true rate.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Where Do Priors Come From?</h2>
+            <p>The prior is the most criticised part of Bayesian inference: if two people start with different beliefs, will they not reach different conclusions? Harold Jeffreys, a geophysicist who kept Bayesian methods alive through decades when most statisticians rejected them, sought priors that express ignorance in an objective way. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> In practice priors come from earlier studies, physical constraints or expert knowledge, or are deliberately vague. Crucially, when data are plentiful, posteriors from very different reasonable priors converge. When data are scarce, the prior matters, and Bayesian analysis makes that dependence visible rather than hiding it.</p>
+            <figure class="fig" data-fig="fig-ce8-pri">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Different priors, shared data.</strong> Posteriors of an agnostic, an optimist and a sceptic. Add shared data.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Credible and Confidence Intervals</h2>
+            <p>A Bayesian 95% <strong>credible interval</strong> is a range that, given the data and the prior, contains the unknown value with 95% probability. That is exactly the statement people often wrongly make about a confidence interval (Part 5). For simple problems with vague priors the two intervals are numerically close, so the practical difference is often small. The philosophical difference is large: the frequentist describes the method, the Bayesian describes the belief. Bayesian answers also extend naturally to questions like “what is the probability that the new treatment is better than the old?”.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Computing Posteriors: MCMC</h2>
+            <p>For most realistic models, with many unknowns, the posterior has no neat formula and cannot be calculated directly. The breakthrough was to <em>sample</em> from it instead. Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller devised in 1953 a random walk whose visits occur in proportion to a target distribution, originally for simulating molecules. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In 1990 Alan Gelfand and Adrian Smith showed statisticians how such <strong>Markov chain Monte Carlo</strong> methods, especially Gibbs sampling, make Bayesian calculations routine. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Today, software lets researchers fit Bayesian models with thousands of parameters, from epidemic forecasts to the masses of merging black holes.</p>
+            <figure class="fig" data-fig="fig-ce8-mc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Markov chain Monte Carlo.</strong> Samples from a Metropolis random walk compared with the target. Run steps and change the step size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Comparing Hypotheses</h2>
+            <p>To compare two hypotheses, a Bayesian asks how well each predicted the data. The ratio is the <strong>Bayes factor</strong>: by Bayes’ rule, posterior odds = Bayes factor × prior odds. Robert Kass and Adrian Raftery’s 1995 review suggested a Bayes factor above 3 is positive evidence and above 20 strong. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Unlike a p-value, a Bayes factor can support the null hypothesis as well as reject it, and it builds in prior plausibility. That makes it a natural answer to the problems of Part 7, though it brings its own sensitivity to priors. Many statisticians now use frequentist and Bayesian tools side by side, choosing whichever suits the question.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Beta update</div>
+              <p>Prior Beta(1, 1), data 8 successes in 10. What is the posterior and its mean?</p>
+              <details><summary>Show solution</summary>
+              <p>Beta(9, 3), mean 9/12 = 0.75.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Rule of succession</div>
+              <p>A new machine has worked 20 days out of 20. Using the rule of succession, what is the chance it works tomorrow?</p>
+              <details><summary>Show solution</summary>
+              <p>21/22 ≈ 0.955.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Strong prior</div>
+              <p>Prior Beta(50, 50), data 8 of 10. Posterior mean?</p>
+              <details><summary>Show solution</summary>
+              <p>58/110 ≈ 0.53: the strong prior near 0.5 barely moves.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Bayes factor</div>
+              <p>Prior odds 1:4 for a hypothesis; Bayes factor 12. Posterior odds and probability?</p>
+              <details><summary>Show solution</summary>
+              <p>3:1, probability 0.75.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Order of data</div>
+              <p>Updating Beta(1, 1) with S, F, S versus S, S, F: do the posteriors differ?</p>
+              <details><summary>Show solution</summary>
+              <p>No: both give Beta(3, 2). Only the totals matter.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Metropolis</div>
+              <p>Current density 0.2, proposed 0.05. What is the acceptance probability?</p>
+              <details><summary>Show solution</summary>
+              <p>0.05/0.2 = 0.25. Uphill moves are always accepted.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being debated</div>
+              <ul>
+                <li><strong>Objective priors.</strong> Can there be a prior that represents pure ignorance?</li>
+                <li><strong>Model checking.</strong> How to test whether a Bayesian model is wrong.</li>
+                <li><strong>Scale.</strong> Fast approximate methods for huge models and data sets.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Track a free-throw rate.</strong> Update a beta distribution after each attempt.</li>
+                <li><strong>Elicit a prior.</strong> Ask a friend for their best guess and range, and turn it into a beta.</li>
+                <li><strong>Code Metropolis.</strong> Ten lines in any language can sample a distribution.</li>
+                <li><strong>Compare intervals.</strong> Compute a confidence and a credible interval for the same data.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Bayesian results are just opinion. <strong>Reality:</strong> With enough data, different priors converge.</li>
+                <li><strong>Myth:</strong> Bayes is new. <strong>Reality:</strong> It predates frequentist statistics by over a century.</li>
+                <li><strong>Myth:</strong> Bayesian and frequentist answers always differ. <strong>Reality:</strong> In simple cases with vague priors they are close.</li>
+                <li><strong>Myth:</strong> MCMC gives exact answers. <strong>Reality:</strong> It approximates, and must be checked for convergence.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Posterior ∝ prior × likelihood.</li>
+                <li>Learning is cumulative: posteriors become priors.</li>
+                <li>Data eventually overwhelm reasonable priors.</li>
+                <li>Credible intervals are direct probability statements about unknowns.</li>
+                <li>MCMC sampling makes complex Bayesian models practical.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Thomas Bayes</td>
+                <td style="padding:0.6rem 0.8rem;">c. 1701–1761<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Inverse probability (1763)</td>
+                <td style="padding:0.6rem 0.8rem;">Inferred an unknown chance from data.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre-Simon Laplace</td>
+                <td style="padding:0.6rem 0.8rem;">1749–1827<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Inverse probability (1774)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed and applied Bayesian reasoning.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harold Jeffreys</td>
+                <td style="padding:0.6rem 0.8rem;">1891–1989<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Theory of Probability (1939)</td>
+                <td style="padding:0.6rem 0.8rem;">Championed objective Bayesian methods.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Leonard Savage</td>
+                <td style="padding:0.6rem 0.8rem;">1917–1971<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Foundations of Statistics (1954)</td>
+                <td style="padding:0.6rem 0.8rem;">Grounded probability in rational belief.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nicholas Metropolis</td>
+                <td style="padding:0.6rem 0.8rem;">1915–1999<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Metropolis algorithm (1953)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-invented Markov chain sampling.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Adrian Smith</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Gibbs sampling (1990)</td>
+                <td style="padding:0.6rem 0.8rem;">Brought MCMC into mainstream statistics.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on Bayesian inference.</p>
+            <figure class="fig" data-fig="fig-quiz-ce8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bayes, T.</strong> (1763). "An essay towards solving a problem in the doctrine of chances." <em>Philosophical Transactions of the Royal Society of London</em>, 53: 370–418.</li>
+              <li id="ref-2"><strong>Laplace, P.-S.</strong> (1774). "Mémoire sur la probabilité des causes par les événements." <em>Mémoires de l’Académie royale des sciences de Paris (Savants étrangers)</em>, 6: 621–656.</li>
+              <li id="ref-3"><strong>Savage, L. J.</strong> (1954). <em>The Foundations of Statistics</em>. New York: Wiley.</li>
+              <li id="ref-4"><strong>Jeffreys, H.</strong> (1939). <em>Theory of Probability</em>. Oxford: Clarendon Press.</li>
+              <li id="ref-5"><strong>Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H. &amp; Teller, E.</strong> (1953). "Equation of state calculations by fast computing machines." <em>Journal of Chemical Physics</em>, 21: 1087–1092.</li>
+              <li id="ref-6"><strong>Gelfand, A. E. &amp; Smith, A. F. M.</strong> (1990). "Sampling-based approaches to calculating marginal densities." <em>Journal of the American Statistical Association</em>, 85: 398–409.</li>
+              <li id="ref-7"><strong>Kass, R. E. &amp; Raftery, A. E.</strong> (1995). "Bayes factors." <em>Journal of the American Statistical Association</em>, 90: 773–795.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="p-hacking-and-the-replication-crisis.html">← Part 7: P-hacking and the Replication Crisis</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/bayesian-inference-from-prior-to-posterior.js"></script>
+</body>
+</html>
