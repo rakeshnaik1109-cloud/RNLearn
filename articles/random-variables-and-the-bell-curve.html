@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Variables and the Bell Curve — RNLearn</title>
+  <meta name="description" content="Expected value and variance, discrete and continuous distributions, the binomial, Poisson’s horse kicks, the normal curve of de Moivre and Gauss, and the Galton board.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/random-variables-and-the-bell-curve.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Random Variables and the Bell Curve — RNLearn">
+  <meta property="og:description" content="Expected value and variance, discrete and continuous distributions, the binomial, Poisson’s horse kicks, the normal curve of de Moivre and Gauss, and the Galton board.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/random-variables-and-the-bell-curve.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random Variables and the Bell Curve — RNLearn">
+  <meta name="twitter:description" content="Expected value and variance, discrete and continuous distributions, the binomial, Poisson’s horse kicks, the normal curve of de Moivre and Gauss, and the Galton board.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Random Variables and the Bell Curve",
+    "description": "Expected value and variance, discrete and continuous distributions, the binomial, Poisson’s horse kicks, the normal curve of de Moivre and Gauss, and the Galton board.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/random-variables-and-the-bell-curve.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Random Variables and the Bell Curve</h1>
+        <p class="article-standfirst">
+          A few distributions turn up again and again. The bell curve appears whenever many small random effects add up.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="conditional-probability-and-bayes-rule.html">← Part 2: Conditional Probability and Bayes’ Rule</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Numbers Decided by Chance</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Expectation and Spread</a></li>
+              <li><a class="toc-link" href="#section-4">4. Discrete and Continuous</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Binomial</a></li>
+              <li><a class="toc-link" href="#section-6">6. Rare Events: the Poisson Distribution</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Normal Curve</a></li>
+              <li><a class="toc-link" href="#section-8">8. Why Bell Curves Are Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> a random variable is a number decided by chance. Its distribution says how likely each value is. A few distributions turn up again and again: the binomial for counts of successes, the Poisson for rare events, and above all the normal, or bell, curve. We meet their means and spreads, see where they come from, and watch a bell curve build itself from random bounces.</p>
+            <p><strong>You need:</strong> Parts 1 and 2. For a shorter introduction, see <a href="probability-and-distributions.html">Probability and Distributions</a>.</p>
+            <p><strong>Try:</strong> five interactive figures: means and spreads of dice games, the binomial distribution, Poisson’s horse kicks, areas under the normal curve, and a Galton board, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Numbers Decided by Chance</h2>
+            <p>How many patients will respond to a drug? How many calls will a help line get in an hour? How tall is the next person through the door? Each answer is a random variable, and each has a distribution. Knowing the shape of a distribution, its centre and its spread lets us make precise statements about uncertain quantities, and is the basis of all the statistics in the rest of this series.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 continues the section on probability. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Huygens’ expected value to Bortkiewicz’s horse kicks, 1657 to 1898.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Expectation and Spread</h2>
+            <p>A random variable takes values with certain probabilities. Its <strong>expected value</strong> is the probability-weighted average, the idea at the heart of Huygens’ 1657 treatise on the fair price of a game. Expectations add: the expected sum of two dice is 3.5 + 3.5 = 7, whether or not the dice are independent. The centre is not enough; two distributions with the same mean can be very different. The <strong>variance</strong> is the expected squared distance from the mean, and the <strong>standard deviation</strong>, its square root, is in the same units as the variable. For independent variables, variances add.</p>
+            <figure class="fig" data-fig="fig-ce3-ev">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Expectation and spread.</strong> Distributions of four dice games, with mean and standard deviation marked. Choose a game.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Discrete and Continuous</h2>
+            <p>Counts, such as the number of heads, are <strong>discrete</strong>: they take separate values, each with a probability. Measurements, such as height or time, are <strong>continuous</strong>: any value in a range is possible, and the probability of any exact value is zero. For continuous variables we use a <strong>probability density</strong>: the probability of landing in a range is the area under the density curve over that range. The <strong>cumulative distribution</strong>, the probability of a value at or below x, works for both kinds and is what tables and software usually give. The median is where it reaches one half.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Binomial</h2>
+            <p>Many questions come down to counting successes in a fixed number of independent tries with the same chance: heads in 20 tosses, patients cured out of 100, defective items in a batch. The number of successes follows the <strong>binomial distribution</strong>. Its formula counts the ways of choosing which trials succeed, C(n, k), times the probability of any one such pattern. Jacob Bernoulli studied it in <em>Ars Conjectandi</em>, and each single trial is now called a Bernoulli trial. As n grows, the binomial becomes bell-shaped, the first clue to the normal curve.</p>
+            <figure class="fig" data-fig="fig-ce3-bin">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The binomial distribution.</strong> The probability of each number of successes, with the matching normal curve. Change the number of trials and the chance of success.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Rare Events: the Poisson Distribution</h2>
+            <p>When there are many opportunities for an event but each is very unlikely, the binomial approaches a simpler form, derived by Siméon Denis Poisson in 1837. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> It has one parameter, the mean number of events λ, and its variance equals its mean. In 1898 Ladislaus Bortkiewicz showed that it fits the numbers of Prussian cavalrymen killed by horse kicks each year, in his book <em>The Law of Small Numbers</em>. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The Poisson distribution describes radioactive decays per second, typing errors per page, goals in a football match and calls to a switchboard. A count that varies much more than its mean suggests the events are not independent.</p>
+            <figure class="fig" data-fig="fig-ce3-poi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Poisson and the horse kicks.</strong> Observed numbers of deaths per corps per year, and Poisson predictions. Change the mean.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Normal Curve</h2>
+            <p>In 1733 Abraham de Moivre found that binomial probabilities for many trials are closely approximated by a smooth, symmetrical curve, which he included in later editions of <em>The Doctrine of Chances</em>. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> In 1809 Carl Friedrich Gauss used the same curve as the law of errors in astronomical observations, justifying the method of least squares. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The <strong>normal</strong>, or Gaussian, distribution is fixed by its mean and standard deviation. Any normal variable can be standardised to a z-score: the number of standard deviations from the mean. About 68% of values lie within one standard deviation, 95% within two and 99.7% within three.</p>
+            <figure class="fig" data-fig="fig-ce3-norm">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The normal curve.</strong> A normal model of heights, with the area between two values shaded. Change the mean, spread and range.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Why Bell Curves Are Everywhere</h2>
+            <p>In 1835 Adolphe Quetelet found bell curves in human measurements, such as the chest sizes of Scottish soldiers, and imagined an “average man”. Francis Galton built a board of pins, now called a Galton board or bean machine, to show why: when many small independent random effects add up, the total follows a normal distribution. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> This is the central limit theorem, the subject of Part 4. But not everything is normal. Incomes, city sizes and earthquake energies have long, heavy tails, where extreme values are far more common than a bell curve predicts. Stephen Stigler’s history traces how these ideas developed. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-ce3-galton">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 7. The Galton board.</strong> Balls bouncing through rows of pins pile up into a bell curve. Change the number of rows and drop balls.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A fair price</div>
+              <p>A game pays £10 if a die shows six, nothing otherwise. What is a fair price to play?</p>
+              <details><summary>Show solution</summary>
+              <p>Expected value 10 × 1/6 ≈ £1.67.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Binomial</div>
+              <p>What is the chance of exactly 2 heads in 5 tosses?</p>
+              <details><summary>Show solution</summary>
+              <p>C(5, 2)/2⁵ = 10/32 ≈ 0.31.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Poisson</div>
+              <p>A help line gets 3 calls an hour on average. What is the chance of no calls in an hour?</p>
+              <details><summary>Show solution</summary>
+              <p>e⁻³ ≈ 0.05.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Z-scores</div>
+              <p>Heights have mean 170 cm and SD 7 cm. What fraction are taller than 184 cm?</p>
+              <details><summary>Show solution</summary>
+              <p>z = 2, so about 2.3%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Spread of a sum</div>
+              <p>What is the SD of the sum of two dice, given one die has SD 1.71?</p>
+              <details><summary>Show solution</summary>
+              <p>Variances add: √(2 × 1.71²) ≈ 2.42.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Horse kicks</div>
+              <p>With λ = 0.61, how many of 200 corps-years should have exactly 2 deaths?</p>
+              <details><summary>Show solution</summary>
+              <p>200 × 0.61² e⁻⁰·⁶¹/2 ≈ 20.2; observed 22.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Heavy tails.</strong> Choosing the right model for extreme events in finance and climate.</li>
+                <li><strong>Mixtures.</strong> Telling apart one distribution from several mixed populations.</li>
+                <li><strong>Model checking.</strong> How to decide that a distribution fits well enough.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Measure a class.</strong> Plot a histogram of heights or hand spans.</li>
+                <li><strong>Count raindrops.</strong> Count drops per square on paper in light rain and compare with Poisson.</li>
+                <li><strong>Build a Galton board.</strong> Nails on a board and small balls are enough.</li>
+                <li><strong>Football goals.</strong> Check whether goals per match in a league follow Poisson.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The expected value is the most likely outcome. <strong>Reality:</strong> It may not even be possible, like 3.5 on a die.</li>
+                <li><strong>Myth:</strong> Everything is normally distributed. <strong>Reality:</strong> Many quantities have skewed or heavy-tailed distributions.</li>
+                <li><strong>Myth:</strong> Rare events come evenly spaced. <strong>Reality:</strong> Poisson events cluster by chance.</li>
+                <li><strong>Myth:</strong> Standard deviations add. <strong>Reality:</strong> For independent variables, variances add.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A random variable has a distribution, a mean and a spread.</li>
+                <li>Expectations always add; variances add for independent variables.</li>
+                <li>Binomial: successes in n trials; Poisson: counts of rare events.</li>
+                <li>Normal curves: 68–95–99.7% within 1, 2 and 3 standard deviations.</li>
+                <li>Bell curves arise when many small independent effects add up.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Abraham de Moivre</td>
+                <td style="padding:0.6rem 0.8rem;">1667–1754<br>France/England</td>
+                <td style="padding:0.6rem 0.8rem;">The normal approximation (1733)</td>
+                <td style="padding:0.6rem 0.8rem;">Found the bell curve behind the binomial.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Friedrich Gauss</td>
+                <td style="padding:0.6rem 0.8rem;">1777–1855<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Law of errors (1809)</td>
+                <td style="padding:0.6rem 0.8rem;">Used the normal curve for measurement errors.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Adolphe Quetelet</td>
+                <td style="padding:0.6rem 0.8rem;">1796–1874<br>Belgium</td>
+                <td style="padding:0.6rem 0.8rem;">The average man (1835)</td>
+                <td style="padding:0.6rem 0.8rem;">Found bell curves in human measurements.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Siméon Denis Poisson</td>
+                <td style="padding:0.6rem 0.8rem;">1781–1840<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Poisson distribution (1837)</td>
+                <td style="padding:0.6rem 0.8rem;">Derived the law of rare events.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Francis Galton</td>
+                <td style="padding:0.6rem 0.8rem;">1822–1911<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Galton board (1889)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how bell curves arise.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ladislaus Bortkiewicz</td>
+                <td style="padding:0.6rem 0.8rem;">1868–1931<br>Russia/Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Law of small numbers (1898)</td>
+                <td style="padding:0.6rem 0.8rem;">Fitted Poisson to horse-kick deaths.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on random variables and distributions.</p>
+            <figure class="fig" data-fig="fig-quiz-ce3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Poisson, S.-D.</strong> (1837). <em>Recherches sur la probabilité des jugements en matière criminelle et en matière civile</em>. Paris: Bachelier.</li>
+              <li id="ref-2"><strong>von Bortkiewicz, L.</strong> (1898). <em>Das Gesetz der kleinen Zahlen</em>. Leipzig: Teubner.</li>
+              <li id="ref-3"><strong>de Moivre, A.</strong> (1738). <em>The Doctrine of Chances</em> (2nd ed.). London: H. Woodfall.</li>
+              <li id="ref-4"><strong>Gauss, C. F.</strong> (1809). <em>Theoria motus corporum coelestium in sectionibus conicis solem ambientium</em>. Hamburg: Perthes &amp; Besser.</li>
+              <li id="ref-5"><strong>Galton, F.</strong> (1889). <em>Natural Inheritance</em>. London: Macmillan.</li>
+              <li id="ref-6"><strong>Stigler, S. M.</strong> (1986). <em>The History of Statistics: The Measurement of Uncertainty before 1900</em>. Cambridge, MA: Belknap Press of Harvard University Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="conditional-probability-and-bayes-rule.html">← Part 2: Conditional Probability and Bayes’ Rule</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/random-variables-and-the-bell-curve.js"></script>
+</body>
+</html>
