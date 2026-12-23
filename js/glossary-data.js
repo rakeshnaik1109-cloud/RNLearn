@@ -14841,5 +14841,33 @@ window.RNLEARN_GLOSSARY = [
    "staircase approximation",
    "staircased"
   ]
+ ],
+ [
+  "SERS hotspot",
+  "A small region, usually a gap of a few nanometres between metal surfaces or a sharp tip, where the local field and hence the Raman enhancement is far larger than elsewhere on a substrate.",
+  []
+ ],
+ [
+  "Graf's addition theorem",
+  "An identity that re-expands a cylindrical wave centred on one point as a sum of cylindrical waves centred on another; it couples the scattered fields of several cylinders in multipole methods.",
+  [
+   "Graf addition theorem"
+  ]
+ ],
+ [
+  "Multipole method",
+  "A way of solving scattering by several particles by expanding each particle's scattered field in multipoles and coupling them with addition theorems; exact apart from truncation.",
+  [
+   "multiple-scattering method",
+   "multipole expansion method"
+  ]
+ ],
+ [
+  "Gap plasmon",
+  "The coupled plasmon of two metal surfaces separated by a narrow gap, which concentrates the field in the gap and moves to the red as the gap closes.",
+  [
+   "gap plasmons",
+   "coupled plasmon"
+  ]
  ]
 ];
