@@ -14958,5 +14958,25 @@ window.RNLEARN_GLOSSARY = [
   [
    "axions"
   ]
+ ],
+ [
+  "Equation of state",
+  "For dark energy, w: the ratio of pressure to energy density; −1 for a cosmological constant.",
+  []
+ ],
+ [
+  "ΛCDM",
+  "The standard cosmological model: a cosmological constant plus cold dark matter.",
+  []
+ ],
+ [
+  "Baryon acoustic oscillations",
+  "A preferred galaxy separation left by early-universe sound waves; a standard ruler.",
+  []
+ ],
+ [
+  "Big Rip",
+  "A possible fate in which growing dark energy tears all structures apart.",
+  []
  ]
 ];
