@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Law of Large Numbers and the Central Limit Theorem — RNLearn</title>
+  <meta name="description" content="Why averages settle down, the √n law and standard errors, the central limit theorem, small samples and league tables, casinos and insurance, and heavy tails.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-law-of-large-numbers-and-the-central-limit-theorem.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Law of Large Numbers and the Central Limit Theorem — RNLearn">
+  <meta property="og:description" content="Why averages settle down, the √n law and standard errors, the central limit theorem, small samples and league tables, casinos and insurance, and heavy tails.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-law-of-large-numbers-and-the-central-limit-theorem.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Law of Large Numbers and the Central Limit Theorem — RNLearn">
+  <meta name="twitter:description" content="Why averages settle down, the √n law and standard errors, the central limit theorem, small samples and league tables, casinos and insurance, and heavy tails.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Law of Large Numbers and the Central Limit Theorem",
+    "description": "Why averages settle down, the √n law and standard errors, the central limit theorem, small samples and league tables, casinos and insurance, and heavy tails.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-law-of-large-numbers-and-the-central-limit-theorem.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Law of Large Numbers and the Central Limit Theorem</h1>
+        <p class="article-standfirst">
+          Averages of random quantities are predictable. Two great theorems explain why statistics works, and when it does not.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="random-variables-and-the-bell-curve.html">← Part 3: Random Variables and the Bell Curve</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Order from Randomness</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Law of Large Numbers</a></li>
+              <li><a class="toc-link" href="#section-4">4. How Fast? The √n Law</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Central Limit Theorem</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Most Dangerous Equation</a></li>
+              <li><a class="toc-link" href="#section-7">7. Why the House Always Wins</a></li>
+              <li><a class="toc-link" href="#section-8">8. When Averages Fail</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> two great theorems explain why statistics works. The law of large numbers says averages settle down to their expected values. The central limit theorem says sums and averages of many independent quantities follow a bell curve, whatever the shape of the original distribution. Together they give the √n law of uncertainty. We also see what goes wrong when people forget it, and when the theorems’ conditions fail.</p>
+            <p><strong>You need:</strong> Part 3 (random variables, the normal curve).</p>
+            <p><strong>Try:</strong> five interactive figures: watch averages converge, build bell curves from skewed distributions, find small schools at both ends of a league table, see why the casino always wins, and meet a distribution whose averages never settle, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Order from Randomness</h2>
+            <p>One coin toss is unpredictable; a million tosses give heads very close to half the time. A single insurance claim is a surprise; the total of a million claims is predictable enough to set premiums. This part explains why: the mathematics of averages turns individual randomness into collective regularity, and tells us exactly how much uncertainty remains.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 completes the section on probability. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Bernoulli’s golden theorem to the most dangerous equation, 1713 to 2007.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Law of Large Numbers</h2>
+            <p>Jacob Bernoulli spent some twenty years on what he called his golden theorem, published in <em>Ars Conjectandi</em> in 1713: as the number of trials grows, the chance that the observed frequency differs from the true probability by more than any given amount shrinks towards zero. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> More generally, the average of many independent values with the same distribution approaches their expected value. This is why polls, experiments and insurance work. It does not say that luck “evens out”: after 10 extra heads, the excess is not cancelled, only diluted.</p>
+            <figure class="fig" data-fig="fig-ce4-lln">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The law of large numbers.</strong> Running averages of six sequences of die rolls, inside a ±2 standard error funnel. Roll again.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. How Fast? The √n Law</h2>
+            <p>In 1867 Pafnuty Chebyshev proved a simple inequality: for any distribution, the chance of being more than k standard deviations from the mean is at most 1/k². <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Applied to averages, it gives an easy proof of the law of large numbers and shows how fast it works. The average of n independent values with standard deviation σ has standard deviation σ/√n, the <strong>standard error</strong>. Precision grows only with the square root of the effort: ten times the precision needs a hundred times the data. Every margin of error in this series comes from this rule.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Central Limit Theorem</h2>
+            <p>De Moivre found the bell curve as an approximation to coin tossing. Laplace saw that it was far more general: the sum of many independent errors, whatever their individual distributions, is approximately normal. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Proving this rigorously took another century; Aleksandr Lyapunov gave a general proof in 1901. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The <strong>central limit theorem</strong> explains why measurement errors, heights and many other quantities that are sums of many small influences look normal, and why the normal distribution is used for averages even when the data themselves are skewed. How large n must be depends on the parent: symmetric distributions converge fast, skewed ones slowly.</p>
+            <figure class="fig" data-fig="fig-ce4-clt">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The central limit theorem.</strong> Histograms of 3000 sample means from four different distributions. Choose a distribution and change the sample size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Most Dangerous Equation</h2>
+            <p>People expect small samples to look like the population. In 1971 Amos Tversky and Daniel Kahneman called this belief in the “law of small numbers”, and found it even among research psychologists. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Howard Wainer argued that ignoring σ/√n, de Moivre’s equation, was the most dangerous mistake in statistics. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The counties with the highest rates of kidney cancer in the United States are mostly small and rural, and so are the counties with the lowest rates. Small groups produce extreme averages by chance. Before praising the best or blaming the worst, check the sample size.</p>
+            <figure class="fig" data-fig="fig-ce4-fun">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The most dangerous equation.</strong> Average scores of 400 equally good schools against their size. Change how many top and bottom schools are highlighted.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Why the House Always Wins</h2>
+            <p>A casino has a small edge on each bet, and plays millions of bets. Its expected profit grows in proportion to the number of bets, n, but the random spread grows only as √n. So the casino’s relative uncertainty shrinks like 1/√n, and over a year its profit is almost guaranteed. Individual gamblers play far fewer bets, so luck dominates their experience, and some win. Insurers use the same principle: pooling many independent risks makes the total predictable. The principle breaks down when risks are not independent, such as floods that hit a whole region or a financial crisis that hits every bank at once.</p>
+            <figure class="fig" data-fig="fig-ce4-house">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Why the house wins.</strong> The distribution of a roulette casino’s total profit. Change the number of bets.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. When Averages Fail</h2>
+            <p>Both theorems need conditions: independence, and finite variance. When values are correlated, averages converge more slowly or not at all. When tails are heavy enough, the variance, or even the mean, is infinite. The Cauchy distribution is the classic example: its average never settles. In 1963 Benoit Mandelbrot showed that cotton price changes had far heavier tails than a normal distribution, and argued that finance needed different models. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Extreme market crashes, much more frequent than normal models predict, have repeatedly proved him right in spirit. Always ask whether the conditions behind a statistical method hold.</p>
+            <figure class="fig" data-fig="fig-ce4-cau">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 7. When averages fail.</strong> Running averages of normal and Cauchy values. Draw new samples.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Standard error</div>
+              <p>Heights have SD 7 cm. What is the standard error of the mean of 49 people?</p>
+              <details><summary>Show solution</summary>
+              <p>7/√49 = 1 cm.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Four times the data</div>
+              <p>A survey of 400 has margin ±5%. What size gives ±2.5%?</p>
+              <details><summary>Show solution</summary>
+              <p>1600: halving the error needs four times the sample.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Chebyshev</div>
+              <p>At most what fraction of any distribution lies more than 3 SD from the mean?</p>
+              <details><summary>Show solution</summary>
+              <p>1/9 ≈ 11%; for a normal distribution the true figure is 0.3%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Hundred dice</div>
+              <p>What is the approximate chance that 100 dice total more than 380?</p>
+              <details><summary>Show solution</summary>
+              <p>Mean 350, SD 1.71 × 10 = 17.1; z ≈ 1.75; chance about 4%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Casino</div>
+              <p>Expected profit per £1 bet on red is 1/37. After a million bets, what is the expected profit and its SD?</p>
+              <details><summary>Show solution</summary>
+              <p>About £27,000 ± £1000: the casino is behind essentially never.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Small hospital</div>
+              <p>A hospital has 15 births a day, another 45. Which records more days with over 60% boys?</p>
+              <details><summary>Show solution</summary>
+              <p>The smaller one: its daily proportion varies more (Tversky and Kahneman’s classic question).</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Dependent data.</strong> Limit theorems for strongly correlated systems.</li>
+                <li><strong>Extreme events.</strong> Modelling tails where data are scarce.</li>
+                <li><strong>How large is large?</strong> Rules of thumb for when the normal approximation can be trusted.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Average dice.</strong> Roll five dice, record the average, repeat 50 times and plot a histogram.</li>
+                <li><strong>League tables.</strong> Find a ranking of hospitals or schools and check whether the extremes are small.</li>
+                <li><strong>Spreadsheet simulation.</strong> Use a random function to reproduce Figure 4.</li>
+                <li><strong>Measure precision.</strong> Time a pendulum 4 and 16 swings at a time and compare the scatter.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The law of averages makes runs balance out. <strong>Reality:</strong> Averages converge by dilution, not compensation.</li>
+                <li><strong>Myth:</strong> The CLT makes data normal. <strong>Reality:</strong> It makes sums and averages normal, not individual values.</li>
+                <li><strong>Myth:</strong> Twice the data halves the error. <strong>Reality:</strong> It cuts it by a factor of √2.</li>
+                <li><strong>Myth:</strong> Big samples always fix everything. <strong>Reality:</strong> Bias and heavy tails are not cured by size.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Averages converge to the expected value: the law of large numbers.</li>
+                <li>Averages of many independent values are approximately normal: the CLT.</li>
+                <li>The standard error σ/√n shrinks slowly with sample size.</li>
+                <li>Small groups produce extreme averages by chance.</li>
+                <li>Heavy tails and dependence can break both theorems.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jacob Bernoulli</td>
+                <td style="padding:0.6rem 0.8rem;">1655–1705<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Golden theorem (1713)</td>
+                <td style="padding:0.6rem 0.8rem;">Proved the first law of large numbers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre-Simon Laplace</td>
+                <td style="padding:0.6rem 0.8rem;">1749–1827<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Central limit theorem</td>
+                <td style="padding:0.6rem 0.8rem;">Showed sums of errors are approximately normal.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pafnuty Chebyshev</td>
+                <td style="padding:0.6rem 0.8rem;">1821–1894<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Chebyshev’s inequality (1867)</td>
+                <td style="padding:0.6rem 0.8rem;">Bounded deviations for any distribution.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Aleksandr Lyapunov</td>
+                <td style="padding:0.6rem 0.8rem;">1857–1918<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">General CLT proof (1901)</td>
+                <td style="padding:0.6rem 0.8rem;">Proved the theorem under broad conditions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Amos Tversky</td>
+                <td style="padding:0.6rem 0.8rem;">1937–1996<br>Israel/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Law of small numbers (1971)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed people overtrust small samples.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Benoit Mandelbrot</td>
+                <td style="padding:0.6rem 0.8rem;">1924–2010<br>Poland/France/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Heavy tails (1963)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed prices defy normal models.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the laws of averages.</p>
+            <figure class="fig" data-fig="fig-quiz-ce4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bernoulli, J.</strong> (1713). <em>Ars Conjectandi</em>. Basel: Thurneysen.</li>
+              <li id="ref-2"><strong>Tchebichef, P.</strong> (1867). "Des valeurs moyennes." <em>Journal de mathématiques pures et appliquées</em>, 2e série, 12: 177–184.</li>
+              <li id="ref-3"><strong>Laplace, P.-S.</strong> (1812). <em>Théorie analytique des probabilités</em>. Paris: Courcier.</li>
+              <li id="ref-4"><strong>Liapounoff, A.</strong> (1901). "Nouvelle forme du théorème sur la limite de probabilité." <em>Mémoires de l’Académie Impériale des Sciences de St.-Pétersbourg</em>, 8e série, 12(5).</li>
+              <li id="ref-5"><strong>Tversky, A. &amp; Kahneman, D.</strong> (1971). "Belief in the law of small numbers." <em>Psychological Bulletin</em>, 76: 105–110.</li>
+              <li id="ref-6"><strong>Wainer, H.</strong> (2007). "The most dangerous equation." <em>American Scientist</em>, 95: 249–256.</li>
+              <li id="ref-7"><strong>Mandelbrot, B.</strong> (1963). "The variation of certain speculative prices." <em>Journal of Business</em>, 36: 394–419.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="random-variables-and-the-bell-curve.html">← Part 3: Random Variables and the Bell Curve</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-law-of-large-numbers-and-the-central-limit-theorem.js"></script>
+</body>
+</html>

@@ -15072,5 +15072,23 @@ window.RNLEARN_GLOSSARY = [
   "Prosecutor’s fallacy",
   "Confusing the probability of evidence given innocence with the probability of innocence given evidence.",
   []
+ ],
+ [
+  "Chebyshev’s inequality",
+  "At most 1/k² of any distribution lies more than k standard deviations from the mean.",
+  []
+ ],
+ [
+  "Heavy tail",
+  "A distribution in which extreme values are much more common than in a normal distribution.",
+  [
+   "heavy tails",
+   "heavy-tailed"
+  ]
+ ],
+ [
+  "Cauchy distribution",
+  "A heavy-tailed distribution with no mean, whose averages never settle.",
+  []
  ]
 ];
