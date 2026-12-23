@@ -14568,5 +14568,22 @@ window.RNLEARN_GLOSSARY = [
   [
    "ECG"
   ]
+ ],
+ [
+  "Light year",
+  "The distance light travels in a year, about 9.46 trillion km.",
+  [
+   "light years"
+  ]
+ ],
+ [
+  "Apparent magnitude",
+  "A logarithmic measure of how bright a star appears; larger numbers are fainter.",
+  []
+ ],
+ [
+  "Distance ladder",
+  "The chain of distance methods, each calibrated by the one below.",
+  []
  ]
 ];
