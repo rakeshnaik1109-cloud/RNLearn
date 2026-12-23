@@ -16203,5 +16203,32 @@ window.RNLEARN_GLOSSARY = [
   "OFDM",
   "Orthogonal frequency-division multiplexing: data sent on many overlapping orthogonal subcarriers.",
   []
+ ],
+ [
+  "Self-information",
+  "The information −log₂ p carried by an outcome of probability p.",
+  []
+ ],
+ [
+  "Prefix code",
+  "A code in which no codeword is the beginning of another, so it can be decoded without separators.",
+  []
+ ],
+ [
+  "Huffman code",
+  "The optimal prefix code, built by repeatedly merging the two least likely symbols.",
+  [
+   "Huffman codes"
+  ]
+ ],
+ [
+  "Source coding theorem",
+  "Shannon’s result that a source can be losslessly compressed to its entropy rate but not below.",
+  []
+ ],
+ [
+  "Lempel–Ziv compression",
+  "Universal dictionary methods that replace repeated strings with references.",
+  []
  ]
 ];
