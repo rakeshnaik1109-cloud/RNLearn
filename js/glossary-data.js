@@ -15584,5 +15584,15 @@ window.RNLEARN_GLOSSARY = [
   "Cable theory",
   "Mathematical description of voltage spreading along leaky cylindrical neurites.",
   []
+ ],
+ [
+  "Integrate-and-fire neuron",
+  "A simplified neuron that integrates input on an RC membrane and spikes and resets at a threshold.",
+  []
+ ],
+ [
+  "Rheobase",
+  "The minimum steady current that makes a neuron fire.",
+  []
  ]
 ];
