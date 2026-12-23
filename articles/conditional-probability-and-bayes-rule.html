@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditional Probability and Bayes’ Rule — RNLearn</title>
+  <meta name="description" content="Conditional probability, Bayes’ rule and updating on evidence, medical tests and base rates, natural frequencies, the Monty Hall problem and the prosecutor’s fallacy.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/conditional-probability-and-bayes-rule.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conditional Probability and Bayes’ Rule — RNLearn">
+  <meta property="og:description" content="Conditional probability, Bayes’ rule and updating on evidence, medical tests and base rates, natural frequencies, the Monty Hall problem and the prosecutor’s fallacy.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/conditional-probability-and-bayes-rule.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conditional Probability and Bayes’ Rule — RNLearn">
+  <meta name="twitter:description" content="Conditional probability, Bayes’ rule and updating on evidence, medical tests and base rates, natural frequencies, the Monty Hall problem and the prosecutor’s fallacy.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Conditional Probability and Bayes’ Rule",
+    "description": "Conditional probability, Bayes’ rule and updating on evidence, medical tests and base rates, natural frequencies, the Monty Hall problem and the prosecutor’s fallacy.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/conditional-probability-and-bayes-rule.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Conditional Probability and Bayes’ Rule</h1>
+        <p class="article-standfirst">
+          Evidence changes probabilities. Bayes’ rule shows how, and ignoring it misleads doctors, juries and game-show contestants.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-rules-of-chance.html">← Part 1: The Rules of Chance</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Probability Given What You Know</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Conditional Probability</a></li>
+              <li><a class="toc-link" href="#section-4">4. Bayes’ Rule</a></li>
+              <li><a class="toc-link" href="#section-5">5. Medical Tests and Base Rates</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Monty Hall Problem</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Prosecutor’s Fallacy</a></li>
+              <li><a class="toc-link" href="#section-8">8. Bayes Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> learning something new changes probabilities. Conditional probability makes this precise, and Bayes’ rule tells us how to reverse a conditional: from the chance of evidence given a cause to the chance of the cause given the evidence. Getting this wrong misleads doctors, juries and game-show contestants. Thinking in counts of people, rather than percentages, makes it much easier.</p>
+            <p><strong>You need:</strong> Part 1 (the rules of chance).</p>
+            <p><strong>Try:</strong> four interactive figures: update on test results, see a medical test as 1000 people, play the Monty Hall game, and explore the prosecutor’s fallacy, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Probability Given What You Know</h2>
+            <p>The chance that a randomly chosen person is over two metres tall is small. The chance, given that they play professional basketball, is much larger. Every probability depends on what we already know, and conditional probability is the tool for updating it. This part shows how to turn evidence into conclusions, and the traps that catch even experts.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 continues the section on probability. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Bayes’ essay to natural frequencies, 1763 to 1995.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Conditional Probability</h2>
+            <p>The probability of A given B, written P(A | B), is the probability of A among the cases where B happens: P(A | B) = P(A and B) / P(B). Knowing B shrinks the sample space to the outcomes in B. If a die shows an even number, the chance it is a six rises from 1/6 to 1/3. Rearranged, the definition gives the general multiplication rule, P(A and B) = P(B) × P(A | B), which holds whether or not A and B are independent. Crucially, P(A | B) is usually not the same as P(B | A): most popes are Catholic, but most Catholics are not popes.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Bayes’ Rule</h2>
+            <p>Thomas Bayes, an English minister, worked out how to reason backwards from observed outcomes to their causes. His essay was published in 1763, two years after his death, by his friend Richard Price. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Laplace independently developed the same idea and used it widely in astronomy and demography. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Bayes’ rule says: P(H | E) = P(E | H) × P(H) / P(E). In words, the probability of a hypothesis after seeing evidence is proportional to how likely it was before (the <strong>prior</strong>) times how well it predicts the evidence (the <strong>likelihood</strong>). In odds form it is simplest: posterior odds equal prior odds times the likelihood ratio. The rule had a turbulent history, falling out of favour for much of the 20th century before returning in force. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-ce2-upd">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Updating on evidence.</strong> The probability of a condition before testing and after each result. Change the prior, and add positive or negative results.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Medical Tests and Base Rates</h2>
+            <p>In 1978 Casscells and colleagues asked doctors and students at Harvard Medical School hospitals: a disease affects 1 in 1000 people; a test has a 5% false-positive rate; what is the chance that a person with a positive result has the disease? The most common answer was 95%. The correct answer is about 2%. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The error is <strong>base-rate neglect</strong>: ignoring how rare the disease is. In 1995 Gerd Gigerenzer and Ulrich Hoffrage showed that presenting the same information as <strong>natural frequencies</strong>, such as “of 1000 people, 1 has the disease…”, makes many more people reason correctly. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-ce2-test">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A medical test as 1000 people.</strong> Each dot is one person, coloured by disease status and test result. Change the prevalence and the test’s accuracy.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Monty Hall Problem</h2>
+            <p>In 1975 the statistician Steve Selvin posed a puzzle based on the American game show <em>Let’s Make a Deal</em>, hosted by Monty Hall. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Behind one of three doors is a car; behind the others, goats. You pick a door; the host, who knows where the car is, opens another door to reveal a goat, and offers you a switch. When Marilyn vos Savant answered “switch: it doubles your chance” in <em>Parade</em> magazine in 1990, thousands of readers, including mathematicians, wrote in to say she was wrong. She was right. The host’s action is not random: he must avoid the car, and that carries information.</p>
+            <figure class="fig" data-fig="fig-ce2-monty">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The Monty Hall problem.</strong> The doors from the last game played, and win rates for staying and switching. Change the number of doors and play games.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Prosecutor’s Fallacy</h2>
+            <p>In court, confusing P(evidence | innocent) with P(innocent | evidence) can be disastrous. In 1987 William Thompson and Edward Schumann named this the <strong>prosecutor’s fallacy</strong>, and showed that many mock jurors accept it. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> A tragic example was the 1999 English trial of Sally Clark, convicted of murdering her two baby sons after an expert testified that the chance of two cot deaths in such a family was 1 in 73 million. The figure wrongly assumed the deaths were independent, and the court was not told to compare it with the also tiny probability of a double murder. Her conviction was overturned in 2003, and the Royal Statistical Society publicly criticised the statistical evidence.</p>
+            <figure class="fig" data-fig="fig-ce2-pros">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The prosecutor’s fallacy.</strong> The people expected to match forensic evidence: the guilty person and innocent matches. Change the match probability and the number of possible culprits.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Bayes Everywhere</h2>
+            <p>Bayes’ rule is now built into everyday technology. Spam filters compute the probability that an email is spam given the words it contains. At Bletchley Park in the Second World War, Alan Turing and I. J. Good used Bayesian weights of evidence, measured in units Turing called bans, to break Enigma settings. Search teams use it to find lost ships and aircraft, updating a probability map as each area is searched without success. Doctors use likelihood ratios to combine symptoms and test results. Part 8 extends the same idea from single hypotheses to estimating unknown quantities from data.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: An even die</div>
+              <p>A die shows an even number. What is the chance it shows more than 3?</p>
+              <details><summary>Show solution</summary>
+              <p>Evens are 2, 4, 6; of these 4 and 6 exceed 3: 2/3.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Casscells</div>
+              <p>Prevalence 1 in 1000, 5% false positives, assume perfect sensitivity. What is P(disease | positive)?</p>
+              <details><summary>Show solution</summary>
+              <p>Of 1000 people: 1 true positive, about 50 false positives. 1/51 ≈ 2%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Odds form</div>
+              <p>Prior odds 1 : 99; likelihood ratio 18. What are the posterior odds and probability?</p>
+              <details><summary>Show solution</summary>
+              <p>18 : 99, so probability 18/117 ≈ 15%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Two children</div>
+              <p>A family has two children, at least one a girl. What is the chance both are girls?</p>
+              <details><summary>Show solution</summary>
+              <p>Of BG, GB, GG (BB excluded), one is GG: 1/3.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: DNA match</div>
+              <p>Match probability 1 in 10 million; 50 million possible culprits. How many innocent matches are expected?</p>
+              <details><summary>Show solution</summary>
+              <p>About 5, so with no other evidence, the chance of guilt is about 1/6.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Monty Hall</div>
+              <p>With 10 doors, the host opens 8 goat doors. What is the chance switching wins?</p>
+              <details><summary>Show solution</summary>
+              <p>9/10: you were wrong first time 90% of the time.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Statistics in court.</strong> How best to present probabilistic evidence to juries.</li>
+                <li><strong>Teaching Bayes.</strong> Why intuition fails so consistently, and how to fix it.</li>
+                <li><strong>Choosing priors.</strong> Where priors should come from when little is known (Part 8).</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Play Monty Hall.</strong> Use three cups and a coin with a friend as host; play 30 games each way.</li>
+                <li><strong>Rewrite a news story.</strong> Turn a percentage claim about a test into counts per 1000 people.</li>
+                <li><strong>Draw a tree.</strong> Branch first on disease, then on test result, and count each leaf.</li>
+                <li><strong>Read a screening leaflet.</strong> Look for false positive rates.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A 99%-accurate test that is positive means a 99% chance of disease. <strong>Reality:</strong> It depends on how common the disease is.</li>
+                <li><strong>Myth:</strong> In Monty Hall, two doors left means 50–50. <strong>Reality:</strong> The host’s knowledge makes switching better.</li>
+                <li><strong>Myth:</strong> P(A | B) equals P(B | A). <strong>Reality:</strong> They can be wildly different.</li>
+                <li><strong>Myth:</strong> Bayes’ rule is only for statisticians. <strong>Reality:</strong> It underpins spam filters, search and diagnosis.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>P(A | B) = P(A and B) / P(B), and it is not P(B | A).</li>
+                <li>Bayes’ rule: posterior odds = prior odds × likelihood ratio.</li>
+                <li>Base rates matter: rare conditions produce many false positives.</li>
+                <li>Natural frequencies make Bayesian reasoning easier.</li>
+                <li>Confusing conditionals in court leads to miscarriages of justice.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Thomas Bayes</td>
+                <td style="padding:0.6rem 0.8rem;">c. 1701–1761<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Inverse probability</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to reason from outcomes to causes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Price</td>
+                <td style="padding:0.6rem 0.8rem;">1723–1791<br>Wales</td>
+                <td style="padding:0.6rem 0.8rem;">Published the essay (1763)</td>
+                <td style="padding:0.6rem 0.8rem;">Edited and published Bayes’s work.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre-Simon Laplace</td>
+                <td style="padding:0.6rem 0.8rem;">1749–1827<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Théorie analytique (1812)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed and applied Bayesian methods.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Steve Selvin</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Monty Hall problem (1975)</td>
+                <td style="padding:0.6rem 0.8rem;">Posed the famous puzzle.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Marilyn vos Savant</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Parade column (1990)</td>
+                <td style="padding:0.6rem 0.8rem;">Correctly answered “switch”.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gerd Gigerenzer</td>
+                <td style="padding:0.6rem 0.8rem;">Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Natural frequencies (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed counts help people reason.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on conditional probability and Bayes’ rule.</p>
+            <figure class="fig" data-fig="fig-quiz-ce2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bayes, T.</strong> (1763). "An essay towards solving a problem in the doctrine of chances." <em>Philosophical Transactions of the Royal Society of London</em>, 53: 370–418.</li>
+              <li id="ref-2"><strong>Laplace, P.-S.</strong> (1812). <em>Théorie analytique des probabilités</em>. Paris: Courcier.</li>
+              <li id="ref-3"><strong>McGrayne, S. B.</strong> (2011). <em>The Theory That Would Not Die</em>. New Haven: Yale University Press.</li>
+              <li id="ref-4"><strong>Casscells, W., Schoenberger, A. &amp; Graboys, T. B.</strong> (1978). "Interpretation by physicians of clinical laboratory results." <em>New England Journal of Medicine</em>, 299: 999–1001.</li>
+              <li id="ref-5"><strong>Gigerenzer, G. &amp; Hoffrage, U.</strong> (1995). "How to improve Bayesian reasoning without instruction: frequency formats." <em>Psychological Review</em>, 102: 684–704.</li>
+              <li id="ref-6"><strong>Selvin, S.</strong> (1975). "A problem in probability (letter to the editor)." <em>The American Statistician</em>, 29: 67.</li>
+              <li id="ref-7"><strong>Thompson, W. C. &amp; Schumann, E. L.</strong> (1987). "Interpretation of statistical evidence in criminal trials: the prosecutor’s fallacy and the defense attorney’s fallacy." <em>Law and Human Behavior</em>, 11: 167–187.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-rules-of-chance.html">← Part 1: The Rules of Chance</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/conditional-probability-and-bayes-rule.js"></script>
+</body>
+</html>

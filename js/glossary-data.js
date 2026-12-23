@@ -15035,5 +15035,42 @@ window.RNLEARN_GLOSSARY = [
   "Problem of points",
   "How to divide the stakes of an interrupted game, solved by Pascal and Fermat.",
   []
+ ],
+ [
+  "Conditional probability",
+  "The probability of an event given that another has occurred, P(A | B).",
+  []
+ ],
+ [
+  "Bayes’ rule",
+  "P(H | E) = P(E | H) P(H) / P(E): how evidence updates the probability of a hypothesis.",
+  [
+   "Bayes’ theorem"
+  ]
+ ],
+ [
+  "Prior",
+  "The probability of a hypothesis before considering new evidence.",
+  []
+ ],
+ [
+  "Likelihood ratio",
+  "How much more probable the evidence is under one hypothesis than another.",
+  []
+ ],
+ [
+  "Base-rate neglect",
+  "Ignoring how common a condition is when interpreting evidence.",
+  []
+ ],
+ [
+  "Sensitivity",
+  "The probability that a test is positive for someone with the condition.",
+  []
+ ],
+ [
+  "Prosecutor’s fallacy",
+  "Confusing the probability of evidence given innocence with the probability of innocence given evidence.",
+  []
  ]
 ];
