@@ -15335,5 +15335,34 @@ window.RNLEARN_GLOSSARY = [
   "Ideal gas law",
   "PV = nRT, relating pressure, volume, amount and temperature of a gas.",
   []
+ ],
+ [
+  "Enthalpy change",
+  "The heat absorbed by a reaction at constant pressure, ΔH.",
+  [
+   "enthalpy"
+  ]
+ ],
+ [
+  "Exothermic",
+  "Releasing heat to the surroundings; ΔH is negative.",
+  []
+ ],
+ [
+  "Endothermic",
+  "Absorbing heat from the surroundings; ΔH is positive.",
+  []
+ ],
+ [
+  "Hess’s law",
+  "The enthalpy change of a reaction is the same whatever route is taken.",
+  []
+ ],
+ [
+  "Standard enthalpy of formation",
+  "The enthalpy change when one mole of a compound forms from its elements in standard states.",
+  [
+   "standard enthalpies of formation"
+  ]
  ]
 ];
