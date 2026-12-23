@@ -14534,5 +14534,12 @@ window.RNLEARN_GLOSSARY = [
   "HVDC",
   "High-voltage direct current, used for very long or undersea transmission.",
   []
+ ],
+ [
+  "Antenna",
+  "A conductor in which oscillating charges radiate or receive electromagnetic waves.",
+  [
+   "antennas"
+  ]
  ]
 ];
