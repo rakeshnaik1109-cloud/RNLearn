@@ -15310,5 +15310,30 @@ window.RNLEARN_GLOSSARY = [
   "VSEPR",
   "Valence shell electron pair repulsion: predicting molecular shapes from repelling electron pairs.",
   []
+ ],
+ [
+  "Intermolecular forces",
+  "Attractions between molecules, much weaker than chemical bonds.",
+  []
+ ],
+ [
+  "Dispersion forces",
+  "Weak attractions from fluctuating dipoles, present between all molecules.",
+  [
+   "London dispersion forces"
+  ]
+ ],
+ [
+  "Hydrogen bond",
+  "An attraction between H bonded to N, O or F and a lone pair on another molecule.",
+  [
+   "hydrogen bonds",
+   "hydrogen bonding"
+  ]
+ ],
+ [
+  "Ideal gas law",
+  "PV = nRT, relating pressure, volume, amount and temperature of a gas.",
+  []
  ]
 ];
