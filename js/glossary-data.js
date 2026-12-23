@@ -14900,5 +14900,37 @@ window.RNLEARN_GLOSSARY = [
   "Acoustic peaks",
   "Peaks in the CMB power spectrum caused by sound waves in the early plasma.",
   []
+ ],
+ [
+  "Big Bang nucleosynthesis",
+  "The formation of light nuclei in the first minutes of the universe.",
+  []
+ ],
+ [
+  "Freeze-out",
+  "When a reaction becomes too slow to keep up with the expansion, fixing an abundance.",
+  []
+ ],
+ [
+  "Deuterium",
+  "Heavy hydrogen: a nucleus of one proton and one neutron.",
+  []
+ ],
+ [
+  "Baryon",
+  "A particle made of three quarks, such as a proton or neutron; ordinary matter.",
+  [
+   "baryons"
+  ]
+ ],
+ [
+  "Matter–radiation equality",
+  "The moment, about 50,000 years after the Big Bang, when matter began to dominate.",
+  []
+ ],
+ [
+  "Lithium problem",
+  "Observed primordial lithium is about three times less than predicted.",
+  []
  ]
 ];
