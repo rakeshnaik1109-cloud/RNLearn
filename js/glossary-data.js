@@ -14498,5 +14498,41 @@ window.RNLEARN_GLOSSARY = [
   [
    "inductance"
   ]
+ ],
+ [
+  "Direct current",
+  "Current that flows steadily in one direction.",
+  [
+   "DC"
+  ]
+ ],
+ [
+  "Root-mean-square",
+  "The effective value of an alternating quantity; for a sine wave, the peak divided by √2.",
+  [
+   "RMS"
+  ]
+ ],
+ [
+  "Three-phase power",
+  "Three alternating voltages offset by a third of a cycle.",
+  [
+   "three-phase"
+  ]
+ ],
+ [
+  "Induction motor",
+  "An AC motor whose rotor is dragged round by a rotating magnetic field.",
+  []
+ ],
+ [
+  "Grid frequency",
+  "The frequency of alternating current on a grid, 50 or 60 Hz, which falls when supply is short.",
+  []
+ ],
+ [
+  "HVDC",
+  "High-voltage direct current, used for very long or undersea transmission.",
+  []
  ]
 ];
