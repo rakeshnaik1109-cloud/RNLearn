@@ -15828,5 +15828,27 @@ window.RNLEARN_GLOSSARY = [
   "Saturation intensity",
   "The intensity at which stimulated emission halves the gain, hν/(στ).",
   []
+ ],
+ [
+  "Optical resonator",
+  "An arrangement of mirrors that returns light repeatedly through a region, supporting discrete modes.",
+  []
+ ],
+ [
+  "Finesse",
+  "The ratio of a cavity’s mode spacing to its mode width.",
+  []
+ ],
+ [
+  "Photon lifetime",
+  "The average time light remains stored in a cavity.",
+  []
+ ],
+ [
+  "Stable resonator",
+  "A cavity whose curved mirrors keep paraxial rays confined, 0 ≤ g₁g₂ ≤ 1.",
+  [
+   "stable resonators"
+  ]
  ]
 ];
