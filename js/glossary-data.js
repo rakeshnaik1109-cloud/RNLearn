@@ -14541,5 +14541,32 @@ window.RNLEARN_GLOSSARY = [
   [
    "antennas"
   ]
+ ],
+ [
+  "Lightning",
+  "A giant electric discharge within clouds or between cloud and ground.",
+  []
+ ],
+ [
+  "Global electric circuit",
+  "The worldwide current driven by thunderstorms between the ground and the upper atmosphere.",
+  []
+ ],
+ [
+  "Electroreception",
+  "The ability of some animals to sense weak electric fields.",
+  []
+ ],
+ [
+  "Nernst potential",
+  "The membrane voltage at which an ion’s concentration gradient is exactly balanced.",
+  []
+ ],
+ [
+  "Electrocardiogram",
+  "A recording of the heart’s electrical activity from the skin.",
+  [
+   "ECG"
+  ]
  ]
 ];
