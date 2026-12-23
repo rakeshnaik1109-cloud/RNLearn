@@ -15594,5 +15594,27 @@ window.RNLEARN_GLOSSARY = [
   "Rheobase",
   "The minimum steady current that makes a neuron fire.",
   []
+ ],
+ [
+  "Shunting inhibition",
+  "Inhibition that works by increasing membrane conductance near rest, dividing excitatory responses.",
+  []
+ ],
+ [
+  "Short-term depression",
+  "A temporary weakening of a synapse during repeated activity, often by vesicle depletion.",
+  []
+ ],
+ [
+  "Facilitation",
+  "A temporary strengthening of a synapse during repeated activity, often from residual calcium.",
+  []
+ ],
+ [
+  "Dendritic spike",
+  "A local regenerative electrical event generated in a dendrite.",
+  [
+   "dendritic spikes"
+  ]
  ]
 ];
