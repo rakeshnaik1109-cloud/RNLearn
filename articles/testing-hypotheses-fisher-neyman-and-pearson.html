@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testing Hypotheses: Fisher, Neyman and Pearson — RNLearn</title>
+  <meta name="description" content="Arbuthnot and the lady tasting tea, p-values and their meaning, Neyman and Pearson’s two kinds of error, power, effect sizes, and using tests well.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/testing-hypotheses-fisher-neyman-and-pearson.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Testing Hypotheses: Fisher, Neyman and Pearson — RNLearn">
+  <meta property="og:description" content="Arbuthnot and the lady tasting tea, p-values and their meaning, Neyman and Pearson’s two kinds of error, power, effect sizes, and using tests well.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/testing-hypotheses-fisher-neyman-and-pearson.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Testing Hypotheses: Fisher, Neyman and Pearson — RNLearn">
+  <meta name="twitter:description" content="Arbuthnot and the lady tasting tea, p-values and their meaning, Neyman and Pearson’s two kinds of error, power, effect sizes, and using tests well.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Testing Hypotheses: Fisher, Neyman and Pearson",
+    "description": "Arbuthnot and the lady tasting tea, p-values and their meaning, Neyman and Pearson’s two kinds of error, power, effect sizes, and using tests well.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/testing-hypotheses-fisher-neyman-and-pearson.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Testing Hypotheses: Fisher, Neyman and Pearson</h1>
+        <p class="article-standfirst">
+          Is an effect real, or just chance? Significance tests ask how surprising the data would be if nothing were going on.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="sampling-polls-and-confidence-intervals.html">← Part 5: Sampling, Polls and Confidence Intervals</a>
+    <a href="p-hacking-and-the-replication-crisis.html">Part 7: P-hacking and the Replication Crisis →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Could It Be Chance?</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Lady Tasting Tea</a></li>
+              <li><a class="toc-link" href="#section-4">4. P-values</a></li>
+              <li><a class="toc-link" href="#section-5">5. Two Kinds of Error</a></li>
+              <li><a class="toc-link" href="#section-6">6. Power</a></li>
+              <li><a class="toc-link" href="#section-7">7. Significant Is Not the Same as Important</a></li>
+              <li><a class="toc-link" href="#section-8">8. Using Tests Well</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> is an effect real, or could it be chance? Significance tests answer by asking how surprising the data would be if nothing were going on. We follow Fisher’s lady tasting tea, define the p-value carefully, meet Neyman and Pearson’s two kinds of error, and see why statistical power and effect sizes matter as much as significance.</p>
+            <p><strong>You need:</strong> Parts 3 to 5. For a shorter introduction, see <a href="null-hypothesis-p-values-and-effect-sizes.html">Null Hypotheses, P-values and Effect Sizes</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: the lady tasting tea, a p-value for a coin, the two kinds of error, and power curves, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Could It Be Chance?</h2>
+            <p>A new drug patients do slightly better than those on placebo. A coin lands heads 60 times in 100. A website’s new design gets a few more clicks. Each time, the question is whether the difference reflects something real or just the luck of the draw. Hypothesis testing, developed in the early 20th century, is the standard answer in science, and also one of the most misunderstood ideas in it.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 continues the section on statistical inference. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Arbuthnot’s births to the ASA statement, 1710 to 2016.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Lady Tasting Tea</h2>
+            <p>The first significance test is often credited to John Arbuthnot, who noted in 1710 that more boys than girls had been christened in London in every one of 82 years. If each year were a fair coin toss, the chance would be (1/2)⁸², so he concluded the pattern was not chance. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Ronald Fisher made the logic famous. At Rothamsted in the 1920s, the algae biologist Muriel Bristol claimed she could tell whether milk had been poured into a cup before the tea. Fisher’s <em>The Design of Experiments</em> (1935) opens with a test of her claim: randomise eight cups and see whether her success could easily be luck. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The key steps are a <strong>null hypothesis</strong> (she is guessing), a test statistic, and the probability of the result under the null.</p>
+            <figure class="fig" data-fig="fig-ce6-tea">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The lady tasting tea.</strong> Eight cups and the probability of each score from guessing. Change her score.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. P-values</h2>
+            <p>The <strong>p-value</strong> is the probability, assuming the null hypothesis is true, of getting a result at least as extreme as the one observed. Karl Pearson’s chi-squared test of 1900 already produced one. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Fisher’s <em>Statistical Methods for Research Workers</em> (1925) spread them across science, suggesting 0.05 as a convenient point at which to take a result seriously. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> A small p-value means the data would be surprising if the null were true. It does not give the probability that the null is true, it does not measure the size or importance of an effect, and 0.05 is a convention, not a law of nature. In 2016 the American Statistical Association issued a statement spelling out these points. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-ce6-p">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A p-value for a coin.</strong> The distribution of heads for a fair coin, with results at least as extreme as the observed one shaded. Change the tosses and heads.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Two Kinds of Error</h2>
+            <p>In 1933 Jerzy Neyman and Egon Pearson recast testing as a decision rule between two hypotheses. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Fix in advance the rate of <strong>type I errors</strong> (false positives, declaring an effect that is not there), called α, often 5%. Then choose the test that minimises <strong>type II errors</strong> (false negatives, missing a real effect), whose rate is β. For them the aim was a procedure with good long-run error rates, not evidence about a single experiment. Fisher fiercely disagreed, and the two camps feuded for decades. Modern practice is an awkward hybrid of both: p-values reported as evidence, compared with a fixed 0.05 threshold.</p>
+            <figure class="fig" data-fig="fig-ce6-err">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Two kinds of error.</strong> Sampling distributions with no effect and with the true effect, and the decision threshold. Change the effect, sample size and α.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Power</h2>
+            <p>The <strong>power</strong> of a test, 1 − β, is the chance of detecting an effect of a given size. It grows with the size of the effect, the sample size and α, and falls with noise. In 1962 Jacob Cohen surveyed a year of a leading psychology journal and found that the typical study had less than an even chance of detecting a medium-sized effect. Later he set out simple standards for effect sizes and power analysis, recommending at least 80% power. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Low power is doubly harmful: real effects are missed, and the significant results that do appear tend to exaggerate the true effect, because only the lucky overestimates clear the bar.</p>
+            <figure class="fig" data-fig="fig-ce6-pow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Power curves.</strong> The chance of detecting an effect against sample size per group. Change the effect size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Significant Is Not the Same as Important</h2>
+            <p>With a large enough sample, any effect, however tiny, becomes statistically significant. A drug that lowers blood pressure by 0.5 mmHg may give p &lt; 0.001 in a trial of 100,000 people, yet be clinically worthless. Conversely, a large and important effect can fail to reach significance in a small study. That is why statisticians urge reporting <strong>effect sizes</strong> with <strong>confidence intervals</strong>: how big is the effect, and how precisely do we know it? A confidence interval contains all the information of a significance test, and more. “Not significant” means “not shown”, not “shown to be zero”.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Using Tests Well</h2>
+            <p>Good practice follows from the ideas above. State hypotheses and the analysis plan before seeing the data. Choose a sample size with adequate power. Report exact p-values, effect sizes and intervals, not just “p &lt; 0.05”. Interpret a p-value in the light of how plausible the hypothesis was beforehand: a p-value of 0.04 for a claim of extrasensory perception should not convince anyone. And remember that a single test is one piece of evidence; replication matters most. When these rules are ignored, published science fills up with false findings, the subject of Part 7.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Arbuthnot</div>
+              <p>What is (1/2)⁸²?</p>
+              <details><summary>Show solution</summary>
+              <p>About 2 × 10⁻²⁵: certainly not chance, though the cause is a slight biological excess of boys, not Providence.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Tea with three right</div>
+              <p>What is the p-value if she gets 3 of 4 milk-first cups right?</p>
+              <details><summary>Show solution</summary>
+              <p>(16 + 1)/70 ≈ 0.24: weak evidence.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Coin</div>
+              <p>Using the normal approximation, find the two-sided p-value for 60 heads in 100.</p>
+              <details><summary>Show solution</summary>
+              <p>z = (60 − 50)/5 = 2, p ≈ 0.046 (exact binomial 0.057).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Many tests</div>
+              <p>If 20 independent tests of true null hypotheses use α = 0.05, how many false positives are expected?</p>
+              <details><summary>Show solution</summary>
+              <p>One. The chance of at least one is 1 − 0.95²⁰ ≈ 64%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Sample size</div>
+              <p>Roughly how many per group give 80% power for d = 0.5 at α = 0.05?</p>
+              <details><summary>Show solution</summary>
+              <p>n ≈ 2 × (1.96 + 0.84)²/0.25 ≈ 63.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Tiny effect</div>
+              <p>An effect of d = 0.02 with 50,000 per group: z = d/√(2/n). Is it significant?</p>
+              <details><summary>Show solution</summary>
+              <p>z = 0.02/0.0063 ≈ 3.2, p ≈ 0.0015: significant, but trivially small.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being debated</div>
+              <ul>
+                <li><strong>Abandon thresholds?</strong> Some propose dropping “statistical significance” altogether.</li>
+                <li><strong>Lower the bar?</strong> Others propose 0.005 for new discoveries.</li>
+                <li><strong>Alternatives.</strong> Bayes factors and estimation-based approaches.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Run the tea test.</strong> Try it with cola brands or bottled waters.</li>
+                <li><strong>Read an abstract.</strong> Check whether a study reports effect sizes and intervals.</li>
+                <li><strong>Simulate the null.</strong> Shuffle group labels many times to build a permutation test.</li>
+                <li><strong>Power a study.</strong> Plan the sample size for a class experiment.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> p = 0.03 means a 3% chance the null is true. <strong>Reality:</strong> It is the chance of such data if the null were true.</li>
+                <li><strong>Myth:</strong> Not significant means no effect. <strong>Reality:</strong> Absence of evidence is not evidence of absence.</li>
+                <li><strong>Myth:</strong> Significant means important. <strong>Reality:</strong> Large samples make trivial effects significant.</li>
+                <li><strong>Myth:</strong> 0.05 is a law of science. <strong>Reality:</strong> It is a convention Fisher suggested.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A p-value measures how surprising the data are if the null is true.</li>
+                <li>Type I errors are false positives; type II errors are misses.</li>
+                <li>Power depends on effect size, sample size, noise and α.</li>
+                <li>Report effect sizes with confidence intervals, not just p-values.</li>
+                <li>Significance is neither importance nor proof.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Arbuthnot</td>
+                <td style="padding:0.6rem 0.8rem;">1667–1735<br>Scotland</td>
+                <td style="padding:0.6rem 0.8rem;">Births test (1710)</td>
+                <td style="padding:0.6rem 0.8rem;">Argued a sex ratio could not be chance.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Karl Pearson</td>
+                <td style="padding:0.6rem 0.8rem;">1857–1936<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Chi-squared test (1900)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced goodness-of-fit testing.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ronald Fisher</td>
+                <td style="padding:0.6rem 0.8rem;">1890–1962<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Significance testing</td>
+                <td style="padding:0.6rem 0.8rem;">Popularised p-values and designed experiments.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jerzy Neyman</td>
+                <td style="padding:0.6rem 0.8rem;">1894–1981<br>Poland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Neyman–Pearson theory (1933)</td>
+                <td style="padding:0.6rem 0.8rem;">Framed tests as decisions with error rates.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Egon Pearson</td>
+                <td style="padding:0.6rem 0.8rem;">1895–1980<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Neyman–Pearson theory (1933)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed power and type II errors.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jacob Cohen</td>
+                <td style="padding:0.6rem 0.8rem;">1923–1998<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Power analysis</td>
+                <td style="padding:0.6rem 0.8rem;">Exposed underpowered research.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on hypothesis tests.</p>
+            <figure class="fig" data-fig="fig-quiz-ce6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Arbuthnot, J.</strong> (1710). "An argument for Divine Providence, taken from the constant regularity observ’d in the births of both sexes." <em>Philosophical Transactions of the Royal Society of London</em>, 27: 186–190.</li>
+              <li id="ref-2"><strong>Fisher, R. A.</strong> (1935). <em>The Design of Experiments</em>. Edinburgh: Oliver and Boyd.</li>
+              <li id="ref-3"><strong>Pearson, K.</strong> (1900). "On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling." <em>Philosophical Magazine</em>, 5th series, 50: 157–175.</li>
+              <li id="ref-4"><strong>Fisher, R. A.</strong> (1925). <em>Statistical Methods for Research Workers</em>. Edinburgh: Oliver and Boyd.</li>
+              <li id="ref-5"><strong>Wasserstein, R. L. &amp; Lazar, N. A.</strong> (2016). "The ASA’s statement on p-values: context, process, and purpose." <em>The American Statistician</em>, 70: 129–133.</li>
+              <li id="ref-6"><strong>Neyman, J. &amp; Pearson, E. S.</strong> (1933). "On the problem of the most efficient tests of statistical hypotheses." <em>Philosophical Transactions of the Royal Society of London A</em>, 231: 289–337.</li>
+              <li id="ref-7"><strong>Cohen, J.</strong> (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="sampling-polls-and-confidence-intervals.html">← Part 5: Sampling, Polls and Confidence Intervals</a>
+    <a href="p-hacking-and-the-replication-crisis.html">Part 7: P-hacking and the Replication Crisis →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/testing-hypotheses-fisher-neyman-and-pearson.js"></script>
+</body>
+</html>

@@ -182,11 +182,29 @@ SERIES = {
         "label": "Electricity and Magnetism Part",
         "lede": "A ten-part series on electricity and magnetism, from static charge and electric fields to capacitors, circuits, magnets, electromagnets, induction, the power grid, electromagnetic waves and the electricity of nature and the body, with interactive figures and worked problems in every part.",
     },
+    "expanding-universe-series": {
+        "title": "The Expanding Universe",
+        "parts": 10,
+        "label": "The Expanding Universe Part",
+        "lede": "A ten-part series on astronomy and cosmology, from the cosmic distance ladder, starlight and the lives of stars to galaxies, Hubble’s law, the cosmic microwave background, the first three minutes, dark matter, dark energy and the cosmic web, with interactive figures and worked problems in every part.",
+    },
     "maxwell-on-a-grid": {
         "title": "Maxwell on a Grid",
         "parts": 14,
         "label": "FDTD Part",
         "lede": "A fourteen-part series on the finite-difference time-domain (FDTD) method, from Maxwell’s equations and the Yee cell to stability, absorbing boundaries, 2D and 3D simulations, dispersive metals, periodic structures, far fields, plasmonic nanoparticles and SERS hotspots in silver nanorod arrays, with interactive simulations and tested Python code in every part.",
+    },
+    "chance-and-evidence-series": {
+        "title": "Chance and Evidence",
+        "parts": 10,
+        "label": "Chance and Evidence Part",
+        "lede": "A ten-part series on probability and statistical reasoning, from the rules of chance, Bayes’ rule and the bell curve to sampling, hypothesis tests, the replication crisis, Bayesian inference, causation and decisions under risk, with interactive figures and worked problems in every part.",
+    },
+    "chemistry-of-everything-series": {
+        "title": "The Chemistry of Everything",
+        "parts": 10,
+        "label": "The Chemistry of Everything Part",
+        "lede": "A ten-part series on chemistry, from atoms, the mole and the periodic table to bonds, molecular shapes, states of matter, energy, rates, equilibrium, acids and bases, electrochemistry and carbon chemistry, with interactive figures and worked problems in every part.",
     },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
@@ -664,6 +682,12 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Quantum World: a twelve-part series on quantum physics at work, from light quanta and matter waves to atoms, bonds, solids, superconductors, entanglement and quantum computers."
             if any((x.get("series") or {}).get("id") == "electricity-and-magnetism-series" for x in posts):
                 lede += " Electricity and Magnetism: a ten-part series on electricity and magnetism, from static charge, fields and circuits to magnets, induction, the grid, electromagnetic waves and lightning and nerves."
+            if any((x.get("series") or {}).get("id") == "expanding-universe-series" for x in posts):
+                lede += " The Expanding Universe: a ten-part series on the universe, from distances, starlight and stars to galaxies, the Big Bang, dark matter, dark energy and the cosmic web."
+            if any((x.get("series") or {}).get("id") == "chance-and-evidence-series" for x in posts):
+                lede += " Chance and Evidence: a ten-part series on probability and evidence, from the rules of chance and Bayes’ rule to sampling, tests, causation and risk."
+            if any((x.get("series") or {}).get("id") == "chemistry-of-everything-series" for x in posts):
+                lede += " The Chemistry of Everything: a ten-part series on chemistry, from atoms and bonds to energy, equilibrium, acids, batteries and carbon."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

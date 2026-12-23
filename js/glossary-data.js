@@ -14869,5 +14869,744 @@ window.RNLEARN_GLOSSARY = [
    "gap plasmons",
    "coupled plasmon"
   ]
+ ],
+ [
+  "Light year",
+  "The distance light travels in a year, about 9.46 trillion km.",
+  [
+   "light years"
+  ]
+ ],
+ [
+  "Apparent magnitude",
+  "A logarithmic measure of how bright a star appears; larger numbers are fainter.",
+  []
+ ],
+ [
+  "Distance ladder",
+  "The chain of distance methods, each calibrated by the one below.",
+  []
+ ],
+ [
+  "Wien’s law",
+  "The peak wavelength of a blackbody is inversely proportional to its temperature.",
+  []
+ ],
+ [
+  "Absorption line",
+  "A dark line in a spectrum where atoms absorb light of a particular wavelength.",
+  [
+   "absorption lines"
+  ]
+ ],
+ [
+  "Spectral class",
+  "A star’s place in the O B A F G K M temperature sequence.",
+  [
+   "spectral classes"
+  ]
+ ],
+ [
+  "Main sequence",
+  "The band on the HR diagram where stars burn hydrogen in their cores.",
+  []
+ ],
+ [
+  "Hertzsprung–Russell diagram",
+  "A plot of stellar luminosity against temperature or colour.",
+  [
+   "HR diagram"
+  ]
+ ],
+ [
+  "White dwarf",
+  "The hot, Earth-sized remnant core of a Sun-like star.",
+  [
+   "white dwarfs"
+  ]
+ ],
+ [
+  "Hydrostatic equilibrium",
+  "The balance between gravity and pressure in a star.",
+  []
+ ],
+ [
+  "Proton–proton chain",
+  "The fusion reactions that turn hydrogen into helium in the Sun.",
+  []
+ ],
+ [
+  "CNO cycle",
+  "Hydrogen fusion catalysed by carbon, nitrogen and oxygen; dominant in heavier stars.",
+  []
+ ],
+ [
+  "Red giant",
+  "A swollen, cool, luminous star that has exhausted the hydrogen in its core.",
+  [
+   "red giants"
+  ]
+ ],
+ [
+  "Neutron star",
+  "The collapsed core of a massive star, made mostly of neutrons and about 12 km in radius.",
+  [
+   "neutron stars"
+  ]
+ ],
+ [
+  "Pulsar",
+  "A spinning, magnetised neutron star seen as regular pulses.",
+  [
+   "pulsars"
+  ]
+ ],
+ [
+  "Black hole",
+  "A region of space from which nothing, not even light, can escape.",
+  [
+   "black holes"
+  ]
+ ],
+ [
+  "Galaxy",
+  "A huge system of stars, gas, dust and dark matter bound by gravity.",
+  [
+   "galaxies"
+  ]
+ ],
+ [
+  "Interstellar dust",
+  "Tiny solid grains between the stars that dim and redden starlight.",
+  []
+ ],
+ [
+  "Island universe",
+  "An old name for a galaxy outside the Milky Way.",
+  [
+   "island universes"
+  ]
+ ],
+ [
+  "Spiral galaxy",
+  "A galaxy with a rotating disc and spiral arms around a central bulge.",
+  [
+   "spiral galaxies",
+   "spirals"
+  ]
+ ],
+ [
+  "Elliptical galaxy",
+  "A smooth, oval galaxy of mostly old stars.",
+  [
+   "elliptical galaxies",
+   "ellipticals"
+  ]
+ ],
+ [
+  "Local Group",
+  "The small group of galaxies including the Milky Way and Andromeda.",
+  []
+ ],
+ [
+  "Hubble–Lemaître law",
+  "Recession velocity is proportional to distance: v = H₀d.",
+  [
+   "Hubble’s law"
+  ]
+ ],
+ [
+  "Megaparsec",
+  "A million parsecs, about 3.26 million light years.",
+  [
+   "Mpc"
+  ]
+ ],
+ [
+  "Scale factor",
+  "The relative size of the universe compared with today.",
+  []
+ ],
+ [
+  "Hubble tension",
+  "The disagreement between local and early-universe measurements of the Hubble constant.",
+  []
+ ],
+ [
+  "Recombination",
+  "The formation of neutral atoms about 380,000 years after the Big Bang, when the universe became transparent.",
+  []
+ ],
+ [
+  "Last scattering",
+  "The moment the CMB photons last interacted with matter.",
+  []
+ ],
+ [
+  "CMB dipole",
+  "The one-part-in-a-thousand temperature difference across the sky caused by our motion.",
+  []
+ ],
+ [
+  "Anisotropy",
+  "Variation with direction; in the CMB, the tiny temperature ripples.",
+  [
+   "anisotropies"
+  ]
+ ],
+ [
+  "Acoustic peaks",
+  "Peaks in the CMB power spectrum caused by sound waves in the early plasma.",
+  []
+ ],
+ [
+  "Big Bang nucleosynthesis",
+  "The formation of light nuclei in the first minutes of the universe.",
+  []
+ ],
+ [
+  "Freeze-out",
+  "When a reaction becomes too slow to keep up with the expansion, fixing an abundance.",
+  []
+ ],
+ [
+  "Deuterium",
+  "Heavy hydrogen: a nucleus of one proton and one neutron.",
+  []
+ ],
+ [
+  "Baryon",
+  "A particle made of three quarks, such as a proton or neutron; ordinary matter.",
+  [
+   "baryons"
+  ]
+ ],
+ [
+  "Matter–radiation equality",
+  "The moment, about 50,000 years after the Big Bang, when matter began to dominate.",
+  []
+ ],
+ [
+  "Lithium problem",
+  "Observed primordial lithium is about three times less than predicted.",
+  []
+ ],
+ [
+  "Dark halo",
+  "The roughly spherical cloud of dark matter surrounding a galaxy.",
+  [
+   "dark halos"
+  ]
+ ],
+ [
+  "Einstein radius",
+  "The angular radius of the ring image formed by a perfectly aligned lens.",
+  []
+ ],
+ [
+  "WIMP",
+  "Weakly interacting massive particle, a candidate for dark matter.",
+  [
+   "WIMPs"
+  ]
+ ],
+ [
+  "Axion",
+  "A hypothetical very light particle, a candidate for dark matter.",
+  [
+   "axions"
+  ]
+ ],
+ [
+  "Equation of state",
+  "For dark energy, w: the ratio of pressure to energy density; −1 for a cosmological constant.",
+  []
+ ],
+ [
+  "ΛCDM",
+  "The standard cosmological model: a cosmological constant plus cold dark matter.",
+  []
+ ],
+ [
+  "Baryon acoustic oscillations",
+  "A preferred galaxy separation left by early-universe sound waves; a standard ruler.",
+  []
+ ],
+ [
+  "Big Rip",
+  "A possible fate in which growing dark energy tears all structures apart.",
+  []
+ ],
+ [
+  "Cosmic web",
+  "The large-scale pattern of galaxies in filaments, sheets and clusters around voids.",
+  []
+ ],
+ [
+  "Inflation",
+  "A proposed brief period of exponential expansion in the very early universe.",
+  []
+ ],
+ [
+  "Horizon problem",
+  "Why regions never in causal contact have the same temperature.",
+  []
+ ],
+ [
+  "Flatness problem",
+  "Why the universe is so close to spatially flat.",
+  []
+ ],
+ [
+  "E-fold",
+  "Growth by a factor of e ≈ 2.718.",
+  [
+   "e-folds"
+  ]
+ ],
+ [
+  "Big Freeze",
+  "The fate of endless expansion into a cold, dark universe.",
+  []
+ ],
+ [
+  "Sample space",
+  "The set of all possible outcomes of a random experiment.",
+  []
+ ],
+ [
+  "Event",
+  "A set of outcomes to which a probability is assigned.",
+  []
+ ],
+ [
+  "Mutually exclusive",
+  "Events that cannot both happen.",
+  []
+ ],
+ [
+  "Complement",
+  "The event that a given event does not happen; its probability is one minus the event’s.",
+  []
+ ],
+ [
+  "Problem of points",
+  "How to divide the stakes of an interrupted game, solved by Pascal and Fermat.",
+  []
+ ],
+ [
+  "Conditional probability",
+  "The probability of an event given that another has occurred, P(A | B).",
+  []
+ ],
+ [
+  "Bayes’ rule",
+  "P(H | E) = P(E | H) P(H) / P(E): how evidence updates the probability of a hypothesis.",
+  [
+   "Bayes’ theorem"
+  ]
+ ],
+ [
+  "Prior",
+  "The probability of a hypothesis before considering new evidence.",
+  []
+ ],
+ [
+  "Likelihood ratio",
+  "How much more probable the evidence is under one hypothesis than another.",
+  []
+ ],
+ [
+  "Base-rate neglect",
+  "Ignoring how common a condition is when interpreting evidence.",
+  []
+ ],
+ [
+  "Sensitivity",
+  "The probability that a test is positive for someone with the condition.",
+  []
+ ],
+ [
+  "Prosecutor’s fallacy",
+  "Confusing the probability of evidence given innocence with the probability of innocence given evidence.",
+  []
+ ],
+ [
+  "Chebyshev’s inequality",
+  "At most 1/k² of any distribution lies more than k standard deviations from the mean.",
+  []
+ ],
+ [
+  "Heavy tail",
+  "A distribution in which extreme values are much more common than in a normal distribution.",
+  [
+   "heavy tails",
+   "heavy-tailed"
+  ]
+ ],
+ [
+  "Cauchy distribution",
+  "A heavy-tailed distribution with no mean, whose averages never settle.",
+  []
+ ],
+ [
+  "Population",
+  "The whole group about which conclusions are drawn.",
+  []
+ ],
+ [
+  "Random sample",
+  "A sample in which every member of the population has a known chance of selection.",
+  [
+   "random samples"
+  ]
+ ],
+ [
+  "Margin of error",
+  "About 1.96 standard errors: the half-width of a 95% interval for random sampling error.",
+  []
+ ],
+ [
+  "Student’s t distribution",
+  "The distribution of a standardised mean when the standard deviation is estimated from a small sample.",
+  []
+ ],
+ [
+  "Weighting",
+  "Adjusting a sample so that its make-up matches the population.",
+  []
+ ],
+ [
+  "Multiple comparisons",
+  "Running many tests, which inflates the chance of false positives.",
+  []
+ ],
+ [
+  "Preregistration",
+  "Recording hypotheses and analysis plans before collecting data.",
+  []
+ ],
+ [
+  "Posterior",
+  "The updated distribution of an unknown after combining the prior with the data.",
+  [
+   "posteriors",
+   "posterior distribution"
+  ]
+ ],
+ [
+  "Likelihood",
+  "How probable the observed data are for each possible value of the unknown.",
+  []
+ ],
+ [
+  "Markov chain Monte Carlo",
+  "Methods that sample from a distribution by a random walk, used to compute posteriors.",
+  [
+   "MCMC"
+  ]
+ ],
+ [
+  "Bayes factor",
+  "The ratio of how well two hypotheses predict the observed data.",
+  [
+   "Bayes factors"
+  ]
+ ],
+ [
+  "Confounder",
+  "A common cause of an exposure and an outcome that creates a non-causal association.",
+  [
+   "confounders",
+   "confounding"
+  ]
+ ],
+ [
+  "Randomised controlled trial",
+  "An experiment in which participants are randomly allocated to treatment or control.",
+  [
+   "randomised controlled trials",
+   "RCT"
+  ]
+ ],
+ [
+  "Random allocation",
+  "Assigning treatments by chance so that groups are balanced on average.",
+  [
+   "randomisation"
+  ]
+ ],
+ [
+  "Mediator",
+  "A variable on the causal path from exposure to outcome.",
+  [
+   "mediators"
+  ]
+ ],
+ [
+  "Collider",
+  "A variable caused by both exposure and outcome; adjusting for it creates bias.",
+  [
+   "colliders"
+  ]
+ ],
+ [
+  "Causal diagram",
+  "A graph of variables with arrows for direct causes, used to plan analyses.",
+  [
+   "causal diagrams"
+  ]
+ ],
+ [
+  "Utility",
+  "The value or satisfaction a person gets from an outcome, which may grow more slowly than money.",
+  [
+   "expected utility"
+  ]
+ ],
+ [
+  "Certainty equivalent",
+  "The sure amount a person values equally with a risky gamble.",
+  []
+ ],
+ [
+  "Risk aversion",
+  "Preferring a sure outcome to a gamble with the same expected value.",
+  [
+   "risk-averse"
+  ]
+ ],
+ [
+  "Prospect theory",
+  "A description of choice under risk with reference points, loss aversion and probability weighting.",
+  []
+ ],
+ [
+  "Loss aversion",
+  "The tendency for losses to feel larger than equal gains.",
+  []
+ ],
+ [
+  "Absolute risk",
+  "The actual chance of an event, such as 2 in 1000.",
+  []
+ ],
+ [
+  "Natural frequencies",
+  "Risks stated as counts of people, such as 8 out of 1000.",
+  []
+ ],
+ [
+  "Avogadro constant",
+  "The number of particles in one mole, exactly 6.022 140 76 × 10²³ per mole.",
+  []
+ ],
+ [
+  "Molar mass",
+  "The mass of one mole of a substance, in grams per mole.",
+  []
+ ],
+ [
+  "Stoichiometry",
+  "Calculating the amounts of substances that react and form, from balanced equations.",
+  []
+ ],
+ [
+  "Limiting reagent",
+  "The reactant that runs out first and limits the amount of product.",
+  []
+ ],
+ [
+  "Periodic table",
+  "The arrangement of elements by atomic number so that chemical families fall in columns.",
+  []
+ ],
+ [
+  "Valence electrons",
+  "The outermost electrons of an atom, which take part in bonding.",
+  [
+   "valence electron"
+  ]
+ ],
+ [
+  "Electronegativity",
+  "How strongly an atom attracts the electrons in a bond.",
+  []
+ ],
+ [
+  "Valence",
+  "The number of bonds an atom typically forms.",
+  [
+   "valences"
+  ]
+ ],
+ [
+  "Octet rule",
+  "The tendency of atoms to gain, lose or share electrons to have eight in their outer shell.",
+  []
+ ],
+ [
+  "Ionic bond",
+  "The attraction between oppositely charged ions formed by electron transfer.",
+  [
+   "ionic bonds"
+  ]
+ ],
+ [
+  "Bond energy",
+  "The energy needed to break a bond, usually per mole of bonds.",
+  []
+ ],
+ [
+  "Polar covalent bond",
+  "A covalent bond in which electrons are shared unequally, giving partial charges.",
+  [
+   "polar covalent"
+  ]
+ ],
+ [
+  "VSEPR",
+  "Valence shell electron pair repulsion: predicting molecular shapes from repelling electron pairs.",
+  []
+ ],
+ [
+  "Intermolecular forces",
+  "Attractions between molecules, much weaker than chemical bonds.",
+  []
+ ],
+ [
+  "Dispersion forces",
+  "Weak attractions from fluctuating dipoles, present between all molecules.",
+  [
+   "London dispersion forces"
+  ]
+ ],
+ [
+  "Hydrogen bond",
+  "An attraction between H bonded to N, O or F and a lone pair on another molecule.",
+  [
+   "hydrogen bonds",
+   "hydrogen bonding"
+  ]
+ ],
+ [
+  "Ideal gas law",
+  "PV = nRT, relating pressure, volume, amount and temperature of a gas.",
+  []
+ ],
+ [
+  "Enthalpy change",
+  "The heat absorbed by a reaction at constant pressure, ΔH.",
+  [
+   "enthalpy"
+  ]
+ ],
+ [
+  "Exothermic",
+  "Releasing heat to the surroundings; ΔH is negative.",
+  []
+ ],
+ [
+  "Endothermic",
+  "Absorbing heat from the surroundings; ΔH is positive.",
+  []
+ ],
+ [
+  "Hess’s law",
+  "The enthalpy change of a reaction is the same whatever route is taken.",
+  []
+ ],
+ [
+  "Standard enthalpy of formation",
+  "The enthalpy change when one mole of a compound forms from its elements in standard states.",
+  [
+   "standard enthalpies of formation"
+  ]
+ ],
+ [
+  "Rate law",
+  "An equation relating reaction rate to reactant concentrations, found by experiment.",
+  [
+   "rate laws"
+  ]
+ ],
+ [
+  "Rate constant",
+  "The proportionality constant k in a rate law, depending on temperature.",
+  []
+ ],
+ [
+  "Arrhenius equation",
+  "k = A e^(−Eₐ/RT), relating the rate constant to temperature.",
+  []
+ ],
+ [
+  "Transition state",
+  "The highest-energy arrangement along a reaction path.",
+  [
+   "transition states"
+  ]
+ ],
+ [
+  "Catalyst",
+  "A substance that speeds a reaction by a lower-energy route without being used up.",
+  [
+   "catalysts",
+   "catalysis"
+  ]
+ ],
+ [
+  "Dynamic equilibrium",
+  "A state where forward and backward reactions proceed at equal rates, so concentrations stay constant.",
+  []
+ ],
+ [
+  "Reaction quotient",
+  "The same ratio as K but for current concentrations, showing which way a reaction will move.",
+  []
+ ],
+ [
+  "Le Chatelier’s principle",
+  "A system at equilibrium shifts to counteract an imposed change.",
+  []
+ ],
+ [
+  "Haber process",
+  "The industrial synthesis of ammonia from nitrogen and hydrogen over an iron catalyst.",
+  [
+   "Haber–Bosch process"
+  ]
+ ],
+ [
+  "Brønsted acid",
+  "A substance that donates a proton (H⁺).",
+  []
+ ],
+ [
+  "Conjugate base",
+  "What remains of an acid after it donates a proton.",
+  []
+ ],
+ [
+  "pH",
+  "Minus the base-10 logarithm of the hydrogen ion concentration.",
+  []
+ ],
+ [
+  "Acid dissociation constant",
+  "Kₐ, the equilibrium constant for an acid giving up its proton; pKₐ = −log₁₀Kₐ.",
+  []
+ ],
+ [
+  "Buffer",
+  "A mixture of a weak acid and its conjugate base that resists changes in pH.",
+  [
+   "buffers"
+  ]
+ ],
+ [
+  "Equivalence point",
+  "The point in a titration where acid and base are present in exactly reacting amounts.",
+  []
  ]
 ];

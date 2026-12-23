@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correlation, Causation and Experiments — RNLearn</title>
+  <meta name="description" content="Confounders, Simpson’s paradox and the Berkeley case, randomised trials from Lind to streptomycin, smoking and Hill’s considerations, and causal diagrams.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/correlation-causation-and-experiments.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Correlation, Causation and Experiments — RNLearn">
+  <meta property="og:description" content="Confounders, Simpson’s paradox and the Berkeley case, randomised trials from Lind to streptomycin, smoking and Hill’s considerations, and causal diagrams.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/correlation-causation-and-experiments.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Correlation, Causation and Experiments — RNLearn">
+  <meta name="twitter:description" content="Confounders, Simpson’s paradox and the Berkeley case, randomised trials from Lind to streptomycin, smoking and Hill’s considerations, and causal diagrams.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Correlation, Causation and Experiments",
+    "description": "Confounders, Simpson’s paradox and the Berkeley case, randomised trials from Lind to streptomycin, smoking and Hill’s considerations, and causal diagrams.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/correlation-causation-and-experiments.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Correlation, Causation and Experiments</h1>
+        <p class="article-standfirst">
+          Correlation is not causation, yet causes can be found: by randomising, by careful reasoning, and by drawing the causal story explicitly.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="bayesian-inference-from-prior-to-posterior.html">← Part 8: Bayesian Inference: From Prior to Posterior</a>
+    <a href="risk-decisions-and-communicating-uncertainty.html">Part 10: Risk, Decisions and Communicating Uncertainty →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From Association to Cause</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Correlation and Confounding</a></li>
+              <li><a class="toc-link" href="#section-4">4. Simpson’s Paradox</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Berkeley Case</a></li>
+              <li><a class="toc-link" href="#section-6">6. Randomised Experiments</a></li>
+              <li><a class="toc-link" href="#section-7">7. Causes Without Experiments</a></li>
+              <li><a class="toc-link" href="#section-8">8. Causal Diagrams</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> “correlation is not causation” is the best-known rule in statistics, but how <em>can</em> we learn about causes? We meet confounders and Simpson’s paradox, see why randomised experiments are the gold standard, follow how smoking was shown to cause lung cancer without an experiment, and learn to read causal diagrams.</p>
+            <p><strong>You need:</strong> Parts 1 to 6. For the mechanics of correlation and regression, see <a href="correlation-and-regression.html">Correlation and Regression</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: a confounded correlation, Simpson’s paradox, randomisation against self-selection, and three causal diagrams, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. From Association to Cause</h2>
+            <p>People who carry lighters get lung cancer more often. Countries that eat more chocolate win more Nobel prizes. Children with bigger feet read better. Each is a real correlation and none is a cause: smoking, wealth and age explain them. Yet the questions we care most about are causal: does this drug work, does this policy reduce crime, does this food cause disease? This part shows how statistics answers them, and where it cannot.</p>
+            <figure class="fig" data-fig="fig-ce-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 9 begins the section on causes and decisions. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ce9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Lind’s scurvy trial to causal diagrams, 1747 to 2000.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Correlation and Confounding</h2>
+            <p>Francis Galton introduced the correlation coefficient in 1888, measuring how closely two quantities move together on a scale from −1 to +1. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> A correlation between X and Y can arise because X causes Y, because Y causes X, by chance, or because a third factor causes both. That third factor is a <strong>confounder</strong>. Comparing like with like, by looking within groups that share the confounder or by adjusting for it in a regression, can remove its influence, but only for confounders that have been measured.</p>
+            <figure class="fig" data-fig="fig-ce9-conf">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A confounded correlation.</strong> Ice-cream sales against swimming accidents on 150 days. Colour the days by temperature.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Simpson’s Paradox</h2>
+            <p>Confounding can even reverse a comparison. In a 1986 study of kidney stone treatments, open surgery succeeded more often than keyhole surgery for both small and large stones, yet less often overall. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The reason is that open surgery was used mostly for the harder large stones. Such reversals are known as <strong>Simpson’s paradox</strong>. Whether to trust the combined or the split figures cannot be decided from the numbers alone: it depends on the causal relationships between the variables, which is why causal reasoning cannot be avoided. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-ce9-simp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Simpson’s paradox.</strong> Success rates of two kidney stone treatments, overall and by stone size. Switch the view.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Berkeley Case</h2>
+            <p>In 1973 the University of California, Berkeley, admitted about 44% of male graduate applicants and only 35% of female applicants. Peter Bickel, Eugene Hammel and J. W. O’Connell examined the figures department by department. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Within most departments women were admitted at similar or higher rates. The overall gap arose because women applied more often to highly competitive departments that rejected most applicants of either sex. The analysis did not show there was no discrimination anywhere, but it located the question correctly: in why applicants chose different departments, not in the admissions decisions themselves.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Randomised Experiments</h2>
+            <p>The surest way to defeat confounding is to assign the cause yourself, at random. In 1747 James Lind gave pairs of sailors with scurvy different remedies; only those given oranges and lemons recovered quickly. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Fisher argued in 1935 that <strong>random allocation</strong> is what makes a comparison valid, since it balances all other factors between groups on average, whether measured or not. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The Medical Research Council’s 1948 trial of streptomycin for tuberculosis, designed by Austin Bradford Hill, is often called the first modern <strong>randomised controlled trial</strong>. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Blinding and placebos, added to remove the effects of expectation, completed the design that now underpins evidence-based medicine.</p>
+            <figure class="fig" data-fig="fig-ce9-rct">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Why randomise?</strong> Patients sorted into treated and untreated groups, shaded by severity, for a treatment that does nothing. Change how they are allocated.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Causes Without Experiments</h2>
+            <p>No one can randomly assign people to smoke for decades. Yet in 1950 Richard Doll and Bradford Hill, comparing lung cancer patients with other hospital patients, found a strong link with smoking. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Later studies followed thousands of doctors for years. Critics, Fisher among them, suggested a gene might cause both a desire to smoke and cancer. In 1965 Hill set out considerations for judging causation from observational data: the <strong>strength</strong> of the association, its <strong>consistency</strong> across studies, the <strong>timing</strong> (cause before effect), a <strong>dose–response</strong> gradient, biological <strong>plausibility</strong>, and others. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Smokers had 10 to 30 times the risk, rising with the number smoked and falling after quitting, which no plausible confounder could explain.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Causal Diagrams</h2>
+            <p>From the 1980s the computer scientist Judea Pearl and others developed a mathematical language for causation. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Variables are drawn as nodes and direct causes as arrows. The diagram shows which variables to adjust for: confounders, yes; <strong>mediators</strong> on the causal path, no, unless you want only the direct effect; <strong>colliders</strong>, caused by both exposure and outcome, never, because adjusting for them creates spurious associations. Pearl distinguishes seeing (P(Y | X)) from doing (P(Y | do(X))), the effect of intervening. With such tools, together with natural experiments and instrumental variables, economists and epidemiologists now draw careful causal conclusions from observational data.</p>
+            <figure class="fig" data-fig="fig-ce9-dag">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Three causal diagrams.</strong> A confounder, a mediator and a collider. Switch between them.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Simpson</div>
+              <p>Check the kidney stone overall rates from the group figures: A 81/87 and 192/263; B 234/270 and 55/80.</p>
+              <details><summary>Show solution</summary>
+              <p>A: 273/350 = 78%. B: 289/350 = 83%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Direction</div>
+              <p>Hospitals with more doctors have more deaths. Suggest a confounder.</p>
+              <details><summary>Show solution</summary>
+              <p>Hospital size, or how ill patients are: bigger hospitals treat more and sicker patients.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Collider</div>
+              <p>Among famous actors, talent and looks seem negatively correlated. Why?</p>
+              <details><summary>Show solution</summary>
+              <p>Fame depends on both; selecting on fame (a collider) induces a negative association.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Relative risk</div>
+              <p>Lung cancer deaths: 1.3 per 1000 a year in heavy smokers, 0.07 in non-smokers. Relative risk?</p>
+              <details><summary>Show solution</summary>
+              <p>About 19: a very strong association.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Randomisation</div>
+              <p>Why not let doctors pick which patients get a new drug?</p>
+              <details><summary>Show solution</summary>
+              <p>Their choices depend on prognosis, confounding the comparison.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Mediator</div>
+              <p>Exercise lowers weight, which lowers blood pressure. Should a study of exercise and blood pressure adjust for weight?</p>
+              <details><summary>Show solution</summary>
+              <p>Not for the total effect: weight is a mediator. Adjusting gives only the direct effect.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Unmeasured confounding.</strong> How sure can observational conclusions ever be?</li>
+                <li><strong>Transportability.</strong> When trial results apply to other populations.</li>
+                <li><strong>Causal machine learning.</strong> Combining prediction with causal inference.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Spot confounders.</strong> Find a news headline claiming a cause and suggest a confounder.</li>
+                <li><strong>Draw a diagram.</strong> Sketch the causes around a question you care about.</li>
+                <li><strong>Randomise a test.</strong> Flip a coin to allocate days to two study methods.</li>
+                <li><strong>Build Simpson.</strong> Invent two groups where the overall trend reverses.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Correlation never implies causation. <strong>Reality:</strong> With good design and reasoning, it can support causal claims.</li>
+                <li><strong>Myth:</strong> Adjust for everything. <strong>Reality:</strong> Adjusting for mediators or colliders introduces bias.</li>
+                <li><strong>Myth:</strong> Randomisation makes groups identical. <strong>Reality:</strong> Only balanced on average; chance differences remain.</li>
+                <li><strong>Myth:</strong> Smoking’s harm was never proven. <strong>Reality:</strong> The observational evidence was overwhelming.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Confounders create associations without causation.</li>
+                <li>Simpson’s paradox shows aggregate data can mislead.</li>
+                <li>Randomisation balances known and unknown factors.</li>
+                <li>Hill’s considerations help judge causation from observation.</li>
+                <li>Causal diagrams show what to adjust for and what not to.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James Lind</td>
+                <td style="padding:0.6rem 0.8rem;">1716–1794<br>Scotland</td>
+                <td style="padding:0.6rem 0.8rem;">Scurvy trial (1747)</td>
+                <td style="padding:0.6rem 0.8rem;">Ran an early controlled comparison.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Francis Galton</td>
+                <td style="padding:0.6rem 0.8rem;">1822–1911<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Correlation (1888)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced the correlation coefficient.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Austin Bradford Hill</td>
+                <td style="padding:0.6rem 0.8rem;">1897–1991<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Streptomycin trial; Hill’s viewpoints</td>
+                <td style="padding:0.6rem 0.8rem;">Designed trials and judged causation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Doll</td>
+                <td style="padding:0.6rem 0.8rem;">1912–2005<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Smoking and lung cancer (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed smoking causes lung cancer.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Bickel</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Berkeley admissions (1975)</td>
+                <td style="padding:0.6rem 0.8rem;">Analysed an apparent case of Simpson’s paradox.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Judea Pearl</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Causality (2000)</td>
+                <td style="padding:0.6rem 0.8rem;">Formalised causal diagrams and interventions.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on causation.</p>
+            <figure class="fig" data-fig="fig-quiz-ce9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Galton, F.</strong> (1888). "Co-relations and their measurement, chiefly from anthropometric data." <em>Proceedings of the Royal Society of London</em>, 45: 135–145.</li>
+              <li id="ref-2"><strong>Charig, C. R., Webb, D. R., Payne, S. R. &amp; Wickham, J. E. A.</strong> (1986). "Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy." <em>BMJ</em>, 292: 879–882.</li>
+              <li id="ref-3"><strong>Julious, S. A. &amp; Mullee, M. A.</strong> (1994). "Confounding and Simpson’s paradox." <em>BMJ</em>, 309: 1480–1481.</li>
+              <li id="ref-4"><strong>Bickel, P. J., Hammel, E. A. &amp; O’Connell, J. W.</strong> (1975). "Sex bias in graduate admissions: data from Berkeley." <em>Science</em>, 187: 398–404.</li>
+              <li id="ref-5"><strong>Lind, J.</strong> (1753). <em>A Treatise of the Scurvy</em>. Edinburgh: Sands, Murray and Cochran.</li>
+              <li id="ref-6"><strong>Fisher, R. A.</strong> (1935). <em>The Design of Experiments</em>. Edinburgh: Oliver and Boyd.</li>
+              <li id="ref-7"><strong>Medical Research Council</strong> (1948). "Streptomycin treatment of pulmonary tuberculosis." <em>BMJ</em>, 2: 769–782.</li>
+              <li id="ref-8"><strong>Doll, R. &amp; Hill, A. B.</strong> (1950). "Smoking and carcinoma of the lung." <em>BMJ</em>, 2: 739–748.</li>
+              <li id="ref-9"><strong>Hill, A. B.</strong> (1965). "The environment and disease: association or causation?" <em>Proceedings of the Royal Society of Medicine</em>, 58: 295–300.</li>
+              <li id="ref-10"><strong>Pearl, J.</strong> (2000). <em>Causality: Models, Reasoning, and Inference</em>. Cambridge: Cambridge University Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chance-and-evidence-series.html">Chance and Evidence</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="bayesian-inference-from-prior-to-posterior.html">← Part 8: Bayesian Inference: From Prior to Posterior</a>
+    <a href="risk-decisions-and-communicating-uncertainty.html">Part 10: Risk, Decisions and Communicating Uncertainty →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/correlation-causation-and-experiments.js"></script>
+</body>
+</html>
