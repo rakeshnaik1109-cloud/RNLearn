@@ -15564,5 +15564,25 @@ window.RNLEARN_GLOSSARY = [
   "Marr’s levels",
   "Computational, algorithmic and implementational levels of explaining an information-processing system.",
   []
+ ],
+ [
+  "Goldman–Hodgkin–Katz equation",
+  "Gives the membrane voltage when several ions can cross, weighted by permeability.",
+  []
+ ],
+ [
+  "Membrane time constant",
+  "τ = RC, the time for a membrane to charge to 63% of its final voltage.",
+  []
+ ],
+ [
+  "Length constant",
+  "λ, the distance over which a steady voltage in a cable falls to 1/e.",
+  []
+ ],
+ [
+  "Cable theory",
+  "Mathematical description of voltage spreading along leaky cylindrical neurites.",
+  []
  ]
 ];

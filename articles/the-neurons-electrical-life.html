@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Neuron’s Electrical Life — RNLearn</title>
+  <meta name="description" content="Ion pumps and gradients, the Nernst potential, the Goldman equation and the resting potential, the membrane as an RC circuit, and dendrites as leaky cables.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-neurons-electrical-life.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Neuron’s Electrical Life — RNLearn">
+  <meta property="og:description" content="Ion pumps and gradients, the Nernst potential, the Goldman equation and the resting potential, the membrane as an RC circuit, and dendrites as leaky cables.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-neurons-electrical-life.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Neuron’s Electrical Life — RNLearn">
+  <meta name="twitter:description" content="Ion pumps and gradients, the Nernst potential, the Goldman equation and the resting potential, the membrane as an RC circuit, and dendrites as leaky cables.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Neuron’s Electrical Life",
+    "description": "Ion pumps and gradients, the Nernst potential, the Goldman equation and the resting potential, the membrane as an RC circuit, and dendrites as leaky cables.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-neurons-electrical-life.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Neuron’s Electrical Life</h1>
+        <p class="article-standfirst">
+          Every neuron is a tiny battery. Ion gradients, selective membranes and simple circuit physics set the stage for every nerve signal.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-brain-as-a-computer.html">← Part 1: The Brain as a Computer</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Living Battery</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Ions and Pumps</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Nernst Potential</a></li>
+              <li><a class="toc-link" href="#section-5">5. Several Ions at Once</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Membrane as a Circuit</a></li>
+              <li><a class="toc-link" href="#section-7">7. Dendrites as Cables</a></li>
+              <li><a class="toc-link" href="#section-8">8. From Physics to Computation</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> every neuron is a tiny battery. We see how ion pumps build concentration gradients, how a membrane permeable to one ion settles at the Nernst potential, how the Goldman equation combines several ions into the resting potential, and how the membrane behaves as an RC circuit and its dendrites as leaky cables. These are the physics on which every spike and every synapse is built.</p>
+            <p><strong>You need:</strong> Part 1, and a little about voltage and current. For a gentler start, see <a href="nerves-and-signals.html">Nerves and Signals</a>; for circuits, <a href="electricity-and-circuits.html">Electricity and Circuits</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: the Nernst potential, the Goldman equation, the membrane as an RC circuit, and cable theory, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Living Battery</h2>
+            <p>Push a fine glass electrode into almost any neuron and the inside reads about −70 millivolts relative to the outside. This <strong>resting potential</strong> is the stored energy that every nerve signal spends. It comes from a simple combination: different concentrations of ions inside and outside the cell, and a membrane that lets some ions through more easily than others. Understanding it requires only diffusion, electrostatics and a little thermodynamics.</p>
+            <figure class="fig" data-fig="fig-br-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 continues the section on neurons and synapses. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-br2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From twitching frogs to dendritic cables, 1791 to 1959.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Ions and Pumps</h2>
+            <p>Luigi Galvani’s experiments on frog legs in 1791 suggested that animals produce their own electricity. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The carriers turned out to be ions. A neuron’s inside is rich in potassium and poor in sodium, chloride and calcium; the fluid outside is the reverse, rather like seawater. The gradients are maintained by the <strong>sodium–potassium pump</strong>, discovered by Jens Skou in 1957, which uses one ATP molecule to push three sodium ions out and two potassium ions in. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Pumping consumes a large share of the brain’s energy (Part 1).</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Nernst Potential</h2>
+            <p>Suppose the membrane lets only potassium through. Potassium leaks out down its gradient, leaving unbalanced negative charge inside. The growing voltage pulls potassium back, until outflow and inflow balance at the ion’s equilibrium or <strong>Nernst potential</strong>, E = (RT/zF) ln([out]/[in]), the same equation Walther Nernst derived for batteries in 1889 (see Part 9 of The Chemistry of Everything). In 1902 Julius Bernstein proposed that the resting membrane is permeable mainly to potassium, explaining its negative voltage. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Remarkably few ions need to move: the charge to set −70 mV changes concentrations by far less than one part in a thousand.</p>
+            <figure class="fig" data-fig="fig-br2-nern">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The Nernst potential.</strong> The equilibrium voltage for one ion. Choose an ion and change the concentrations.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Several Ions at Once</h2>
+            <p>The measured resting potential, about −70 mV, is less negative than potassium’s Nernst potential of about −90 mV, because the membrane also leaks a little sodium. In 1943 David Goldman derived the voltage across a membrane permeable to several ions <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span>, and in 1949 Alan Hodgkin and Bernard Katz used it to show that during a nerve impulse the membrane briefly becomes far more permeable to sodium, swinging the voltage towards sodium’s positive Nernst potential. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The <strong>Goldman–Hodgkin–Katz equation</strong> weights each ion’s concentrations by its permeability. Change the permeabilities, and the voltage moves; that is how every electrical signal in the nervous system works.</p>
+            <figure class="fig" data-fig="fig-br2-ghk">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The Goldman equation.</strong> Voltage against the sodium to potassium permeability ratio. Change the ratio and outside potassium.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Membrane as a Circuit</h2>
+            <p>The lipid bilayer is an insulator about 4 nanometres thick between two salty conductors, so it stores charge like a <strong>capacitor</strong>, with about 1 µF per square centimetre. Open ion channels let current leak across it like a <strong>resistor</strong>, and each ion’s Nernst potential acts as a battery. Together they form an RC circuit. When synaptic current flows in, the voltage does not jump; it rises exponentially with the <strong>membrane time constant</strong> τ = RC, typically 10–30 ms. This makes a neuron a leaky integrator, adding up inputs that arrive close together in time.</p>
+            <figure class="fig" data-fig="fig-br2-rc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The membrane as an RC circuit.</strong> Voltage response to a current step. Change the resistance, capacitance and current.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Dendrites as Cables</h2>
+            <p>Neurons are not points. Their dendrites branch over hundreds of micrometres, and a signal arriving at a distant synapse must travel to the cell body. In 1855 William Thomson, later Lord Kelvin, analysed how pulses spread and blur along leaky undersea telegraph cables. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Alan Hodgkin and William Rushton applied the same equations to nerve fibres in 1946 <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span>, and Wilfrid Rall extended them to branching dendritic trees from 1959. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> A steady signal decays with the <strong>length constant</strong> λ, and brief signals are also smeared out in time, so distant inputs arrive weaker and slower.</p>
+            <figure class="fig" data-fig="fig-br2-cab">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Cable theory.</strong> Voltage decay along a passive dendrite. Change its diameter and membrane resistivity.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. From Physics to Computation</h2>
+            <p>These passive properties already compute. The time constant sets a window for adding inputs; the length constant weights inputs by their position; and the resting potential sets how far a neuron is from firing. Because voltages add, a passive neuron performs a weighted sum of its inputs, just like the units in artificial neural networks. But this is only the beginning. In Part 3, voltage-dependent channels turn this linear device into a nonlinear one that produces all-or-none spikes, and in Part 4, active dendrites add further layers of computation.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Nernst potential</div>
+              <p>Find E<sub>K</sub> at 37 °C with 140 mM inside and 5 mM outside.</p>
+              <details><summary>Show solution</summary>
+              <p>61.5 × log₁₀(5/140) = 61.5 × (−1.447) ≈ −89 mV.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Sodium</div>
+              <p>Find E<sub>Na</sub> with 15 mM inside and 145 mM outside.</p>
+              <details><summary>Show solution</summary>
+              <p>61.5 × log₁₀(145/15) ≈ +61 mV.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Time constant</div>
+              <p>A neuron has R = 200 MΩ and C = 100 pF. Find τ.</p>
+              <details><summary>Show solution</summary>
+              <p>τ = 2 × 10⁸ × 10⁻¹⁰ = 0.02 s = 20 ms.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Ohm’s law</div>
+              <p>A 50 pA current flows into a neuron with 200 MΩ input resistance. What is the steady voltage change?</p>
+              <details><summary>Show solution</summary>
+              <p>5 × 10⁻¹¹ × 2 × 10⁸ = 10 mV.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Length constant</div>
+              <p>A dendrite has λ = 500 µm. What fraction of a steady voltage reaches 1 mm away?</p>
+              <details><summary>Show solution</summary>
+              <p>e<sup>−2</sup> ≈ 14%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Charge needed</div>
+              <p>How much charge per cm² sets −70 mV across 1 µF/cm²?</p>
+              <details><summary>Show solution</summary>
+              <p>Q = CV = 7 × 10⁻⁸ C/cm², about 4 × 10¹¹ ions per cm², a tiny fraction of those present.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Channel diversity.</strong> Why do neurons express hundreds of kinds of ion channel?</li>
+                <li><strong>Energy efficiency.</strong> How have neurons evolved to minimise the energy cost of their electrical activity?</li>
+                <li><strong>Small compartments.</strong> Do ion concentrations change significantly inside tiny dendritic spines?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Potassium danger.</strong> Use Figure 4 to see how high outside potassium depolarises a cell.</li>
+                <li><strong>Calcium.</strong> Find calcium’s Nernst potential in Figure 3 and explain why calcium rushes in when channels open.</li>
+                <li><strong>Integration window.</strong> In Figure 5, find the capacitance that gives a 10 ms time constant at 100 MΩ.</li>
+                <li><strong>Thick or thin.</strong> Compare λ for 1 µm and 4 µm dendrites in Figure 6.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The pump directly creates the resting potential. <strong>Reality:</strong> It builds the gradients; potassium leak creates the voltage.</li>
+                <li><strong>Myth:</strong> Large numbers of ions cross to make the voltage. <strong>Reality:</strong> Only a tiny fraction move.</li>
+                <li><strong>Myth:</strong> Nerve signals are electric currents like those in wires. <strong>Reality:</strong> They are ion flows across membranes.</li>
+                <li><strong>Myth:</strong> Dendrites pass signals unchanged. <strong>Reality:</strong> They attenuate and filter them.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Pumps maintain ion gradients; selective permeability turns them into voltages.</li>
+                <li>The Nernst equation gives each ion’s equilibrium potential.</li>
+                <li>The Goldman equation combines ions weighted by permeability; rest is near E<sub>K</sub>.</li>
+                <li>The membrane is an RC circuit with time constant τ = RC.</li>
+                <li>Dendrites are leaky cables with length constant λ ∝ √d.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Luigi Galvani</td>
+                <td style="padding:0.6rem 0.8rem;">1737–1798<br>Italy</td>
+                <td style="padding:0.6rem 0.8rem;">Animal electricity (1791)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed electricity in nerves and muscles.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Julius Bernstein</td>
+                <td style="padding:0.6rem 0.8rem;">1839–1917<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Membrane theory (1902)</td>
+                <td style="padding:0.6rem 0.8rem;">Explained the resting potential by potassium permeability.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Goldman</td>
+                <td style="padding:0.6rem 0.8rem;">1910–1998<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Goldman equation (1943)</td>
+                <td style="padding:0.6rem 0.8rem;">Derived the voltage for several permeant ions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alan Hodgkin</td>
+                <td style="padding:0.6rem 0.8rem;">1914–1998<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Sodium hypothesis (1949)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how permeability changes drive signals.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jens Skou</td>
+                <td style="padding:0.6rem 0.8rem;">1918–2018<br>Denmark</td>
+                <td style="padding:0.6rem 0.8rem;">Sodium pump (1957)</td>
+                <td style="padding:0.6rem 0.8rem;">Discovered the Na⁺/K⁺-ATPase.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Wilfrid Rall</td>
+                <td style="padding:0.6rem 0.8rem;">1922–2018<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Dendritic cable theory (1959)</td>
+                <td style="padding:0.6rem 0.8rem;">Founded the modelling of dendritic trees.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on membranes and potentials.</p>
+            <figure class="fig" data-fig="fig-quiz-br2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Galvani, L.</strong> (1791). "De viribus electricitatis in motu musculari commentarius." <em>De Bononiensi Scientiarum et Artium Instituto atque Academia Commentarii</em>, 7: 363–418.</li>
+              <li id="ref-2"><strong>Skou, J. C.</strong> (1957). "The influence of some cations on an adenosine triphosphatase from peripheral nerves." <em>Biochimica et Biophysica Acta</em>, 23: 394–401.</li>
+              <li id="ref-3"><strong>Bernstein, J.</strong> (1902). "Untersuchungen zur Thermodynamik der bioelektrischen Ströme." <em>Pflügers Archiv</em>, 92: 521–562.</li>
+              <li id="ref-4"><strong>Goldman, D. E.</strong> (1943). "Potential, impedance, and rectification in membranes." <em>Journal of General Physiology</em>, 27: 37–60.</li>
+              <li id="ref-5"><strong>Hodgkin, A. L. &amp; Katz, B.</strong> (1949). "The effect of sodium ions on the electrical activity of the giant axon of the squid." <em>Journal of Physiology</em>, 108: 37–77.</li>
+              <li id="ref-6"><strong>Thomson, W.</strong> (1855). "On the theory of the electric telegraph." <em>Proceedings of the Royal Society of London</em>, 7: 382–399.</li>
+              <li id="ref-7"><strong>Hodgkin, A. L. &amp; Rushton, W. A. H.</strong> (1946). "The electrical constants of a crustacean nerve fibre." <em>Proceedings of the Royal Society B</em>, 133: 444–479.</li>
+              <li id="ref-8"><strong>Rall, W.</strong> (1959). "Branching dendritic trees and motoneuron membrane resistivity." <em>Experimental Neurology</em>, 1: 491–527.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-brain-as-a-computer.html">← Part 1: The Brain as a Computer</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-neurons-electrical-life.js"></script>
+</body>
+</html>
