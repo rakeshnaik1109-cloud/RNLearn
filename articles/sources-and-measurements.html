@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method — RNLearn</title>
+  <meta name="description" content="Choosing pulses for a band, ramping continuous waves, the total-field/scattered-field source in 1D and 2D, and spectra from running Fourier transforms and flux planes, in tested Python.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sources-and-measurements.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method — RNLearn">
+  <meta property="og:description" content="Choosing pulses for a band, ramping continuous waves, the total-field/scattered-field source in 1D and 2D, and spectra from running Fourier transforms and flux planes, in tested Python.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sources-and-measurements.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method — RNLearn">
+  <meta name="twitter:description" content="Choosing pulses for a band, ramping continuous waves, the total-field/scattered-field source in 1D and 2D, and spectra from running Fourier transforms and flux planes, in tested Python.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method",
+    "description": "Choosing pulses for a band, ramping continuous waves, the total-field/scattered-field source in 1D and 2D, and spectra from running Fourier transforms and flux planes, in tested Python.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sources-and-measurements.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method</h1>
+        <p class="article-standfirst">
+          A simulation is only as good as the light that goes into it and the numbers that come out. A well-chosen pulse covers exactly the band you need, a total-field/scattered-field source injects a clean plane wave and hands you the scattered light on its own, and flux planes turn the fields into spectra.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>17 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 5 of 14)</div>
+  <div class="series-banner-links">
+    <a href="absorbing-boundaries-mur-and-pml.html">← Part 4: Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Putting Light In, Getting Numbers Out</a></li>
+              <li><a class="toc-link" href="#section-2">2. A Pulse Is a Whole Spectrum</a></li>
+              <li><a class="toc-link" href="#section-3">3. Continuous Waves and Smooth Starts</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Trouble with Point Sources</a></li>
+              <li><a class="toc-link" href="#section-5">5. Total Field and Scattered Field</a></li>
+              <li><a class="toc-link" href="#section-6">6. TF/SF in Python</a></li>
+              <li><a class="toc-link" href="#section-7">7. Leakage and the Auxiliary Grid</a></li>
+              <li><a class="toc-link" href="#section-8">8. Measuring: Running Fourier Transforms and Flux</a></li>
+              <li><a class="toc-link" href="#section-9">9. A Preview of Two Dimensions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Practical Rules</a></li>
+              <li><a class="toc-link" href="#section-11">11. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-12">12. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-13">13. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-14">14. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-15">15. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-16">16. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-17">17. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-18">18. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how to put light into a grid and get numbers out. We choose pulses whose spectra cover exactly the band we care about, switch continuous waves on without splashing energy everywhere, and build the total-field/scattered-field (TF/SF) source, which injects a clean plane wave and hands us the scattered light on its own. Then we measure reflection and transmission spectra with running Fourier transforms and flux planes, and take a first look at TF/SF in two dimensions.</p>
+            <p><strong>You need:</strong> <a href="fdtd-in-one-dimension.html">Part 2</a> (the 1D code, soft and hard sources), <a href="stability-and-numerical-dispersion.html">Part 3</a> (numerical dispersion) and <a href="absorbing-boundaries-mur-and-pml.html">Part 4</a> (Mur boundaries and the PML).</p>
+            <p><strong>Try:</strong> four interactive figures: design a pulse for the 400–900 nm band, watch a TF/SF source keep the incident wave inside its box, measure the reflectance of an anti-reflection coating with a real FDTD run, and send a plane wave onto a rod in 2D. Five Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Putting Light In, Getting Numbers Out</h2>
+            <p>An experiment on a SERS substrate starts with a laser and ends with a detector. A simulation needs the same two things. The <strong>source</strong> decides which frequencies and directions the simulation explores, and the <strong>measurement</strong> turns millions of field values into the few numbers we want: a reflectance, an absorption spectrum, a field enhancement. Get the source wrong and the right physics is buried under artefacts; get the measurement wrong and a correct simulation gives a wrong answer.</p>
+            <p>Part 2 met the two simplest sources, hard and soft, and saw why the soft one is better. This part goes further: what waveform to use, how to inject a wave travelling in one direction only, and how to separate the light an object scatters from the light that illuminates it.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 completes the one-dimensional toolkit; Part 6 moves to two dimensions.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. A Pulse Is a Whole Spectrum</h2>
+            <p>The great strength of FDTD is that a single short pulse contains a whole band of frequencies, so one run gives the response at all of them (Part 2 used this for a slab). The pulse has to be chosen for the band. Its spectrum should be strong everywhere we want an answer, so that dividing by it later does not amplify noise, and weak where we do not, especially at wavelengths of a few cells, which the grid carries with large dispersion errors (Part 3).</p>
+            <p>The workhorse is the Gaussian. Its Fourier transform is another Gaussian:</p>
+            <div class="eq-box">
+              <div class="eq-name">A Gaussian pulse and its spectrum</div>
+              $$g(t) = e^{-(t - t_0)^2/\tau^2} \quad\Longrightarrow\quad |G(f)| = \sqrt{\pi}\,\tau\,e^{-(\pi f \tau)^2}$$
+            </div>
+            <p>A shorter pulse has a wider spectrum: the product of duration and bandwidth is fixed. But a plain Gaussian is centred on zero frequency. Its largest spectral content is at DC, which no optical measurement wants, and in 3D a small source current whose time integral is not zero leaves static charges behind that never radiate away. Two better choices are the <strong>derivative of a Gaussian</strong>, whose spectrum is zero at DC, and the <strong>modulated Gaussian</strong>, a Gaussian envelope on a carrier of frequency <em>f</em><sub>0</sub>, whose spectrum is a Gaussian centred on <em>f</em><sub>0</sub>. To make the spectrum 20 dB down (one tenth in amplitude) at the edges of a band of width Δ<em>f</em>, choose</p>
+            <div class="eq-box">
+              <div class="eq-name">Choosing the width of a modulated Gaussian</div>
+              $$\tau = \frac{\sqrt{\ln 10}}{\pi\,\Delta f/2}, \qquad t_0 \approx 5\tau$$
+            </div>
+            <p>The delay <em>t</em><sub>0</sub> starts the pulse where it is about 10<sup>−11</sup> of its peak, so switching it on causes no jump. The program designs pulses for 400–900 nm, a band that holds the common Raman lasers at 532, 633 and 785 nm, on a 5 nm grid at <em>S</em> = 0.5.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Three pulses and their spectra, on the grid of a typical plasmonics simulation:
+# 5 nm cells and S = 0.5, so one time step is 8.3 attoseconds.
+c0 = 299_792_458.0
+dx, S = 5e-9, 0.5
+dt = S * dx / c0
+steps = 2 ** 15
+t = np.arange(steps) * dt
+
+# Target band: 400 to 900 nm, which covers the common Raman lasers (532, 633 and 785 nm).
+f_lo, f_hi = c0 / 900e-9, c0 / 400e-9
+f0, half = (f_lo + f_hi) / 2, (f_hi - f_lo) / 2
+# The spectrum of exp(-((t - t0)/tau)^2) falls as exp(-(pi f tau)^2). Choose tau so that the
+# modulated pulse is 20 dB down (amplitude 0.1) at the band edges:
+tau = np.sqrt(np.log(10)) / (np.pi * half)
+t0 = 5 * tau                                   # start the pulse where it is ~1e-11 of its peak
+print(f"time step {dt * 1e18:.2f} as; band {f_lo / 1e12:.0f}-{f_hi / 1e12:.0f} THz, centre {f0 / 1e12:.0f} THz")
+print(f"modulated Gaussian: tau = {tau * 1e15:.2f} fs = {tau / dt:.0f} time steps; delay t0 = {t0 / dt:.0f} steps")
+
+# Each pulse gets its own width, chosen for the band:
+tau_g = np.sqrt(np.log(10)) / (np.pi * f_hi)   # plain Gaussian: 20 dB down at 400 nm
+tau_d = 1 / (np.pi * np.sqrt(2) * f0)          # derivative: spectrum peaks at f0
+def env(tau_):
+    return (t - 5 * tau_) / tau_
+pulses = {
+    "Gaussian": np.exp(-env(tau_g) ** 2),
+    "Gaussian derivative": -np.sqrt(2 * np.e) * env(tau_d) * np.exp(-env(tau_d) ** 2),  # peak 1
+    "modulated Gaussian": np.exp(-env(tau) ** 2) * np.sin(2 * np.pi * f0 * (t - t0)),
+}
+f = np.fft.rfftfreq(steps, dt)
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 6))
+for name, g in pulses.items():
+    G = np.abs(np.fft.rfft(g)) * dt                  # continuous Fourier transform, approximately
+    centre = {"Gaussian": 5 * tau_g, "Gaussian derivative": 5 * tau_d}.get(name, t0)
+    a1.plot((t - centre) * 1e15, g, label=name)
+    a2.plot(f / 1e12, 20 * np.log10(G / G.max() + 1e-30), label=name)
+    inband = np.sum(G[(f &gt; f_lo) &amp; (f &lt; f_hi)] ** 2) / np.sum(G ** 2)
+    print(f"{name:20s}: DC {20 * np.log10(G[0] / G.max() + 1e-30):7.1f} dB; "
+          f"400 nm {20 * np.log10(np.interp(f_hi, f, G) / G.max()):6.1f} dB, "
+          f"900 nm {20 * np.log10(np.interp(f_lo, f, G) / G.max()):6.1f} dB; "
+          f"{100 * inband:4.1f}% of the energy in the band")
+
+# Check the modulated pulse against its exact transform, (tau sqrt(pi)/2) exp(-(pi tau (f - f0))^2):
+G = np.abs(np.fft.rfft(pulses["modulated Gaussian"])) * dt
+exact = tau * np.sqrt(np.pi) / 2 * np.abs(np.exp(-(np.pi * tau * (f - f0)) ** 2) - np.exp(-(np.pi * tau * (f + f0)) ** 2))
+band = (f &gt; f_lo) &amp; (f &lt; f_hi)
+print(f"largest error against the exact spectrum in the band: {np.abs(G - exact)[band].max() / exact.max():.1e}")
+# How much energy is there at frequencies the grid cannot carry (wavelength under 10 cells)?
+bad = f &gt; c0 / (10 * dx)
+print(f"energy at wavelengths under 10 cells: {np.sum(G[bad] ** 2) / np.sum(G ** 2):.1e} of the total")
+
+a1.set_xlim(-8, 8)
+a1.set_xlabel("time from the pulse centre (fs)")
+a1.legend(fontsize=8)
+a2.axvspan(f_lo / 1e12, f_hi / 1e12, color="0.9")
+a2.set_xlim(0, 1500)
+a2.set_ylim(-80, 3)
+a2.set_xlabel("frequency (THz)")
+a2.set_ylabel("spectrum (dB)")
+a2.set_title("Shaded: 400-900 nm. Only the modulated pulse keeps its energy in the band")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>One time step is 8.34 attoseconds, and the modulated Gaussian needs τ = 2.32 fs, 278 time steps. It places 99.7 per cent of its energy in the band, and its computed spectrum agrees with the exact formula to 10<sup>−12</sup>. A plain Gaussian narrow enough to reach 400 nm at −20 dB puts only 17 per cent there and is strongest at DC; the Gaussian derivative manages 58 per cent. Only 10<sup>−24</sup> of the modulated pulse’s energy lies at wavelengths shorter than 10 cells.</p>
+            <figure class="fig" data-fig="fig-fdtd5-pulses">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Pulses and their spectra.</strong> Pick a waveform and set its width and centre wavelength. The shaded band is 400–900 nm; the readout gives the share of energy that lands in it. For the plain and derivative Gaussians the width starts at a value chosen for the band.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Continuous Waves and Smooth Starts</h2>
+            <p>Sometimes one frequency is all we need: the field pattern of a nanorod array under 785 nm excitation, say. A sine source run until the fields stop changing gives the steady state directly. But a “continuous” wave in a simulation always starts at some moment and the run always ends, so it is really a long burst, and a burst that starts abruptly has a broad spectrum: a sharp edge in time is broad in frequency.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A "continuous" wave in FDTD is really a long burst: it has to start, and the run has to end.
+# Switching a sine on abruptly splashes energy over a broad band; a smooth ramp does not.
+c0 = 299_792_458.0
+dx, S = 5e-9, 0.5
+dt = S * dx / c0
+f0 = c0 / 633e-9                               # the 633 nm helium-neon Raman laser
+period = 1 / (f0 * dt)                         # time steps per optical period
+steps = 2 ** 16
+t = np.arange(steps) * dt
+on = 40 / f0                                   # the burst lasts 40 periods
+
+def burst(ramp_periods):
+    """Sine of length 40 periods; raised-cosine ramps of the given length at each end."""
+    tr = ramp_periods / f0
+    env = ((t &gt;= 0) &amp; (t &lt;= on)).astype(float)
+    if tr &gt; 0:
+        up, down = t &lt; tr, t &gt; on - tr
+        env[up] = 0.5 * (1 - np.cos(np.pi * t[up] / tr))
+        env[down &amp; (t &lt;= on)] = 0.5 * (1 - np.cos(np.pi * (on - t[down &amp; (t &lt;= on)]) / tr))
+    return env * np.sin(2 * np.pi * f0 * t)
+
+f = np.fft.rfftfreq(steps, dt)
+print(f"one period of 633 nm light = {period:.1f} time steps")
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 6))
+for ramp, col in [(0, "C3"), (5, "C0"), (10, "C2")]:
+    g = burst(ramp)
+    G = np.abs(np.fft.rfft(g))
+    GdB = 20 * np.log10(G / G.max() + 1e-30)
+    near = np.abs(f / f0 - 1) &lt; 0.1
+    outside = np.sum(G[~near] ** 2) / np.sum(G ** 2)
+    level = lambda a, b: GdB[(f &gt; a * f0) &amp; (f &lt; b * f0)].max()   # highest sidelobe in a window
+    print(f"ramp {ramp:2d} periods: near 1.3 f0 {level(1.25, 1.35):6.1f} dB, "
+          f"near 2 f0 {level(1.9, 2.1):6.1f} dB; energy more than 10% from f0: {outside:.1e}")
+    label = "abrupt" if ramp == 0 else f"{ramp}-period ramps"
+    a1.plot(t * f0, g + (0 if ramp == 0 else 2.5 * ramp / 5), col, lw=0.8, label=label)
+    a2.plot(f / f0, GdB, col, label=label)
+a1.set_xlim(0, 55)
+a1.set_yticks([])
+a1.set_xlabel("time (optical periods)")
+a1.legend(fontsize=8, loc="upper right")
+a2.set_xlim(0.5, 2.2)
+a2.set_ylim(-120, 3)
+a2.set_xlabel("frequency / f0")
+a2.set_ylabel("spectrum (dB)")
+a2.set_title("A smooth start keeps a continuous wave at one frequency")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>A 40-period burst at 633 nm switched on and off abruptly has sidelobes at −31.5 dB near 1.3 <em>f</em><sub>0</sub> and puts 2.5 per cent of its energy more than 10 per cent away from <em>f</em><sub>0</sub>. Raised-cosine ramps of 5 periods push the nearby sidelobes to −52 dB, and 10-period ramps leave only 0.04 per cent of the energy outside. The extra frequencies are not harmless: they excite resonances other than the one we are studying, and they take a long time to ring down in a high-<em>Q</em> structure such as a plasmonic gap.</p>
+            <p>Two practical rules follow. Ramp a continuous wave on over a few periods. And do not judge the steady state by eye: record the amplitude and phase at the drive frequency with a running Fourier transform over whole periods (Section 7) and stop when they no longer change.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Trouble with Point Sources</h2>
+            <p>A soft source adds the waveform to one field component. It works, but it has three drawbacks for scattering problems. It radiates in both directions, so half the light goes the wrong way. The amplitude it launches depends on <em>S</em>, the frequency and the material around it, so the incident field has to be measured in a separate reference run before anything can be normalised. And everything the object scatters back passes the source and mixes with the incident light, so reflection and incidence have to be separated by subtracting that reference run, as in Parts 2 and 4.</p>
+            <p>A wave travelling in one direction has its electric and magnetic fields locked together: for a wave moving in +<em>x</em> in our normalised units, η<sub>0</sub><em>H</em><sub>y</sub> = −<em>E</em><sub>z</sub>. If we drive <em>E</em> and <em>H</em> together, half a cell and half a time step apart, with that ratio, the two backward waves they launch cancel and only the forward wave remains. This is a <strong>directional</strong> or <strong>one-way source</strong>. Pushed to its logical end, the idea becomes the total-field/scattered-field method.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Total Field and Scattered Field</h2>
+            <p>Maxwell’s equations are linear, so the total field anywhere can be written as the sum of the incident field, which would be there if the object were absent, and the scattered field, which the object adds:</p>
+            <div class="eq-box">
+              <div class="eq-name">Splitting the field</div>
+              $$\mathbf{E}_{\text{tot}} = \mathbf{E}_{\text{inc}} + \mathbf{E}_{\text{scat}}, \qquad \mathbf{H}_{\text{tot}} = \mathbf{H}_{\text{inc}} + \mathbf{H}_{\text{scat}}$$
+            </div>
+            <p>In free space the incident and scattered fields each obey Maxwell’s equations on their own. So we can divide the grid into a box that stores the <strong>total field</strong>, where the object sits, and a region around it that stores only the <strong>scattered field</strong>. Each update equation is correct as long as all the values it uses are of the same kind. The only updates that go wrong are those on the boundary of the box, which reach across it and mix a total value with a scattered one. There we add or subtract the known incident field to make the kinds match. In 1D, with the total field at the <em>E</em> nodes <em>a</em> to <em>b</em>, the four corrections are</p>
+            <div class="eq-box">
+              <div class="eq-name">TF/SF corrections in 1D (normalised units, η₀H)</div>
+              $$\begin{aligned} H_{a-\frac12}^{\,n+\frac12} &\leftarrow H_{a-\frac12}^{\,n+\frac12} - S\,E^{\text{inc}}_{a}{}^{n}, &\quad E_{a}^{\,n+1} &\leftarrow E_{a}^{\,n+1} - S\,H^{\text{inc}}_{a-\frac12}{}^{n+\frac12} \\ H_{b+\frac12}^{\,n+\frac12} &\leftarrow H_{b+\frac12}^{\,n+\frac12} + S\,E^{\text{inc}}_{b}{}^{n}, &\quad E_{b}^{\,n+1} &\leftarrow E_{b}^{\,n+1} + S\,H^{\text{inc}}_{b+\frac12}{}^{n+\frac12} \end{aligned}$$
+            </div>
+            <p>Take the first one. <em>H</em> at <em>a</em> − ½ is a scattered value, but its update used the difference <em>E</em><sub>a</sub> − <em>E</em><sub>a−1</sub>, and <em>E</em><sub>a</sub> is a total value. Subtracting <em>S E</em><sup>inc</sup><sub>a</sub> turns it into the scattered value the update needed. The other three follow the same reasoning.</p>
+            <p>The rewards are large. The incident wave appears only inside the box, travelling one way with exactly the amplitude we chose. Outside, an empty box leaves nothing at all, and with an object inside, the scattered-field region holds exactly the light the object sends out: reflection, with no incident pulse to subtract, and no reference run. The idea was developed for FDTD by Korada Umashankar and Allen Taflove in 1982, building on Huygens-surface sources used by Daniel Merewether and colleagues in 1980. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>, <a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. TF/SF in Python</h2>
+            <p>The incident field has to be known at the box boundary at every time step. The cleanest way to get it is to run a second, separate 1D grid alongside the main one, with the same cells and time step, driven by its own source: the <strong>auxiliary grid</strong>. A hard source at its very first node launches a wave in one direction only. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Total-field/scattered-field (TF/SF) source in 1D, at S = 0.5.
+# E nodes a..b hold the TOTAL field; everything outside holds only the SCATTERED field.
+# The incident wave is computed on a separate 1D "auxiliary" grid with the same cells and time
+# step, and is added or subtracted only where an update reaches across the TF/SF boundary.
+N, S, steps = 600, 0.5, 1400
+a, b = 150, 450                       # first and last E nodes of the total-field region
+s0, s1 = 280, 320                     # a slab inside the total-field region
+width, delay = 30.0, 120.0             # Gaussian pulse, in time steps (about 30 cells per wavelength at -20 dB)
+
+def pulse(n):
+    return np.exp(-((n - delay) / width) ** 2)
+
+def run(incident="auxiliary", eps_slab=1.0, snapshot=None):
+    eps = np.ones(N)
+    eps[s0:s1] = eps_slab
+    ez, hy = np.zeros(N), np.zeros(N - 1)
+    ae, ah = np.zeros(N + 200), np.zeros(N + 199)   # auxiliary grid; its far end is never reached
+    lo, hi, right, snap = 0.0, 0.0, 0.0, None   # extremes of Ez left of a; largest |Ez| right of b
+    for n in range(steps):
+        # H at time n + 1/2: the auxiliary grid, then the main grid with its two corrections
+        ah += S * (ae[1:] - ae[:-1])
+        hy += S * (ez[1:] - ez[:-1])
+        if incident == "auxiliary":
+            e_a, e_b = ae[a], ae[b]
+        else:                         # the exact continuous wave f(x - ct), sampled at the nodes
+            e_a, e_b = pulse(n - a / S), pulse(n - b / S)
+        hy[a - 1] -= S * e_a          # hy[a-1] is scattered, but it was updated with a total ez[a]
+        hy[b] += S * e_b              # hy[b] is scattered, but it was updated with a total ez[b]
+        # E at time n + 1
+        ae[1:-1] += S * (ah[1:] - ah[:-1])
+        ae[0] = pulse(n + 1)          # a hard source at the very end launches a right-going wave only
+        l0, l1, r0, r1 = ez[0], ez[1], ez[-1], ez[-2]
+        ez[1:-1] += (S / eps[1:-1]) * (hy[1:] - hy[:-1])
+        ez[0] = l1 + (S - 1) / (S + 1) * (ez[1] - l0)       # Mur boundaries (Part 4) at both ends
+        ez[-1] = r1 + (S - 1) / (S + 1) * (ez[-2] - r0)
+        if incident == "auxiliary":
+            h_a, h_b = ah[a - 1], ah[b]
+        else:                         # for a right-going wave, eta0 Hy = -Ez, half a cell and a half step on
+            h_a = -pulse(n + 0.5 - (a - 0.5) / S)
+            h_b = -pulse(n + 0.5 - (b + 0.5) / S)
+        ez[a] -= S * h_a              # ez[a] is total, but it was updated with a scattered hy[a-1]
+        ez[b] += S * h_b              # ez[b] is total, but it was updated with a scattered hy[b]
+        lo, hi = min(lo, ez[:a].min()), max(hi, ez[:a].max())
+        right = max(right, np.abs(ez[b + 1:]).max())
+        if n == snapshot:
+            snap = ez.copy()
+    return lo, hi, right, snap
+
+for kind in ["auxiliary", "analytic"]:
+    lo, hi, right, snap = run(kind, snapshot=700)
+    print(f"empty grid, incident field {kind:9s}: pulse inside {np.abs(snap[a:b + 1]).max():.4f}; "
+          f"leakage at the left edge {max(-lo, hi):.1e}, at the right edge {right:.1e}")
+
+_, _, _, snap = run(snapshot=700)
+inc = np.abs(snap[a:b + 1]).max()                 # the incident pulse as it is on this grid
+for n2 in [1.5, 2.0]:
+    lo, hi, _, _ = run(eps_slab=n2 ** 2)
+    r = (1 - n2) / (1 + n2)
+    print(f"slab n = {n2}: front-face echo {lo / inc:+.4f} (Fresnel {r:+.4f}); "
+          f"back-face echo {hi / inc:+.4f} (expected {-r * (1 - r * r):+.4f})")
+
+_, _, _, snap = run(eps_slab=2.25, snapshot=1000)
+plt.figure(figsize=(7, 3.4))
+plt.axvspan(a, b, color="0.92", label="total-field region")
+plt.axvspan(s0, s1, color="C1", alpha=0.25, label="glass slab, n = 1.5")
+plt.plot(np.arange(N), snap, "C3")
+plt.xlabel("cell index i")
+plt.ylabel("Ez")
+plt.title("Left: only the reflections. Inside: the total field. Right: the shadow")
+plt.legend(fontsize=8, loc="lower left")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>With an empty box, the pulse inside has amplitude 0.9995, and the largest field anywhere outside, over the whole run, is 9 × 10<sup>−16</sup> at the left edge and 1.1 × 10<sup>−15</sup> at the right: the corrections cancel to the last bits of the arithmetic. With a slab of glass (<em>n</em> = 1.5) inside, the scattered-field region on the left receives the echo of the front face, −0.2007 of the incident amplitude against the Fresnel value −0.2000, and then the echo of the back face, +0.1925 against the exact +0.1920 (that is, −<em>r</em>(1 − <em>r</em>²)). For <em>n</em> = 2 the values are −0.3349 and +0.2965, against −0.3333 and +0.2963. The small differences come from numerical dispersion inside the slab, where the wavelength in cells is shorter.</p>
+            <p>To the right of the box the scattered field is not zero: it is the transmitted pulse minus the incident pulse that would have been there. That “shadow” is real physics, the forward-scattered field. In 3D it is what removes energy from the beam, and the optical theorem ties its strength straight ahead to the extinction cross-section we will measure for silver nanoparticles in Part 12.</p>
+            <figure class="fig" data-fig="fig-fdtd5-tfsf">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A TF/SF source in action.</strong> The green band is the total-field box. Compare the auxiliary-grid source with the exact formula and with a plain soft source, and put a slab inside the box. With an empty box the readout tracks the largest field that ever appears outside it; with the soft source, the grid holds the total field everywhere.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Leakage and the Auxiliary Grid</h2>
+            <p>Why not simply compute the incident field from the exact formula, <em>E</em><sup>inc</sup> = <em>g</em>(<em>t</em> − <em>x</em>/<em>c</em>)? The program tries it. The leakage at the left edge rises to 9 × 10<sup>−6</sup>, and at the right edge to 1.1 × 10<sup>−2</sup>, one per cent of the pulse. The reason is Part 3: the wave on the grid travels slightly slower than <em>c</em>, by an amount that depends on frequency. At the left edge the exact and grid waves have only just been separated, and they agree closely. By the right edge the grid pulse has travelled 300 cells and fallen behind the exact one, so subtracting the exact pulse leaves the difference behind.</p>
+            <p>The auxiliary grid avoids this because its wave has exactly the same numerical dispersion as the main grid’s, so the subtraction is exact. Leakage, the largest field outside an empty box divided by the incident amplitude, is the standard test that a TF/SF source is coded correctly. In 1D and for waves along a grid axis in 2D and 3D it should be at the level of rounding error, around 10<sup>−15</sup>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Measuring: Running Fourier Transforms and Flux</h2>
+            <p>Part 2 stored the whole time record at each probe and took a fast Fourier transform at the end. In 2D and 3D, where a measurement plane may hold a hundred thousand points, that costs too much memory. Instead we keep a <strong>running discrete Fourier transform</strong> at each wavelength we want, adding one term per time step:</p>
+            <div class="eq-box">
+              <div class="eq-name">A running Fourier transform</div>
+              $$\tilde{E}(\omega) \;\leftarrow\; \tilde{E}(\omega) + E^{\,n}\,e^{-i\omega n\Delta t}\,\Delta t$$
+            </div>
+            <p>The phase factor is updated by one multiplication per step. The memory grows with the number of frequencies, not with the number of time steps, and the frequencies can be spaced however we like, which a fast Fourier transform does not allow. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> <em>H</em> is stored half a step later than <em>E</em>, so its terms carry the factor <em>e</em><sup>−iω(n+½)Δt</sup>; forget the half step and the phase between <em>E</em> and <em>H</em> is wrong.</p>
+            <p>Power is what we usually want, and power needs both fields. At a plane the time-averaged Poynting flux at frequency ω is proportional to Re[<em>Ẽ</em><sub>z</sub><em>H̃</em><sub>y</sub><sup>*</sup>], with <em>H</em> averaged from the two nodes either side of the <em>E</em> node. Dividing by the incident flux, computed the same way on the auxiliary grid, gives reflectance and transmittance. Flux is right even where the two sides of a structure have different refractive indices, which a ratio of field amplitudes is not. This is how codes such as MIT’s Meep measure spectra with “flux regions”. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <p>The program measures an anti-reflection coating: 100 nm of magnesium fluoride (<em>n</em> = 1.38) on glass (<em>n</em> = 1.52), a quarter wave thick at 550 nm. The glass runs on into a PML that is matched for glass (Part 4), the reflected flux is measured in the scattered-field region and the transmitted flux inside the glass, and the result is compared with the exact thin-film formula. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Reflection of a single layer on a substrate</div>
+              $$r = \frac{r_{01} + r_{12}\,e^{-2i\delta}}{1 + r_{01}\,r_{12}\,e^{-2i\delta}}, \qquad \delta = \frac{2\pi n_1 d}{\lambda}, \qquad R_{\min} = \left(\frac{n_2 - n_1^2}{n_2 + n_1^2}\right)^{2}$$
+            </div>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Reflectance and transmittance spectra of an anti-reflection coating on glass, from ONE run:
+# a TF/SF source, running Fourier transforms (DFTs) at 101 wavelengths, and Poynting flux planes.
+c0 = 299_792_458.0
+dx, S = 5e-9, 0.5
+dt = S * dx / c0
+N, npml, steps = 600, 20, 7000
+a = 100                                   # TF/SF boundary: total field to the right of it
+c0_, c1 = 300, 320                        # MgF2 coating (n = 1.38), 100 nm; glass (n = 1.52) beyond
+n1, n2 = 1.38, 1.52
+p_r, p_t = 60, 450                        # flux planes: reflected (SF region), transmitted (in glass)
+
+eps = np.ones(N)
+eps[c0_:c1] = n1 ** 2
+eps[c1:] = n2 ** 2                        # the glass runs on into the PML, as it must (Part 4)
+
+# Graded PML at both ends. Equal loss rates for E and H keep it matched in vacuum and in glass.
+x_e, x_h = np.arange(N, dtype=float), np.arange(N - 1) + 0.5
+depth = lambda x: np.clip(np.maximum((npml - x), (x - (N - 1 - npml))) / npml, 0, 1)
+l_max = 0.5 * S * 0.8 * 4                 # sigma_opt for m = 3, as a loss per half step
+le, lh = l_max * depth(x_e) ** 3, l_max * depth(x_h) ** 3
+ca, cb = (1 - le) / (1 + le), S / eps / (1 + le)
+da, db = (1 - lh) / (1 + lh), S / (1 + lh)
+
+# The modulated Gaussian of the first program: 400-900 nm, 20 dB down at the edges
+f_lo, f_hi = c0 / 900e-9, c0 / 400e-9
+f0, tau = (f_lo + f_hi) / 2, np.sqrt(np.log(10)) / (np.pi * (f_hi - f_lo) / 2)
+src = lambda n: np.exp(-((n * dt - 5 * tau) / tau) ** 2) * np.sin(2 * np.pi * f0 * (n * dt - 5 * tau))
+
+lam = np.linspace(400e-9, 900e-9, 101)
+w = 2 * np.pi * c0 / lam
+kE = np.exp(-1j * w * dt)                 # one time step of phase, for the running DFTs
+kH = np.exp(-1j * w * dt / 2)             # H is sampled half a step later than E
+
+M = a + steps // 2                        # auxiliary grid: an echo from its far end would take
+                                          # more than `steps` time steps to get back to node a
+ae, ah = np.zeros(M), np.zeros(M - 1)
+ez, hy = np.zeros(N), np.zeros(N - 1)
+dft = {k: np.zeros(len(lam), complex) for k in ["Ei", "Hi", "Er", "Hr", "Et", "Ht"]}
+phase = np.ones(len(lam), complex)        # exp(-i w n dt)
+for n in range(steps):
+    ah += S * (ae[1:] - ae[:-1])
+    hy = da * hy + db * (ez[1:] - ez[:-1])
+    hy[a - 1] -= S * ae[a]
+    ph = phase * kH                       # H is at time n + 1/2
+    dft["Hi"] += ph * 0.5 * (ah[a - 1] + ah[a])
+    dft["Hr"] += ph * 0.5 * (hy[p_r - 1] + hy[p_r])
+    dft["Ht"] += ph * 0.5 * (hy[p_t - 1] + hy[p_t])
+    ae[1:-1] += S * (ah[1:] - ah[:-1])
+    ae[0] = src(n + 1)
+    ez[1:-1] = ca[1:-1] * ez[1:-1] + cb[1:-1] * (hy[1:] - hy[:-1])
+    ez[a] -= cb[a] * ah[a - 1]
+    phase *= kE                           # E is at time n + 1
+    dft["Ei"] += phase * ae[a]
+    dft["Er"] += phase * ez[p_r]
+    dft["Et"] += phase * ez[p_t]
+print(f"fields left at the end: {np.abs(ez).max():.1e} (the run is long enough)")
+
+flux = lambda E, H: -np.real(E * np.conj(H))   # power to the right (eta0 Hy = -Ez for a right-going wave)
+P_inc = flux(dft["Ei"], dft["Hi"])
+R = -flux(dft["Er"], dft["Hr"]) / P_inc
+T = flux(dft["Et"], dft["Ht"]) / P_inc
+
+def exact(lam, d=(c1 - c0_) * dx):
+    r01, r12 = (1 - n1) / (1 + n1), (n1 - n2) / (n1 + n2)
+    e = np.exp(-2j * 2 * np.pi * n1 * d / lam)
+    return np.abs((r01 + r12 * e) / (1 + r01 * r12 * e)) ** 2
+Rx = exact(lam)
+print(f"largest |R - R_exact| from 400 to 900 nm: {np.abs(R - Rx).max():.1e}")
+print(f"largest |R + T - 1| (energy check):       {np.abs(R + T - 1).max():.1e}")
+k = np.argmin(R)
+print(f"lowest reflectance {100 * R[k]:.2f}% at {lam[k] * 1e9:.0f} nm "
+      f"(exact {100 * Rx.min():.2f}% at {lam[np.argmin(Rx)] * 1e9:.0f} nm); bare glass reflects "
+      f"{100 * ((1 - n2) / (1 + n2)) ** 2:.2f}%")
+print(f"memory for the DFTs: {6 * len(lam)} complex numbers, against {6 * steps} stored samples")
+
+plt.figure(figsize=(7, 3.6))
+plt.plot(lam * 1e9, 100 * R, "C0", lw=2, label="R, FDTD")
+plt.plot(lam * 1e9, 100 * Rx, "k--", lw=1, label="R, exact thin-film formula")
+plt.plot(lam * 1e9, 100 * (1 - T), "C1:", lw=2, label="1 - T, FDTD")
+plt.axhline(100 * ((1 - n2) / (1 + n2)) ** 2, color="0.6", lw=1, label="bare glass")
+plt.xlabel("wavelength (nm)")
+plt.ylabel("reflectance (%)")
+plt.title("A 100 nm MgF2 coating on glass, from one pulsed run")
+plt.ylim(0, 5)
+plt.legend(fontsize=8, ncol=2, loc="lower center")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>One run of 7000 steps gives the reflectance at 101 wavelengths. It agrees with the exact formula to 1.2 × 10<sup>−4</sup> everywhere from 400 to 900 nm, and <em>R</em> + <em>T</em> = 1 to 9 × 10<sup>−7</sup>. The lowest reflectance is 1.26 per cent at 550 nm, against 4.26 per cent for bare glass. The Fourier sums need 606 complex numbers; storing the six time records would need 42 000 samples, and in 3D the gap becomes gigabytes against megabytes (Problem 6).</p>
+            <figure class="fig" data-fig="fig-fdtd5-flux">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Measuring a coating.</strong> Each setting runs the same simulation as the program in your browser: a TF/SF source, running Fourier transforms at 51 wavelengths and two flux planes. Dots are FDTD; the dashed line is the exact formula. Try the ideal coating index, √1.52 = 1.23, or a thick high-index layer.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. A Preview of Two Dimensions</h2>
+            <p>In 2D the total-field region is a rectangle, and every one of its four sides needs corrections. For a plane wave travelling along <em>x</em> with fields <em>E</em><sub>z</sub> and <em>H</em><sub>y</sub>, the left and right sides correct <em>H</em><sub>y</sub> and <em>E</em><sub>z</sub> exactly as in 1D, row by row. On the top and bottom, the <em>H</em><sub>x</sub> updates reach across the boundary and need the incident <em>E</em><sub>z</sub>; the <em>E</em><sub>z</sub> updates there need nothing, because this incident wave has no <em>H</em><sub>x</sub>. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>, <a class="cite" href="#ref-4">4</a>]</span></p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# A preview of Part 6: TF/SF in two dimensions (Ez, Hx, Hy), a plane wave travelling in +x.
+# The incident field again comes from a 1D auxiliary grid. Corrections are needed on all four
+# sides of the total-field box: Hy and Ez on the left and right, Hx on the bottom and top.
+NX, NY, S = 240, 180, 0.5
+ia, ib, ja, jb = 30, 209, 30, 149          # Ez nodes of the total-field box (inclusive)
+lam = 40                                   # wavelength in cells
+steps = 640
+
+def run(scatterer=None):
+    eps = np.ones((NX, NY))
+    X, Y = np.meshgrid(np.arange(NX), np.arange(NY), indexing="ij")
+    inside = (X - 110) ** 2 + (Y - 90) ** 2 &lt; 20 ** 2      # a cylinder 40 cells across
+    if scatterer == "glass rod":
+        eps[inside] = 2.25
+    ez, hx, hy = np.zeros((NX, NY)), np.zeros((NX, NY - 1)), np.zeros((NX - 1, NY))
+    ae, ah = np.zeros(NX + steps), np.zeros(NX + steps - 1)
+    k = (S - 1) / (S + 1)
+    for n in range(steps):
+        ah += S * (ae[1:] - ae[:-1])
+        hx -= S * (ez[:, 1:] - ez[:, :-1])
+        hy += S * (ez[1:, :] - ez[:-1, :])
+        hy[ia - 1, ja:jb + 1] -= S * ae[ia]                 # left side
+        hy[ib, ja:jb + 1] += S * ae[ib]                     # right side
+        hx[ia:ib + 1, ja - 1] += S * ae[ia:ib + 1]          # bottom side
+        hx[ia:ib + 1, jb] -= S * ae[ia:ib + 1]              # top side
+        ae[1:-1] += S * (ah[1:] - ah[:-1])
+        ramp = min(1.0, n / (3 * lam / S))                  # a three-period ramp, then a steady sine
+        ae[0] = ramp * np.sin(2 * np.pi * S * (n + 1) / lam)
+        old = ez[[0, 1, -1, -2], :].copy(), ez[:, [0, 1, -1, -2]].copy()
+        ez[1:-1, 1:-1] += (S / eps[1:-1, 1:-1]) * ((hy[1:, 1:-1] - hy[:-1, 1:-1])
+                                                    - (hx[1:-1, 1:] - hx[1:-1, :-1]))
+        ez[ia, ja:jb + 1] -= S * ah[ia - 1]                 # left side
+        ez[ib, ja:jb + 1] += S * ah[ib]                     # right side
+        if scatterer == "metal rod":
+            ez[inside] = 0.0
+        # first-order Mur boundaries on the four outer edges (Part 6 replaces them with a CPML)
+        ez[0, :] = old[0][1] + k * (ez[1, :] - old[0][0])
+        ez[-1, :] = old[0][3] + k * (ez[-2, :] - old[0][2])
+        ez[:, 0] = old[1][:, 1] + k * (ez[:, 1] - old[1][:, 0])
+        ez[:, -1] = old[1][:, 3] + k * (ez[:, -2] - old[1][:, 2])
+    return ez, ae
+
+ez, ae = run()
+box = np.zeros_like(ez, bool)
+box[ia:ib + 1, ja:jb + 1] = True
+print(f"empty box: total field inside up to {np.abs(ez[box]).max():.3f}; "
+      f"leakage outside {np.abs(ez[~box]).max():.1e}")
+
+fig, axs = plt.subplots(1, 2, figsize=(9, 3.6))
+for ax, kind in zip(axs, ["glass rod", "metal rod"]):
+    ez, ae = run(kind)
+    out = np.abs(ez[~box]).max()
+    print(f"{kind}: largest scattered field outside the box {out:.3f} of the incident amplitude")
+    ax.imshow(ez.T, origin="lower", cmap="RdBu_r", vmin=-1.5, vmax=1.5)
+    ax.add_patch(plt.Rectangle((ia, ja), ib - ia, jb - ja, fill=False, ls="--", color="k", lw=0.8))
+    ax.add_patch(plt.Circle((110, 90), 20, fill=False, color="k", lw=0.8))
+    ax.set_title(f"{kind}: total field inside, scattered outside", fontsize=9)
+    ax.set_xticks([]); ax.set_yticks([])
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>With an empty box, the field outside stays below 1.3 × 10<sup>−15</sup>, because a wave along a grid axis in 2D obeys exactly the 1D update, so the auxiliary grid still matches perfectly. With a glass rod 40 cells across (about one wavelength), the strongest scattered field outside the box, 1.02 of the incident amplitude, lies straight ahead of the rod, in the forward direction; for a metal rod it is 0.65, also straight ahead, where the rod casts its shadow. The pictures show the scattered waves leaving in every direction, and the first-order Mur boundaries used here reflect some of them at the edges, which is why Part 6 builds a 2D CPML.</p>
+            <figure class="fig" data-fig="fig-fdtd5-2d">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. TF/SF in two dimensions.</strong> A plane wave is switched on inside the dashed box and meets a rod. Outside the box the grid holds only the scattered field; choose “Total field everywhere” to add the incident wave back for display. With no rod, the readout tracks the largest field that leaks out of the box.
+              </figcaption>
+            </figure>
+            <p>For a wave arriving at an angle the auxiliary grid no longer lines up with the main grid: the incident field must be interpolated, and its numerical dispersion along the oblique direction differs from that of the 1D grid, so the leakage is small but no longer at rounding level. Methods such as the discrete plane-wave formulation of Tan and Potter compute an incident field with exactly the main grid’s dispersion at any angle. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> For SERS substrates, oblique incidence matters: glancing-angle-deposited nanorods are tilted, and their response depends on the angle and polarisation of the laser.</p>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Practical Rules</h2>
+            <ul>
+              <li><strong>Pulses:</strong> use a modulated Gaussian centred on the band; set τ from the bandwidth, start it at <em>t</em><sub>0</sub> ≈ 5τ, and keep at least 10–20 cells per wavelength at the shortest wavelength you care about.</li>
+              <li><strong>Run length:</strong> run until the fields inside have decayed well below the accuracy you need (the flux program prints what is left); a resonance with quality factor <em>Q</em> needs at least several times <em>Q</em> optical periods.</li>
+              <li><strong>Continuous waves:</strong> ramp over a few periods and judge the steady state from Fourier amplitudes over whole periods.</li>
+              <li><strong>TF/SF box:</strong> put the object wholly inside, leave a few cells between the box and the object and a few more between the box and the PML; test leakage with the box empty before trusting any result.</li>
+              <li><strong>Normalisation:</strong> divide by the incident flux measured the same way, at the same frequencies, with the same half-step treatment of <em>H</em>.</li>
+              <li><strong>Where to measure:</strong> scattered power with a closed flux surface in the scattered-field region; absorbed power with a closed flux surface in the total-field region around the object. Parts 11 and 12 turn these into the scattering, absorption and extinction cross-sections of silver nanoparticles.</li>
+            </ul>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Time steps per period</div>
+              <p>On a 5 nm grid at <em>S</em> = 0.5, how long is a time step, and how many steps make one period of 633 nm light?</p>
+              <details><summary>Show solution</summary>
+              <p>Δ<em>t</em> = <em>S</em>Δ<em>x</em>/<em>c</em> = 0.5 × 5 × 10⁻⁹ / 2.998 × 10⁸ = 8.34 × 10⁻¹⁸ s. One period is λ/<em>c</em> = 2.11 fs, which is 253 time steps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: A pulse for 500–700 nm</div>
+              <p>Design a modulated Gaussian that is 20 dB down at 500 and 700 nm. What are <em>f</em><sub>0</sub> and τ?</p>
+              <details><summary>Show solution</summary>
+              <p>The band runs from 428.3 to 599.6 THz, so <em>f</em><sub>0</sub> = 513.9 THz (583 nm) and Δ<em>f</em>/2 = 85.65 THz. Then τ = √(ln 10)/(π × 85.65 × 10¹²) = 5.64 fs. A narrower band needs a longer pulse.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Duration and bandwidth</div>
+              <p>A plain Gaussian has τ = 1 fs. At what frequency is its spectrum 20 dB down, and what wavelength is that?</p>
+              <details><summary>Show solution</summary>
+              <p>Set (π<em>f</em>τ)² = ln 10: <em>f</em> = √(ln 10)/(πτ) = 483 THz, or 621 nm. At wavelengths shorter than about 620 nm this pulse is weaker than one tenth of its peak, so it is a poor choice for green light.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Counting corrections</div>
+              <p>In 2D, a plane wave travels along <em>x</em> with <em>E</em><sub>z</sub> and <em>H</em><sub>y</sub>. How many rows of field values need TF/SF corrections each time step?</p>
+              <details><summary>Show solution</summary>
+              <p>Six: on the left and right sides one row of <em>H</em><sub>y</sub> and one row of <em>E</em><sub>z</sub> each (four rows), and on the top and bottom one row of <em>H</em><sub>x</sub> each (two rows). The <em>E</em><sub>z</sub> rows on the top and bottom need nothing because the incident <em>H</em><sub>x</sub> is zero.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: A quarter-wave coating</div>
+              <p>How thick should a MgF₂ coating (<em>n</em> = 1.38) be to minimise reflection from glass (<em>n</em> = 1.52) at 633 nm, and what reflectance remains?</p>
+              <details><summary>Show solution</summary>
+              <p><em>d</em> = λ/(4<em>n</em><sub>1</sub>) = 633/(4 × 1.38) = 114.7 nm, about 23 cells of 5 nm. <em>R</em><sub>min</sub> = ((1.52 − 1.904)/(1.52 + 1.904))² = 0.0126, or 1.26 per cent. Zero would need <em>n</em><sub>1</sub> = √1.52 = 1.23.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Memory of a flux plane</div>
+              <p>A 3D simulation has a flux plane of 300 × 300 points and runs 10 000 steps. Compare storing one field component at every step with keeping running Fourier transforms at 100 frequencies.</p>
+              <details><summary>Show solution</summary>
+              <p>Storing: 9 × 10⁴ points × 10⁴ steps × 8 bytes = 7.2 GB. Fourier sums: 9 × 10⁴ × 100 × 16 bytes (complex) = 144 MB, fifty times less, and the cost does not grow with the run length.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Sources in difficult media.</strong> Injecting a clean plane wave into layered, dispersive or anisotropic backgrounds, such as a silver film on a substrate at an angle, needs an incident-field calculation that matches the main grid exactly, and remains an active topic.</li>
+                <li><strong>Oblique incidence on periodic structures.</strong> A pulse at a fixed angle has a different in-plane wavevector at every frequency, which clashes with periodic boundaries; Part 10 meets the workarounds.</li>
+                <li><strong>Focused beams.</strong> Real Raman experiments use focused laser spots, not plane waves; injecting accurate focused beams through a TF/SF surface is possible but costly.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>A shorter pulse.</strong> In the TF/SF program, set the pulse width to 10 time steps and watch the analytic-incident leakage and the slab echoes grow less accurate.</li>
+                <li><strong>A one-sided box.</strong> Remove the right-hand corrections and run the box out to the PML, as the flux program does. Why does the transmitted pulse no longer leave a “shadow”?</li>
+                <li><strong>A two-layer coating.</strong> Add a second quarter-wave layer of higher index under the MgF₂ and extend the exact formula with the transfer-matrix method; look for the V-shaped minimum.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A source of amplitude 1 launches a wave of amplitude 1. <strong>Reality:</strong> A soft source launches less, by an amount that depends on the grid; a TF/SF source launches exactly the incident wave you specify.</li>
+                <li><strong>Myth:</strong> The shortest possible pulse is best because it covers everything. <strong>Reality:</strong> It wastes energy outside the band, including on wavelengths the grid cannot carry accurately and at DC.</li>
+                <li><strong>Myth:</strong> The exact plane-wave formula is the most accurate incident field. <strong>Reality:</strong> It does not match the grid’s numerical dispersion and leaks; a 1D auxiliary grid matches exactly.</li>
+                <li><strong>Myth:</strong> The scattered field beyond a transparent object is zero. <strong>Reality:</strong> The forward-scattered field, the transmitted light minus the incident light, is what casts the shadow and sets the extinction.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>One pulse gives a whole spectrum; choose a modulated Gaussian with τ = √(ln 10)/(πΔf/2) to cover a band at −20 dB.</li>
+                <li>Ramp continuous waves on smoothly; an abrupt start spreads energy over a broad band.</li>
+                <li>TF/SF splits the grid into a total-field box and a scattered-field region, with corrections only where updates cross the boundary.</li>
+                <li>Compute the incident field on an auxiliary 1D grid so that leakage cancels to rounding error, and test it with an empty box.</li>
+                <li>Measure spectra with running Fourier transforms and Poynting flux, with H’s half-step offset in the phase, and normalise by the incident flux.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-16">
+            <h2>16. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daniel Merewether</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 1980</td>
+                <td style="padding:0.6rem 0.8rem;">With Fisher and Smith, a numerical Huygens source to illuminate objects in FDTD</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that a surface of equivalent sources can inject a wave into a region of the grid.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Korada Umashankar and Allen Taflove</td>
+                <td style="padding:0.6rem 0.8rem;">Chicago, USA, 1982</td>
+                <td style="padding:0.6rem 0.8rem;">The total-field/scattered-field formulation for scattering by complex objects</td>
+                <td style="padding:0.6rem 0.8rem;">Gave FDTD its standard plane-wave source, used in almost every scattering code since.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John B. Schneider</td>
+                <td style="padding:0.6rem 0.8rem;">Washington State University, USA, 2010</td>
+                <td style="padding:0.6rem 0.8rem;"><em>Understanding the Finite-Difference Time-Domain Method</em>, a free textbook</td>
+                <td style="padding:0.6rem 0.8rem;">Explains TF/SF and auxiliary grids step by step, with code; the source of the 1D formulation used here.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Tengmeng Tan and Michael Potter</td>
+                <td style="padding:0.6rem 0.8rem;">University of Calgary, Canada, 2010</td>
+                <td style="padding:0.6rem 0.8rem;">The discrete plane-wave (DPW) incident field for TF/SF</td>
+                <td style="padding:0.6rem 0.8rem;">Made TF/SF leakage vanish for plane waves at any angle.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-17">
+            <h2>17. Test Yourself</h2>
+            <p>Ten quick questions on sources and measurements.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-18">
+            <h2>18. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Umashankar, K. &amp; Taflove, A.</strong> (1982). "A novel method to analyze electromagnetic scattering of complex objects." <em>IEEE Transactions on Electromagnetic Compatibility</em>, 24(4): 397–405.</li>
+              <li id="ref-2"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition, chapter 5. Norwood, MA: Artech House.</li>
+              <li id="ref-3"><strong>Merewether, D. E., Fisher, R. &amp; Smith, F. W.</strong> (1980). "On implementing a numeric Huygen’s source scheme in a finite difference program to illuminate scattering bodies." <em>IEEE Transactions on Nuclear Science</em>, 27(6): 1829–1833.</li>
+              <li id="ref-4"><strong>Schneider, J. B.</strong> (2010). <em>Understanding the Finite-Difference Time-Domain Method</em>, chapters 3 and 8. Free online textbook, Washington State University.</li>
+              <li id="ref-5"><strong>Tan, T. &amp; Potter, M.</strong> (2010). "FDTD discrete planewave (FDTD-DPW) formulation for a perfectly matched source in TFSF simulations." <em>IEEE Transactions on Antennas and Propagation</em>, 58(8): 2641–2648.</li>
+              <li id="ref-6"><strong>Oskooi, A. F., Roundy, D., Ibanescu, M., Bermel, P., Joannopoulos, J. D. &amp; Johnson, S. G.</strong> (2010). "MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method." <em>Computer Physics Communications</em>, 181(3): 687–702.</li>
+              <li id="ref-7"><strong>Furse, C. M. &amp; Gandhi, O. P.</strong> (1995). "Why the DFT is faster than the FFT for FDTD time-to-frequency domain conversions." <em>IEEE Microwave and Guided Wave Letters</em>, 5(10): 326–328.</li>
+              <li id="ref-8"><strong>Macleod, H. A.</strong> (2010). <em>Thin-Film Optical Filters</em>, 4th edition, chapters 2 and 4. Boca Raton, FL: CRC Press.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sources-and-measurements.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sources-and-measurements.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026sources,
+  author = {Naik, Rakesh},
+  title  = {Sources and Measurements: Pulses, Plane Waves and the Total-Field/Scattered-Field Method},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sources-and-measurements.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 5 of 14)</div>
+  <div class="series-banner-links">
+    <a href="absorbing-boundaries-mur-and-pml.html">← Part 4: Absorbing Boundaries: Mur Conditions and the Perfectly Matched Layer</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/sources-and-measurements.js"></script>
+</body>
+</html>
