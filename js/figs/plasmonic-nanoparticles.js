@@ -502,7 +502,7 @@
   };
 
   // Errors measured by the programs p12b (3D spheres) and p12d (2D silver wire): [cell nm, peak shift nm, height error %]
-  var CONV12 = { wire: [[2, -0.6, -5.9], [1, -1.0, -2.8], [0.5, -1.4, -3.8]], ag: [[4, 4, -31.2], [2, -2, -32.9]], au: [[2, 4, 10.2]] };
+  var CONV12 = { wire: [[2, 0.2, -8.0], [1, 0.3, -2.4], [0.5, 0.0, -1.9]], ag: [[4, 4, -31.2], [2, -2, -32.9]], au: [[2, 4, 10.2]] };
   FIG['fig-fdtd12-conv'] = function (figEl) {
     var container = figEl.querySelector('.fig-container');
     if (!container) return;
@@ -541,7 +541,7 @@
       { question: 'An isolated small silver sphere in water at 532 nm gives a SERS enhancement of about…', options: ['A few hundred', '10⁸', '10¹⁴', 'Exactly 1'], answer: 0, explanation: '|E/E₀|² ≈ 18 at the poles; the large values need gaps between particles.' },
       { question: 'Light polarised along a gold nanorod excites a plasmon that…', options: ['Moves to the red as the rod gets longer', 'Stays at 520 nm', 'Moves to the blue', 'Is always weaker than the transverse one'], answer: 0, explanation: 'About 100 nm per unit of aspect ratio for rods 20 nm thick in water.' },
       { question: 'The FDTD silver sphere at 2 nm cells had its peak…', options: ['In the right place but a third too low, with extra peaks from the staircase', 'Exactly right', '50 nm too far to the red', 'Missing'], answer: 0, explanation: 'Peak position is not enough: check the height and look for spurious resonances.' },
-      { question: 'Why did finer cells not steadily improve the staircased silver wire?', options: ['A staircase keeps right-angled corners at every resolution, and metal corners make their own resonances', 'The time step was too large', 'The exact series is wrong for silver', 'Silver cannot be simulated in 2D'], answer: 0, explanation: 'Plasmonics needs the surface described better: conformal methods, metal-aware smoothing or grids that follow it.' },
+      { question: 'Why did going from 1 to 0.5 nm cells improve the staircased silver wire so little?', options: ['A staircase keeps right-angled corners at every resolution, and metal corners concentrate the field', 'The time step was too large', 'The exact series is wrong for silver', 'Silver cannot be simulated in 2D'], answer: 0, explanation: 'Plasmonics needs the surface described better as well: conformal methods, metal-aware smoothing or grids that follow it.' },
       { question: 'Averaging the permittivity of silver and air at boundary nodes made things worse because…', options: ['The average passes through zero at some frequency, making false resonances', 'It costs too much memory', 'Silver cannot be averaged in Python', 'It breaks the Courant limit'], answer: 0, explanation: 'Interfaces with metals need averaging schemes designed for them.' }
     ]);
   };

@@ -685,8 +685,9 @@ def exact_te(m, x, nmax=30):
     w = np.where(n == 0, 1, 2)
     return 2 / x * np.sum(w * np.abs(a) ** 2), 2 / x * np.sum(w * a.real)       # Q_sca, Q_ext
 
-def cpml(N, shift):
-    d_n = np.arange(N) + shift
+def cpml(L, shift, N):
+    """CPML profile at positions shift, shift + 1, ... (L of them) on a grid whose E nodes run 0..N-1."""
+    d_n = np.arange(L) + shift
     d = np.clip(np.maximum((npml - d_n) / npml, (d_n - (N - 1 - npml)) / npml), 0, 1)
     sig, alp = 3.2 * d ** 3, 0.05 * (1 - d) * (d &gt; 0)
     b = np.exp(-S * (sig + alp))
@@ -701,8 +702,8 @@ def run(dx, T_run=80e-15):
     half = s_out + 4 + npml
     N, c = 2 * half, half                             # cells; the wire is centred on node (c, c)
     ia, ib = c - bx, c + bx
-    beN, aeN = cpml(N + 1, 0.0)                       # at integer positions 0..N
-    bhN, ahN = cpml(N, 0.5)                           # at half-integer positions
+    beN, aeN = cpml(N + 1, 0.0, N + 1)                # at integer positions 0..N
+    bhN, ahN = cpml(N, 0.5, N + 1)                    # at half-integer positions
     ex, ey, hz = np.zeros((N, N + 1)), np.zeros((N + 1, N)), np.zeros((N, N))
     p_hx, p_hy, p_ex, p_ey = np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N - 1)), np.zeros((N - 1, N))
     # silver nodes: Ex at (i + 1/2, j), Ey at (i, j + 1/2)
@@ -824,8 +825,8 @@ for dx_nm, col in zip(res, ["C0", "C1", "C2"]):
 ax.set_xlabel("wavelength (nm)"); ax.set_ylabel("extinction per diameter")
 ax.set_title("A silver nanowire, 40 nm across: how fine must the grid be?", fontsize=9)
 ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
-            <p>The exact series puts the wire’s plasmon at 341.7 nm with an extinction efficiency of 4.86 per diameter. FDTD with 2 nm cells puts it at 341.0 nm, 5.9 per cent too low; with 1 nm cells at 340.7 nm, 2.8 per cent too low; with 0.5 nm cells at 340.3 nm, 3.8 per cent too low. The peak is within 1.5 nm and the height within 6 per cent at every resolution, far better than the silver sphere in 3D, but refining the grid does not drive the error steadily down as it did for the glass rod of Part 11: the peak even drifts slightly further away. A first run, in which the measuring contours sat a fixed number of cells from the wire and so moved closer to it as the cells shrank, looked worse still; in the final program they stay 3 nm away at every resolution.</p>
-            <p>The reason is the shape, not the size, of the cells. A plasmon resonance of a small particle depends on its shape alone, and a staircased circle has right-angled corners at every resolution. Near a metal corner the field has a singularity that looks the same at any magnification, so refining the grid replaces large corners by many small ones without removing them. For dielectrics this hardly matters; for a resonance as sharp as silver’s it does, and the sphere in 3D, with edges and corners on every face, suffers far more than the wire. The cure is not brute resolution but a better description of the surface: conformal methods, smoothing designed for dispersive metals, or non-uniform grids that follow it. Part 14 compares with a code that has them.
+            <p>The exact series puts the wire’s plasmon at 341.7 nm with an extinction efficiency of 4.864 per diameter. FDTD places the peak within 0.3 nm of it at every resolution, and its height comes out 8.0 per cent too low with 2 nm cells, 2.4 per cent with 1 nm cells and 1.9 per cent with 0.5 nm cells. The first halving of the cells removes most of the error; the second removes much less. A first version of the program looked worse and even seemed to get worse with finer cells: its absorbing layer was graded half a cell differently for H than for E along two of the grid’s edges, which reflected a little light back at the wire. That is fixed here, and it is a reminder that a convergence study is also a test of the code.</p>
+            <p>Why does the last step help so little? A plasmon resonance of a small particle depends on its shape, and a staircased circle has right-angled corners at every resolution. Near a metal corner the field has a singularity that looks the same at any magnification, so refining the grid replaces large corners by many small ones without removing them; the error falls, but slowly. The silver sphere in 3D, with edges and corners on every face and a sharper resonance, suffers far more than the wire, and 2 nm cells, all this program can afford in 3D, are not enough for it. The cure is a better description of the surface as well as smaller cells: conformal methods, smoothing designed for dispersive metals, or grids that follow the surface. Part 14 compares with a code that has some of them.</p>
             <figure class="fig" data-fig="fig-fdtd12-conv">
               <div class="fig-container"></div>
               <figcaption>
@@ -840,7 +841,7 @@ ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
               <li><strong>Start with Mie or Gans:</strong> a sphere or small rod needs no FDTD; use it to check that a simulation’s materials and normalisation are right.</li>
               <li><strong>Use measured data, fitted well:</strong> the plasmon of a silver sphere sits where Re ε = −2ε<sub>m</sub>, so a fit that is wrong there by a few per cent moves the peak by several nanometres.</li>
               <li><strong>Check the height, not only the position:</strong> for silver, the peak can sit in the right place while its height is far off; gold is more forgiving.</li>
-              <li><strong>Do not count on resolution alone:</strong> a staircased metal surface keeps its corners at every cell size; convergence studies must show the error actually falling.</li>
+              <li><strong>Do not count on resolution alone:</strong> a staircased metal surface keeps its corners at every cell size, so the error falls slowly; a convergence study must show it actually falling.</li>
               <li><strong>Run long enough:</strong> a silver plasmon rings for tens of femtoseconds; stop the run only when the field has decayed.</li>
               <li><strong>Mind the corners:</strong> sharp staircase edges on a metal make resonances of their own; real particles have rounded edges, and so should simulated ones.</li>
               <li><strong>Average with care:</strong> averaging the permittivity of a metal and air at a boundary node can create a near-zero permittivity and a spurious resonance; use methods designed for dispersive interfaces.</li>
@@ -888,7 +889,7 @@ ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
               <div class="callout-header">Problem 6: The cost of fine cells</div>
               <p>The sphere’s run took about 4 minutes at 2 nm cells. Roughly how long would 0.5 nm cells take, for the same 80 fs?</p>
               <details><summary>Show solution</summary>
-              <p>Four times finer means 64 times more cells and 4 times more steps, 256 times the work: some 17 hours in this program, a few minutes on a GPU code. And the wire shows that it might not even help much. This is why plasmonics simulations use non-uniform or conformal grids that follow the metal surface, and smoothing designed for metals.</p>
+              <p>Four times finer means 64 times more cells and 4 times more steps, 256 times the work: some 17 hours in this program, a few minutes on a GPU code. And the wire shows that cells alone bring diminishing returns. This is why plasmonics simulations use non-uniform or conformal grids that follow the metal surface, and smoothing designed for metals.</p>
               </details>
             </div>
           </section>
@@ -926,7 +927,7 @@ ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
                 <li><strong>Myth:</strong> The plasmon of a sphere is set by its size. <strong>Reality:</strong> For small spheres it is set by the material and the surroundings; size only shifts and broadens it.</li>
                 <li><strong>Myth:</strong> Any silver nanoparticle gives huge SERS. <strong>Reality:</strong> An isolated sphere gives a few hundred at 532 nm; the big numbers come from gaps.</li>
                 <li><strong>Myth:</strong> If the peak is in the right place, the simulation is converged. <strong>Reality:</strong> The silver sphere’s peak was within 2 nm while its height was a third too low.</li>
-                <li><strong>Myth:</strong> Halving the cell size always halves the error. <strong>Reality:</strong> For a staircased silver wire, going from 2 to 0.5 nm cells left the error about where it was.</li>
+                <li><strong>Myth:</strong> Halving the cell size always cuts the error fourfold. <strong>Reality:</strong> For a staircased silver wire, going from 1 to 0.5 nm cells cut the height error only from 2.4 to 1.9 per cent.</li>
                 <li><strong>Myth:</strong> Averaging the permittivity always helps. <strong>Reality:</strong> For a metal it can create near-zero permittivities and false resonances.</li>
               </ul>
             </div>
@@ -942,7 +943,7 @@ ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
                 <li>The near field at the poles drives SERS as |E|⁴; single spheres are weak at the usual laser lines.</li>
                 <li>Rods split the plasmon; the longitudinal mode moves about 100 nm per unit of aspect ratio.</li>
                 <li>FDTD of a gold sphere at 2 nm cells is within about 10 per cent of Mie; a silver sphere’s peak is in place but a third too low, with false resonances from the staircase.</li>
-                <li>Finer cells did not steadily cure the silver wire: staircase corners persist at every resolution, so plasmonics needs surfaces described better, not only smaller cells.</li>
+                <li>For a silver wire in 2D the peak was within 0.3 nm and the height within 2 per cent at 0.5 nm cells, but the error fell slowly: staircase corners persist at every resolution.</li>
               </ul>
             </div>
           </section>
