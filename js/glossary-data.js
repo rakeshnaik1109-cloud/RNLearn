@@ -14873,5 +14873,32 @@ window.RNLEARN_GLOSSARY = [
   "Hubble tension",
   "The disagreement between local and early-universe measurements of the Hubble constant.",
   []
+ ],
+ [
+  "Recombination",
+  "The formation of neutral atoms about 380,000 years after the Big Bang, when the universe became transparent.",
+  []
+ ],
+ [
+  "Last scattering",
+  "The moment the CMB photons last interacted with matter.",
+  []
+ ],
+ [
+  "CMB dipole",
+  "The one-part-in-a-thousand temperature difference across the sky caused by our motion.",
+  []
+ ],
+ [
+  "Anisotropy",
+  "Variation with direction; in the CMB, the tiny temperature ripples.",
+  [
+   "anisotropies"
+  ]
+ ],
+ [
+  "Acoustic peaks",
+  "Peaks in the CMB power spectrum caused by sound waves in the early plasma.",
+  []
  ]
 ];
