@@ -15198,5 +15198,44 @@ window.RNLEARN_GLOSSARY = [
   [
    "causal diagrams"
   ]
+ ],
+ [
+  "Utility",
+  "The value or satisfaction a person gets from an outcome, which may grow more slowly than money.",
+  [
+   "expected utility"
+  ]
+ ],
+ [
+  "Certainty equivalent",
+  "The sure amount a person values equally with a risky gamble.",
+  []
+ ],
+ [
+  "Risk aversion",
+  "Preferring a sure outcome to a gamble with the same expected value.",
+  [
+   "risk-averse"
+  ]
+ ],
+ [
+  "Prospect theory",
+  "A description of choice under risk with reference points, loss aversion and probability weighting.",
+  []
+ ],
+ [
+  "Loss aversion",
+  "The tendency for losses to feel larger than equal gains.",
+  []
+ ],
+ [
+  "Absolute risk",
+  "The actual chance of an event, such as 2 in 1000.",
+  []
+ ],
+ [
+  "Natural frequencies",
+  "Risks stated as counts of people, such as 8 out of 1000.",
+  []
  ]
 ];
