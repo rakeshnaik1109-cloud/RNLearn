@@ -17155,5 +17155,37 @@ window.RNLEARN_GLOSSARY = [
   "Natural increase",
   "Births minus deaths, usually expressed per year as a percentage.",
   []
+ ],
+ [
+  "Demographic transition",
+  "The shift from high birth and death rates to low ones as societies develop.",
+  []
+ ],
+ [
+  "Total fertility rate",
+  "The average number of children a woman would have over her lifetime at current age-specific birth rates.",
+  [
+   "TFR"
+  ]
+ ],
+ [
+  "Replacement fertility",
+  "The total fertility rate at which each generation exactly replaces itself, about 2.1 where child mortality is low.",
+  []
+ ],
+ [
+  "Life expectancy",
+  "The average number of years a newborn would live at current death rates.",
+  []
+ ],
+ [
+  "Net reproduction rate",
+  "The average number of daughters per woman who survive to childbearing age.",
+  []
+ ],
+ [
+  "Transition multiplier",
+  "The factor by which a population grows during its demographic transition.",
+  []
  ]
 ];
