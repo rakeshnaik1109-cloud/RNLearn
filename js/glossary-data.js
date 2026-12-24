@@ -16637,5 +16637,25 @@ window.RNLEARN_GLOSSARY = [
   [
    "DEM"
   ]
+ ],
+ [
+  "Trilateration",
+  "Fixing positions from measured distances rather than angles.",
+  []
+ ],
+ [
+  "Atmospheric refraction",
+  "The bending of light by the atmosphere, which makes distant objects appear higher.",
+  []
+ ],
+ [
+  "Great Trigonometrical Survey",
+  "The triangulation of India begun in 1802, which measured the Great Arc and Himalayan peaks.",
+  []
+ ],
+ [
+  "Sine rule",
+  "In any triangle, each side divided by the sine of the opposite angle is the same.",
+  []
  ]
 ];
