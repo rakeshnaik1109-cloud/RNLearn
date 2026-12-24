@@ -18223,5 +18223,31 @@ window.RNLEARN_GLOSSARY = [
   [
    "satisfiability"
   ]
+ ],
+ [
+  "Undecidable problem",
+  "A yes-or-no problem for which no algorithm can give the correct answer on every input.",
+  [
+   "undecidable"
+  ]
+ ],
+ [
+  "Church–Turing thesis",
+  "The claim that Turing machines can compute exactly what can be computed by any effective, mechanical procedure.",
+  [
+   "Church-Turing thesis"
+  ]
+ ],
+ [
+  "Busy beaver",
+  "The Turing machine with a given number of states that runs longest, or writes most, before halting on a blank tape; the function grows faster than any computable function.",
+  [
+   "busy beavers"
+  ]
+ ],
+ [
+  "Collatz conjecture",
+  "The unproved claim that repeatedly halving even numbers and replacing odd n by 3n + 1 always reaches 1.",
+  []
  ]
 ];
