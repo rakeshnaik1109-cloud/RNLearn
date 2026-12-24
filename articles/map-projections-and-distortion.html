@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map Projections and Distortion — RNLearn</title>
+  <meta name="description" content="Why flat maps must distort, Tissot’s indicatrix, Mercator and the true size of Greenland, equal-area and compromise projections, rhumb lines and great circles.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/map-projections-and-distortion.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Map Projections and Distortion — RNLearn">
+  <meta property="og:description" content="Why flat maps must distort, Tissot’s indicatrix, Mercator and the true size of Greenland, equal-area and compromise projections, rhumb lines and great circles.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/map-projections-and-distortion.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Map Projections and Distortion — RNLearn">
+  <meta name="twitter:description" content="Why flat maps must distort, Tissot’s indicatrix, Mercator and the true size of Greenland, equal-area and compromise projections, rhumb lines and great circles.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Map Projections and Distortion",
+    "description": "Why flat maps must distort, Tissot’s indicatrix, Mercator and the true size of Greenland, equal-area and compromise projections, rhumb lines and great circles.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/map-projections-and-distortion.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">Map Projections and Distortion</h1>
+        <p class="article-standfirst">
+          Every flat map of the world is wrong somewhere. The skill is choosing where.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="latitude-longitude-and-the-shape-of-the-earth.html">← Part 2: Latitude, Longitude and the Shape of the Earth</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Peeling an Orange</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Why Distortion Is Unavoidable</a></li>
+              <li><a class="toc-link" href="#section-4">4. Tissot’s Indicatrix</a></li>
+              <li><a class="toc-link" href="#section-5">5. Mercator’s Map</a></li>
+              <li><a class="toc-link" href="#section-6">6. Equal Area and Compromise</a></li>
+              <li><a class="toc-link" href="#section-7">7. Choosing a Projection</a></li>
+              <li><a class="toc-link" href="#section-8">8. Regional Maps</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> why every flat map of the world is wrong somewhere. We redraw the world in five projections with Tissot’s circles, move Greenland toward the equator on a Mercator map to see its true size, plot how area and angle distortion grow with latitude, and compare rhumb lines with great circles.</p>
+            <p><strong>You need:</strong> <a href="latitude-longitude-and-the-shape-of-the-earth.html">Part 2</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: five projections with Tissot circles, the true size of Greenland, distortion against latitude, and rhumb lines versus great circles, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Peeling an Orange</h2>
+            <p>Try to flatten an orange peel and it tears or stretches. The globe is the same: its surface is curved in two directions, and no amount of cleverness can lay it flat without changing distances. A <strong>map projection</strong> is a rule that sends each latitude and longitude to a point on the plane. There are hundreds, and each chooses which properties to keep and which to sacrifice. Choosing one is the first decision behind every world map.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 continues the section on the Earth on paper. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Ptolemy to the Peters debate, c. 150 to 1973.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Why Distortion Is Unavoidable</h2>
+            <p>In 1827 Carl Friedrich Gauss proved his Theorema Egregium, the “remarkable theorem”: the curvature of a surface can be measured from distances within it, so a curved surface cannot be mapped onto a plane without changing some distances. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> A projection can preserve angles locally (<strong>conformal</strong>), or areas (<strong>equal-area</strong>), or distances along certain lines (<strong>equidistant</strong>), but never all at once. A cylinder or cone can be unrolled flat, so many projections imagine the globe wrapped in one of these, or projected onto a touching plane (<strong>azimuthal</strong> projections). <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-mp3-proj">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Five projections.</strong> The world drawn five ways, with identical circles on the globe. Choose a projection and toggle the circles.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Tissot’s Indicatrix</h2>
+            <p>In 1881 Nicolas Auguste Tissot showed that any projection turns an infinitesimal circle on the globe into an ellipse on the map. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Its two semi-axes are the largest and smallest scale factors at that point. If the ellipse stays a circle everywhere, the projection is conformal; if its area stays constant, it is equal-area. Drawing small circles across a map, as in Figure 3, shows at a glance where and how a projection distorts.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Mercator’s Map</h2>
+            <p>Gerardus Mercator published his world map in 1569 for navigators. He spaced the parallels further apart toward the poles, exactly enough to match the east–west stretching of a cylindrical map, so that every small shape and every angle is correct. Lines of constant compass bearing, <strong>rhumb lines</strong>, then become straight. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The cost is area: at 60° latitude everything is drawn four times too large, and the poles are infinitely far away. Greenland, with about 2.2 million km², appears comparable with Africa, which is fourteen times larger.</p>
+            <figure class="fig" data-fig="fig-mp3-true">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The true size of Greenland.</strong> Greenland moved along its meridian on a Mercator map. Change its latitude.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Equal Area and Compromise</h2>
+            <p>Johann Heinrich Lambert introduced a cylindrical equal-area projection in 1772, along with conformal conic and azimuthal maps still used for national mapping. Karl Mollweide’s elliptical equal-area map followed in 1805. Equal-area projections are essential for comparing distributions, such as forest cover or population, because a reader judges amounts partly by area. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Figure 5 shows the trade-off numerically: on cylindrical maps, removing angular distortion makes area distortion grow without limit, and removing area distortion makes shapes ever more flattened.</p>
+            <figure class="fig" data-fig="fig-mp3-dist">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Distortion against latitude.</strong> Area factor and greatest angular error for three cylindrical projections. Choose a projection and latitude.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Choosing a Projection</h2>
+            <p>The right projection depends on purpose. Navigation charts and web street maps use Mercator because local shapes and bearings matter. Thematic world maps of quantities need equal-area projections. General world maps often use compromises such as Arthur Robinson’s 1963 projection, designed to look right rather than to preserve any property exactly; the National Geographic Society used it for its world maps from 1988 until it adopted the Winkel tripel in 1998. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> In 1973 Arno Peters promoted an equal-area map as fairer to the tropics, sparking a public debate in which cartographers pointed out that the projection was not new and that the real lesson was that no single map should dominate. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-mp3-rhumb">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Rhumb lines and great circles.</strong> Constant-bearing and shortest routes on a Mercator map. Choose a pair of cities.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Regional Maps</h2>
+            <p>For a country or a city, the globe is nearly flat and distortion can be kept tiny by choosing the projection carefully. National grids use transverse Mercator projections, in which the cylinder touches along a meridian, or Lambert conformal conic projections for countries wide from east to west. The Universal Transverse Mercator system divides the world into 60 zones, each 6° of longitude wide, so that scale errors within a zone stay below about 1 part in 2500. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The grid references of Part 1 are drawn on such projections.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Mercator area</div>
+              <p>How much does Mercator enlarge areas at 60°?</p>
+              <details><summary>Show solution</summary>
+              <p>1/cos²60° = 4.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Greenland</div>
+              <p>At 72°, what is the Mercator area factor, and how large does 2.2 million km² appear?</p>
+              <details><summary>Show solution</summary>
+              <p>1/cos²72° ≈ 10.5, so about 23 million km², close to Africa’s true size.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Plate carrée</div>
+              <p>On a plate carrée map, what are the scale factors along the meridian and parallel at 60°?</p>
+              <details><summary>Show solution</summary>
+              <p>Meridian 1; parallel 1/cos 60° = 2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Equal area</div>
+              <p>On the Lambert cylindrical equal-area map, the parallel scale at 60° is 2. What must the meridian scale be?</p>
+              <details><summary>Show solution</summary>
+              <p>1/2, so that the product is 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: UTM zones</div>
+              <p>How many 6° zones cover the globe, and which zone contains 3° E?</p>
+              <details><summary>Show solution</summary>
+              <p>60 zones; zones start at 180° W, so 3° E lies in zone 31.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Rhumb along a parallel</div>
+              <p>A ship sails due east along 60° N for 30° of longitude. How far does it travel?</p>
+              <details><summary>Show solution</summary>
+              <p>30 × 111 × cos 60° ≈ 1670 km. The great circle between the same points is slightly shorter.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>The best world map.</strong> Can a single measure of distortion rank projections fairly?</li>
+                <li><strong>Web maps.</strong> Should interactive maps switch projections as users zoom out?</li>
+                <li><strong>Perception.</strong> How strongly do projections shape people’s mental maps of the world?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Circles.</strong> In Figure 3, find the projection where the circles change shape but not size.</li>
+                <li><strong>Greenland on the equator.</strong> In Figure 4, move it to 0° and compare with Africa.</li>
+                <li><strong>Crossing point.</strong> In Figure 5, find where the equal-area map’s angle error passes 30°.</li>
+                <li><strong>East–west.</strong> In Figure 6, see which pair gives the largest saving.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Some world map is undistorted. <strong>Reality:</strong> Gauss proved every flat map distorts.</li>
+                <li><strong>Myth:</strong> Mercator is simply a bad projection. <strong>Reality:</strong> It is ideal for navigation and local shapes.</li>
+                <li><strong>Myth:</strong> Equal-area maps are correct maps. <strong>Reality:</strong> They distort shapes instead.</li>
+                <li><strong>Myth:</strong> Straight lines on a map are shortest. <strong>Reality:</strong> Only on special projections, for special lines.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A sphere cannot be flattened without distortion.</li>
+                <li>Projections can be conformal, equal-area or equidistant, but not all at once.</li>
+                <li>Tissot’s ellipses reveal how and where a projection distorts.</li>
+                <li>Mercator keeps angles and makes rhumb lines straight, at the cost of area.</li>
+                <li>Choose the projection to suit the map’s purpose.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gerardus Mercator</td>
+                <td style="padding:0.6rem 0.8rem;">1512–1594<br>Flanders</td>
+                <td style="padding:0.6rem 0.8rem;">Mercator projection (1569)</td>
+                <td style="padding:0.6rem 0.8rem;">Designed a conformal world map for navigation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Johann Heinrich Lambert</td>
+                <td style="padding:0.6rem 0.8rem;">1728–1777<br>Switzerland/Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Projections (1772)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced equal-area and conformal conic projections.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Karl Mollweide</td>
+                <td style="padding:0.6rem 0.8rem;">1774–1825<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Mollweide projection (1805)</td>
+                <td style="padding:0.6rem 0.8rem;">Devised an elliptical equal-area world map.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Friedrich Gauss</td>
+                <td style="padding:0.6rem 0.8rem;">1777–1855<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Theorema Egregium (1827)</td>
+                <td style="padding:0.6rem 0.8rem;">Proved that curved surfaces cannot be flattened without distortion.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nicolas Auguste Tissot</td>
+                <td style="padding:0.6rem 0.8rem;">1824–1897<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Indicatrix (1881)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how to measure distortion with small ellipses.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur H. Robinson</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2004<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Robinson projection (1963)</td>
+                <td style="padding:0.6rem 0.8rem;">Designed a widely used compromise world map.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on map projections.</p>
+            <figure class="fig" data-fig="fig-quiz-mp3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Gauss, C. F.</strong> (1827). "Disquisitiones generales circa superficies curvas." <em>Commentationes Societatis Regiae Scientiarum Gottingensis Recentiores</em>, 6: 99–146.</li>
+              <li id="ref-2"><strong>Snyder, J. P.</strong> (1987). <em>Map Projections: A Working Manual</em>. US Geological Survey Professional Paper 1395. Washington, DC: US Government Printing Office.</li>
+              <li id="ref-3"><strong>Tissot, N. A.</strong> (1881). <em>Mémoire sur la représentation des surfaces et les projections des cartes géographiques</em>. Paris: Gauthier-Villars.</li>
+              <li id="ref-4"><strong>Monmonier, M.</strong> (2004). <em>Rhumb Lines and Map Wars: A Social History of the Mercator Projection</em>. Chicago: University of Chicago Press.</li>
+              <li id="ref-5"><strong>Snyder, J. P.</strong> (1993). <em>Flattening the Earth: Two Thousand Years of Map Projections</em>. Chicago: University of Chicago Press.</li>
+              <li id="ref-6"><strong>Robinson, A. H.</strong> (1974). "A new map projection: its development and characteristics." <em>International Yearbook of Cartography</em>, 14: 145–155.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="latitude-longitude-and-the-shape-of-the-earth.html">← Part 2: Latitude, Longitude and the Shape of the Earth</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/map-projections-and-distortion.js"></script>
+</body>
+</html>

@@ -16534,5 +16534,41 @@ window.RNLEARN_GLOSSARY = [
   [
    "datums"
   ]
+ ],
+ [
+  "Map projection",
+  "A rule for transferring positions on the curved Earth to a flat map.",
+  [
+   "map projections",
+   "projection",
+   "projections"
+  ]
+ ],
+ [
+  "Conformal projection",
+  "A projection that preserves angles and local shapes.",
+  [
+   "conformal"
+  ]
+ ],
+ [
+  "Equal-area projection",
+  "A projection that keeps all areas in correct proportion.",
+  [
+   "equal-area"
+  ]
+ ],
+ [
+  "Tissot’s indicatrix",
+  "The ellipse into which a projection turns a tiny circle on the globe, showing local distortion.",
+  []
+ ],
+ [
+  "Rhumb line",
+  "A path of constant compass bearing, crossing every meridian at the same angle.",
+  [
+   "rhumb lines",
+   "loxodrome"
+  ]
  ]
 ];
