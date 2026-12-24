@@ -17841,5 +17841,35 @@ window.RNLEARN_GLOSSARY = [
   "Probabilistic seismic hazard analysis",
   "A method combining all possible earthquakes to estimate the probability of exceeding each level of shaking at a site.",
   []
+ ],
+ [
+  "Tephra",
+  "Fragments of rock and volcanic glass ejected into the air by an eruption, from fine ash to large bombs.",
+  []
+ ],
+ [
+  "Lahar",
+  "A fast-moving flow of volcanic debris and water.",
+  [
+   "lahars"
+  ]
+ ],
+ [
+  "Pyroclastic density current",
+  "A ground-hugging avalanche of hot gas, ash and rock moving rapidly down a volcano.",
+  [
+   "pyroclastic density currents",
+   "pyroclastic currents"
+  ]
+ ],
+ [
+  "Energy cone",
+  "A cone sloping from the source of a pyroclastic current, used to map how far it may reach.",
+  []
+ ],
+ [
+  "Failure forecast method",
+  "Forecasting the time of failure by extrapolating the inverse rate of accelerating precursors to zero.",
+  []
  ]
 ];
