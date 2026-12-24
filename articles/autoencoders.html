@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoencoders — RNLearn</title>
+  <meta name="description" content="Encoders, decoders and bottlenecks, linear autoencoders and PCA, deep and denoising autoencoders, latent spaces, and variational autoencoders that generate data.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/autoencoders.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Autoencoders — RNLearn">
+  <meta property="og:description" content="Encoders, decoders and bottlenecks, linear autoencoders and PCA, deep and denoising autoencoders, latent spaces, and variational autoencoders that generate data.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/autoencoders.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Autoencoders — RNLearn">
+  <meta name="twitter:description" content="Encoders, decoders and bottlenecks, linear autoencoders and PCA, deep and denoising autoencoders, latent spaces, and variational autoencoders that generate data.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Autoencoders",
+    "description": "Encoders, decoders and bottlenecks, linear autoencoders and PCA, deep and denoising autoencoders, latent spaces, and variational autoencoders that generate data.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/autoencoders.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Autoencoders</h1>
+        <p class="article-standfirst">
+          Ask a network to copy its input through a keyhole, and it has to learn what the input is made of.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="q-learning-and-exploration.html">← Part 7: Q-Learning and Exploration</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Learning by Copying</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Encoder and Decoder</a></li>
+              <li><a class="toc-link" href="#section-4">4. Linear Autoencoders and PCA</a></li>
+              <li><a class="toc-link" href="#section-5">5. Going Deep</a></li>
+              <li><a class="toc-link" href="#section-6">6. Repairing Corrupted Data</a></li>
+              <li><a class="toc-link" href="#section-7">7. Variational Autoencoders</a></li>
+              <li><a class="toc-link" href="#section-8">8. Meaningful Codes</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> networks that learn by copying their input through a narrow bottleneck. We compress points on a curve, compress and repair images, and explore the space of codes, ending with variational autoencoders that generate new data.</p>
+            <p><strong>You need:</strong> <a href="maps-of-high-dimensional-data.html">Part 2</a> on PCA; <a href="network-architectures.html">Network Architectures</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: a bottleneck, image compression, denoising and latent space, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Learning by Copying</h2>
+            <p>The rest of the series is about generative models: systems that learn what data look like well enough to make more. The first family, autoencoders, begins with a simple trick. Train a network to output exactly what it was given, but force the information through a narrow layer in the middle. To succeed it must discover the structure of the data. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 covers autoencoders. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From encoder problems to β-VAE, 1986 to 2017.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Encoder and Decoder</h2>
+            <p>David Rumelhart, Geoffrey Hinton and Ronald Williams trained small networks on “encoder problems”, mapping eight inputs through three hidden units back to eight outputs; the hidden units invented a binary code. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> An autoencoder has two halves: an encoder that maps an input to a short code, and a decoder that maps the code back. Training minimises the reconstruction error, with no labels at all.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Linear Autoencoders and PCA</h2>
+            <p>Pierre Baldi and Kurt Hornik proved that a linear autoencoder trained on squared error learns the same subspace as principal component analysis. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> So the method of <a href="maps-of-high-dimensional-data.html">Part 2</a> is the simplest autoencoder, and the reconstructions in Figures 4 to 6 are computed that way.</p>
+            <figure class="fig" data-fig="fig-lw8-arc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Squeezing through a bottleneck.</strong> Points on an arc reconstructed from a single number. Compare a linear autoencoder with a trained nonlinear one.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Going Deep</h2>
+            <p>Mark Kramer used networks with nonlinear hidden layers for nonlinear principal component analysis. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Deep autoencoders were hard to train until Geoffrey Hinton and Ruslan Salakhutdinov initialised them layer by layer, and showed that they compress images of faces and digits far better than PCA. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw8-comp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Compressing images.</strong> Original shape images and their reconstructions from a short code. Change the size of the code.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Repairing Corrupted Data</h2>
+            <p>An autoencoder with a large code could simply copy its input. Pascal Vincent and colleagues instead corrupted the inputs during training and asked for the clean originals, which forces the network to learn how the data hang together. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Reconstruction error also flags anomalies, the inputs that reconstruct badly, linking back to <a href="spotting-anomalies.html">Part 3</a>.</p>
+            <figure class="fig" data-fig="fig-lw8-noise">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Denoising.</strong> Clean images, noisy copies and their repairs through the code. Change the noise level.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Variational Autoencoders</h2>
+            <p>Diederik Kingma and Max Welling <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> and, independently, Danilo Rezende, Shakir Mohamed and Daan Wierstra <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> turned the autoencoder into a probabilistic generative model. The encoder outputs a distribution over codes, a penalty keeps these close to a standard normal distribution, and a sampling trick lets gradients flow through the randomness. New data are made by drawing a random code and decoding it.</p>
+            <figure class="fig" data-fig="fig-lw8-latent">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Walking the latent space.</strong> Training images placed by their two-number codes, and the image decoded from a chosen code. Move the code.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Meaningful Codes</h2>
+            <p>Irina Higgins and colleagues found that strengthening the VAE’s penalty encourages separate code numbers to capture separate factors, such as position, size and rotation, without being told what they are. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> VAE images tend to be blurry, which motivated the adversarial networks of <a href="generative-adversarial-networks.html">Part 9</a>; autoencoders survive inside many modern generators, compressing images before the diffusion models of Part 10 work on them.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Compression ratio</div>
+              <p>A 28 × 28 image is encoded in 32 numbers. Ratio?</p>
+              <details><summary>Show solution</summary>
+              <p>784/32 = 24.5 to one.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Trivial solution</div>
+              <p>Why must the code be smaller than the input, or the input be corrupted?</p>
+              <details><summary>Show solution</summary>
+              <p>Otherwise the network can learn the identity map, copying without learning structure.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Variance kept</div>
+              <p>Component variances 5, 3, 1, 0.5, 0.5. A linear code of 2 keeps what share?</p>
+              <details><summary>Show solution</summary>
+              <p>8/10 = 80 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Noise removed</div>
+              <p>White noise spread equally over 144 directions; the code keeps 8. What share of noise power survives?</p>
+              <details><summary>Show solution</summary>
+              <p>8/144 ≈ 5.6 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Sampling</div>
+              <p>A VAE code is mean 1, standard deviation 0.5. A standard normal draw is −0.4. Sampled code?</p>
+              <details><summary>Show solution</summary>
+              <p>1 + 0.5 × (−0.4) = 0.8: the reparameterisation trick.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Anomaly</div>
+              <p>Typical reconstruction error is 0.02 ± 0.005. A new input gives 0.06. Suspicious?</p>
+              <details><summary>Show solution</summary>
+              <p>Yes: 8 standard deviations above typical.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Disentangling.</strong> Can codes reliably separate real factors without labels?</li>
+                <li><strong>Sharpness.</strong> Closing the quality gap with other generators.</li>
+                <li><strong>Interpretation.</strong> What do learned codes mean?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Bending.</strong> In Figure 3, compare the two reconstruction errors.</li>
+                <li><strong>Code size.</strong> In Figure 4, find the smallest code that shows all three shapes.</li>
+                <li><strong>Heavy noise.</strong> In Figure 5, raise the noise until repairs fail.</li>
+                <li><strong>Gaps.</strong> In Figure 6, find codes that decode to nonsense.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Autoencoders are a kind of file compression. <strong>Reality:</strong> They compress only data like their training set.</li>
+                <li><strong>Myth:</strong> Code numbers have built-in meanings. <strong>Reality:</strong> Meanings emerge, if at all, from training.</li>
+                <li><strong>Myth:</strong> Any code decodes to something sensible. <strong>Reality:</strong> Only VAE-style training fills the gaps.</li>
+                <li><strong>Myth:</strong> Autoencoders are obsolete. <strong>Reality:</strong> They sit inside many modern generators.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Autoencoders learn by reconstructing input through a bottleneck.</li>
+                <li>Linear autoencoders recover PCA; nonlinear ones follow curves.</li>
+                <li>Denoising forces them to learn structure.</li>
+                <li>Decoders turn codes into data, so they can generate.</li>
+                <li>VAEs make random codes decode to plausible samples.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Geoffrey Hinton</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Deep autoencoders</td>
+                <td style="padding:0.6rem 0.8rem;">Neural network pioneer who trained deep autoencoders with Ruslan Salakhutdinov.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pierre Baldi</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Linear autoencoders</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist who related linear autoencoders to PCA.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Pascal Vincent</td>
+                <td style="padding:0.6rem 0.8rem;">Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Denoising</td>
+                <td style="padding:0.6rem 0.8rem;">Researcher who introduced denoising autoencoders.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Diederik Kingma</td>
+                <td style="padding:0.6rem 0.8rem;">Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">VAE</td>
+                <td style="padding:0.6rem 0.8rem;">Co-inventor of the variational autoencoder.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Max Welling</td>
+                <td style="padding:0.6rem 0.8rem;">Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">VAE</td>
+                <td style="padding:0.6rem 0.8rem;">Machine learning researcher and co-inventor of the variational autoencoder.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on autoencoders.</p>
+            <figure class="fig" data-fig="fig-quiz-lw8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Goodfellow, I., Bengio, Y. &amp; Courville, A.</strong> (2016). <em>Deep Learning</em>. Cambridge, MA: MIT Press.</li>
+              <li id="ref-2"><strong>Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J.</strong> (1986). "Learning internal representations by error propagation." In Rumelhart, D. E. &amp; McClelland, J. L. (eds.), <em>Parallel Distributed Processing</em>, Vol. 1, 318–362. Cambridge, MA: MIT Press.</li>
+              <li id="ref-3"><strong>Baldi, P. &amp; Hornik, K.</strong> (1989). "Neural networks and principal component analysis: Learning from examples without local minima." <em>Neural Networks</em>, 2(1): 53–58.</li>
+              <li id="ref-4"><strong>Kramer, M. A.</strong> (1991). "Nonlinear principal component analysis using autoassociative neural networks." <em>AIChE Journal</em>, 37(2): 233–243.</li>
+              <li id="ref-5"><strong>Hinton, G. E. &amp; Salakhutdinov, R. R.</strong> (2006). "Reducing the dimensionality of data with neural networks." <em>Science</em>, 313(5786): 504–507.</li>
+              <li id="ref-6"><strong>Vincent, P., Larochelle, H., Bengio, Y. &amp; Manzagol, P.-A.</strong> (2008). "Extracting and composing robust features with denoising autoencoders." <em>Proceedings of the 25th International Conference on Machine Learning</em>, 1096–1103.</li>
+              <li id="ref-7"><strong>Kingma, D. P. &amp; Welling, M.</strong> (2014). "Auto-encoding variational Bayes." <em>International Conference on Learning Representations</em>. arXiv:1312.6114.</li>
+              <li id="ref-8"><strong>Rezende, D. J., Mohamed, S. &amp; Wierstra, D.</strong> (2014). "Stochastic backpropagation and approximate inference in deep generative models." <em>Proceedings of the 31st International Conference on Machine Learning</em>, 1278–1286.</li>
+              <li id="ref-9"><strong>Higgins, I. et al.</strong> (2017). "β-VAE: Learning basic visual concepts with a constrained variational framework." <em>International Conference on Learning Representations</em>.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="q-learning-and-exploration.html">← Part 7: Q-Learning and Exploration</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/autoencoders.js"></script>
+</body>
+</html>

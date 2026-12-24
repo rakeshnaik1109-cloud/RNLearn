@@ -18434,5 +18434,30 @@ window.RNLEARN_GLOSSARY = [
   [
    "optimistic initial values"
   ]
+ ],
+ [
+  "Latent space",
+  "The space of compact codes that a model such as an autoencoder assigns to its inputs.",
+  []
+ ],
+ [
+  "Variational autoencoder",
+  "An autoencoder that encodes each input as a probability distribution over codes and keeps these close to a standard distribution, so that random codes decode to plausible data.",
+  [
+   "variational autoencoders",
+   "VAE"
+  ]
+ ],
+ [
+  "Denoising autoencoder",
+  "An autoencoder trained to recover clean inputs from deliberately corrupted versions.",
+  [
+   "denoising autoencoders"
+  ]
+ ],
+ [
+  "Reconstruction error",
+  "The difference between an input and a model’s attempt to rebuild it from its compressed code.",
+  []
  ]
 ];
