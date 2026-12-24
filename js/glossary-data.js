@@ -18642,5 +18642,32 @@ window.RNLEARN_GLOSSARY = [
   "Critical slowing down",
   "The increasingly slow recovery of a system from small disturbances as it approaches a tipping point.",
   []
+ ],
+ [
+  "Synchronisation",
+  "The falling into step of interacting oscillators, so that they share a common rhythm.",
+  [
+   "synchronization",
+   "synchrony"
+  ]
+ ],
+ [
+  "Kuramoto model",
+  "A model of many oscillators with different natural frequencies, each pulled towards the average phase of the others, that shows a sudden onset of synchrony.",
+  []
+ ],
+ [
+  "Phase locking",
+  "A state in which two or more oscillators keep a constant phase difference and run at a shared frequency.",
+  [
+   "phase-locked"
+  ]
+ ],
+ [
+  "Pulse-coupled oscillator",
+  "An oscillator that interacts with others only through brief pulses, such as a firefly’s flash or a neuron’s spike.",
+  [
+   "pulse-coupled oscillators"
+  ]
  ]
 ];

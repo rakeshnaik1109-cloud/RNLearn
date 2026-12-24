@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synchronisation — RNLearn</title>
+  <meta name="description" content="How oscillators fall into step: Huygens’s clocks, phase locking, the Kuramoto model and its phase transition, fireflies, crowds, and synchrony on networks and power grids.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/synchronisation.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Synchronisation — RNLearn">
+  <meta property="og:description" content="How oscillators fall into step: Huygens’s clocks, phase locking, the Kuramoto model and its phase transition, fireflies, crowds, and synchrony on networks and power grids.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/synchronisation.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Synchronisation — RNLearn">
+  <meta name="twitter:description" content="How oscillators fall into step: Huygens’s clocks, phase locking, the Kuramoto model and its phase transition, fireflies, crowds, and synchrony on networks and power grids.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Synchronisation",
+    "description": "How oscillators fall into step: Huygens’s clocks, phase locking, the Kuramoto model and its phase transition, fireflies, crowds, and synchrony on networks and power grids.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/synchronisation.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Synchronisation</h1>
+        <p class="article-standfirst">
+          Clocks, fireflies, heart cells and generators fall into step with no conductor, simply by nudging one another.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 6 of 8)</div>
+  <div class="series-banner-links">
+    <a href="cascades-and-tipping-points.html">← Part 5: Cascades and Tipping Points</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. In Step Without a Conductor</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Huygens’s Clocks</a></li>
+              <li><a class="toc-link" href="#section-4">4. Kuramoto’s Model</a></li>
+              <li><a class="toc-link" href="#section-5">5. A Phase Transition</a></li>
+              <li><a class="toc-link" href="#section-6">6. Fireflies</a></li>
+              <li><a class="toc-link" href="#section-7">7. Crowds in Step</a></li>
+              <li><a class="toc-link" href="#section-8">8. Synchrony on Networks</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how oscillators fall into step with no conductor. We lock two oscillators, watch Kuramoto’s population synchronise suddenly, see fireflies flash in unison, and find that network shortcuts help synchrony.</p>
+            <p><strong>You need:</strong> <a href="small-worlds.html">Part 2</a>; a little about sines helps.</p>
+            <p><strong>Try:</strong> four interactive figures: two coupled oscillators, the Kuramoto model, fireflies and synchrony on a network, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. In Step Without a Conductor</h2>
+            <p>Fireflies along a riverbank flash in unison; the pacemaker cells of the heart fire together; an audience’s applause falls into a common rhythm; the generators of a power grid all turn at the same frequency. In each case many oscillators influence one another, and order emerges without a leader. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 covers synchronisation. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Huygens’s clocks to power grids, 1665 to 2012.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Huygens’s Clocks</h2>
+            <p>In 1665 Christiaan Huygens, ill in bed, noticed that two of his pendulum clocks hanging from the same beam always ended up swinging in opposite directions, in perfect step; tiny vibrations through the beam coupled them. Matthew Bennett and colleagues rebuilt the experiment in 2002 and explained it. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Metronomes on a board that can roll show the same effect. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw6-pair">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Two coupled oscillators.</strong> Their swings and the gap between their phases. Change the frequency difference and the coupling.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Kuramoto’s Model</h2>
+            <p>Arthur Winfree studied large populations of biological oscillators and found that they synchronise suddenly once coupling exceeds a threshold. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Yoshiki Kuramoto simplified his model so that it could be solved exactly: each oscillator has its own natural frequency and is pulled towards the average phase of the rest. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Steven Strogatz described how the model became a cornerstone of the field. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw6-kura">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The Kuramoto model.</strong> Phases on a circle, the order parameter over time, and its long-run value against coupling. Change the coupling.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. A Phase Transition</h2>
+            <p>Below a critical coupling the oscillators ignore each other on average; above it, a synchronised cluster forms and grows. For frequencies drawn from a normal distribution with spread σ, the critical coupling is 2√(2π)σ/π ≈ 1.6σ. The order parameter behaves like magnetisation in a magnet cooled below its critical temperature. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Fireflies</h2>
+            <p>In parts of South-East Asia, thousands of male fireflies in a tree flash in unison; John Buck reviewed how each adjusts its rhythm to its neighbours’ flashes. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Renato Mirollo and Steven Strogatz modelled them as oscillators that interact only through brief pulses, and proved that such a population almost always ends up flashing together. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw6-fire">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Fireflies.</strong> Flashing times of 20 pulse-coupled oscillators. Change the kick each flash gives.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Crowds in Step</h2>
+            <p>Zoltán Néda and colleagues found that theatre audiences switch between fast, unsynchronised applause and slower, synchronised clapping. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> When London’s Millennium Bridge opened in 2000 it swayed sideways: walkers adjusted their stride to the motion and fell into step, which drove it harder. Strogatz and colleagues explained the wobble as a Kuramoto-like transition that sets in above a critical crowd size. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Synchrony on Networks</h2>
+            <p>Real oscillators are coupled through networks, not to everyone. Mauricio Barahona and Louis Pecora found that small-world networks synchronise more easily than regular lattices. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Power grids are a vital example: their generators must stay synchronised, and Martin Rohden and colleagues showed how a grid’s structure affects its stability as generation becomes more decentralised. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw6-net">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Synchrony on a network.</strong> Identical oscillators on a ring with shortcuts, coloured by phase, and their synchrony over time. Change the number of shortcuts.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Locking</div>
+              <p>Two oscillators differ in frequency by 0.4 and are coupled with K = 0.25. Do they lock?</p>
+              <details><summary>Show solution</summary>
+              <p>2K = 0.5 ≥ 0.4: yes.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Locked gap</div>
+              <p>For those two, what is the locked phase gap?</p>
+              <details><summary>Show solution</summary>
+              <p>sin φ = 0.4/0.5 = 0.8, so φ ≈ 0.93 radians.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Order parameter</div>
+              <p>Four oscillators have phases 0, 0, π/2 and π/2. What is r?</p>
+              <details><summary>Show solution</summary>
+              <p>Average of (1,0), (1,0), (0,1), (0,1) is (0.5, 0.5): r = 0.71.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Critical coupling</div>
+              <p>Natural frequencies have spread σ = 0.5. Estimate Kc.</p>
+              <details><summary>Show solution</summary>
+              <p>1.6 × 0.5 = 0.8.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Opposite phases</div>
+              <p>Two oscillators are exactly half a cycle apart. What is r?</p>
+              <details><summary>Show solution</summary>
+              <p>Their unit vectors cancel: r = 0.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Grid frequency</div>
+              <p>A grid runs at 50 Hz. How many cycles does a generator complete in one minute?</p>
+              <details><summary>Show solution</summary>
+              <p>3000; all generators on the grid must complete the same number.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Chimeras.</strong> Why identical oscillators can split into synchronised and unsynchronised groups.</li>
+                <li><strong>Brains.</strong> When synchrony helps and when, as in epilepsy, it harms.</li>
+                <li><strong>Grids.</strong> Keeping renewable-heavy grids synchronised.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Edge of locking.</strong> In Figure 3, set the difference just above 2K and watch the slips.</li>
+                <li><strong>Threshold.</strong> In Figure 4, find the coupling where a cluster first forms.</li>
+                <li><strong>Fireflies.</strong> In Figure 5, find the smallest kick that gives unison.</li>
+                <li><strong>Shortcuts.</strong> In Figure 6, find how few shortcuts are needed.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Synchrony needs a leader. <strong>Reality:</strong> It emerges from mutual coupling.</li>
+                <li><strong>Myth:</strong> Synchrony grows gradually with coupling. <strong>Reality:</strong> It switches on at a threshold.</li>
+                <li><strong>Myth:</strong> Coupled identical oscillators always align. <strong>Reality:</strong> On rings they can get stuck in twisted waves.</li>
+                <li><strong>Myth:</strong> Synchrony is always good. <strong>Reality:</strong> Wobbling bridges and seizures say otherwise.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Coupled oscillators lock when coupling beats their frequency difference.</li>
+                <li>In Kuramoto’s model, synchrony appears suddenly above a critical coupling.</li>
+                <li>The order parameter r measures how aligned the phases are.</li>
+                <li>Pulse-coupled oscillators, like fireflies, almost always synchronise.</li>
+                <li>Network shortcuts make synchrony easier to reach.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Christiaan Huygens</td>
+                <td style="padding:0.6rem 0.8rem;">1629–1695<br>Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Coupled clocks</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who invented the pendulum clock and saw two clocks synchronise.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Winfree</td>
+                <td style="padding:0.6rem 0.8rem;">1942–2002<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Biological oscillators</td>
+                <td style="padding:0.6rem 0.8rem;">Theoretical biologist who studied the onset of synchrony.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Yoshiki Kuramoto</td>
+                <td style="padding:0.6rem 0.8rem;">Japan</td>
+                <td style="padding:0.6rem 0.8rem;">Kuramoto model</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who devised the solvable model of coupled oscillators.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Steven Strogatz</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sync</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who studies synchronisation, from fireflies to bridges.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Renato Mirollo</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Pulse coupling</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who proved that pulse-coupled oscillators synchronise.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on synchronisation.</p>
+            <figure class="fig" data-fig="fig-quiz-nw6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Strogatz, S. H.</strong> (2003). <em>Sync: The Emerging Science of Spontaneous Order</em>. New York: Hyperion.</li>
+              <li id="ref-2"><strong>Bennett, M., Schatz, M. F., Rockwood, H. &amp; Wiesenfeld, K.</strong> (2002). "Huygens’s clocks." <em>Proceedings of the Royal Society of London A</em>, 458(2019): 563–579.</li>
+              <li id="ref-3"><strong>Pantaleone, J.</strong> (2002). "Synchronization of metronomes." <em>American Journal of Physics</em>, 70(10): 992–1000.</li>
+              <li id="ref-4"><strong>Winfree, A. T.</strong> (1967). "Biological rhythms and the behavior of populations of coupled oscillators." <em>Journal of Theoretical Biology</em>, 16(1): 15–42.</li>
+              <li id="ref-5"><strong>Kuramoto, Y.</strong> (1975). "Self-entrainment of a population of coupled non-linear oscillators." In H. Araki (ed.), <em>International Symposium on Mathematical Problems in Theoretical Physics</em>, Lecture Notes in Physics 39: 420–422. Berlin: Springer.</li>
+              <li id="ref-6"><strong>Strogatz, S. H.</strong> (2000). "From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators." <em>Physica D</em>, 143: 1–20.</li>
+              <li id="ref-7"><strong>Buck, J.</strong> (1988). "Synchronous rhythmic flashing of fireflies. II." <em>Quarterly Review of Biology</em>, 63(3): 265–289.</li>
+              <li id="ref-8"><strong>Mirollo, R. E. &amp; Strogatz, S. H.</strong> (1990). "Synchronization of pulse-coupled biological oscillators." <em>SIAM Journal on Applied Mathematics</em>, 50(6): 1645–1662.</li>
+              <li id="ref-9"><strong>Néda, Z., Ravasz, E., Brechet, Y., Vicsek, T. &amp; Barabási, A.-L.</strong> (2000). "The sound of many hands clapping." <em>Nature</em>, 403: 849–850.</li>
+              <li id="ref-10"><strong>Strogatz, S. H., Abrams, D. M., McRobie, A., Eckhardt, B. &amp; Ott, E.</strong> (2005). "Crowd synchrony on the Millennium Bridge." <em>Nature</em>, 438: 43–44.</li>
+              <li id="ref-11"><strong>Barahona, M. &amp; Pecora, L. M.</strong> (2002). "Synchronization in small-world systems." <em>Physical Review Letters</em>, 89(5): 054101.</li>
+              <li id="ref-12"><strong>Rohden, M., Sorge, A., Timme, M. &amp; Witthaut, D.</strong> (2012). "Self-organized synchronization in decentralized power grids." <em>Physical Review Letters</em>, 109(6): 064101.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 6 of 8)</div>
+  <div class="series-banner-links">
+    <a href="cascades-and-tipping-points.html">← Part 5: Cascades and Tipping Points</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/synchronisation.js"></script>
+</body>
+</html>
