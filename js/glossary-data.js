@@ -18609,5 +18609,38 @@ window.RNLEARN_GLOSSARY = [
    "superspreaders",
    "superspreader"
   ]
+ ],
+ [
+  "Tipping point",
+  "A threshold at which a small change pushes a system from one state into a markedly different one.",
+  [
+   "tipping points"
+  ]
+ ],
+ [
+  "Threshold model",
+  "A model in which each individual adopts a behaviour once the number or share of others who have adopted passes their personal threshold.",
+  [
+   "threshold models"
+  ]
+ ],
+ [
+  "Complex contagion",
+  "Spread of a behaviour that requires exposure to several adopting contacts, rather than just one.",
+  [
+   "complex contagions"
+  ]
+ ],
+ [
+  "Bistability",
+  "The existence of two different stable states of a system under the same conditions.",
+  [
+   "bistable"
+  ]
+ ],
+ [
+  "Critical slowing down",
+  "The increasingly slow recovery of a system from small disturbances as it approaches a tipping point.",
+  []
  ]
 ];

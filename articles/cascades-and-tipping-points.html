@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascades and Tipping Points — RNLearn</title>
+  <meta name="description" content="Why systems change suddenly: threshold models, cascades on networks, complex contagion, bistability, hysteresis, early warning signals and tipping elements.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/cascades-and-tipping-points.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cascades and Tipping Points — RNLearn">
+  <meta property="og:description" content="Why systems change suddenly: threshold models, cascades on networks, complex contagion, bistability, hysteresis, early warning signals and tipping elements.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/cascades-and-tipping-points.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cascades and Tipping Points — RNLearn">
+  <meta name="twitter:description" content="Why systems change suddenly: threshold models, cascades on networks, complex contagion, bistability, hysteresis, early warning signals and tipping elements.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cascades and Tipping Points",
+    "description": "Why systems change suddenly: threshold models, cascades on networks, complex contagion, bistability, hysteresis, early warning signals and tipping elements.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/cascades-and-tipping-points.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Cascades and Tipping Points</h1>
+        <p class="article-standfirst">
+          When each part responds to the others, a small push can tip a crowd, a market or a lake into a new state.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 5 of 8)</div>
+  <div class="series-banner-links">
+    <a href="epidemics-on-networks.html">← Part 4: Epidemics on Networks</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Sudden Change</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Thresholds</a></li>
+              <li><a class="toc-link" href="#section-4">4. Cascades on Networks</a></li>
+              <li><a class="toc-link" href="#section-5">5. Simple and Complex Contagion</a></li>
+              <li><a class="toc-link" href="#section-6">6. Two Stable States</a></li>
+              <li><a class="toc-link" href="#section-7">7. Early Warnings</a></li>
+              <li><a class="toc-link" href="#section-8">8. Tipping Elements</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> why crowds, markets and ecosystems can change suddenly. We follow Granovetter’s riot thresholds, find Watts’s cascade window, see why some behaviours need several contacts, and meet bistability, hysteresis and early warnings of tipping points.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-network.html">Part 1</a>; <a href="epidemics-on-networks.html">Part 4</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: riot thresholds, cascades on a network, bistability and hysteresis, and early warning signals, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Sudden Change</h2>
+            <p>A quiet protest becomes a revolution; a clear lake turns green within a summer; a new app goes from obscure to everywhere. In each case small causes have large effects, because many parts respond to one another. A <strong>tipping point</strong> is the moment when such a system passes from one state to another. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 covers cascades and tipping points. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From segregation models to social tipping, 1971 to 2018.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Thresholds</h2>
+            <p>Thomas Schelling showed that even when people only mildly prefer neighbours like themselves, moving house one by one can produce sharply segregated cities. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Mark Granovetter modelled a crowd in which each person joins a riot once enough others have, and showed that the outcome depends on the whole distribution of thresholds, not on the average mood. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw5-gran">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Riot thresholds.</strong> The number who would join against the number already rioting, with the cascade traced in red. Change the crowd.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Cascades on Networks</h2>
+            <p>Duncan Watts placed threshold-driven people on a random network, where each person watches only their own contacts. A single adopter could trigger a cascade across the whole network, but only within a window of connectivity, and cascades near the upper edge were rare but huge. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw5-casc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Cascades on a network.</strong> The chance that one adopter tips a random network, against the average number of contacts. Change the threshold.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Simple and Complex Contagion</h2>
+            <p>A virus needs one contact; a costly or risky behaviour may need encouragement from several. Damon Centola and Michael Macy called these complex contagions and showed that, unlike diseases, they spread best through clustered networks with many overlapping contacts, not through long-range shortcuts. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In an online experiment, Centola found that health behaviours did spread further in clustered networks. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Social influence also makes outcomes unpredictable: in Matthew Salganik’s MusicLab, the same songs became hits in one world and flops in another. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> And Centola and colleagues found that a committed minority of about 25 % could overturn an established convention. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Two Stable States</h2>
+            <p>Marten Scheffer and colleagues described lakes, coral reefs, woodlands and deserts that can exist in two different stable states under the same conditions, and flip between them suddenly. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> The mathematics is that of a fold, in which a stable state disappears as a condition changes. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw5-hyst">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Bistability and hysteresis.</strong> Stable and unstable states against pressure, with the path the system takes. Raise and lower the pressure slowly.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Early Warnings</h2>
+            <p>As a system nears a fold, it recovers ever more slowly from small disturbances. Scheffer and colleagues proposed that rising autocorrelation and variance in a system’s fluctuations could warn of a coming transition. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw5-warn">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Early warning signals.</strong> A noisy system tipping, with the rolling autocorrelation of its fluctuations. Try new noise.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Tipping Elements</h2>
+            <p>Timothy Lenton and colleagues identified parts of the Earth’s climate system that could pass a tipping point this century, including the Greenland ice sheet, Arctic sea ice, the Atlantic overturning circulation and the Amazon rainforest. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Because of hysteresis, reversing such a change could need conditions far better than those that caused it. The same ideas apply to the electrical grid, where failures can cascade, as <a href="robust-and-fragile-networks.html">Part 8</a> shows.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A short chain</div>
+              <p>Five people have thresholds 0, 1, 1, 3, 4. How many riot?</p>
+              <details><summary>Show solution</summary>
+              <p>0 starts; both 1s join (3 rioting); 3 joins (4); 4 joins: all 5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Broken chain</div>
+              <p>Thresholds 0, 2, 2, 3, 4?</p>
+              <details><summary>Show solution</summary>
+              <p>Only 1: nobody has threshold 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Network threshold</div>
+              <p>A person with 6 contacts adopts once 18 % have adopted. How many adopting contacts are needed?</p>
+              <details><summary>Show solution</summary>
+              <p>0.18 × 6 = 1.08, so 2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Vulnerable people</div>
+              <p>With a threshold of 18 %, which people can be tipped by one adopting contact?</p>
+              <details><summary>Show solution</summary>
+              <p>Those with 1/k ≥ 0.18, so 5 or fewer contacts.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The fold</div>
+              <p>For dx/dt = r + x − x³, the stable states meet the unstable one where 3x² = 1. At what r?</p>
+              <details><summary>Show solution</summary>
+              <p>x = ±1/√3, r = x³ − x = ∓2/(3√3) ≈ ∓0.385.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Recovery time</div>
+              <p>Near a stable state, disturbances shrink as e<sup>−λt</sup>. If λ falls from 1 to 0.1, how much longer does recovery take?</p>
+              <details><summary>Show solution</summary>
+              <p>Ten times longer: critical slowing down.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Reliable warnings.</strong> How often early warning signals work in real data.</li>
+                <li><strong>Linked tipping points.</strong> Whether one tipping element can trigger another.</li>
+                <li><strong>Positive tipping.</strong> Using social tipping points to speed useful change.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Spread.</strong> In Figure 3, find the spread at which the riot takes off.</li>
+                <li><strong>Window.</strong> In Figure 4, see how the window shrinks as the threshold rises.</li>
+                <li><strong>Hysteresis.</strong> In Figure 5, tip the system, then try to bring it back.</li>
+                <li><strong>Warnings.</strong> In Figure 6, see whether every run gives a warning.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Big changes need big causes. <strong>Reality:</strong> Near a tipping point, small pushes suffice.</li>
+                <li><strong>Myth:</strong> Crowds reflect average opinion. <strong>Reality:</strong> The distribution of thresholds decides.</li>
+                <li><strong>Myth:</strong> Undoing the cause undoes the effect. <strong>Reality:</strong> Hysteresis can lock in change.</li>
+                <li><strong>Myth:</strong> More connections always spread things faster. <strong>Reality:</strong> Dense networks can resist cascades.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Threshold models show how individual choices add up to cascades.</li>
+                <li>On networks, global cascades occur only within a window of connectivity.</li>
+                <li>Complex contagions need reinforcement and spread through clusters.</li>
+                <li>Bistable systems jump at tipping points and show hysteresis.</li>
+                <li>Slower recovery from shocks can warn that a tipping point is near.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Thomas Schelling</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Segregation model</td>
+                <td style="padding:0.6rem 0.8rem;">Economist who showed how mild preferences produce segregation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Mark Granovetter</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Threshold models</td>
+                <td style="padding:0.6rem 0.8rem;">Sociologist who modelled collective behaviour with thresholds.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Marten Scheffer</td>
+                <td style="padding:0.6rem 0.8rem;">Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Critical transitions</td>
+                <td style="padding:0.6rem 0.8rem;">Ecologist who studies sudden shifts and their early warnings.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Damon Centola</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Complex contagion</td>
+                <td style="padding:0.6rem 0.8rem;">Sociologist who studies how behaviours spread in networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Timothy Lenton</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Tipping elements</td>
+                <td style="padding:0.6rem 0.8rem;">Earth system scientist who identified climate tipping elements.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on cascades and tipping points.</p>
+            <figure class="fig" data-fig="fig-quiz-nw5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Scheffer, M. et al.</strong> (2009). "Early-warning signals for critical transitions." <em>Nature</em>, 461: 53–59.</li>
+              <li id="ref-2"><strong>Schelling, T. C.</strong> (1971). "Dynamic models of segregation." <em>Journal of Mathematical Sociology</em>, 1(2): 143–186.</li>
+              <li id="ref-3"><strong>Granovetter, M.</strong> (1978). "Threshold models of collective behavior." <em>American Journal of Sociology</em>, 83(6): 1420–1443.</li>
+              <li id="ref-4"><strong>Watts, D. J.</strong> (2002). "A simple model of global cascades on random networks." <em>Proceedings of the National Academy of Sciences</em>, 99(9): 5766–5771.</li>
+              <li id="ref-5"><strong>Centola, D. &amp; Macy, M.</strong> (2007). "Complex contagions and the weakness of long ties." <em>American Journal of Sociology</em>, 113(3): 702–734.</li>
+              <li id="ref-6"><strong>Centola, D.</strong> (2010). "The spread of behavior in an online social network experiment." <em>Science</em>, 329(5996): 1194–1197.</li>
+              <li id="ref-7"><strong>Salganik, M. J., Dodds, P. S. &amp; Watts, D. J.</strong> (2006). "Experimental study of inequality and unpredictability in an artificial cultural market." <em>Science</em>, 311(5762): 854–856.</li>
+              <li id="ref-8"><strong>Centola, D., Becker, J., Brackbill, D. &amp; Baronchelli, A.</strong> (2018). "Experimental evidence for tipping points in social convention." <em>Science</em>, 360(6393): 1116–1119.</li>
+              <li id="ref-9"><strong>Scheffer, M., Carpenter, S., Foley, J. A., Folke, C. &amp; Walker, B.</strong> (2001). "Catastrophic shifts in ecosystems." <em>Nature</em>, 413: 591–596.</li>
+              <li id="ref-10"><strong>Strogatz, S. H.</strong> (2015). <em>Nonlinear Dynamics and Chaos</em> (2nd ed.). Boulder, CO: Westview Press.</li>
+              <li id="ref-11"><strong>Lenton, T. M. et al.</strong> (2008). "Tipping elements in the Earth’s climate system." <em>Proceedings of the National Academy of Sciences</em>, 105(6): 1786–1793.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 5 of 8)</div>
+  <div class="series-banner-links">
+    <a href="epidemics-on-networks.html">← Part 4: Epidemics on Networks</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/cascades-and-tipping-points.js"></script>
+</body>
+</html>
