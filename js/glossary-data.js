@@ -17400,5 +17400,39 @@ window.RNLEARN_GLOSSARY = [
   "Food security",
   "Reliable access for all people to enough safe and nutritious food.",
   []
+ ],
+ [
+  "Human Development Index",
+  "A summary measure of health, education and income, published by the UNDP since 1990.",
+  [
+   "HDI"
+  ]
+ ],
+ [
+  "Gini coefficient",
+  "A measure of inequality from 0 (everyone equal) to 1 (one person has everything).",
+  []
+ ],
+ [
+  "Purchasing power parity",
+  "A conversion of incomes between countries that accounts for differences in prices.",
+  [
+   "PPP"
+  ]
+ ],
+ [
+  "Preston curve",
+  "The relationship between life expectancy and income per person across countries.",
+  []
+ ],
+ [
+  "Extreme poverty",
+  "Living below the World Bank’s international poverty line, $2.15 a day in 2017 prices.",
+  []
+ ],
+ [
+  "Convergence",
+  "The narrowing of income gaps as poorer economies grow faster than richer ones.",
+  []
  ]
 ];
