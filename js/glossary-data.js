@@ -18459,5 +18459,25 @@ window.RNLEARN_GLOSSARY = [
   "Reconstruction error",
   "The difference between an input and a model’s attempt to rebuild it from its compressed code.",
   []
+ ],
+ [
+  "Discriminator network",
+  "In a generative adversarial network, the network trained to tell real samples from those made by the generator.",
+  []
+ ],
+ [
+  "Mode collapse",
+  "A failure of generative models in which the generator produces only a few kinds of output, ignoring much of the variety in the data.",
+  []
+ ],
+ [
+  "Jensen–Shannon divergence",
+  "A symmetric measure of how different two probability distributions are, zero when they are identical and at most ln 2.",
+  []
+ ],
+ [
+  "Nash equilibrium",
+  "A set of strategies in a game in which no player can do better by changing their own strategy alone.",
+  []
  ]
 ];
