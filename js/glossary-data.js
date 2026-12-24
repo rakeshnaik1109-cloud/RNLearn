@@ -17330,5 +17330,43 @@ window.RNLEARN_GLOSSARY = [
   "Urban scaling",
   "The power-law relationship between a city’s population and quantities such as output or infrastructure.",
   []
+ ],
+ [
+  "Central business district",
+  "The commercial core of a city, with the highest land values and concentration of offices and shops.",
+  [
+   "CBD"
+  ]
+ ],
+ [
+  "Bid-rent",
+  "The rent a land user is willing to pay for a site at a given distance from the centre.",
+  [
+   "bid-rent curves"
+  ]
+ ],
+ [
+  "Density gradient",
+  "The rate at which population density falls with distance from a city centre.",
+  [
+   "density gradients"
+  ]
+ ],
+ [
+  "Suburbanisation",
+  "The outward spread of population and activity from city centres to suburbs.",
+  [
+   "suburbanization"
+  ]
+ ],
+ [
+  "Gentrification",
+  "The arrival of wealthier residents in a poorer district, raising costs and often displacing existing residents.",
+  []
+ ],
+ [
+  "Concentric zone model",
+  "Burgess’s model of a city as rings of land use around the central business district.",
+  []
  ]
 ];
