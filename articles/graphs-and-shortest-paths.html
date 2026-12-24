@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphs and Shortest Paths — RNLearn</title>
+  <meta name="description" content="Euler and the bridges of Königsberg, storing graphs, breadth-first and depth-first search, Dijkstra’s algorithm, A* search, Bellman–Ford and Floyd.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/graphs-and-shortest-paths.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Graphs and Shortest Paths — RNLearn">
+  <meta property="og:description" content="Euler and the bridges of Königsberg, storing graphs, breadth-first and depth-first search, Dijkstra’s algorithm, A* search, Bellman–Ford and Floyd.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/graphs-and-shortest-paths.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Graphs and Shortest Paths — RNLearn">
+  <meta name="twitter:description" content="Euler and the bridges of Königsberg, storing graphs, breadth-first and depth-first search, Dijkstra’s algorithm, A* search, Bellman–Ford and Floyd.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Graphs and Shortest Paths",
+    "description": "Euler and the bridges of Königsberg, storing graphs, breadth-first and depth-first search, Dijkstra’s algorithm, A* search, Bellman–Ford and Floyd.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/graphs-and-shortest-paths.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/electronics-computing.html" class="post-subject-tag" data-subject="electronics-computing">Electronics &amp; Computing</a>
+        </div>
+        <h1 class="article-title">Graphs and Shortest Paths</h1>
+        <p class="article-standfirst">
+          Roads, networks and mazes are graphs, and finding the best route through them is one of computing’s great successes.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="data-structures.html">← Part 5: Data Structures</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A World of Connections</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Euler’s Bridges</a></li>
+              <li><a class="toc-link" href="#section-4">4. Storing a Graph</a></li>
+              <li><a class="toc-link" href="#section-5">5. Exploring a Graph</a></li>
+              <li><a class="toc-link" href="#section-6">6. Dijkstra’s Algorithm</a></li>
+              <li><a class="toc-link" href="#section-7">7. A*: Searching with a Sense of Direction</a></li>
+              <li><a class="toc-link" href="#section-8">8. Other Shortest-Path Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> graphs, the mathematics of connections, and how to find routes through them. We cross Euler’s bridges, explore a maze two ways, find the cheapest route over rough terrain, and guide a search toward its goal.</p>
+            <p><strong>You need:</strong> <a href="data-structures.html">Part 5</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: the bridges of Königsberg, breadth- and depth-first search, Dijkstra’s algorithm and A*, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A World of Connections</h2>
+            <p>Road maps, the web, friendships, circuits and molecules are all networks of things and links. A graph captures exactly that and nothing more: vertices and the edges between them. Many practical questions, from satellite navigation to network routing, become questions about paths in a graph. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The series <a href="what-is-a-network.html">Networks and Complex Systems</a> looks at the shapes large real networks take.</p>
+            <figure class="fig" data-fig="fig-al-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 covers graphs and shortest paths. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-al6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Königsberg to Fibonacci heaps, 1736 to 1987.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Euler’s Bridges</h2>
+            <p>The citizens of Königsberg wondered whether they could walk across each of their seven bridges exactly once. Leonhard Euler showed that the answer depends only on how many bridges touch each land area, and that for Königsberg it is no. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> By throwing away everything except connections, he started graph theory.</p>
+            <figure class="fig" data-fig="fig-al6-euler">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The bridges of Königsberg.</strong> Land areas as vertices and bridges as edges. Remove or add bridges and see when a walk exists.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Storing a Graph</h2>
+            <p>A computer stores a graph either as an adjacency matrix, a table saying whether each pair of vertices is linked, or as adjacency lists, one list of neighbours per vertex. Lists use memory proportional to the number of edges, which suits the sparse graphs of road networks and the web; matrices allow an instant check of any single pair. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Exploring a Graph</h2>
+            <p>Breadth-first search, described by Edward Moore for mazes, visits vertices in order of their distance from the start, so it finds shortest paths when every edge counts the same. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Depth-first search follows one path as far as it can before backtracking; Robert Tarjan showed it is the key to many linear-time graph algorithms, such as finding the strongly connected parts of a network. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-al6-bfs">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Breadth-first and depth-first search.</strong> Two ways of exploring the same maze. Choose a method and move through its progress.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Dijkstra’s Algorithm</h2>
+            <p>With costs on the edges, Edsger Dijkstra’s algorithm grows a region of settled vertices whose cheapest costs are known, always adding the closest unsettled vertex next. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> With a priority queue it runs in O((V + E) log V) time, and Michael Fredman and Robert Tarjan’s Fibonacci heaps improved this further. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Variants of Dijkstra’s algorithm route internet traffic and plan journeys.</p>
+            <figure class="fig" data-fig="fig-al6-dij">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Dijkstra’s algorithm.</strong> The cheapest route across terrain of varying cost. Compare with breadth-first search and move through the progress.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. A*: Searching with a Sense of Direction</h2>
+            <p>Dijkstra’s algorithm spreads out in every direction. Peter Hart, Nils Nilsson and Bertram Raphael’s A* adds an estimate of the remaining distance to the goal; as long as the estimate never overestimates, A* still finds the shortest path while exploring far fewer vertices. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> A* and its variants guide robots and characters in video games.</p>
+            <figure class="fig" data-fig="fig-al6-astar">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A* search.</strong> Squares expanded on the way to the goal. Change how strongly the estimate is weighted.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Other Shortest-Path Problems</h2>
+            <p>When some edges have negative costs, as with rebates or currency exchanges, Dijkstra’s algorithm can fail; the method of Richard Bellman and Lester Ford handles them in O(VE) time and detects negative cycles. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Robert Floyd’s algorithm finds shortest paths between all pairs of vertices at once in O(V³) time. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Navigation services add preprocessing so that continental queries take milliseconds.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Degrees</div>
+              <p>A graph has 10 edges. What is the sum of all vertex degrees?</p>
+              <details><summary>Show solution</summary>
+              <p>Each edge adds 2: the sum is 20. So the number of odd-degree vertices is always even.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Storage</div>
+              <p>A road network has 10<sup>7</sup> junctions and 2.5 × 10<sup>7</sup> roads. Compare matrix and list storage.</p>
+              <details><summary>Show solution</summary>
+              <p>Matrix: 10<sup>14</sup> entries. Lists: about 5 × 10<sup>7</sup> entries. Lists win by two million times.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: BFS rings</div>
+              <p>On an open grid, how many squares are exactly 3 steps from the start?</p>
+              <details><summary>Show solution</summary>
+              <p>A diamond: 4 × 3 = 12 squares.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Dijkstra by hand</div>
+              <p>Edges: S–A 4, S–B 1, B–A 2, A–T 1, B–T 5. Find the cheapest S to T path.</p>
+              <details><summary>Show solution</summary>
+              <p>Settle S 0, B 1, A 3 (via B), T 4 (via A). Path S–B–A–T, cost 4.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Negative edge</div>
+              <p>Edges S–A 1, S–B 2, B–A −2. What does Dijkstra settle A at, and what is correct?</p>
+              <details><summary>Show solution</summary>
+              <p>It settles A at 1 before seeing B; the true cost is 2 − 2 = 0.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Heuristic</div>
+              <p>Is straight-line distance a safe A* heuristic for road travel distance?</p>
+              <details><summary>Show solution</summary>
+              <p>Yes: no road is shorter than the straight line, so it never overestimates.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Faster shortest paths.</strong> How close to linear time can general shortest paths get?</li>
+                <li><strong>Changing graphs.</strong> How to update routes as traffic changes?</li>
+                <li><strong>Huge graphs.</strong> How to search graphs too large for one machine?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Bridges.</strong> In Figure 3, find which changes allow a walk.</li>
+                <li><strong>Rings.</strong> In Figure 4, watch BFS grow at 20 % progress.</li>
+                <li><strong>Detour.</strong> In Figure 5, compare BFS’s path cost with Dijkstra’s.</li>
+                <li><strong>Greed.</strong> In Figure 6, raise w and watch paths lengthen.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The shortest path has the fewest steps. <strong>Reality:</strong> Not when edges have different costs.</li>
+                <li><strong>Myth:</strong> Navigation apps try every route. <strong>Reality:</strong> They use Dijkstra-like searches with clever preprocessing.</li>
+                <li><strong>Myth:</strong> A* is always optimal. <strong>Reality:</strong> Only with a heuristic that never overestimates.</li>
+                <li><strong>Myth:</strong> Graph theory is about geometry. <strong>Reality:</strong> Only connections matter.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A graph is vertices and edges; Euler founded the subject in 1736.</li>
+                <li>BFS finds shortest paths by steps; DFS explores deeply.</li>
+                <li>Dijkstra’s algorithm finds cheapest paths with non-negative costs.</li>
+                <li>A* adds a goal-directed estimate to search less.</li>
+                <li>Bellman–Ford handles negative costs; Floyd finds all pairs.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Leonhard Euler</td>
+                <td style="padding:0.6rem 0.8rem;">1707–1783<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Graph theory</td>
+                <td style="padding:0.6rem 0.8rem;">Solved the Königsberg bridge problem.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edsger Dijkstra</td>
+                <td style="padding:0.6rem 0.8rem;">1930–2002<br>Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Shortest paths</td>
+                <td style="padding:0.6rem 0.8rem;">Designed the shortest-path algorithm named after him.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edward Moore</td>
+                <td style="padding:0.6rem 0.8rem;">1925–2003<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Breadth-first search</td>
+                <td style="padding:0.6rem 0.8rem;">Described BFS for finding paths through mazes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nils Nilsson</td>
+                <td style="padding:0.6rem 0.8rem;">1933–2019<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">A* search</td>
+                <td style="padding:0.6rem 0.8rem;">AI pioneer and co-author of A*.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Tarjan</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Graph algorithms</td>
+                <td style="padding:0.6rem 0.8rem;">Showed the power of depth-first search; co-invented Fibonacci heaps.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on graphs and shortest paths.</p>
+            <figure class="fig" data-fig="fig-quiz-al6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Cormen, T. H., Leiserson, C. E., Rivest, R. L. &amp; Stein, C.</strong> (2009). <em>Introduction to Algorithms</em> (3rd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-2"><strong>Euler, L.</strong> (1741). "Solutio problematis ad geometriam situs pertinentis." <em>Commentarii Academiae Scientiarum Petropolitanae</em>, 8: 128–140.</li>
+              <li id="ref-3"><strong>Moore, E. F.</strong> (1959). "The shortest path through a maze." <em>Proceedings of the International Symposium on the Theory of Switching</em>, 285–292. Cambridge, MA: Harvard University Press.</li>
+              <li id="ref-4"><strong>Tarjan, R.</strong> (1972). "Depth-first search and linear graph algorithms." <em>SIAM Journal on Computing</em>, 1(2): 146–160.</li>
+              <li id="ref-5"><strong>Dijkstra, E. W.</strong> (1959). "A note on two problems in connexion with graphs." <em>Numerische Mathematik</em>, 1: 269–271.</li>
+              <li id="ref-6"><strong>Fredman, M. L. &amp; Tarjan, R. E.</strong> (1987). "Fibonacci heaps and their uses in improved network optimization algorithms." <em>Journal of the ACM</em>, 34(3): 596–615.</li>
+              <li id="ref-7"><strong>Hart, P. E., Nilsson, N. J. &amp; Raphael, B.</strong> (1968). "A formal basis for the heuristic determination of minimum cost paths." <em>IEEE Transactions on Systems Science and Cybernetics</em>, 4(2): 100–107.</li>
+              <li id="ref-8"><strong>Bellman, R.</strong> (1958). "On a routing problem." <em>Quarterly of Applied Mathematics</em>, 16: 87–90.</li>
+              <li id="ref-9"><strong>Floyd, R. W.</strong> (1962). "Algorithm 97: Shortest path." <em>Communications of the ACM</em>, 5(6): 345.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="data-structures.html">← Part 5: Data Structures</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/graphs-and-shortest-paths.js"></script>
+</body>
+</html>

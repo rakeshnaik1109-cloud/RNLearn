@@ -18113,5 +18113,34 @@ window.RNLEARN_GLOSSARY = [
   [
    "priority queues"
   ]
+ ],
+ [
+  "Graph theory",
+  "The study of graphs: sets of vertices joined by edges, used to model networks of all kinds.",
+  []
+ ],
+ [
+  "Breadth-first search",
+  "A graph search that visits vertices in order of their number of steps from the start, using a queue.",
+  [
+   "BFS"
+  ]
+ ],
+ [
+  "Depth-first search",
+  "A graph search that follows each path as far as possible before backtracking, using a stack.",
+  []
+ ],
+ [
+  "Dijkstra’s algorithm",
+  "An algorithm that finds cheapest paths from a source in a graph with non-negative edge costs, using a priority queue.",
+  [
+   "Dijkstra's algorithm"
+  ]
+ ],
+ [
+  "A* search",
+  "A shortest-path search that adds an estimate of the remaining cost to guide exploration toward the goal.",
+  []
  ]
 ];
