@@ -17480,5 +17480,49 @@ window.RNLEARN_GLOSSARY = [
   "Residential segregation",
   "The separation of social, ethnic or income groups into different neighbourhoods of a city.",
   []
+ ],
+ [
+  "Drainage basin",
+  "The area of land drained by a river and its tributaries; also called a catchment.",
+  [
+   "drainage basins",
+   "catchment",
+   "catchments"
+  ]
+ ],
+ [
+  "Watershed",
+  "The boundary between drainage basins (in American usage, the basin itself).",
+  []
+ ],
+ [
+  "Water balance",
+  "The budget of water in an area: precipitation equals evapotranspiration plus runoff plus change in storage.",
+  []
+ ],
+ [
+  "Evapotranspiration",
+  "Evaporation from surfaces plus transpiration by plants.",
+  []
+ ],
+ [
+  "Runoff ratio",
+  "The fraction of precipitation that leaves a basin as river flow.",
+  []
+ ],
+ [
+  "Stream order",
+  "A ranking of streams in a network; two streams of the same order join to form the next order.",
+  []
+ ],
+ [
+  "Bifurcation ratio",
+  "The number of streams of one order divided by the number of the next higher order.",
+  []
+ ],
+ [
+  "Drainage density",
+  "The total length of streams in a basin divided by its area.",
+  []
  ]
 ];

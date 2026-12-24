@@ -242,6 +242,12 @@ SERIES = {
         "label": "People on the Planet Part",
         "lede": "A ten-part series on human geography, from how the world population grew and the demographic transition to population pyramids, where people live, migration, the growth of cities, the shape of cities, feeding the world, development and inequality, and a connected world, with interactive figures and worked problems in every part.",
     },
+    "water-on-the-land-series": {
+        "title": "Water on the Land",
+        "parts": 8,
+        "label": "Water on the Land Part",
+        "lede": "An eight-part series on water on the land, from the drainage basin, infiltration and runoff to storm hydrographs, groundwater, how rivers work, river landforms, floods and flood risk, and water for people, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -736,6 +742,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Climates and Biomes of the World: a ten-part series on world climates and biomes, from sunlight and wind belts to deserts, rainforests, tundra and soils."
             if any((x.get("series") or {}).get("id") == "people-on-the-planet-series" for x in posts):
                 lede += " People on the Planet: a ten-part series on human geography, from population growth and migration to cities, food and development."
+            if any((x.get("series") or {}).get("id") == "water-on-the-land-series" for x in posts):
+                lede += " Water on the Land: an eight-part series on hydrology and rivers, from drainage basins and groundwater to floods and water resources."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
