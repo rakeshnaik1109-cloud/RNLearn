@@ -17893,5 +17893,34 @@ window.RNLEARN_GLOSSARY = [
   "Vertical evacuation",
   "Escaping a tsunami by climbing tall, strong buildings or structures.",
   []
+ ],
+ [
+  "Tropical cyclone",
+  "A large rotating storm with a warm core that forms over tropical oceans; called a hurricane or typhoon in some regions.",
+  [
+   "tropical cyclones"
+  ]
+ ],
+ [
+  "Eyewall",
+  "The ring of intense thunderstorms around the eye of a tropical cyclone, where winds are strongest.",
+  []
+ ],
+ [
+  "Saffir–Simpson scale",
+  "A scale ranking hurricanes into five categories by their maximum sustained wind speed.",
+  []
+ ],
+ [
+  "Storm surge",
+  "A rise of sea level above the tide caused by a storm’s winds and low pressure.",
+  [
+   "storm surges"
+  ]
+ ],
+ [
+  "Potential intensity",
+  "The maximum wind speed a tropical cyclone could reach given the ocean and atmosphere around it.",
+  []
  ]
 ];
