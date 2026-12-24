@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spectral Analysis and Windowing — RNLearn</title>
+  <meta name="description" content="The DFT as a measurement, bins and zero-padding, spectral leakage and window functions, frequency resolution, Welch averaging and spectrograms.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spectral-analysis-and-windowing.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Spectral Analysis and Windowing — RNLearn">
+  <meta property="og:description" content="The DFT as a measurement, bins and zero-padding, spectral leakage and window functions, frequency resolution, Welch averaging and spectrograms.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spectral-analysis-and-windowing.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spectral Analysis and Windowing — RNLearn">
+  <meta name="twitter:description" content="The DFT as a measurement, bins and zero-padding, spectral leakage and window functions, frequency resolution, Welch averaging and spectrograms.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Spectral Analysis and Windowing",
+    "description": "The DFT as a measurement, bins and zero-padding, spectral leakage and window functions, frequency resolution, Welch averaging and spectrograms.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spectral-analysis-and-windowing.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Spectral Analysis and Windowing</h1>
+        <p class="article-standfirst">
+          A spectrum computed from a finite, noisy record carries fingerprints of the measurement; windows and averaging help read through them.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="sampling-and-aliasing.html">← Part 2: Sampling and Aliasing</a>
+    <a href="convolution-and-linear-filters.html">Part 4: Convolution and Linear Filters →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Seeing Frequencies</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The DFT as a Measurement</a></li>
+              <li><a class="toc-link" href="#section-4">4. Leakage and Windows</a></li>
+              <li><a class="toc-link" href="#section-5">5. Resolution</a></li>
+              <li><a class="toc-link" href="#section-6">6. Noisy Spectra</a></li>
+              <li><a class="toc-link" href="#section-7">7. Time and Frequency Together</a></li>
+              <li><a class="toc-link" href="#section-8">8. Spectra in Practice</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the FFT gives a spectrum in microseconds, but reading it correctly is an art. We treat the DFT as a measurement with bins and a record length, see why zero-padding interpolates but does not resolve, study spectral leakage and the windows that tame it, ask when two close tones can be told apart, average noisy spectra, and follow signals in time and frequency together with the spectrogram.</p>
+            <p><strong>You need:</strong> Part 2, and the DFT and FFT from <a href="fourier-transform-and-fft.html">The Fourier Transform and the FFT</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: bins and zero-padding, leakage and windows, resolving two tones, and a spectrogram, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Seeing Frequencies</h2>
+            <p>An engineer hunting a vibration in a turbine, a musician tuning an instrument, an astronomer searching starlight for planets and a doctor reading brain waves all ask the same question: which frequencies does this signal contain? The tool is the spectrum, computed digitally with the discrete Fourier transform. But a real record is finite, sampled and noisy, and its spectrum carries the fingerprints of those limitations. Knowing them is the difference between finding a hidden periodicity and being fooled by an artefact.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 completes the section on signals and spectra. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Gauss to window functions, 1805 to 1978.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The DFT as a Measurement</h2>
+            <p>Arthur Schuster introduced the <strong>periodogram</strong> in 1898 to search meteorological records for hidden periodicities. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Its modern form is the squared magnitude of the discrete Fourier transform. For N samples taken over a time T, the DFT gives N values at frequencies spaced 1/T apart, called <strong>bins</strong>. The fast algorithm published by Cooley and Tukey in 1965 <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> had, it later emerged, been anticipated by Gauss around 1805. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> A tone that falls between bins spreads over several and its peak appears lower. Padding the record with zeros evaluates the same spectrum at more points, giving a smoother picture but no new information.</p>
+            <figure class="fig" data-fig="fig-si3-zp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Bins and zero-padding.</strong> DFT of a tone with and without padding. Change the tone frequency and padding factor.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Leakage and Windows</h2>
+            <p>The DFT implicitly repeats the record end to end. Unless the record holds a whole number of cycles, this creates a jump at the join, and the jump spreads energy across the whole spectrum: <strong>spectral leakage</strong>. A strong tone’s leakage can bury weak signals far away. Multiplying the record by a <strong>window</strong> that tapers smoothly to zero at both ends removes the jump. Fredric Harris’s classic 1978 paper compared the many windows in use, such as Hann, Hamming and Blackman, by their main-peak width, sidelobe level and loss. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-si3-leak">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Leakage and windows.</strong> Spectrum in decibels of a tone between bins. Choose a window and change the frequency.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Resolution</h2>
+            <p>Two tones closer together than about 1/T cannot be separated, whatever the processing: this <strong>frequency resolution</strong> is set by the record length. Windows trade a wider main peak for lower leakage, so the best choice depends on the task. Two equal tones close together are best separated with no taper; a weak tone beside a strong one needs a window with very low sidelobes. Ralph Blackman and John Tukey set out the practical theory of estimating power spectra from finite records in 1958. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-si3-res">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Resolving two tones.</strong> Spectrum of two tones of different strength. Choose a window and change the spacing and level.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Noisy Spectra</h2>
+            <p>The periodogram of a noisy signal is itself noisy: making the record longer gives finer bins, but each bin stays just as uncertain. The remedy is averaging. In 1967 Peter Welch proposed splitting a long record into overlapping segments, windowing each, computing their FFTs and averaging the squared magnitudes. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Averaging K segments reduces the scatter by about √K, at the cost of the coarser resolution of the shorter segments. Welch’s method is the default spectral estimator in most software, used for everything from vibration analysis to EEG.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Time and Frequency Together</h2>
+            <p>Speech, music and birdsong change from moment to moment, so a single spectrum is not enough. The <strong>short-time Fourier transform</strong> computes spectra of successive windowed segments; displayed as an image, it is the <strong>spectrogram</strong>. Bell Labs described the sound spectrograph in 1946, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> the same year Dennis Gabor showed that a signal cannot be sharply localised in both time and frequency: the product of duration and bandwidth has a lower limit, an uncertainty principle for signals. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Short windows show fast events; long windows show fine frequency detail.</p>
+            <figure class="fig" data-fig="fig-si3-stft">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A spectrogram.</strong> A chirp, a steady tone and a click in time and frequency. Choose the window length.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Spectra in Practice</h2>
+            <p>A good spectral measurement starts with choices: a sampling rate above twice the highest frequency of interest (Part 2), a record long enough for the resolution needed, a window suited to the dynamic range, and enough averaging to tame noise. Spectrum analysers, music tuners, radar processors and gravitational-wave searches all embody these trade-offs. Wavelets and other time–frequency methods refine the spectrogram by using short windows for high frequencies and long ones for low frequencies, but none escapes Gabor’s limit. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Bin spacing</div>
+              <p>1024 samples at 8 kHz. What is the bin spacing?</p>
+              <details><summary>Show solution</summary>
+              <p>T = 0.128 s, so 1/T ≈ 7.8 Hz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Record length</div>
+              <p>You need to separate tones 0.5 Hz apart. How long must the record be?</p>
+              <details><summary>Show solution</summary>
+              <p>At least about 2 s (more with a window).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Zero-padding</div>
+              <p>A 1 s record is padded to 4 s. What is the new bin spacing, and the resolution?</p>
+              <details><summary>Show solution</summary>
+              <p>Bins 0.25 Hz apart; resolution still about 1 Hz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Averaging</div>
+              <p>Averaging 16 segments reduces spectral scatter by what factor?</p>
+              <details><summary>Show solution</summary>
+              <p>About √16 = 4.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Spectrogram window</div>
+              <p>A 20 ms window: roughly what frequency resolution?</p>
+              <details><summary>Show solution</summary>
+              <p>About 1/0.02 = 50 Hz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: FFT speed</div>
+              <p>How many times fewer operations does an FFT need than a direct DFT for N = 1024?</p>
+              <details><summary>Show solution</summary>
+              <p>N²/(N log₂N) = 1024/10 ≈ 100.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Beyond the Fourier limit.</strong> When can model-based methods resolve tones closer than 1/T reliably?</li>
+                <li><strong>Sparse FFTs.</strong> Can spectra with few components be found faster than N log N?</li>
+                <li><strong>Adaptive representations.</strong> Which time–frequency methods best suit nonstationary signals?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Worst case.</strong> In Figure 3, put the tone exactly halfway between bins.</li>
+                <li><strong>Deep floor.</strong> In Figure 4, compare leakage for the three windows.</li>
+                <li><strong>Hidden tone.</strong> In Figure 5, set −60 dB and find which window reveals it.</li>
+                <li><strong>Click or tone.</strong> In Figure 6, compare short and long windows.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Zero-padding improves resolution. <strong>Reality:</strong> It only interpolates.</li>
+                <li><strong>Myth:</strong> Each DFT bin is a pure frequency. <strong>Reality:</strong> Each bin has a finite width and sidelobes.</li>
+                <li><strong>Myth:</strong> Longer records make noisy spectra smoother. <strong>Reality:</strong> Averaging does; length gives resolution.</li>
+                <li><strong>Myth:</strong> There is a best window. <strong>Reality:</strong> Each balances resolution against leakage.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>DFT bins are 1/T apart; resolution is about 1/T.</li>
+                <li>Zero-padding interpolates but adds no information.</li>
+                <li>Leakage comes from the finite record; windows reduce it.</li>
+                <li>Averaging segments (Welch) reduces spectral noise.</li>
+                <li>Spectrograms trade time resolution for frequency resolution.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Friedrich Gauss</td>
+                <td style="padding:0.6rem 0.8rem;">1777–1855<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Early FFT (c. 1805)</td>
+                <td style="padding:0.6rem 0.8rem;">Devised a fast trigonometric interpolation method.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Julius von Hann</td>
+                <td style="padding:0.6rem 0.8rem;">1839–1921<br>Austria</td>
+                <td style="padding:0.6rem 0.8rem;">Hann window</td>
+                <td style="padding:0.6rem 0.8rem;">Meteorologist whose smoothing gives the Hann window its name.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Schuster</td>
+                <td style="padding:0.6rem 0.8rem;">1851–1934<br>Germany/United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Periodogram (1898)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced the periodogram.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Dennis Gabor</td>
+                <td style="padding:0.6rem 0.8rem;">1900–1979<br>Hungary/United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Time–frequency analysis (1946)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced Gabor analysis; invented holography.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Tukey</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2000<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Power spectra and FFT</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed spectral estimation and the FFT.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James Cooley</td>
+                <td style="padding:0.6rem 0.8rem;">1926–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">FFT (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-published the fast Fourier transform.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on spectral analysis.</p>
+            <figure class="fig" data-fig="fig-quiz-si3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Schuster, A.</strong> (1898). "On the investigation of hidden periodicities with application to a supposed 26 day period of meteorological phenomena." <em>Terrestrial Magnetism</em>, 3: 13–41.</li>
+              <li id="ref-2"><strong>Cooley, J. W. &amp; Tukey, J. W.</strong> (1965). "An algorithm for the machine calculation of complex Fourier series." <em>Mathematics of Computation</em>, 19: 297–301.</li>
+              <li id="ref-3"><strong>Heideman, M. T., Johnson, D. H. &amp; Burrus, C. S.</strong> (1984). "Gauss and the history of the fast Fourier transform." <em>IEEE ASSP Magazine</em>, 1(4): 14–21.</li>
+              <li id="ref-4"><strong>Harris, F. J.</strong> (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform." <em>Proceedings of the IEEE</em>, 66: 51–83.</li>
+              <li id="ref-5"><strong>Blackman, R. B. &amp; Tukey, J. W.</strong> (1958). <em>The Measurement of Power Spectra from the Point of View of Communications Engineering</em>. New York: Dover.</li>
+              <li id="ref-6"><strong>Welch, P. D.</strong> (1967). "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms." <em>IEEE Transactions on Audio and Electroacoustics</em>, 15: 70–73.</li>
+              <li id="ref-7"><strong>Koenig, W., Dunn, H. K. &amp; Lacy, L. Y.</strong> (1946). "The sound spectrograph." <em>Journal of the Acoustical Society of America</em>, 18: 19–49.</li>
+              <li id="ref-8"><strong>Gabor, D.</strong> (1946). "Theory of communication." <em>Journal of the Institution of Electrical Engineers, Part III</em>, 93: 429–457.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="sampling-and-aliasing.html">← Part 2: Sampling and Aliasing</a>
+    <a href="convolution-and-linear-filters.html">Part 4: Convolution and Linear Filters →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/spectral-analysis-and-windowing.js"></script>
+</body>
+</html>
