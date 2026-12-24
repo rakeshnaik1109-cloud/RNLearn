@@ -16687,5 +16687,42 @@ window.RNLEARN_GLOSSARY = [
   "Selective Availability",
   "The deliberate degradation of civil GPS accuracy, switched off in 2000.",
   []
+ ],
+ [
+  "Remote sensing",
+  "Measuring a surface from a distance, usually by recording reflected or emitted radiation.",
+  []
+ ],
+ [
+  "Spectral signature",
+  "The pattern of reflectance of a material across wavelengths.",
+  [
+   "spectral signatures"
+  ]
+ ],
+ [
+  "Multispectral",
+  "Recording several separate wavelength bands of the same scene.",
+  []
+ ],
+ [
+  "False-colour composite",
+  "An image displaying non-visible bands, such as near-infrared, in screen colours.",
+  [
+   "false-colour",
+   "false colour"
+  ]
+ ],
+ [
+  "NDVI",
+  "Normalised difference vegetation index, (NIR − red)/(NIR + red), a measure of green vegetation.",
+  []
+ ],
+ [
+  "Mixed pixel",
+  "A pixel covering more than one type of surface, so its signal is a blend.",
+  [
+   "mixed pixels"
+  ]
  ]
 ];

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote Sensing from Above — RNLearn</title>
+  <meta name="description" content="Mapping from aircraft and satellites: spectral signatures, multispectral bands, true and false colour, the NDVI vegetation index, and the trade-offs of resolution.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/remote-sensing-from-above.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Remote Sensing from Above — RNLearn">
+  <meta property="og:description" content="Mapping from aircraft and satellites: spectral signatures, multispectral bands, true and false colour, the NDVI vegetation index, and the trade-offs of resolution.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/remote-sensing-from-above.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remote Sensing from Above — RNLearn">
+  <meta name="twitter:description" content="Mapping from aircraft and satellites: spectral signatures, multispectral bands, true and false colour, the NDVI vegetation index, and the trade-offs of resolution.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Remote Sensing from Above",
+    "description": "Mapping from aircraft and satellites: spectral signatures, multispectral bands, true and false colour, the NDVI vegetation index, and the trade-offs of resolution.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/remote-sensing-from-above.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">Remote Sensing from Above</h1>
+        <p class="article-standfirst">
+          Leaves glow in light we cannot see. Satellites read that glow to map the living Earth.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="satellite-navigation-and-gps.html">← Part 7: Satellite Navigation and GPS</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Looking Down</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Spectral Signatures</a></li>
+              <li><a class="toc-link" href="#section-4">4. Sensors and Orbits</a></li>
+              <li><a class="toc-link" href="#section-5">5. True and False Colour</a></li>
+              <li><a class="toc-link" href="#section-6">6. Measuring Greenness</a></li>
+              <li><a class="toc-link" href="#section-7">7. Resolution</a></li>
+              <li><a class="toc-link" href="#section-8">8. From Images to Maps</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how satellites and aircraft map the Earth by measuring reflected light. We compare the spectral signatures of leaves, soil, water and snow, render a scene in true and false colour, compute a vegetation index through a growing season, and see how pixel size limits what can be mapped.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-map.html">Part 1</a>; the idea of the spectrum.</p>
+            <p><strong>Try:</strong> four interactive figures: spectral signatures, true and false colour, NDVI, and spatial resolution, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Looking Down</h2>
+            <p>Maps once depended on people walking the ground. Since the mid-twentieth century much of the world has been mapped from above instead, first from aerial photographs and then from satellites. <strong>Remote sensing</strong>, a term coined by Evelyn Pruitt of the US Office of Naval Research in the 1950s, means measuring a surface without touching it, usually by recording the electromagnetic radiation it reflects or emits. Today dozens of satellites image the whole land surface every few days.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 opens the section on maps in the digital age. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a balloon over Paris to Sentinel-2, 1858 to 2015.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Spectral Signatures</h2>
+            <p>Sunlight striking a surface is partly absorbed and partly reflected, in proportions that depend on wavelength. Chlorophyll absorbs blue and red light, so leaves look green, while the internal structure of leaves scatters near-infrared light strongly. Water absorbs infrared; snow reflects visible light but absorbs shortwave infrared; minerals have their own absorption features. A plot of reflectance against wavelength is a <strong>spectral signature</strong>, and distinguishing signatures is the basis of interpreting images. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-mp8-spec">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Spectral signatures.</strong> Schematic reflectance spectra of five surfaces, with satellite bands. Toggle the surfaces and bands.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Sensors and Orbits</h2>
+            <p>The first aerial photographs were taken by Nadar from a balloon over Paris in 1858; aircraft and photogrammetry made aerial survey routine by the 1930s. In 1960 TIROS-1 sent back the first television images of clouds from orbit. Earth-observation satellites usually fly in <strong>Sun-synchronous</strong> polar orbits at 600–800 km altitude, crossing the equator at the same local time on every pass so that lighting is consistent. Passive optical sensors need sunlight and clear skies; <strong>radar</strong> sensors send their own microwave pulses and see through cloud, day and night.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. True and False Colour</h2>
+            <p>A <strong>multispectral</strong> sensor records several bands. Landsat 1, launched in 1972, carried a multispectral scanner with four bands, from green to near-infrared; its successors, operating continuously since then, form the longest record of the Earth’s surface from space. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> A screen has only red, green and blue, so any three bands can be assigned to them. A true-colour composite mimics the eye; a false-colour composite assigns near-infrared to red, making vegetation glow red and revealing differences invisible to the eye.</p>
+            <figure class="fig" data-fig="fig-mp8-false">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. True and false colour.</strong> A synthetic scene displayed with three band combinations. Choose a combination.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Measuring Greenness</h2>
+            <p>Because vegetation is dark in red and bright in near-infrared, a simple ratio of the two bands measures how much green leaf there is. Rouse and colleagues introduced the <strong>normalised difference vegetation index</strong> in 1974 to follow vegetation on the Great Plains, and Compton Tucker showed in 1979 how red and infrared combinations track green biomass. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> NDVI time series from satellites are now used to forecast harvests, detect drought, monitor deforestation and measure the lengthening growing season in northern latitudes.</p>
+            <figure class="fig" data-fig="fig-mp8-ndvi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. NDVI.</strong> A vegetation index map and histogram of the synthetic scene. Move through the growing season.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Resolution</h2>
+            <p>Images have four kinds of resolution: <strong>spatial</strong> (the ground size of a pixel), <strong>spectral</strong> (the number and width of bands), <strong>temporal</strong> (how often a place is revisited) and <strong>radiometric</strong> (how finely brightness is recorded). They trade off against each other and against data volume. Weather satellites see whole hemispheres at kilometre resolution every few minutes; Landsat sees 30 m pixels every 16 days; commercial satellites, beginning with IKONOS in 1999, reach well under a metre but cover small areas. Where a pixel spans several surfaces, its signal is a mixture, and mapping must allow for these mixed pixels.</p>
+            <figure class="fig" data-fig="fig-mp8-res">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Spatial resolution.</strong> A 300 m square of synthetic land at different pixel sizes. Choose a pixel size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. From Images to Maps</h2>
+            <p>Turning images into maps requires correcting for the atmosphere and terrain, georeferencing pixels to coordinates, and <strong>classifying</strong> each pixel into land-cover types, by rules, statistics or machine learning trained on known examples. In 2008 the US Geological Survey made the entire Landsat archive free, and use of the data multiplied; Europe’s Copernicus programme, with Sentinel-2 from 2015, also offers free data. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Global maps of forest loss, urban growth and surface water are now produced every year from these archives.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: NDVI</div>
+              <p>A pixel has red reflectance 0.05 and NIR 0.45. What is its NDVI?</p>
+              <details><summary>Show solution</summary>
+              <p>(0.45 − 0.05)/(0.45 + 0.05) = 0.8, dense vegetation.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Bare soil</div>
+              <p>Red 0.20, NIR 0.26. NDVI?</p>
+              <details><summary>Show solution</summary>
+              <p>0.06/0.46 ≈ 0.13.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Pixels</div>
+              <p>How many 30 m pixels cover a 185 km × 185 km Landsat scene?</p>
+              <details><summary>Show solution</summary>
+              <p>(185 000/30)² ≈ 3.8 × 10⁷ pixels per band.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Data volume</div>
+              <p>Halving pixel size from 10 m to 5 m multiplies the data by how much?</p>
+              <details><summary>Show solution</summary>
+              <p>Four.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Mixed pixel</div>
+              <p>A pixel is 60% grass (NIR 0.45) and 40% road (NIR 0.20). What is its NIR reflectance?</p>
+              <details><summary>Show solution</summary>
+              <p>0.6 × 0.45 + 0.4 × 0.20 = 0.35.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Radiometric resolution</div>
+              <p>How many brightness levels does a 12-bit sensor record?</p>
+              <details><summary>Show solution</summary>
+              <p>2¹² = 4096.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Hyperspectral imaging.</strong> What can hundreds of narrow bands reveal about crops and minerals?</li>
+                <li><strong>Privacy.</strong> How should very high resolution imagery be governed?</li>
+                <li><strong>Machine learning.</strong> How reliable are automated global land-cover maps?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Snow and cloud.</strong> In Figure 3, compare snow and concrete in the SWIR bands.</li>
+                <li><strong>Find the forest.</strong> In Figure 4, switch to colour infrared.</li>
+                <li><strong>Sowing time.</strong> In Figure 5, set the season to 0 and watch the histogram.</li>
+                <li><strong>Lost houses.</strong> In Figure 6, find the coarsest resolution at which houses can be counted.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Satellite images are photographs. <strong>Reality:</strong> Most are multispectral measurements, displayed in chosen colours.</li>
+                <li><strong>Myth:</strong> Red areas in false-colour images are hot. <strong>Reality:</strong> They are usually vegetation reflecting near-infrared.</li>
+                <li><strong>Myth:</strong> Higher resolution is always better. <strong>Reality:</strong> It costs coverage, revisit time and data volume.</li>
+                <li><strong>Myth:</strong> Satellites can read number plates. <strong>Reality:</strong> Civil satellites resolve tens of centimetres at best.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Surfaces have distinctive spectral signatures.</li>
+                <li>Vegetation is dark in red and bright in near-infrared.</li>
+                <li>False-colour composites reveal differences invisible to the eye.</li>
+                <li>NDVI = (NIR − red)/(NIR + red) measures greenness.</li>
+                <li>Spatial, spectral, temporal and radiometric resolution trade off.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nadar (Gaspard-Félix Tournachon)</td>
+                <td style="padding:0.6rem 0.8rem;">1820–1910<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Aerial photography (1858)</td>
+                <td style="padding:0.6rem 0.8rem;">Took the first aerial photographs from a balloon.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Batut</td>
+                <td style="padding:0.6rem 0.8rem;">1846–1918<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Kite photography (1888)</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered aerial photography from kites.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Evelyn Pruitt</td>
+                <td style="padding:0.6rem 0.8rem;">1918–2000<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">“Remote sensing”</td>
+                <td style="padding:0.6rem 0.8rem;">Coined the term while at the Office of Naval Research.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Pecora</td>
+                <td style="padding:0.6rem 0.8rem;">1913–1972<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Landsat</td>
+                <td style="padding:0.6rem 0.8rem;">Championed an Earth-resources satellite programme.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Virginia Norwood</td>
+                <td style="padding:0.6rem 0.8rem;">1927–2023<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Multispectral scanner</td>
+                <td style="padding:0.6rem 0.8rem;">Designed the scanner flown on Landsat 1.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Compton Tucker</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Vegetation indices</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how red and infrared bands track green biomass.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on remote sensing.</p>
+            <figure class="fig" data-fig="fig-quiz-mp8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Lillesand, T. M., Kiefer, R. W. &amp; Chipman, J. W.</strong> (2015). <em>Remote Sensing and Image Interpretation</em>, 7th ed. Hoboken, NJ: Wiley.</li>
+              <li id="ref-2"><strong>Wulder, M. A., et al.</strong> (2019). "Current status of Landsat program, science, and applications." <em>Remote Sensing of Environment</em>, 225: 127–147.</li>
+              <li id="ref-3"><strong>Rouse, J. W., Haas, R. H., Schell, J. A. &amp; Deering, D. W.</strong> (1974). "Monitoring vegetation systems in the Great Plains with ERTS." <em>Third Earth Resources Technology Satellite-1 Symposium</em>, NASA SP-351, 1: 309–317.</li>
+              <li id="ref-4"><strong>Tucker, C. J.</strong> (1979). "Red and photographic infrared linear combinations for monitoring vegetation." <em>Remote Sensing of Environment</em>, 8: 127–150.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="satellite-navigation-and-gps.html">← Part 7: Satellite Navigation and GPS</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/remote-sensing-from-above.js"></script>
+</body>
+</html>
