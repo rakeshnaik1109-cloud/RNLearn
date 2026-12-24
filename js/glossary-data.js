@@ -14784,6 +14784,35 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Near-to-far-field transformation",
+  "Computing the far-field pattern of a simulated object from the fields recorded on a closed surface just around it, using the equivalence principle and the free-space Green's function.",
+  [
+   "near-to-far-field transform",
+   "NTFF",
+   "near to far field transformation"
+  ]
+ ],
+ [
+  "Scattering cross-section",
+  "The power a particle scatters divided by the intensity of the light falling on it; an area in 3D and a length (the scattering width) in 2D.",
+  [
+   "scattering cross section",
+   "scattering width"
+  ]
+ ],
+ [
+  "Extinction cross-section",
+  "The sum of the scattering and absorption cross-sections: the power a particle removes from a beam divided by the beam's intensity.",
+  [
+   "extinction cross section"
+  ]
+ ],
+ [
+  "Optical theorem",
+  "The extinction cross-section of a scatterer equals a constant times the real (or imaginary, by convention) part of its forward scattering amplitude, because extinction is the interference of the forward scattered wave with the incident wave.",
+  []
+ ],
+ [
   "Light year",
   "The distance light travels in a year, about 9.46 trillion km.",
   [
