@@ -18479,5 +18479,25 @@ window.RNLEARN_GLOSSARY = [
   "Nash equilibrium",
   "A set of strategies in a game in which no player can do better by changing their own strategy alone.",
   []
+ ],
+ [
+  "Score function",
+  "The gradient of the logarithm of a probability density, pointing in the direction in which the density increases fastest.",
+  []
+ ],
+ [
+  "Score matching",
+  "A method for learning the score function of a data distribution from samples, without knowing the density itself.",
+  []
+ ],
+ [
+  "Noise schedule",
+  "In a diffusion model, the fixed plan of how much noise is added to the data at each step of the forward process.",
+  []
+ ],
+ [
+  "Classifier-free guidance",
+  "A technique that steers a conditional diffusion model towards its prompt by extrapolating from its unconditional prediction to its conditional one.",
+  []
  ]
 ];

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diffusion Models — RNLearn</title>
+  <meta name="description" content="Destroying data with noise and learning to undo it: noise schedules, scores and score matching, DDPM and DDIM sampling, training a denoiser, latent diffusion and guidance.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/diffusion-models.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diffusion Models — RNLearn">
+  <meta property="og:description" content="Destroying data with noise and learning to undo it: noise schedules, scores and score matching, DDPM and DDIM sampling, training a denoiser, latent diffusion and guidance.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/diffusion-models.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diffusion Models — RNLearn">
+  <meta name="twitter:description" content="Destroying data with noise and learning to undo it: noise schedules, scores and score matching, DDPM and DDIM sampling, training a denoiser, latent diffusion and guidance.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Diffusion Models",
+    "description": "Destroying data with noise and learning to undo it: noise schedules, scores and score matching, DDPM and DDIM sampling, training a denoiser, latent diffusion and guidance.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/diffusion-models.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Diffusion Models</h1>
+        <p class="article-standfirst">
+          To create an image from nothing, learn to remove noise a little at a time, then start from pure noise.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="generative-adversarial-networks.html">← Part 9: Generative Adversarial Networks</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Making Order from Noise</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Destroying Data Slowly</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Noise Schedule</a></li>
+              <li><a class="toc-link" href="#section-5">5. Scores: Which Way to the Data?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Running Time Backwards</a></li>
+              <li><a class="toc-link" href="#section-7">7. Learning the Denoiser</a></li>
+              <li><a class="toc-link" href="#section-8">8. From Prompts to Pictures</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the generative models behind today’s text-to-image systems. We destroy data with noise, find the direction that leads back, generate by reversing the noise, and train a small denoiser, then see how prompts steer generation.</p>
+            <p><strong>You need:</strong> <a href="generative-adversarial-networks.html">Part 9</a>; <a href="autoencoders.html">Part 8</a> helps for Section 8.</p>
+            <p><strong>Try:</strong> four interactive figures: forward noising, the score field, reverse sampling and a learned denoiser, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Making Order from Noise</h2>
+            <p>Drop ink into water and it spreads until the water is evenly tinted; the reverse never happens by itself. Diffusion models learn to run this kind of process backwards: starting from random noise, they remove it step by step until a sample of the data appears. They now power most image, video and audio generators. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 10 covers diffusion models. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From score matching to latent diffusion, 2005 to 2022.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Destroying Data Slowly</h2>
+            <p>Jascha Sohl-Dickstein and colleagues, inspired by non-equilibrium thermodynamics, defined a forward process that turns data into noise in many small steps, and trained a network to reverse each step. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Because each forward step adds only a little Gaussian noise, each reverse step is a small, learnable correction.</p>
+            <figure class="fig" data-fig="fig-lw10-fwd">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Forward noising.</strong> Points from a spiral after t steps of added noise. Change the step.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Noise Schedule</h2>
+            <p>The schedule fixes how much noise is added at each step. At the end, the data are indistinguishable from a standard normal distribution, which is easy to sample. A useful property is that a point at any step can be produced in one go from the original, as a weighted sum of the data and fresh noise, so training never has to simulate the whole chain. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Scores: Which Way to the Data?</h2>
+            <p>Aapo Hyvärinen showed how to learn the score, the gradient of the log-density, without knowing the density’s normalising constant. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Pascal Vincent proved that training a model to denoise is a form of score matching. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Yang Song and Stefano Ermon generated images by following learned scores at a sequence of decreasing noise levels. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw10-score">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The score field.</strong> Arrows showing the direction towards the data at each noise level. Change the noise level.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Running Time Backwards</h2>
+            <p>Jonathan Ho, Ajay Jain and Pieter Abbeel trained a network simply to predict the noise added to an image, and sampled by removing predicted noise step by step with a little fresh randomness; the images rivalled those of GANs. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Jiaming Song, Chenlin Meng and Stefano Ermon gave a deterministic sampler that needs far fewer steps, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> and Yang Song and colleagues unified these methods as stochastic differential equations. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw10-rev">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Generating by reversing the noise.</strong> Noise points moving into samples of the spiral. Choose a sampler and step through the process.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Learning the Denoiser</h2>
+            <p>The training loss is ordinary least squares on predicted noise, so diffusion models train steadily, without the adversarial game of GANs, and they tend to cover all of the data rather than collapsing to a few modes. Their main cost is sampling, which needs many network evaluations. Prafulla Dhariwal and Alex Nichol showed diffusion models surpassing GANs on standard image benchmarks. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw10-learn">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Learning a denoiser.</strong> Samples from a small diffusion model trained on two-hump data. Train in steps.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. From Prompts to Pictures</h2>
+            <p>Robin Rombach and colleagues ran diffusion in the compact latent space of an autoencoder, cutting the cost enough for text-to-image models to run on ordinary hardware. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Jonathan Ho and Tim Salimans’s classifier-free guidance strengthens the influence of the text prompt by comparing predictions made with and without it. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> These systems raise questions of copyright, consent and misuse; Nicholas Carlini and colleagues showed that some training images can be regenerated almost exactly. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> Learning without a teacher has come a long way from Pearson’s clusters in <a href="finding-clusters.html">Part 1</a>.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Signal left</div>
+              <p>If each step keeps 98 % of the signal’s variance, how much remains after 50 steps?</p>
+              <details><summary>Show solution</summary>
+              <p>0.98<sup>50</sup> ≈ 36 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: One-shot noising</div>
+              <p>With 81 % of variance left, write x<sub>t</sub> in terms of x<sub>0</sub> and noise ε.</p>
+              <details><summary>Show solution</summary>
+              <p>x<sub>t</sub> = 0.9 x<sub>0</sub> + √0.19 ε ≈ 0.9 x<sub>0</sub> + 0.436 ε.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Recovering the data</div>
+              <p>x<sub>t</sub> = 1.5 with 0.9 x<sub>0</sub> + 0.436 ε, and the predicted ε is 0.5. Estimate x<sub>0</sub>.</p>
+              <details><summary>Show solution</summary>
+              <p>(1.5 − 0.218)/0.9 ≈ 1.42.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Score of a bell</div>
+              <p>For a normal density with mean 0 and variance 1, what is the score at x = 2?</p>
+              <details><summary>Show solution</summary>
+              <p>d/dx (−x²/2) = −x = −2: pointing back towards the centre.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Sampling cost</div>
+              <p>1000 steps, 50 ms per network call. Time per image? With a 50-step sampler?</p>
+              <details><summary>Show solution</summary>
+              <p>50 s against 2.5 s.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Guidance</div>
+              <p>Unconditional prediction 0.2, prompt-conditioned 0.5, guidance weight 3. Guided prediction 0.2 + 3 × (0.5 − 0.2)?</p>
+              <details><summary>Show solution</summary>
+              <p>1.1: pushed further in the prompt’s direction.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Speed.</strong> High-quality samples in one or a few steps.</li>
+                <li><strong>Memorisation.</strong> When do models copy their training data?</li>
+                <li><strong>Provenance.</strong> Marking and detecting generated media.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Dissolving.</strong> In Figure 3, find the step at which the spiral disappears.</li>
+                <li><strong>Arrows.</strong> In Figure 4, watch the field sharpen as noise falls.</li>
+                <li><strong>Samplers.</strong> In Figure 5, compare the two samplers’ paths.</li>
+                <li><strong>Training.</strong> In Figure 6, train until both humps look right.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Image generators paste together stored pictures. <strong>Reality:</strong> They learn to denoise, though some can reproduce training images.</li>
+                <li><strong>Myth:</strong> The noise is just a trick. <strong>Reality:</strong> It defines the whole learning problem.</li>
+                <li><strong>Myth:</strong> Diffusion models train like GANs. <strong>Reality:</strong> They use a simple least-squares loss.</li>
+                <li><strong>Myth:</strong> Generation is instant. <strong>Reality:</strong> It takes many steps, though samplers keep getting faster.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Diffusion models learn to reverse a gradual noising process.</li>
+                <li>Predicting noise is equivalent to estimating the score.</li>
+                <li>Sampling removes noise step by step, randomly or deterministically.</li>
+                <li>Training is steady and covers the whole data distribution.</li>
+                <li>Latent diffusion and guidance made text-to-image generation practical.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jascha Sohl-Dickstein</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Diffusion</td>
+                <td style="padding:0.6rem 0.8rem;">Researcher who introduced diffusion probabilistic models.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Surya Ganguli</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Diffusion</td>
+                <td style="padding:0.6rem 0.8rem;">Neuroscientist and physicist, co-author of the first diffusion model paper.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Aapo Hyvärinen</td>
+                <td style="padding:0.6rem 0.8rem;">Finland</td>
+                <td style="padding:0.6rem 0.8rem;">Score matching</td>
+                <td style="padding:0.6rem 0.8rem;">Statistician who introduced score matching.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stefano Ermon</td>
+                <td style="padding:0.6rem 0.8rem;">Italy</td>
+                <td style="padding:0.6rem 0.8rem;">Score models</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist working on score-based generative models.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jonathan Ho</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">DDPM</td>
+                <td style="padding:0.6rem 0.8rem;">Researcher and lead author of denoising diffusion probabilistic models.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on diffusion models.</p>
+            <figure class="fig" data-fig="fig-quiz-lw10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Yang, L. et al.</strong> (2023). "Diffusion models: A comprehensive survey of methods and applications." <em>ACM Computing Surveys</em>, 56(4): 105.</li>
+              <li id="ref-2"><strong>Sohl-Dickstein, J., Weiss, E., Maheswaranathan, N. &amp; Ganguli, S.</strong> (2015). "Deep unsupervised learning using nonequilibrium thermodynamics." <em>Proceedings of the 32nd International Conference on Machine Learning</em>, 2256–2265.</li>
+              <li id="ref-3"><strong>Ho, J., Jain, A. &amp; Abbeel, P.</strong> (2020). "Denoising diffusion probabilistic models." <em>Advances in Neural Information Processing Systems</em>, 33: 6840–6851.</li>
+              <li id="ref-4"><strong>Hyvärinen, A.</strong> (2005). "Estimation of non-normalized statistical models by score matching." <em>Journal of Machine Learning Research</em>, 6: 695–709.</li>
+              <li id="ref-5"><strong>Vincent, P.</strong> (2011). "A connection between score matching and denoising autoencoders." <em>Neural Computation</em>, 23(7): 1661–1674.</li>
+              <li id="ref-6"><strong>Song, Y. &amp; Ermon, S.</strong> (2019). "Generative modeling by estimating gradients of the data distribution." <em>Advances in Neural Information Processing Systems</em>, 32.</li>
+              <li id="ref-7"><strong>Song, J., Meng, C. &amp; Ermon, S.</strong> (2021). "Denoising diffusion implicit models." <em>International Conference on Learning Representations</em>. arXiv:2010.02502.</li>
+              <li id="ref-8"><strong>Song, Y. et al.</strong> (2021). "Score-based generative modeling through stochastic differential equations." <em>International Conference on Learning Representations</em>. arXiv:2011.13456.</li>
+              <li id="ref-9"><strong>Dhariwal, P. &amp; Nichol, A.</strong> (2021). "Diffusion models beat GANs on image synthesis." <em>Advances in Neural Information Processing Systems</em>, 34: 8780–8794.</li>
+              <li id="ref-10"><strong>Rombach, R., Blattmann, A., Lorenz, D., Esser, P. &amp; Ommer, B.</strong> (2022). "High-resolution image synthesis with latent diffusion models." <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</em>, 10684–10695.</li>
+              <li id="ref-11"><strong>Ho, J. &amp; Salimans, T.</strong> (2022). "Classifier-free diffusion guidance." arXiv:2207.12598.</li>
+              <li id="ref-12"><strong>Carlini, N. et al.</strong> (2023). "Extracting training data from diffusion models." <em>Proceedings of the 32nd USENIX Security Symposium</em>, 5253–5270.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="generative-adversarial-networks.html">← Part 9: Generative Adversarial Networks</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/diffusion-models.js"></script>
+</body>
+</html>
