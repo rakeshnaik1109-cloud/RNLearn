@@ -17973,5 +17973,34 @@ window.RNLEARN_GLOSSARY = [
   "Wildland–urban interface",
   "The zone where homes and other buildings meet or mix with flammable vegetation.",
   []
+ ],
+ [
+  "Cost–loss ratio",
+  "The cost of protective action divided by the loss it would avoid; acting is worthwhile when the event probability exceeds it.",
+  []
+ ],
+ [
+  "Sendai Framework",
+  "The United Nations framework for disaster risk reduction from 2015 to 2030, with seven global targets.",
+  []
+ ],
+ [
+  "Loss exceedance curve",
+  "A curve showing the loss that is exceeded, on average, once in a given number of years.",
+  [
+   "loss exceedance curves"
+  ]
+ ],
+ [
+  "Catastrophe bond",
+  "A bond whose investors lose their principal if a specified disaster occurs, transferring risk to capital markets.",
+  [
+   "catastrophe bonds"
+  ]
+ ],
+ [
+  "Benefit–cost ratio",
+  "The discounted benefits of a measure divided by its cost.",
+  []
  ]
 ];
