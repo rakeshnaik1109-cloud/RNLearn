@@ -17814,5 +17814,32 @@ window.RNLEARN_GLOSSARY = [
   "Building back better",
   "Using recovery after a disaster to rebuild more safely and reduce future risk.",
   []
+ ],
+ [
+  "Peak ground acceleration",
+  "The largest acceleration of the ground during an earthquake at a site, often given as a fraction of gravity.",
+  []
+ ],
+ [
+  "Omori’s law",
+  "The rate of aftershocks decays roughly in inverse proportion to the time since the mainshock.",
+  []
+ ],
+ [
+  "Båth’s law",
+  "The largest aftershock is typically about 1.2 magnitude units smaller than the mainshock.",
+  []
+ ],
+ [
+  "Fragility curve",
+  "A curve giving the probability that a structure reaches a damage state at each level of shaking or load.",
+  [
+   "fragility curves"
+  ]
+ ],
+ [
+  "Probabilistic seismic hazard analysis",
+  "A method combining all possible earthquakes to estimate the probability of exceeding each level of shaking at a site.",
+  []
  ]
 ];
