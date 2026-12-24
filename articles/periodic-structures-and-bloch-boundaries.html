@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle — RNLearn</title>
+  <meta name="description" content="Bloch’s theorem and Bloch boundaries, a Bragg mirror’s bands against the exact formula, a photonic crystal against a plane-wave expansion, sub-pixel averaging, and SPR at an angle by FDTD.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/periodic-structures-and-bloch-boundaries.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle — RNLearn">
+  <meta property="og:description" content="Bloch’s theorem and Bloch boundaries, a Bragg mirror’s bands against the exact formula, a photonic crystal against a plane-wave expansion, sub-pixel averaging, and SPR at an angle by FDTD.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/periodic-structures-and-bloch-boundaries.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle — RNLearn">
+  <meta name="twitter:description" content="Bloch’s theorem and Bloch boundaries, a Bragg mirror’s bands against the exact formula, a photonic crystal against a plane-wave expansion, sub-pixel averaging, and SPR at an angle by FDTD.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle",
+    "description": "Bloch’s theorem and Bloch boundaries, a Bragg mirror’s bands against the exact formula, a photonic crystal against a plane-wave expansion, sub-pixel averaging, and SPR at an angle by FDTD.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/periodic-structures-and-bloch-boundaries.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle</h1>
+        <p class="article-standfirst">
+          Mirrors, gratings, photonic crystals and arrays of nanorods all repeat, and Bloch’s theorem lets one unit cell stand for the whole. With a boundary that carries a phase, FDTD computes band diagrams, finds band gaps and lights a silver film at an angle to reproduce a surface plasmon resonance.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>18 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 10 of 14)</div>
+  <div class="series-banner-links">
+    <a href="drude-lorentz-silver-and-gold.html">← Part 9: Dispersive Materials II: Drude–Lorentz Silver and Gold, Surface Plasmons and SPR Sensors</a>
+    <a href="near-to-far-field.html">Part 11: Near to Far Field: Radiation Patterns and Scattering, Absorption and Extinction Cross-Sections →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. One Cell Instead of Millions</a></li>
+              <li><a class="toc-link" href="#section-2">2. Bloch’s Theorem</a></li>
+              <li><a class="toc-link" href="#section-3">3. Periodic and Bloch Boundaries</a></li>
+              <li><a class="toc-link" href="#section-4">4. Fixed k, Not Fixed Angle</a></li>
+              <li><a class="toc-link" href="#section-5">5. A Bragg Mirror’s Bands</a></li>
+              <li><a class="toc-link" href="#section-6">6. Photonic Crystals</a></li>
+              <li><a class="toc-link" href="#section-7">7. Light at an Angle: SPR by FDTD</a></li>
+              <li><a class="toc-link" href="#section-8">8. Gratings and Diffraction Orders</a></li>
+              <li><a class="toc-link" href="#section-9">9. Practical Rules</a></li>
+              <li><a class="toc-link" href="#section-10">10. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-11">11. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-12">12. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-13">13. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-14">14. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-15">15. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-16">16. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-17">17. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> periodic structures: Bragg mirrors, photonic crystals, gratings and arrays of nanorods. We meet Bloch’s theorem, turn it into a boundary condition that lets one unit cell stand for an infinite structure, compute the band structure of a Bragg mirror and of a 2D photonic crystal and check them against an exact formula and an independent plane-wave method, and finally light a silver film at an angle in FDTD to reproduce the surface plasmon resonance of Part 9.</p>
+            <p><strong>You need:</strong> <a href="fdtd-in-two-dimensions.html">Part 6</a> (the 2D grids), <a href="sources-and-measurements.html">Part 5</a> (running Fourier transforms) and <a href="drude-lorentz-silver-and-gold.html">Part 9</a> (the silver fit and the Kretschmann sensor).</p>
+            <p><strong>Try:</strong> four interactive figures: see the phase a tilted wave picks up across one cell, compute a Bragg mirror’s bands in your browser, change the rods of a photonic crystal and watch its band gap open and close, and test yourself in the quiz. Three Python programs and six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. One Cell Instead of Millions</h2>
+            <p>Many of the structures that matter in photonics repeat: the layers of a dielectric mirror, the grooves of a grating, the holes of a photonic crystal fibre, the posts of a metasurface, and the tilted silver nanorods of a glancing-angle-deposited SERS film, which stand on a roughly regular grid a hundred or so nanometres apart. Simulating a whole film is impossible; even a square millimetre holds tens of millions of rods. But if the structure is periodic, the fields are periodic too, apart from a known phase, and one unit cell holds all the information.</p>
+            <p>This part builds the boundary condition that makes that work, and uses it to compute two things that only periodic structures have: band diagrams, which say which frequencies can travel through a crystal in which directions, and responses to light at an angle, which this series needs for gratings, SPR and SERS substrates alike.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 10 adds periodic boundaries; Part 11 then turns near fields into far fields.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. Bloch’s Theorem</h2>
+            <p>In 1928 Felix Bloch showed that an electron in a crystal moves in waves of a special form, and the same holds for light in any structure that repeats with a lattice vector <strong>a</strong>: <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">Bloch’s theorem</div>
+              $$\mathbf E(\mathbf r) = \mathbf u_{\mathbf k}(\mathbf r)\,e^{i\mathbf k\cdot\mathbf r}, \quad \mathbf u_{\mathbf k}(\mathbf r+\mathbf a) = \mathbf u_{\mathbf k}(\mathbf r) \qquad\Longrightarrow\qquad \mathbf E(\mathbf r + \mathbf a) = e^{i\mathbf k\cdot\mathbf a}\,\mathbf E(\mathbf r)$$
+            </div>
+            <p>Each mode is a periodic pattern times a plane wave with a Bloch wavevector <strong>k</strong>. Shifting by one period multiplies the field by a phase. Wavevectors that differ by a reciprocal lattice vector, 2π/<em>a</em> in 1D, describe the same mode, so all of them can be taken from one Brillouin zone, −π/<em>a</em> &lt; <em>k</em> ≤ π/<em>a</em>. For each <strong>k</strong> the modes have a discrete set of frequencies, the bands; plotting them against <strong>k</strong> gives the band diagram.</p>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Periodic and Bloch Boundaries</h2>
+            <p>In FDTD the theorem becomes a rule for the edges of the grid. Wherever an update needs a field one node beyond the right edge, it takes the field at the left edge, times <em>e</em><sup><em>ik</em><sub>x</sub><em>L</em></sup>; wherever it needs a field before the left edge, it takes the right edge’s, divided by the same factor. Nothing else in the code changes. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>At normal incidence, or for <em>k</em> = 0, the factor is 1 and the boundary is plainly periodic, which is what Part 9 used for the plasmon ring-down. For any other <strong>k</strong> the factor is complex, so the fields must be complex too. That doubles the memory and the work but nothing else; the update equations are the same, applied to complex numbers. An alternative keeps real fields and runs two simulations whose sources are 90° apart in phase, combining them at the boundary: the sine–cosine method. Figure 2 shows where the phase comes from: a plane wave at an angle crosses the cell, and its crests arrive at the right edge later than at the left.</p>
+            <figure class="fig" data-fig="fig-fdtd10-bloch">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Why the boundary carries a phase.</strong> A plane wave at an angle crosses three copies of a cell. The field at each edge is the field one period back, times a phase that grows with the angle. Only the middle cell is simulated.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Fixed k, Not Fixed Angle</h2>
+            <p>A Bloch boundary fixes the wavevector along the period, <em>k</em><sub>x</sub>, for every frequency in the run. A plane wave of frequency ω in a medium of index <em>n</em> with that <em>k</em><sub>x</sub> travels at an angle given by sin θ = <em>k</em><sub>x</sub><em>c</em>/(<em>n</em>ω), so a broadband pulse sweeps through a range of angles as it sweeps through frequencies. That is fine for a band diagram, which is drawn against <strong>k</strong> anyway, and it is easy to account for when comparing with an exact answer: the exact calculation is simply done at each (ω, θ) pair. To get a spectrum at one fixed angle, one either runs single frequencies, or uses a split-field or “angle-updating” method designed for it, which are more involved. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>, <a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. A Bragg Mirror’s Bands</h2>
+            <p>The simplest periodic structure is a stack of two layers repeated, a Bragg mirror. Its band structure is known exactly. For layers of index <em>n</em><sub>1</sub>, <em>n</em><sub>2</sub> and thickness <em>d</em><sub>1</sub>, <em>d</em><sub>2</sub>, a Bloch wave of wavenumber <em>K</em> exists at frequency ω only if <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">The band structure of a two-layer stack</div>
+              $$\cos(KL) = \cos(k_1 d_1)\cos(k_2 d_2) - \frac12\left(\frac{n_1}{n_2} + \frac{n_2}{n_1}\right)\sin(k_1 d_1)\sin(k_2 d_2), \qquad k_i = \frac{n_i\,\omega}{c}, \quad L = d_1 + d_2$$
+            </div>
+            <p>When the right side lies outside [−1, 1] no real <em>K</em> fits: that frequency cannot travel, and it is reflected. These are the band gaps, or stop bands, which make a quarter-wave stack a mirror; Lord Rayleigh found them in 1887. For a quarter-wave stack, with <em>n</em><sub>1</sub><em>d</em><sub>1</sub> = <em>n</em><sub>2</sub><em>d</em><sub>2</sub>, the first gap has relative width (4/π) arcsin((<em>n</em><sub>2</sub> − <em>n</em><sub>1</sub>)/(<em>n</em><sub>2</sub> + <em>n</em><sub>1</sub>)). The first program simulates one unit cell, 100 nm of <em>n</em> = 1.5 and 60 nm of <em>n</em> = 2.5, at ten wavenumbers across the zone, rings each with a short kick and reads the frequencies from the spectrum, as Part 7 did for the metal box.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+
+# The band structure of a Bragg mirror from FDTD with a Bloch-periodic boundary. One unit cell
+# (100 nm of n = 1.5, then 60 nm of n = 2.5) is simulated with complex fields; the value just past
+# the right edge is the value at the left edge times exp(i K L). A pulse rings every Bloch mode
+# with that K, and the ringing frequencies are compared with the exact band structure
+#   cos(K L) = cos(k1 d1) cos(k2 d2) - (1/2)(n1/n2 + n2/n1) sin(k1 d1) sin(k2 d2).
+n1, n2, d1, d2 = 1.5, 2.5, 100e-9, 60e-9
+L, S = d1 + d2, 0.5
+c0 = 299_792_458.0
+
+def exact_bands(K, fmax):
+    """Frequencies (in units of c/L) of the Bloch modes with wavenumber K, below fmax."""
+    def g(f):
+        w = 2 * np.pi * f / L                       # w/c
+        return (np.cos(n1 * w * d1) * np.cos(n2 * w * d2)
+                - 0.5 * (n1 / n2 + n2 / n1) * np.sin(n1 * w * d1) * np.sin(n2 * w * d2) - np.cos(K * L))
+    fs = np.linspace(1e-4, fmax, 4000)
+    v = g(fs)
+    return [brentq(g, fs[i], fs[i + 1]) for i in range(len(fs) - 1) if v[i] * v[i + 1] &lt; 0]
+
+def fdtd_bands(K, dx, nmodes=4):
+    N = int(round(L / dx))
+    steps = int(2 ** 15 * 4e-9 / dx)               # the same physical time (5.5 ps) at every resolution
+    x = np.arange(N) * dx
+    eps = np.where(x &lt; d1, n1 ** 2, n2 ** 2)       # E nodes: layer 1, then layer 2 ...
+    eps[0] = eps[int(round(d1 / dx))] = (n1 ** 2 + n2 ** 2) / 2   # ... and the average on each interface
+    ph = np.exp(1j * K * L)                         # the Bloch phase across one cell
+    e, h = np.zeros(N, complex), np.zeros(N, complex)
+    rng = np.random.default_rng(3)
+    src, probes = rng.integers(0, N, 3), rng.integers(0, N, 4)
+    rec = np.zeros((steps, len(probes)), complex)
+    for n in range(steps):
+        e_next = np.append(e[1:], e[0] * ph)        # E one node to the right, wrapped with the phase
+        h += S * (e_next - e)
+        h_prev = np.insert(h[:-1], 0, h[-1] / ph)   # H one node to the left
+        e += S / eps * (h - h_prev)
+        if n &lt; 60:
+            e[src] += np.exp(-((n - 30) / 8) ** 2)  # a short kick containing every frequency
+        rec[n] = e[probes]
+    dt = S * dx / c0
+    spec = np.abs(np.fft.fft(rec * np.hanning(steps)[:, None], axis=0)).sum(axis=1)
+    f = np.fft.fftfreq(steps, dt) * L / c0          # frequency in units of c/L
+    found = []
+    for i in range(1, steps // 2 - 1):
+        if spec[i] &gt; spec[i - 1] and spec[i] &gt;= spec[i + 1] and spec[i] &gt; 1e-3 * spec[1:steps // 2].max() and f[i] &lt; 1.0:
+            y0, y1, y2 = np.log(spec[i - 1:i + 2])
+            found.append(f[i] + 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2) * (f[1] - f[0]))
+    return found[:nmodes]
+
+Ks = np.linspace(0, np.pi / L, 11)[1:]              # K = 0 itself holds the trivial static mode
+print(f"unit cell {L * 1e9:.0f} nm: quarter-wave layers for 600 nm (n1 d1 = n2 d2 = 150 nm)")
+keep = []
+for dx in [4e-9, 2e-9, 1e-9]:
+    err = 0.0
+    for K in Ks:
+        fd, ex = fdtd_bands(K, dx), exact_bands(K, 1.0)
+        m = min(len(fd), len(ex), 3)
+        err = max(err, np.max(np.abs(np.array(fd[:m]) - np.array(ex[:m]))))
+        if dx == 2e-9:
+            keep.append((K, fd, ex))
+    print(f"  {dx * 1e9:.0f} nm cells: largest error in f L/c over the lowest three bands {err:.1e}")
+
+# The first band gap, at the edge of the zone K = pi/L
+ex_edge = exact_bands(np.pi / L, 1.0)
+fd_edge = fdtd_bands(np.pi / L, 1e-9)
+lo, hi = ex_edge[0], ex_edge[1]
+print(f"first gap, exact: f L/c from {lo:.5f} to {hi:.5f}, centred on {L / ((lo + hi) / 2) * 1e9:.1f} nm, "
+      f"relative width {2 * (hi - lo) / (hi + lo):.4f}")
+print(f"first gap, FDTD (1 nm cells): from {fd_edge[0]:.5f} to {fd_edge[1]:.5f}")
+print(f"quarter-wave formula for the width: (4/pi) asin((n2 - n1)/(n2 + n1)) = {4 / np.pi * np.arcsin((n2 - n1) / (n2 + n1)):.4f}")
+
+fig, ax = plt.subplots(figsize=(6, 4))
+KK = np.linspace(0.002, 1, 200) * np.pi / L
+for b in range(4):
+    ax.plot(KK * L / np.pi, [exact_bands(k, 1.3)[b] for k in KK], "k-", lw=1)  # bands 1-4
+for K, fd, ex in keep:
+    ax.plot([K * L / np.pi] * len(fd), fd, "o", color="C3", ms=5)
+ax.axhspan(lo, hi, color="C1", alpha=0.2, label="first band gap")
+ax.set_xlabel("Bloch wavenumber K L / pi"); ax.set_ylabel("frequency f L / c")
+ax.set_title("Bragg mirror bands: exact (lines) and FDTD (dots)", fontsize=10)
+ax.legend(fontsize=8, loc="lower right")
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>Every FDTD frequency in the lowest three bands agrees with the exact formula within 1.3 × 10<sup>−3</sup> of <em>c</em>/<em>L</em> at 4 nm cells, 3.6 × 10<sup>−4</sup> at 2 nm and 1.1 × 10<sup>−4</sup> at 1 nm: second-order convergence, thanks to giving each interface node the mean of the two permittivities. The first gap runs from 0.22377 to 0.30956 in units of <em>c</em>/<em>L</em>, centred on 600 nm as designed, with a relative width of 0.3217, which is the quarter-wave formula to four digits; FDTD puts its edges at 0.22373 and 0.30951. One practical detail mattered: the frequency resolution of a ringing record is one over its length, so the finer grids, with their shorter time steps, must run for more steps to cover the same 5.5 ps.</p>
+            <figure class="fig" data-fig="fig-fdtd10-bragg">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A Bragg mirror’s bands in your browser.</strong> Each red column is an FDTD run on one unit cell with a Bloch boundary; the lines are the exact bands and the shaded strip the first band gap. Make the two indices equal and the gap closes.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Photonic Crystals</h2>
+            <p>In 1987 Eli Yablonovitch and Sajeev John independently proposed that a structure periodic in two or three dimensions could have a band gap in every direction at once, a photonic band gap, which would stop spontaneous emission and trap light at defects. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>, <a class="cite" href="#ref-6">6</a>]</span> The textbook 2D example, from Joannopoulos and colleagues, is a square lattice of alumina rods (ε = 8.9) of radius 0.2<em>a</em> in air, which has a gap for TM light, with <em>E</em> along the rods, between its first and second bands. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <p>The second program computes its bands in two independent ways. The first is FDTD on one unit cell with Bloch boundaries in both <em>x</em> and <em>y</em>, rung at 19 wavevectors along the edge of the irreducible zone, Γ → X → M → Γ. The second is a plane-wave expansion: the field and the permittivity are written as Fourier series over the reciprocal lattice, which turns Maxwell’s equations into a matrix eigenvalue problem, solved here with 625 plane waves. The two share nothing except Maxwell’s equations. The FDTD is run with staircased rods and with sub-pixel averaging, in which each <em>E</em><sub>z</sub> node takes the mean permittivity of its cell, the right average for a field parallel to the surface. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import eigh
+from scipy.special import j1
+
+# Bands of a 2D photonic crystal: a square lattice of alumina rods (eps = 8.9, radius 0.2a) in
+# air, TM polarisation (Ez along the rods). FDTD with Bloch boundaries in x and y on one unit
+# cell, compared with a plane-wave expansion (PWE) solved in the same program. Units: a = c = 1.
+eps_rod, r, S = 8.9, 0.2, 0.5
+
+def path(npts=6):
+    """Gamma -&gt; X -&gt; M -&gt; Gamma, as wavevectors (in units of 2 pi / a) and a distance along the path."""
+    G, X, M = np.array([0, 0]), np.array([0.5, 0]), np.array([0.5, 0.5])
+    pts, s = [], []
+    for A, B in [(G, X), (X, M), (M, G)]:
+        for t in np.linspace(0, 1, npts, endpoint=False):
+            pts.append(A + t * (B - A))
+    pts.append(G)
+    pts = np.array(pts)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    return pts, s
+
+def pwe(k, nmax=12, nb=4):
+    """TM bands by plane waves: |k+G|^2 E_G = w^2 sum_G' eps(G-G') E_G' (frequencies in c/a)."""
+    m = np.arange(-nmax, nmax + 1)
+    gx, gy = [q.ravel() for q in np.meshgrid(m, m, indexing="ij")]
+    dgx, dgy = gx[:, None] - gx[None, :], gy[:, None] - gy[None, :]
+    gg = 2 * np.pi * np.hypot(dgx, dgy)
+    f = np.pi * r ** 2                                   # filling fraction (a = 1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        shape = np.where(gg &gt; 0, 2 * j1(gg * r) / (gg * r), 1.0)
+    epsG = np.where(gg &gt; 0, (eps_rod - 1) * f * shape, 1 + (eps_rod - 1) * f)
+    kg = 2 * np.pi * np.hypot(k[0] + gx, k[1] + gy)
+    w2 = eigh(np.diag(kg ** 2), epsG, eigvals_only=True)[:nb]
+    return np.sqrt(np.abs(w2)) / (2 * np.pi)
+
+def eps_grid(N, average):
+    """Permittivity at the Ez nodes of an N x N unit cell, rod centred in the cell. With average=True
+    each node gets the mean eps over its cell (sub-pixel averaging, right for E along the surface)."""
+    sub = 8 if average else 1
+    o = (np.arange(sub) + 0.5) / sub - 0.5 if average else np.array([0.0])
+    x = (np.arange(N)[:, None] + o[None, :]) / N - 0.5           # node positions and sub-samples
+    X = x[:, None, :, None]; Y = x[None, :, None, :]
+    inside = (X ** 2 + Y ** 2) &lt; r ** 2
+    return 1 + (eps_rod - 1) * inside.mean(axis=(2, 3))
+
+def fdtd(k, N, average, nb=4):
+    dx = 1.0 / N
+    eps = eps_grid(N, average)
+    px, py = np.exp(2j * np.pi * k[0]), np.exp(2j * np.pi * k[1])   # Bloch phases across one cell
+    ez = np.zeros((N, N), complex); hx = np.zeros_like(ez); hy = np.zeros_like(ez)
+    rng = np.random.default_rng(7)
+    si, pi_ = rng.integers(0, N, (5, 2)), rng.integers(0, N, (6, 2))
+    steps = 2 ** 14 * N // 20
+    dt = S * dx
+    rec = np.zeros((steps, len(pi_)), complex)
+    for n in range(steps):
+        ez_xp = np.roll(ez, -1, 0); ez_xp[-1] *= px            # Ez at i+1, wrapped with the Bloch phase
+        ez_yp = np.roll(ez, -1, 1); ez_yp[:, -1] *= py
+        hx -= S * (ez_yp - ez)                                   # Hx at (i, j+1/2)
+        hy += S * (ez_xp - ez)                                   # Hy at (i+1/2, j)
+        hy_xm = np.roll(hy, 1, 0); hy_xm[0] /= px
+        hx_ym = np.roll(hx, 1, 1); hx_ym[:, 0] /= py
+        ez += S / eps * ((hy - hy_xm) - (hx - hx_ym))
+        if n &lt; 80:
+            ez[si[:, 0], si[:, 1]] += np.exp(-((n - 40) / 10) ** 2) * np.cos(2 * np.pi * 0.4 * n * dt)
+        rec[n] = ez[pi_[:, 0], pi_[:, 1]]
+    spec = np.abs(np.fft.fft(rec * np.hanning(steps)[:, None], axis=0)) ** 2
+    spec = spec.sum(axis=1)
+    f = np.fft.fftfreq(steps, dt)
+    found = []
+    top = spec[1:steps // 2].max()
+    for i in range(2, steps // 2 - 1):
+        if spec[i] &gt; spec[i - 1] and spec[i] &gt;= spec[i + 1] and spec[i] &gt; 1e-6 * top and 0.01 &lt; f[i] &lt; 0.9:
+            y0, y1, y2 = np.log(spec[i - 1:i + 2])
+            found.append(f[i] + 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2) * (f[1] - f[0]))
+    return np.array(found[:nb])
+
+pts, s = path()
+ref = np.array([pwe(k) for k in pts])
+print("plane-wave expansion with 625 and 961 plane waves: band 1 at X, band 2 at M:",
+      np.round([pwe([0.5, 0], nmax=12)[0], pwe([0.5, 0.5], nmax=12)[1]], 4),
+      np.round([pwe([0.5, 0], nmax=15)[0], pwe([0.5, 0.5], nmax=15)[1]], 4))
+gap = (ref[:, 0].max(), ref[:, 1].min())
+print(f"PWE: TM gap from {gap[0]:.4f} to {gap[1]:.4f} c/a, relative width {2 * (gap[1] - gap[0]) / (gap[1] + gap[0]):.3f}")
+res = {}
+for N in [16, 32]:
+    for avg in [False, True]:
+        fd = [fdtd(k, N, avg) for k in pts]
+        # at Gamma the lowest band has zero frequency, which a ringing cannot show: compare the rest
+        pairs = [(f, rk[rk &gt; 0.01]) for f, rk in zip(fd, ref)]
+        err = max(np.max(np.abs(f[:2] - rk[:2])) for f, rk in pairs)
+        g = (max(f[0] for f, rk in pairs if len(rk) == 4), min(f[1] for f, rk in pairs if len(rk) == 4))
+        res[(N, avg)] = fd
+        print(f"FDTD {N} x {N} cells, {'sub-pixel averaged' if avg else 'staircased'}: largest error in bands 1-2 "
+              f"{err:.4f} c/a; gap {g[0]:.4f} to {g[1]:.4f}")
+
+fig, ax = plt.subplots(figsize=(6, 4))
+for b in range(4):
+    ax.plot(s, ref[:, b], "k-", lw=1, label="plane-wave expansion" if b == 0 else None)
+for (N, avg), col, mk in [((16, False), "C3", "x"), ((32, True), "C0", "o")]:
+    for q, f in zip(s, res[(N, avg)]):
+        ax.plot([q] * len(f), f, mk, color=col, ms=4, mfc="none")
+    ax.plot([], [], mk, color=col, mfc="none", label=f"FDTD, {N} cells/a, {'averaged' if avg else 'staircased'}")
+ax.axhspan(*gap, color="C1", alpha=0.2)
+ax.set_xticks([0, s[6], s[12], s[-1]]); ax.set_xticklabels(["Γ", "X", "M", "Γ"])
+ax.set_ylabel("frequency (c/a)"); ax.set_ylim(0, 0.8); ax.legend(fontsize=7, loc="upper left")
+ax.set_title("TM bands of a square lattice of rods (eps = 8.9, r = 0.2a)", fontsize=10)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>The plane-wave expansion, converged to 10<sup>−4</sup> (625 and 961 plane waves agree), puts the gap from 0.3224 to 0.4425 <em>c</em>/<em>a</em>, a relative width of 31.4 per cent, as Joannopoulos and colleagues report. FDTD with 16 cells per period and staircased rods is far off: the largest error in bands 1 and 2 is 0.043 <em>c</em>/<em>a</em>, because a rod of radius 3.2 cells is a poor circle. Averaging the permittivity cuts that tenfold, to 0.0043. At 32 cells per period the staircased error is 0.0029 and the averaged one 0.0012, with the gap at 0.3226 to 0.4422. Averaging buys more than doubling the resolution, which in 2D costs eight times the work. Part 14 measures how the two converge.</p>
+            <figure class="fig" data-fig="fig-fdtd10-pc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A photonic crystal in your browser.</strong> Each change runs 19 FDTD simulations of one unit cell with sub-pixel averaging and draws the bands (circles) along Γ–X–M–Γ, with the TM band gap shaded. For the default rods the plane-wave bands are drawn as lines. Thin rods give no gap; very thick ones close it again.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Light at an Angle: SPR by FDTD</h2>
+            <p>Part 9 computed the Kretschmann resonance of a silver film on SF11 with the exact transfer matrix. The third program now simulates it, as a test of the Bloch boundary with a dispersive metal. The film is uniform along <em>x</em>, so the unit cell can be a single column of cells; with p-polarised light (<em>H</em><sub>z</sub>, <em>E</em><sub>x</sub>, <em>E</em><sub>y</sub>), every <em>x</em> derivative becomes a multiplication by the Bloch phase across one cell. <em>k</em><sub>x</sub> is set to the value of the resonance found in Part 9, 52.15° in SF11 at 633 nm. A sheet of current in the prism sends a pulse upward to the film and downward into the absorbing layer; a second run without the film gives the incident wave alone, and the difference at a monitor below the source is the reflected wave.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Surface plasmon resonance in the Kretschmann geometry simulated by FDTD: SF11 prism | 50 nm
+# silver | water, p-polarised light (Hz, Ex, Ey). Light arriving at an angle is not periodic with
+# the grid, but it is Bloch-periodic: every field at x + dx is the field at x times exp(i kx dx).
+# So one column of cells, with complex fields and that phase, simulates an infinite film lit at an
+# angle. kx is fixed; for each wavelength in the pulse the angle is then sin(theta) = kx/(n k0).
+# The result is checked against the exact transfer-matrix reflectance at the same (wavelength, angle).
+c0, hb = 299_792_458.0, 6.582119569e-16
+AG = dict(einf=1.3300, wp=9.1046, g=0.0270, lor=[(1.7357, 4.9531, 0.2304)])   # Part 9's silver fit
+n_p, n_s, d_m = 1.7786, 1.333, 50e-9
+theta0, lam0 = np.radians(52.15), 633e-9                 # the resonance angle found in Part 9
+kx = n_p * np.sin(theta0) * 2 * np.pi / lam0             # fixed tangential wavenumber
+
+def eps_ag(E):
+    e = AG["einf"] - AG["wp"] ** 2 / (E ** 2 + 1j * AG["g"] * E)
+    for de, E0, g in AG["lor"]:
+        e += de * E0 ** 2 / (E0 ** 2 - E ** 2 - 1j * g * E)
+    return e
+
+def tmm(lam, theta):
+    k0 = 2 * np.pi / lam
+    eps = [n_p ** 2 + 0j, eps_ag(1.23984e-6 / lam), n_s ** 2 + 0j]
+    kxl = k0 * n_p * np.sin(theta)
+    kz = [np.sqrt(e * k0 ** 2 - kxl ** 2 + 0j) for e in eps]
+    kz = [np.where(q.imag &lt; 0, -q, q) for q in kz]
+    r = lambda i, j: (kz[i] / eps[i] - kz[j] / eps[j]) / (kz[i] / eps[i] + kz[j] / eps[j])
+    ph = np.exp(2j * kz[1] * d_m)
+    return np.abs((r(0, 1) + r(1, 2) * ph) / (1 + r(0, 1) * r(1, 2) * ph)) ** 2
+
+def run(dy, with_metal, lam, S=0.5, T=1000e-15, npml=30):
+    dt = S * dy / c0
+    P = np.exp(1j * kx * dy)                              # Bloch phase across one cell (width dy)
+    n_pr, n_wa = int(round(500e-9 / dy)), int(round(1000e-9 / dy))
+    nm = int(round(d_m / dy))
+    N = npml + n_pr + nm + n_wa + npml                    # Ex nodes j = 0..N-1 along y; Ey, Hz at j+1/2
+    j0, j1 = npml + n_pr, npml + n_pr + nm                # metal: Ex rows j0..j1, Ey rows j0..j1-1
+    ex, ey, hz = np.zeros(N, complex), np.zeros(N - 1, complex), np.zeros(N - 1, complex)
+    # background permittivity: prism below, water above (or prism everywhere, for the reference)
+    yE, yH = np.arange(N), np.arange(N - 1) + 0.5
+    top = n_s ** 2 if with_metal else n_p ** 2
+    epsx = np.where(yE &lt; j0, n_p ** 2, top); epsy = np.where(yH &lt; j0, n_p ** 2, top)
+    wx = np.zeros(N); wy = np.zeros(N - 1)               # metal fraction of each node
+    if with_metal:
+        wx[j0 + 1:j1] = 1; wx[j0] = wx[j1] = 0.5          # Ex on the two faces: half metal
+        wy[j0:j1] = 1
+        epsx[j0] = (n_p ** 2 + 0) / 2; epsx[j1] = n_s ** 2 / 2   # the dielectric half of those nodes
+        epsx[j0 + 1:j1] = 0; epsy[j0:j1] = 0
+    # CPML at both ends (along y), as in Part 6
+    def prof(y):
+        d = np.clip(np.maximum(npml - y, y - (N - 1 - npml)) / npml, 0, 1)
+        sig, alp = 0.8 * 4 * d ** 3, 0.05 * (1 - d) * (d &gt; 0)
+        b = np.exp(-S * (sig + alp)); return b, np.where(sig &gt; 0, sig / (sig + alp + 1e-30) * (b - 1), 0)
+    bE, aE = prof(yE.astype(float)); bH, aH = prof(yH)
+    psH, psE = np.zeros(N - 1, complex), np.zeros(N - 2, complex)
+    # Drude-Lorentz currents (Part 9), each E node weighted by its metal fraction
+    poles = [((1 - AG["g"] / hb * dt / 2) / (1 + AG["g"] / hb * dt / 2), (AG["wp"] / hb * dt) ** 2 / (1 + AG["g"] / hb * dt / 2), 0.0)]
+    for de, E0, g in AG["lor"]:
+        w0, gg = E0 / hb, g / hb; q = 1 + gg * dt / 2
+        poles.append(((1 - gg * dt / 2) / q, de * (w0 * dt) ** 2 / q, (w0 * dt) ** 2 / q))
+    Jx = [np.zeros(N, complex) for _ in poles]; Px = [np.zeros(N, complex) for _ in poles]
+    Jy = [np.zeros(N - 1, complex) for _ in poles]; Py = [np.zeros(N - 1, complex) for _ in poles]
+    denx, deny = epsx + wx * AG["einf"], epsy + wy * AG["einf"]
+    # source: a sheet of Ex current in the prism, a pulse covering 560-740 nm
+    js, jm = npml + n_pr // 2, npml + n_pr // 4           # source row and monitor row (below it)
+    f_lo, f_hi = c0 / 760e-9, c0 / 540e-9
+    f0, tau = (f_lo + f_hi) / 2, np.sqrt(np.log(10)) / (np.pi * (f_hi - f_lo) / 2)
+    steps = int(T / dt)
+    w = 2 * np.pi * c0 / lam
+    F = np.zeros(len(lam), complex)
+    for n in range(steps):
+        # Hz at (x+1/2, y+1/2): dEy/dx - dEx/dy, with Ey(x+1) = P Ey(x)
+        dEx = ex[1:] - ex[:-1]; psH = bH * psH + aH * dEx
+        hz -= S * (ey * (P - 1) - (dEx + psH))
+        # Ex at (x+1/2, y): +dHz/dy;  Ey at (x, y+1/2): -dHz/dx, with Hz(x-1/2) = Hz(x+1/2)/P
+        dHz = hz[1:] - hz[:-1]; psE = bE[1:-1] * psE + aE[1:-1] * dHz
+        cx = np.zeros(N, complex); cx[1:-1] = S * (dHz + psE)
+        cy = -S * hz * (1 - 1 / P)
+        for E, curl, J, Pp, wgt, den in [(ex, cx, Jx, Px, wx, denx), (ey, cy, Jy, Py, wy, deny)]:
+            Js = 0
+            for k, (kk, b, w2) in enumerate(poles):
+                J[k] = kk * J[k] + b * E - w2 * Pp[k]
+                Pp[k] += J[k]
+                Js = Js + J[k]
+            E += (curl - wgt * Js) / den
+        t = (n + 1) * dt
+        ex[js] += np.exp(-((t - 5 * tau) / tau) ** 2) * np.sin(2 * np.pi * f0 * (t - 5 * tau))
+        F += hz[jm] * np.exp(1j * w * (n + 0.5) * dt)
+    return F
+
+lam = np.linspace(600e-9, 680e-9, 401)                  # the resonance is only a few nm wide
+theta = np.arcsin(kx / (n_p * 2 * np.pi / lam))
+print(f"kx fixed at {kx * 1e-6:.3f} per um: the angle runs from {np.degrees(theta[0]):.2f} deg at 600 nm "
+      f"to {np.degrees(theta[-1]):.2f} deg at 680 nm")
+R_exact = tmm(lam, theta)
+for dy in [2e-9, 1e-9]:
+    ref = run(dy, False, lam)
+    tot = run(dy, True, lam)
+    R = np.abs(tot - ref) ** 2 / np.abs(ref) ** 2
+    i, ix = np.argmin(R), np.argmin(R_exact)
+    half = lambda RR, k: lam[RR &lt; RR[k] + (1 - RR[k]) / 2]
+    wd, wx_ = half(R, i), half(R_exact, ix)
+    print(f"{dy * 1e9:.0f} nm cells: dip at {lam[i] * 1e9:.1f} nm (exact {lam[ix] * 1e9:.1f} nm), minimum R {R[i]:.4f} "
+          f"(exact {R_exact[ix]:.4f}), width {(wd[-1] - wd[0]) * 1e9:.1f} nm (exact {(wx_[-1] - wx_[0]) * 1e9:.1f} nm); "
+          f"largest |R - exact| {np.abs(R - R_exact).max():.3f}")
+
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+ax.plot(lam * 1e9, R, "C0", lw=2, label="FDTD, Bloch boundary, 1 nm cells")
+ax.plot(lam * 1e9, R_exact, "k:", lw=1.5, label="exact transfer matrix")
+ax2 = ax.twiny()
+ax2.set_xlim(ax.get_xlim()); tl = np.array([610, 630, 650, 670])
+ax2.set_xticks(tl); ax2.set_xticklabels([f"{np.degrees(np.arcsin(kx / (n_p * 2 * np.pi / (q * 1e-9)))):.1f}°" for q in tl])
+ax2.set_xlabel("angle in the prism at that wavelength", fontsize=8)
+ax.set_xlabel("wavelength (nm)"); ax.set_ylabel("reflectance, p-polarised"); ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()</code></pre>
+            <p>As the wavelength runs from 600 to 680 nm at fixed <em>k</em><sub>x</sub>, the angle runs from 48.5° to 58.0°, and the reflectance dips sharply at 633 nm, where both the exact calculation and FDTD put it. With 2 nm cells the dip reaches R = 0.1239 against the exact 0.1236, and the largest difference anywhere on the curve is 0.012, on the steep sides of a dip 3.6 nm wide; with 1 nm cells the dip reaches 0.1235 and the largest difference falls fourfold, to 0.003. A first version of the program ran for 200 fs and gave a dip that went to zero and was 5 nm wide: at fixed <em>k</em><sub>x</sub> the plasmon rings for about 100 fs, and a running Fourier transform that stops while a resonance still rings gives a wrong line shape. The run now lasts 1 ps.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Gratings and Diffraction Orders</h2>
+            <p>A grating of period Λ, lit by light of free-space wavelength λ at an angle θ<sub>i</sub>, sends light only into the directions where the tangential wavevector differs from the incident one by a whole number of 2π/Λ, the grating equation <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <div class="eq-box">
+              <div class="eq-name">The grating equation</div>
+              $$n_{\rm out}\sin\theta_m = n_{\rm in}\sin\theta_i + m\,\frac{\lambda}{\Lambda}, \qquad m = 0, \pm1, \pm2, \dots$$
+            </div>
+            <p>An order travels only if |sin θ<sub><em>m</em></sub>| ≤ 1; otherwise it is evanescent and clings to the grating. In a Bloch-periodic FDTD run the orders are separated by a spatial Fourier transform of the field along a line above or below the grating, and the power in each is its share of the flux. Where an order is just at the edge of existence, at grazing angle, the response changes abruptly: these are Rayleigh’s anomalies, first seen by Wood in 1902. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> A grating can also supply the momentum a surface plasmon needs, in place of a prism: light couples to the plasmon when <em>k</em><sub>x</sub> + <em>m</em>2π/Λ = <em>k</em><sub>spp</sub>.</p>
+            <p>An array of GLAD silver nanorods is a 2D grating with a period of about 100–200 nm. At visible wavelengths that is shorter than λ, so in air only the zeroth order travels, and the array behaves like an effective film with plasmonic resonances; but the evanescent orders hold the near fields between the rods that SERS depends on. Part 13 simulates one unit cell of such an array.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Practical Rules</h2>
+            <ul>
+              <li><strong>Normal incidence:</strong> use plain periodic boundaries with real fields; it costs nothing.</li>
+              <li><strong>Oblique incidence:</strong> use Bloch boundaries with complex fields, or the sine–cosine method; remember that <em>k</em><sub>x</sub>, not the angle, is fixed in a broadband run.</li>
+              <li><strong>Band diagrams:</strong> excite with several random sources, record at several random points (any one point may sit on a node of some mode), and run long enough for the frequency resolution you need.</li>
+              <li><strong>Resonances:</strong> run a broadband simulation until the field has died away; a truncated ringing distorts every line shape computed from it.</li>
+              <li><strong>Average at interfaces:</strong> sub-pixel averaging of the permittivity is cheap and, for small features, worth more than doubling the resolution.</li>
+              <li><strong>Check with an independent method:</strong> the exact Bragg formula, a plane-wave expansion or the transfer matrix catch errors that a convergence study cannot.</li>
+            </ul>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A dielectric mirror</div>
+              <p>A quarter-wave stack of SiO<sub>2</sub> (<em>n</em> = 1.45) and TiO<sub>2</sub> (<em>n</em> = 2.4) is designed for 532 nm. How wide is its first stop band?</p>
+              <details><summary>Show solution</summary>
+              <p>(4/π) arcsin(0.95/3.85) = (4/π) × 0.2493 = 0.317 of the centre frequency, from about 0.84 to 1.16 times it: roughly 460 to 630 nm.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Setting k<sub>x</sub></div>
+              <p>What <em>k</em><sub>x</sub> gives an angle of 52.15° in SF11 (<em>n</em> = 1.7786) at 633 nm, and what angle does the same <em>k</em><sub>x</sub> give at 680 nm?</p>
+              <details><summary>Show solution</summary>
+              <p><em>k</em><sub>x</sub> = 1.7786 × sin 52.15° × 2π/633 nm = 13.94 µm<sup>−1</sup>. At 680 nm, sin θ = 13.94 × 0.680/(2π × 1.7786) = 0.848, θ = 58.0°, as the program printed.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A photonic crystal in real units</div>
+              <p>The rod crystal’s TM gap runs from 0.3224 to 0.4425 <em>c</em>/<em>a</em>. Which wavelengths does it block if <em>a</em> = 400 nm?</p>
+              <details><summary>Show solution</summary>
+              <p>λ = <em>a</em>/(<em>f a</em>/<em>c</em>): from 400/0.4425 = 904 nm to 400/0.3224 = 1241 nm. Scaling <em>a</em> scales the gap: Maxwell’s equations have no length scale of their own.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Diffraction into glass</div>
+              <p>A grating of period 500 nm on glass (<em>n</em> = 1.5) is lit at normal incidence from air at 633 nm. Which orders travel in the glass, and at what angle?</p>
+              <details><summary>Show solution</summary>
+              <p>sin θ<sub><em>m</em></sub> = <em>m</em> × 633/(1.5 × 500) = 0.844<em>m</em>. Orders 0 and ±1 travel, the first at 57.6°; ±2 would need 1.69 and is evanescent. In air, only order 0 travels, since 633/500 &gt; 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: The cost of complex fields</div>
+              <p>A 3D unit cell of 100 × 100 × 600 cells is run in single precision. How much memory do the six fields need with real and with complex numbers?</p>
+              <details><summary>Show solution</summary>
+              <p>6 × 10<sup>6</sup> cells × 6 fields × 4 bytes = 144 MB real; complex doubles it to 288 MB. The work doubles too. At normal incidence the real version is exact, which is why most SERS-substrate simulations use it.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: How long to ring</div>
+              <p>A resonance has a width of 3.6 nm at 633 nm. Roughly how long does it ring, and how long should the run be?</p>
+              <details><summary>Show solution</summary>
+              <p>Δω = 2π<em>c</em>Δλ/λ<sup>2</sup> = 1.7 × 10<sup>13</sup> s<sup>−1</sup>, so the field decays over 2/Δω ≈ 120 fs. To bring the remaining field below about 10<sup>−3</sup> of its start the run must last some seven of those, close to 1 ps.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Broadband at a fixed angle.</strong> Methods that give a whole spectrum at one angle of incidence in one run exist, but they are less stable and less accurate than fixed-<em>k</em><sub>x</sub> runs; making them robust remains a research topic.</li>
+                <li><strong>Disorder.</strong> Real arrays, GLAD films most of all, are only roughly periodic. How large a “supercell” with random variations is needed to capture what disorder does to resonances is an open, problem-specific question.</li>
+                <li><strong>Finite arrays.</strong> The edges of a finite array behave differently from its centre; joining a periodic simulation of the interior with a model of the edge is still done case by case.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Holes instead of rods.</strong> Change the photonic crystal to air holes in ε = 13 and look for a TE gap, with Hz along the holes.</li>
+                <li><strong>A defect mode.</strong> Use a 5 × 5 supercell of rods with the middle rod removed: a mode appears inside the gap, localised on the defect.</li>
+                <li><strong>A plasmon grating.</strong> In Part 9’s plasmon program, corrugate the silver surface with period Λ and light it from above at normal incidence: look for a reflection dip where 2π/Λ = Re <em>k</em><sub>spp</sub>.</li>
+                <li><strong>Gold on BK7.</strong> Run the Kretschmann FDTD program for gold on BK7; its broad dip needs a much shorter run.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A periodic boundary works at any angle. <strong>Reality:</strong> A plain periodic boundary is right only at normal incidence; at an angle it must carry the Bloch phase.</li>
+                <li><strong>Myth:</strong> A broadband Bloch run gives a spectrum at one angle. <strong>Reality:</strong> It fixes k<sub>x</sub>, so the angle changes with the frequency.</li>
+                <li><strong>Myth:</strong> Photonic band gaps need exotic materials. <strong>Reality:</strong> Alumina rods in air open a 31 per cent gap for one polarisation.</li>
+                <li><strong>Myth:</strong> More cells always beat a smarter grid. <strong>Reality:</strong> Averaging the permittivity at 16 cells per period beat staircasing at 32, for an eighth of the work.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Bloch’s theorem: one period away, every field is the same times e<sup>ik·a</sup>; one unit cell represents the whole structure.</li>
+                <li>Bloch boundaries need complex fields (or two real runs) except at normal incidence; a broadband run fixes k<sub>x</sub>.</li>
+                <li>A Bragg mirror’s bands matched the exact formula to 1.1 × 10<sup>−4</sup> c/L, converging at second order.</li>
+                <li>A photonic crystal’s TM gap matched a plane-wave expansion within 0.0012 c/a with sub-pixel averaging; staircasing was ten times worse at the same resolution.</li>
+                <li>A silver Kretschmann resonance by FDTD matched the transfer matrix (R<sub>min</sub> 0.1235 against 0.1236 at 1 nm cells), once the run outlasted the ringing.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lord Rayleigh</td>
+                <td style="padding:0.6rem 0.8rem;">England, 1887 and 1907</td>
+                <td style="padding:0.6rem 0.8rem;">Waves in periodically layered media; the theory of grating anomalies</td>
+                <td style="padding:0.6rem 0.8rem;">Found the first photonic band gaps, in one dimension, and explained Wood’s anomalies.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert W. Wood</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 1902</td>
+                <td style="padding:0.6rem 0.8rem;">Sudden bright and dark bands in the spectra of metal gratings</td>
+                <td style="padding:0.6rem 0.8rem;">His anomalies were the first observation of grating-coupled surface plasmons.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Felix Bloch</td>
+                <td style="padding:0.6rem 0.8rem;">Germany, 1928</td>
+                <td style="padding:0.6rem 0.8rem;">The form of waves in a periodic potential</td>
+                <td style="padding:0.6rem 0.8rem;">His theorem underlies band theory for electrons and for light, and the boundary of this part.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Eli Yablonovitch and Sajeev John</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 1987</td>
+                <td style="padding:0.6rem 0.8rem;">Independently proposed complete photonic band gaps</td>
+                <td style="padding:0.6rem 0.8rem;">Founded the field of photonic crystals.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Joannopoulos and colleagues</td>
+                <td style="padding:0.6rem 0.8rem;">USA, from 1990</td>
+                <td style="padding:0.6rem 0.8rem;">Band-structure methods and the standard textbook on photonic crystals</td>
+                <td style="padding:0.6rem 0.8rem;">Their rod crystal is the benchmark of this part, and their group built Meep and MPB.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-16">
+            <h2>16. Test Yourself</h2>
+            <p>Ten quick questions on periodic structures.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-17">
+            <h2>17. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bloch, F.</strong> (1929). "Über die Quantenmechanik der Elektronen in Kristallgittern." <em>Zeitschrift für Physik</em>, 52(7–8): 555–600.</li>
+              <li id="ref-2"><strong>Taflove, A. &amp; Hagness, S. C.</strong> (2005). <em>Computational Electrodynamics: The Finite-Difference Time-Domain Method</em>, 3rd edition, chapter 13. Norwood, MA: Artech House.</li>
+              <li id="ref-3"><strong>Roden, J. A., Gedney, S. D., Kesler, M. P., Maloney, J. G. &amp; Harms, P. H.</strong> (1998). "Time-domain analysis of periodic structures at oblique incidence: orthogonal and nonorthogonal FDTD implementations." <em>IEEE Transactions on Microwave Theory and Techniques</em>, 46(4): 420–427.</li>
+              <li id="ref-4"><strong>Yariv, A. &amp; Yeh, P.</strong> (1984). <em>Optical Waves in Crystals</em>, chapter 6. New York: Wiley.</li>
+              <li id="ref-5"><strong>Yablonovitch, E.</strong> (1987). "Inhibited spontaneous emission in solid-state physics and electronics." <em>Physical Review Letters</em>, 58(20): 2059–2062.</li>
+              <li id="ref-6"><strong>John, S.</strong> (1987). "Strong localization of photons in certain disordered dielectric superlattices." <em>Physical Review Letters</em>, 58(23): 2486–2489.</li>
+              <li id="ref-7"><strong>Joannopoulos, J. D., Johnson, S. G., Winn, J. N. &amp; Meade, R. D.</strong> (2008). <em>Photonic Crystals: Molding the Flow of Light</em>, 2nd edition, chapter 5. Princeton University Press.</li>
+              <li id="ref-8"><strong>Farjadpour, A., Roundy, D., Rodriguez, A., Ibanescu, M., Bermel, P., Joannopoulos, J. D., Johnson, S. G. &amp; Burr, G. W.</strong> (2006). "Improving accuracy by subpixel smoothing in the finite-difference time domain." <em>Optics Letters</em>, 31(20): 2972–2974.</li>
+              <li id="ref-9"><strong>Wood, R. W.</strong> (1902). "On a remarkable case of uneven distribution of light in a diffraction grating spectrum." <em>Philosophical Magazine</em>, 4(21): 396–402.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/periodic-structures-and-bloch-boundaries.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/periodic-structures-and-bloch-boundaries.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026periodic,
+  author = {Naik, Rakesh},
+  title  = {Periodic Structures: Bloch Boundaries, Band Diagrams, Photonic Crystals and Light at an Angle},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/periodic-structures-and-bloch-boundaries.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 10 of 14)</div>
+  <div class="series-banner-links">
+    <a href="drude-lorentz-silver-and-gold.html">← Part 9: Dispersive Materials II: Drude–Lorentz Silver and Gold, Surface Plasmons and SPR Sensors</a>
+    <a href="near-to-far-field.html">Part 11: Near to Far Field: Radiation Patterns and Scattering, Absorption and Extinction Cross-Sections →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/periodic-structures-and-bloch-boundaries.js"></script>
+</body>
+</html>

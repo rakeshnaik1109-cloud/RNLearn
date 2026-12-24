@@ -14713,6 +14713,186 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Auxiliary differential equation",
+  "A way of including a frequency-dependent material in FDTD: the equation of motion of the material’s polarisation or current is written in the time domain and stepped alongside Maxwell’s equations.",
+  [
+   "auxiliary differential equations",
+   "ADE method"
+  ]
+ ],
+ [
+  "Debye relaxation",
+  "The frequency response of polar molecules that turn to follow a field against friction, ε(ω) = ε∞ + Δε/(1 − iωτ); it describes water and tissue at microwave frequencies.",
+  [
+   "Debye model",
+   "Debye medium",
+   "Debye media"
+  ]
+ ],
+ [
+  "Drude–Lorentz model",
+  "A permittivity made of a Drude term for the free electrons plus Lorentz oscillator terms for bound-electron transitions, used to model real metals in FDTD.",
+  [
+   "Drude-Lorentz model",
+   "Lorentz–Drude model",
+   "Lorentz-Drude model",
+   "Drude–Lorentz fit"
+  ]
+ ],
+ [
+  "Kretschmann configuration",
+  "A way of exciting surface plasmons with light: a thin metal film on a prism is lit from the glass side beyond the critical angle, and the reflectance dips where the light’s momentum along the film matches the plasmon’s.",
+  [
+   "Kretschmann geometry",
+   "Kretschmann–Raether configuration"
+  ]
+ ],
+ [
+  "Bloch’s theorem",
+  "The statement that a wave in a periodic structure is a periodic function times a plane wave, so the field one period away equals the field here times a phase factor exp(ik·a).",
+  [
+   "Bloch theorem",
+   "Bloch's theorem",
+   "Bloch mode",
+   "Bloch modes"
+  ]
+ ],
+ [
+  "Bloch boundary condition",
+  "A boundary for a simulation of one unit cell of a periodic structure: fields beyond one edge are taken from the opposite edge times the Bloch phase exp(ik·a).",
+  [
+   "Bloch boundary",
+   "Bloch boundaries",
+   "Bloch-periodic boundary"
+  ]
+ ],
+ [
+  "Plane-wave expansion",
+  "A method for computing the band structure of a photonic crystal by writing the field and the permittivity as Fourier series over the reciprocal lattice, which turns Maxwell’s equations into a matrix eigenvalue problem.",
+  [
+   "plane-wave expansion method",
+   "PWE"
+  ]
+ ],
+ [
+  "Sub-pixel averaging",
+  "Giving each grid node an averaged permittivity where an interface cuts its cell, instead of the value at a single point, which removes most of the error of a staircased surface.",
+  [
+   "subpixel averaging",
+   "sub-pixel smoothing",
+   "subpixel smoothing"
+  ]
+ ],
+ [
+  "Near-to-far-field transformation",
+  "Computing the far-field pattern of a simulated object from the fields recorded on a closed surface just around it, using the equivalence principle and the free-space Green's function.",
+  [
+   "near-to-far-field transform",
+   "NTFF",
+   "near to far field transformation"
+  ]
+ ],
+ [
+  "Scattering cross-section",
+  "The power a particle scatters divided by the intensity of the light falling on it; an area in 3D and a length (the scattering width) in 2D.",
+  [
+   "scattering cross section",
+   "scattering width"
+  ]
+ ],
+ [
+  "Extinction cross-section",
+  "The sum of the scattering and absorption cross-sections: the power a particle removes from a beam divided by the beam's intensity.",
+  [
+   "extinction cross section"
+  ]
+ ],
+ [
+  "Optical theorem",
+  "The extinction cross-section of a scatterer equals a constant times the real (or imaginary, by convention) part of its forward scattering amplitude, because extinction is the interference of the forward scattered wave with the incident wave.",
+  []
+ ],
+ [
+  "Fröhlich condition",
+  "The condition Re ε = −2ε_m under which a small metal sphere in a medium of permittivity ε_m has its dipole surface plasmon resonance.",
+  [
+   "Frohlich condition",
+   "Fröhlich frequency"
+  ]
+ ],
+ [
+  "Gans theory",
+  "The extension of the dipole (quasi-static) theory of small spheres to spheroids, with a shape factor for each axis; it explains the two plasmons of nanorods.",
+  [
+   "Gans theory of spheroids"
+  ]
+ ],
+ [
+  "Modified long-wavelength approximation",
+  "A correction to the dipole polarisability of a small particle that adds radiation damping and the phase delay across the particle, improving predictions for particles tens of nanometres across.",
+  [
+   "MLWA"
+  ]
+ ],
+ [
+  "Staircasing",
+  "Representing a curved surface on a rectangular grid by whole cells, which gives it steps and corners; for metals the corners can create resonances of their own.",
+  [
+   "staircase approximation",
+   "staircased"
+  ]
+ ],
+ [
+  "SERS hotspot",
+  "A small region, usually a gap of a few nanometres between metal surfaces or a sharp tip, where the local field and hence the Raman enhancement is far larger than elsewhere on a substrate.",
+  []
+ ],
+ [
+  "Graf's addition theorem",
+  "An identity that re-expands a cylindrical wave centred on one point as a sum of cylindrical waves centred on another; it couples the scattered fields of several cylinders in multipole methods.",
+  [
+   "Graf addition theorem"
+  ]
+ ],
+ [
+  "Multipole method",
+  "A way of solving scattering by several particles by expanding each particle's scattered field in multipoles and coupling them with addition theorems; exact apart from truncation.",
+  [
+   "multiple-scattering method",
+   "multipole expansion method"
+  ]
+ ],
+ [
+  "Gap plasmon",
+  "The coupled plasmon of two metal surfaces separated by a narrow gap, which concentrates the field in the gap and moves to the red as the gap closes.",
+  [
+   "gap plasmons",
+   "coupled plasmon"
+  ]
+ ],
+ [
+  "Verification and validation",
+  "Two separate checks of a simulation: verification asks whether the equations are solved correctly (against exact answers, refinement and other codes); validation asks whether they describe the real experiment.",
+  [
+   "verification",
+   "validation",
+   "V&V"
+  ]
+ ],
+ [
+  "Order of convergence",
+  "The power p in error ∝ h^p, where h is the cell size: a second-order method cuts the error fourfold when the cells are halved.",
+  [
+   "convergence order",
+   "rate of convergence"
+  ]
+ ],
+ [
+  "Richardson extrapolation",
+  "Combining results at two resolutions, using the known order of the method, to estimate the answer at zero cell size.",
+  []
+ ],
+ [
   "Light year",
   "The distance light travels in a year, about 9.46 trillion km.",
   [
