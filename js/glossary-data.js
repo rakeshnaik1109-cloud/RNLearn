@@ -18324,5 +18324,31 @@ window.RNLEARN_GLOSSARY = [
   "Precision and recall",
   "Precision is the share of flagged cases that are truly positive; recall is the share of positive cases that are flagged.",
   []
+ ],
+ [
+  "Recommender system",
+  "Software that suggests items such as films, products or articles to a user, usually by learning from the behaviour of many users.",
+  [
+   "recommender systems"
+  ]
+ ],
+ [
+  "Collaborative filtering",
+  "Predicting a user’s preferences from the preferences of other users with similar past behaviour.",
+  []
+ ],
+ [
+  "Matrix factorisation",
+  "Approximating a large table, such as users’ ratings of items, as the product of two thin tables of latent factors.",
+  [
+   "matrix factorization"
+  ]
+ ],
+ [
+  "Cold-start problem",
+  "The difficulty of making recommendations for new users or items that have little or no history.",
+  [
+   "cold start"
+  ]
  ]
 ];

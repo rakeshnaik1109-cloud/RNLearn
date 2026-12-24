@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommender Systems — RNLearn</title>
+  <meta name="description" content="Collaborative filtering from Tapestry and GroupLens, item-to-item methods, matrix factorisation and the Netflix Prize, the cold-start problem and feedback loops.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/recommender-systems.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Recommender Systems — RNLearn">
+  <meta property="og:description" content="Collaborative filtering from Tapestry and GroupLens, item-to-item methods, matrix factorisation and the Netflix Prize, the cold-start problem and feedback loops.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/recommender-systems.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recommender Systems — RNLearn">
+  <meta name="twitter:description" content="Collaborative filtering from Tapestry and GroupLens, item-to-item methods, matrix factorisation and the Netflix Prize, the cold-start problem and feedback loops.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Recommender Systems",
+    "description": "Collaborative filtering from Tapestry and GroupLens, item-to-item methods, matrix factorisation and the Netflix Prize, the cold-start problem and feedback loops.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/recommender-systems.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Recommender Systems</h1>
+        <p class="article-standfirst">
+          Nobody tells a recommender what you like: it learns from the pattern of what millions of people chose.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="spotting-anomalies.html">← Part 3: Spotting Anomalies</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. You Might Also Like</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Learning from the Crowd</a></li>
+              <li><a class="toc-link" href="#section-4">4. Neighbours in Taste</a></li>
+              <li><a class="toc-link" href="#section-5">5. Hidden Tastes</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Cold-Start Problem</a></li>
+              <li><a class="toc-link" href="#section-7">7. Feedback Loops</a></li>
+              <li><a class="toc-link" href="#section-8">8. Recommenders Today</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how services suggest films, songs and products. We predict ratings from like-minded users, uncover hidden tastes with matrix factorisation, face the cold-start problem, and watch a popularity feedback loop.</p>
+            <p><strong>You need:</strong> <a href="finding-clusters.html">Part 1</a>; dot products and averages.</p>
+            <p><strong>Try:</strong> four interactive figures: collaborative filtering, matrix factorisation, cold start and a feedback loop, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. You Might Also Like</h2>
+            <p>Online catalogues hold millions of items, far more than anyone can browse. Recommender systems narrow them down by learning from the choices of many people, without anyone telling them which items are good for whom. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> They shape much of what people watch, read and buy.</p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 covers recommender systems. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Tapestry to deep recommenders, 1992 to 2016.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Learning from the Crowd</h2>
+            <p>The Tapestry system at Xerox PARC let users filter email and news using other people’s annotations, and its authors called the idea collaborative filtering. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The insight is that people who agreed in the past tend to agree in future, so the crowd’s choices can stand in for an understanding of the items themselves. Content-based methods, which match item descriptions to a user’s profile, complement it.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Neighbours in Taste</h2>
+            <p>GroupLens predicted how much a reader would like a news article from the ratings of readers whose past ratings correlated with theirs. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Item-based methods instead compare items by who rated them, which is more stable when there are many more users than items, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> and Amazon described the item-to-item approach behind its “customers who bought this also bought” lists. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Public rating data such as MovieLens let researchers compare methods. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw4-cf">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. User-based collaborative filtering.</strong> A table of ratings with missing ones predicted from similar users. Choose a user and the number of neighbours.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Hidden Tastes</h2>
+            <p>In 2006 Netflix offered a million dollars for a 10 % improvement in predicting ratings. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Matrix factorisation proved central to the winning approaches: each user and item is given a short vector of latent factors, learned from the known ratings with regularisation to prevent overfitting. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The factors often line up with recognisable qualities, such as serious versus light-hearted, though nobody labelled them.</p>
+            <figure class="fig" data-fig="fig-lw4-mf">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Matrix factorisation.</strong> Training and held-out error against the number of latent factors. Change the regularisation.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Cold-Start Problem</h2>
+            <p>A new user or item has no history to learn from. Andrew Schein and colleagues studied methods and metrics for this cold-start problem, combining ratings with content information. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> In practice services ask newcomers for a few preferences, fall back on popular items, or use descriptions of new items.</p>
+            <figure class="fig" data-fig="fig-lw4-cold">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Cold start.</strong> Prediction error for a new user against the number of ratings they have given. Change the number of ratings.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Feedback Loops</h2>
+            <p>Recommenders learn from behaviour they themselves influence. Daniel Fleder and Kartik Hosanagar showed with models and simulations that common recommenders can reduce the diversity of what is consumed, even while helping individuals find new items. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Mixing in exploration, as in the bandit methods of <a href="learning-by-trial-and-error.html">Part 5</a>, counters the rich-get-richer effect.</p>
+            <figure class="fig" data-fig="fig-lw4-loop">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A popularity feedback loop.</strong> Likes per item after many rounds of recommending. Change how many recommendations are random.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Recommenders Today</h2>
+            <p>Large services now use deep neural networks, often in two stages: one picks a few hundred candidates from millions, and another ranks them. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> They learn from clicks, watch time and purchases rather than star ratings, and they are judged by whether people return, which raises questions about what exactly they are optimising.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Dot product</div>
+              <p>User tastes (2, −1), film factors (1.5, 0.5), base 3. Predicted rating?</p>
+              <details><summary>Show solution</summary>
+              <p>3 + 2 × 1.5 − 1 × 0.5 = 5.5, capped at 5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Sparsity</div>
+              <p>A million users each rate 100 of 10 000 items. What fraction of the table is filled?</p>
+              <details><summary>Show solution</summary>
+              <p>100/10 000 = 1 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Parameters</div>
+              <p>How many numbers does a factor model with k = 50 need for 10<sup>6</sup> users and 10<sup>4</sup> items?</p>
+              <details><summary>Show solution</summary>
+              <p>50 × (10<sup>6</sup> + 10<sup>4</sup>) ≈ 5 × 10<sup>7</sup>, against 10<sup>10</sup> table entries.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Neighbour prediction</div>
+              <p>Your average is 3.5. Two equally similar neighbours rated a film 1 above and 0.5 below their averages. Prediction?</p>
+              <details><summary>Show solution</summary>
+              <p>3.5 + (1 − 0.5)/2 = 3.75.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: RMSE</div>
+              <p>Errors of 1, −1, 0 and 2 stars. What is the root mean square error?</p>
+              <details><summary>Show solution</summary>
+              <p>√((1 + 1 + 0 + 4)/4) = √1.5 ≈ 1.22.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Ten per cent</div>
+              <p>A baseline RMSE is 0.95. What must a 10 % improvement reach?</p>
+              <details><summary>Show solution</summary>
+              <p>0.95 × 0.9 ≈ 0.855.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Objectives.</strong> Engagement, satisfaction or long-term well-being?</li>
+                <li><strong>Diversity.</strong> How much do recommenders narrow what people see?</li>
+                <li><strong>Privacy.</strong> Learning from behaviour without exposing individuals.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Neighbours.</strong> In Figure 3, find how many neighbours give the smallest error.</li>
+                <li><strong>Overfitting.</strong> In Figure 4, set λ to 0 and watch the curves part.</li>
+                <li><strong>First ratings.</strong> In Figure 5, find when personal predictions beat the crowd.</li>
+                <li><strong>Exploration.</strong> In Figure 6, find the random share that lets most good items rise.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Recommenders understand the items. <strong>Reality:</strong> Many use only patterns of behaviour.</li>
+                <li><strong>Myth:</strong> Latent factors have names. <strong>Reality:</strong> People interpret them afterwards, if they can.</li>
+                <li><strong>Myth:</strong> What is recommended is what is best. <strong>Reality:</strong> Feedback loops favour early winners.</li>
+                <li><strong>Myth:</strong> More factors always help. <strong>Reality:</strong> Too many overfit.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Collaborative filtering learns from patterns of who liked what.</li>
+                <li>Neighbour methods borrow opinions from similar users or items.</li>
+                <li>Matrix factorisation finds hidden tastes as latent factors.</li>
+                <li>New users and items pose the cold-start problem.</li>
+                <li>Recommenders shape the data they learn from.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Paul Resnick</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">GroupLens</td>
+                <td style="padding:0.6rem 0.8rem;">Information scientist who led the GroupLens news recommender.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Konstan</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">MovieLens</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist in the GroupLens group behind MovieLens.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Greg Linden</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Item-to-item</td>
+                <td style="padding:0.6rem 0.8rem;">Engineer who co-described Amazon’s item-to-item recommendations.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Yehuda Koren</td>
+                <td style="padding:0.6rem 0.8rem;">Israel</td>
+                <td style="padding:0.6rem 0.8rem;">Factorisation</td>
+                <td style="padding:0.6rem 0.8rem;">Researcher on matrix factorisation and member of the team that won the Netflix Prize.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on recommender systems.</p>
+            <figure class="fig" data-fig="fig-quiz-lw4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Ricci, F., Rokach, L. &amp; Shapira, B. (eds.)</strong> (2015). <em>Recommender Systems Handbook</em> (2nd ed.). New York: Springer.</li>
+              <li id="ref-2"><strong>Goldberg, D., Nichols, D., Oki, B. M. &amp; Terry, D.</strong> (1992). "Using collaborative filtering to weave an information tapestry." <em>Communications of the ACM</em>, 35(12): 61–70.</li>
+              <li id="ref-3"><strong>Resnick, P., Iacovou, N., Suchak, M., Bergstrom, P. &amp; Riedl, J.</strong> (1994). "GroupLens: An open architecture for collaborative filtering of netnews." <em>Proceedings of the 1994 ACM Conference on Computer Supported Cooperative Work</em>, 175–186.</li>
+              <li id="ref-4"><strong>Sarwar, B., Karypis, G., Konstan, J. &amp; Riedl, J.</strong> (2001). "Item-based collaborative filtering recommendation algorithms." <em>Proceedings of the 10th International World Wide Web Conference</em>, 285–295.</li>
+              <li id="ref-5"><strong>Linden, G., Smith, B. &amp; York, J.</strong> (2003). "Amazon.com recommendations: Item-to-item collaborative filtering." <em>IEEE Internet Computing</em>, 7(1): 76–80.</li>
+              <li id="ref-6"><strong>Harper, F. M. &amp; Konstan, J. A.</strong> (2015). "The MovieLens datasets: History and context." <em>ACM Transactions on Interactive Intelligent Systems</em>, 5(4): 19.</li>
+              <li id="ref-7"><strong>Bennett, J. &amp; Lanning, S.</strong> (2007). "The Netflix Prize." <em>Proceedings of KDD Cup and Workshop 2007</em>.</li>
+              <li id="ref-8"><strong>Koren, Y., Bell, R. &amp; Volinsky, C.</strong> (2009). "Matrix factorization techniques for recommender systems." <em>Computer</em>, 42(8): 30–37.</li>
+              <li id="ref-9"><strong>Schein, A. I., Popescul, A., Ungar, L. H. &amp; Pennock, D. M.</strong> (2002). "Methods and metrics for cold-start recommendations." <em>Proceedings of the 25th ACM SIGIR Conference</em>, 253–260.</li>
+              <li id="ref-10"><strong>Fleder, D. &amp; Hosanagar, K.</strong> (2009). "Blockbuster culture’s next rise or fall: The impact of recommender systems on sales diversity." <em>Management Science</em>, 55(5): 697–712.</li>
+              <li id="ref-11"><strong>Covington, P., Adams, J. &amp; Sargin, E.</strong> (2016). "Deep neural networks for YouTube recommendations." <em>Proceedings of the 10th ACM Conference on Recommender Systems</em>, 191–198.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="spotting-anomalies.html">← Part 3: Spotting Anomalies</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/recommender-systems.js"></script>
+</body>
+</html>
