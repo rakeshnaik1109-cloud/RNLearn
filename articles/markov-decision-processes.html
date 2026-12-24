@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markov Decision Processes — RNLearn</title>
+  <meta name="description" content="States, actions, rewards and policies, the Markov property, discounting, the Bellman equation, and solving gridworlds by value iteration and policy iteration.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/markov-decision-processes.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Markov Decision Processes — RNLearn">
+  <meta property="og:description" content="States, actions, rewards and policies, the Markov property, discounting, the Bellman equation, and solving gridworlds by value iteration and policy iteration.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/markov-decision-processes.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markov Decision Processes — RNLearn">
+  <meta name="twitter:description" content="States, actions, rewards and policies, the Markov property, discounting, the Bellman equation, and solving gridworlds by value iteration and policy iteration.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Markov Decision Processes",
+    "description": "States, actions, rewards and policies, the Markov property, discounting, the Bellman equation, and solving gridworlds by value iteration and policy iteration.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/markov-decision-processes.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Markov Decision Processes</h1>
+        <p class="article-standfirst">
+          When today’s choice changes tomorrow’s options, the value of a decision depends on everything that can follow from it.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="learning-by-trial-and-error.html">← Part 5: Learning by Trial and Error</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Decisions That Shape the Future</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. States and the Markov Property</a></li>
+              <li><a class="toc-link" href="#section-4">4. Actions, Rewards and Policies</a></li>
+              <li><a class="toc-link" href="#section-5">5. Now or Later: Discounting</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Bellman Equation</a></li>
+              <li><a class="toc-link" href="#section-7">7. Solving by Iteration</a></li>
+              <li><a class="toc-link" href="#section-8">8. Beyond the Basics</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> decisions whose consequences unfold over time. We describe a world as states, actions, transitions and rewards, value a robot’s policies, see how discounting trades near against far rewards, and solve a gridworld by value and policy iteration.</p>
+            <p><strong>You need:</strong> <a href="learning-by-trial-and-error.html">Part 5</a>; probabilities and simple equations.</p>
+            <p><strong>Try:</strong> four interactive figures: a recycling robot, a corridor, a gridworld and convergence, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Decisions That Shape the Future</h2>
+            <p>A bandit’s choices do not change the machines. In most real problems they do: a move in chess changes the board, a treatment changes the patient, a turn changes where a robot can go next. Markov decision processes are the standard framework for such sequential decisions, and the foundation of reinforcement learning. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 covers Markov decision processes. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Markov chains to hidden states, 1906 to 1998.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. States and the Markov Property</h2>
+            <p>Andrey Markov studied chains of events in which the next state depends only on the current one, not on how it was reached. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> If the state captures everything relevant, the past can be forgotten. Choosing what to include in the state is therefore a key modelling decision: a robot’s position alone may not be enough if its battery level matters too.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Actions, Rewards and Policies</h2>
+            <p>A Markov decision process adds actions, which change the probabilities of the next state, and rewards. Lloyd Shapley’s stochastic games already had this structure, for two players, <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> and Richard Bellman studied the one-player case. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> A policy says which action to take in each state, and the value of a state under a policy is the expected total discounted reward from there.</p>
+            <figure class="fig" data-fig="fig-lw6-robot">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A recycling robot.</strong> Two battery states, three actions and the value of each policy. Choose the action for each state.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Now or Later: Discounting</h2>
+            <p>A discount factor γ between 0 and 1 makes a reward k steps ahead worth γ<sup>k</sup> as much as one now. It keeps sums over an endless future finite and sets how far ahead the agent looks. People and animals also discount delayed rewards, though not always in this neat geometric way. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw6-disc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Discounting along a corridor.</strong> A small reward nearby and a large one far away. Change the discount factor.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Bellman Equation</h2>
+            <p>Bellman’s principle of optimality says that whatever the first decision, the remaining decisions must be optimal from the state it leads to. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> So the optimal value of a state equals the best, over actions, of the immediate reward plus the discounted optimal value of the next state. Value iteration simply applies this equation over and over.</p>
+            <figure class="fig" data-fig="fig-lw6-vi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Value iteration in a gridworld.</strong> Values and best actions spread from the exits. Sweep, change the chance of slipping and the reward per step.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Solving by Iteration</h2>
+            <p>Each sweep of value iteration brings values closer to the true ones by at least a factor γ, so it always converges. Ronald Howard’s policy iteration instead evaluates a policy fully and then improves it state by state; it usually needs very few rounds. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw6-conv">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Value iteration against policy iteration.</strong> Distance from the optimal values at each iteration. Change the discount factor.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Beyond the Basics</h2>
+            <p>Martin Puterman’s book collects the theory of these methods. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Two difficulties remain. Real problems often have far too many states to sweep, and the agent may not see the state at all: Leslie Kaelbling, Michael Littman and Anthony Cassandra showed how to plan with beliefs about hidden states. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Above all, dynamic programming needs a model of the world. <a href="q-learning-and-exploration.html">Part 7</a> learns values from experience instead.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Discounted sum</div>
+              <p>A reward of 1 every step forever, γ = 0.9. Total value?</p>
+              <details><summary>Show solution</summary>
+              <p>1/(1 − 0.9) = 10.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Near or far</div>
+              <p>Reward 1 after 1 step or 10 after 10 steps, weight γ<sup>k−1</sup>. For which γ is far better?</p>
+              <details><summary>Show solution</summary>
+              <p>When 10γ<sup>9</sup> &gt; 1, i.e. γ &gt; 10<sup>−1/9</sup> ≈ 0.774.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: One Bellman backup</div>
+              <p>An action gives reward 2 and leads to states with values 5 (prob. 0.8) and 0 (prob. 0.2); γ = 0.9. Its value?</p>
+              <details><summary>Show solution</summary>
+              <p>2 + 0.9 × (0.8 × 5) = 5.6.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Policies</div>
+              <p>How many deterministic policies does an MDP with 10 states and 4 actions have?</p>
+              <details><summary>Show solution</summary>
+              <p>4<sup>10</sup> ≈ 10<sup>6</sup>: too many to check one by one for larger problems.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Convergence</div>
+              <p>Errors shrink by γ = 0.9 per sweep. Sweeps to reduce an error of 1 to 0.001?</p>
+              <details><summary>Show solution</summary>
+              <p>ln 0.001 / ln 0.9 ≈ 66.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Staying put</div>
+              <p>Waiting gives 1 per step and never changes state; γ = 0.9. Value of waiting forever?</p>
+              <details><summary>Show solution</summary>
+              <p>V = 1 + 0.9V, so V = 10.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Scale.</strong> Planning in worlds with astronomically many states.</li>
+                <li><strong>Rewards.</strong> Specifying rewards that capture what we really want.</li>
+                <li><strong>Hidden states.</strong> Acting well with partial information.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Robot.</strong> In Figure 3, try all six policies and rank them.</li>
+                <li><strong>Patience.</strong> In Figure 4, find the γ at which the robot switches direction.</li>
+                <li><strong>Risk.</strong> In Figure 5, solve with no slipping, then with 40 %.</li>
+                <li><strong>Speed.</strong> In Figure 6, compare γ = 0.5 and 0.99.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The best action is the one with the biggest immediate reward. <strong>Reality:</strong> Future consequences count.</li>
+                <li><strong>Myth:</strong> Markov means memoryless agents. <strong>Reality:</strong> The state can include memory.</li>
+                <li><strong>Myth:</strong> Discounting is only about money. <strong>Reality:</strong> It sets the planning horizon.</li>
+                <li><strong>Myth:</strong> Dynamic programming learns from experience. <strong>Reality:</strong> It needs a model.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>An MDP has states, actions, transitions, rewards and a discount.</li>
+                <li>A policy maps states to actions; values measure policies.</li>
+                <li>The Bellman equation links a state’s value to its successors’.</li>
+                <li>Value and policy iteration solve MDPs with a known model.</li>
+                <li>Uncertain moves and costs change what the best plan is.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrey Markov</td>
+                <td style="padding:0.6rem 0.8rem;">1856–1922<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Chains</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who introduced Markov chains.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lloyd Shapley</td>
+                <td style="padding:0.6rem 0.8rem;">1923–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Stochastic games</td>
+                <td style="padding:0.6rem 0.8rem;">Game theorist who analysed stochastic games.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Bellman</td>
+                <td style="padding:0.6rem 0.8rem;">1920–1984<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Dynamic programming</td>
+                <td style="padding:0.6rem 0.8rem;">Applied mathematician who created dynamic programming.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ronald Howard</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Policy iteration</td>
+                <td style="padding:0.6rem 0.8rem;">Decision analyst who introduced policy iteration.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Leslie Kaelbling</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Hidden states</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist working on planning and learning under uncertainty.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on Markov decision processes.</p>
+            <figure class="fig" data-fig="fig-quiz-lw6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Sutton, R. S. &amp; Barto, A. G.</strong> (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-2"><strong>Basharin, G. P., Langville, A. N. &amp; Naumov, V. A.</strong> (2004). "The life and work of A. A. Markov." <em>Linear Algebra and its Applications</em>, 386: 3–26.</li>
+              <li id="ref-3"><strong>Shapley, L. S.</strong> (1953). "Stochastic games." <em>Proceedings of the National Academy of Sciences</em>, 39(10): 1095–1100.</li>
+              <li id="ref-4"><strong>Bellman, R.</strong> (1957). "A Markovian decision process." <em>Journal of Mathematics and Mechanics</em>, 6(5): 679–684.</li>
+              <li id="ref-5"><strong>Bellman, R.</strong> (1957). <em>Dynamic Programming</em>. Princeton, NJ: Princeton University Press.</li>
+              <li id="ref-6"><strong>Frederick, S., Loewenstein, G. &amp; O’Donoghue, T.</strong> (2002). "Time discounting and time preference: A critical review." <em>Journal of Economic Literature</em>, 40(2): 351–401.</li>
+              <li id="ref-7"><strong>Howard, R. A.</strong> (1960). <em>Dynamic Programming and Markov Processes</em>. Cambridge, MA: MIT Press.</li>
+              <li id="ref-8"><strong>Puterman, M. L.</strong> (1994). <em>Markov Decision Processes: Discrete Stochastic Dynamic Programming</em>. New York: Wiley.</li>
+              <li id="ref-9"><strong>Kaelbling, L. P., Littman, M. L. &amp; Cassandra, A. R.</strong> (1998). "Planning and acting in partially observable stochastic domains." <em>Artificial Intelligence</em>, 101(1–2): 99–134.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="learning-by-trial-and-error.html">← Part 5: Learning by Trial and Error</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/markov-decision-processes.js"></script>
+</body>
+</html>

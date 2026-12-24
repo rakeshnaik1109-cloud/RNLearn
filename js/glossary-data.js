@@ -18381,5 +18381,33 @@ window.RNLEARN_GLOSSARY = [
    "A/B testing",
    "A/B tests"
   ]
+ ],
+ [
+  "Markov decision process",
+  "A model of sequential decisions with states, actions, probabilistic transitions and rewards, where the next state depends only on the current state and action.",
+  [
+   "Markov decision processes",
+   "MDP"
+  ]
+ ],
+ [
+  "Bellman equation",
+  "An equation expressing the value of a state as the immediate reward plus the discounted value of the states that follow.",
+  []
+ ],
+ [
+  "Discount factor",
+  "A number between 0 and 1 by which each later reward is multiplied per step, making future rewards count for less.",
+  []
+ ],
+ [
+  "Value iteration",
+  "Computing optimal values by repeatedly applying the Bellman optimality equation to every state.",
+  []
+ ],
+ [
+  "Policy iteration",
+  "Solving a Markov decision process by alternately evaluating a policy and improving it until it stops changing.",
+  []
  ]
 ];
