@@ -16792,5 +16792,39 @@ window.RNLEARN_GLOSSARY = [
   "Gerrymandering",
   "Drawing electoral boundaries to favour one party or group.",
   []
+ ],
+ [
+  "Subsolar point",
+  "The place where the Sun is directly overhead at a given moment.",
+  []
+ ],
+ [
+  "Solar constant",
+  "The solar power per square metre at the Earth’s mean distance, about 1361 W/m².",
+  [
+   "total solar irradiance"
+  ]
+ ],
+ [
+  "Axial tilt",
+  "The angle between a planet’s rotation axis and the perpendicular to its orbit; 23.4° for Earth.",
+  [
+   "obliquity"
+  ]
+ ],
+ [
+  "Energy-balance model",
+  "A simple climate model that balances absorbed sunlight against emitted heat.",
+  [
+   "energy-balance models"
+  ]
+ ],
+ [
+  "Polar circle",
+  "The latitude, 66.6°, beyond which the Sun stays up or down for at least a full day.",
+  [
+   "polar circles",
+   "Arctic Circle"
+  ]
  ]
 ];
