@@ -17558,5 +17558,45 @@ window.RNLEARN_GLOSSARY = [
   "Curve number",
   "A number from about 30 to 100 summarising how readily soil and land cover produce storm runoff.",
   []
+ ],
+ [
+  "River discharge",
+  "The volume of water flowing past a point in a river each second, in cubic metres per second.",
+  []
+ ],
+ [
+  "Storm hydrograph",
+  "A graph of river discharge against time during and after a storm.",
+  [
+   "hydrograph",
+   "hydrographs"
+  ]
+ ],
+ [
+  "Lag time",
+  "The time between peak rainfall (or its centre) and peak discharge.",
+  []
+ ],
+ [
+  "Baseflow",
+  "The part of river flow supplied by groundwater and slow drainage between storms.",
+  []
+ ],
+ [
+  "Unit hydrograph",
+  "The hydrograph produced by one unit depth of runoff falling over a fixed duration on a catchment.",
+  [
+   "unit hydrographs"
+  ]
+ ],
+ [
+  "Rational method",
+  "An estimate of peak runoff from a small catchment: Q = CiA.",
+  []
+ ],
+ [
+  "Sustainable drainage",
+  "Drainage that stores, slows and infiltrates runoff close to where it falls, such as green roofs and ponds.",
+  []
  ]
 ];
