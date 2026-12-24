@@ -14730,6 +14730,24 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Drude–Lorentz model",
+  "A permittivity made of a Drude term for the free electrons plus Lorentz oscillator terms for bound-electron transitions, used to model real metals in FDTD.",
+  [
+   "Drude-Lorentz model",
+   "Lorentz–Drude model",
+   "Lorentz-Drude model",
+   "Drude–Lorentz fit"
+  ]
+ ],
+ [
+  "Kretschmann configuration",
+  "A way of exciting surface plasmons with light: a thin metal film on a prism is lit from the glass side beyond the critical angle, and the reflectance dips where the light’s momentum along the film matches the plasmon’s.",
+  [
+   "Kretschmann geometry",
+   "Kretschmann–Raether configuration"
+  ]
+ ],
+ [
   "Light year",
   "The distance light travels in a year, about 9.46 trillion km.",
   [
