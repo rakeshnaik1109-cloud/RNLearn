@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sampling and Aliasing — RNLearn</title>
+  <meta name="description" content="Aliasing and the Nyquist frequency, spectral images, the sampling theorem, sinc reconstruction, anti-alias filters and oversampling, quantisation noise and dither.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sampling-and-aliasing.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sampling and Aliasing — RNLearn">
+  <meta property="og:description" content="Aliasing and the Nyquist frequency, spectral images, the sampling theorem, sinc reconstruction, anti-alias filters and oversampling, quantisation noise and dither.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sampling-and-aliasing.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sampling and Aliasing — RNLearn">
+  <meta name="twitter:description" content="Aliasing and the Nyquist frequency, spectral images, the sampling theorem, sinc reconstruction, anti-alias filters and oversampling, quantisation noise and dither.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sampling and Aliasing",
+    "description": "Aliasing and the Nyquist frequency, spectral images, the sampling theorem, sinc reconstruction, anti-alias filters and oversampling, quantisation noise and dither.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sampling-and-aliasing.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Sampling and Aliasing</h1>
+        <p class="article-standfirst">
+          Sample fast enough and nothing is lost; too slowly, and high notes come back disguised as low ones.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="signals-and-systems.html">← Part 1: Signals and Systems</a>
+    <a href="spectral-analysis-and-windowing.html">Part 3: Spectral Analysis and Windowing →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. From Continuous to Discrete</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Aliasing</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Sampling Theorem</a></li>
+              <li><a class="toc-link" href="#section-5">5. Reconstruction</a></li>
+              <li><a class="toc-link" href="#section-6">6. Anti-Alias Filters and Oversampling</a></li>
+              <li><a class="toc-link" href="#section-7">7. Quantisation</a></li>
+              <li><a class="toc-link" href="#section-8">8. Sampling in Practice</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how can a few thousand numbers per second capture a continuous sound perfectly? We see how sampling too slowly creates aliases, why sampling makes the spectrum repeat, the sampling theorem and its condition f<sub>s</sub> &gt; 2B, exact reconstruction with sinc pulses, anti-alias filters and oversampling converters, and the noise added by quantisation.</p>
+            <p><strong>You need:</strong> Part 1. <a href="fourier-transform-and-fft.html">The Fourier Transform and the FFT</a> introduces aliasing briefly; this part goes further.</p>
+            <p><strong>Try:</strong> four interactive figures: aliasing, spectral images, sinc reconstruction and quantisation noise, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. From Continuous to Discrete</h2>
+            <p>A digital recorder measures a microphone voltage many thousands of times a second and keeps only those numbers. Everything between samples is thrown away. Astonishingly, if the sound contains no frequencies above a certain limit, nothing is lost: the original waveform can be rebuilt exactly. If the limit is exceeded, however, high frequencies masquerade as low ones and the damage cannot be undone. Understanding this trade-off underpins every digital audio file, phone call, camera sensor and medical scanner.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 continues the section on signals and spectra. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From interpolation to delta-sigma converters, 1915 to 1962.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Aliasing</h2>
+            <p>Sample a sine wave too slowly and the samples trace out a sine of a different, lower frequency, an <strong>alias</strong>. A frequency f sampled at rate f<sub>s</sub> is indistinguishable from f − kf<sub>s</sub> for any whole number k, so every frequency folds into the range from 0 to f<sub>s</sub>/2, the <strong>Nyquist frequency</strong>. Films show the same effect when spoked wheels appear to stand still or turn backwards: the camera samples the wheel’s position 24 times a second. In digital audio, an ultrasonic whistle at 30 kHz sampled at 44.1 kHz would be heard as an audible 14.1 kHz tone.</p>
+            <figure class="fig" data-fig="fig-si2-alias">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Aliasing.</strong> A sine wave, its samples and the alias they suggest. Change the signal frequency and sampling rate.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Sampling Theorem</h2>
+            <p>In the frequency domain, sampling creates copies of the signal’s spectrum at every multiple of f<sub>s</sub>. If the signal is <strong>band-limited</strong> to frequencies below B and f<sub>s</sub> &gt; 2B, the copies do not overlap and the original can be separated out. Harry Nyquist showed in 1928 that a channel of bandwidth B can carry at most 2B independent pulses per second. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Vladimir Kotelnikov stated the sampling theorem in 1933, and Claude Shannon gave it its standard form in 1949: a function containing no frequencies higher than B is completely determined by its values at intervals of 1/(2B). <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-si2-spec">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Spectral images.</strong> The spectrum of a sampled signal and its copies. Change the sampling rate and signal bandwidth.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Reconstruction</h2>
+            <p>How is the signal rebuilt? Place a <strong>sinc pulse</strong>, sin(πt/T)/(πt/T), at each sample, scaled by the sample value, and add them up. Each pulse is 1 at its own sample time and 0 at all the others, so the sum passes through every sample, and it contains no frequencies above f<sub>s</sub>/2. Edmund Whittaker studied this interpolating series in 1915. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Practical digital-to-analogue converters hold each value briefly and then smooth the steps with a low-pass filter, an approximation to the ideal sinc. Michael Unser’s review traces how the theory has been extended to non-ideal and non-uniform sampling. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-si2-rec">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Sinc reconstruction.</strong> Samples, sinc pulses and their sum. Change the sampling rate and show or hide the pulses.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Anti-Alias Filters and Oversampling</h2>
+            <p>Real signals are rarely band-limited, so converters place an <strong>anti-alias filter</strong> before the sampler to remove everything above f<sub>s</sub>/2. Sharp analogue filters are difficult to build, which is why CD audio samples at 44.1 kHz, leaving a guard band between the 20 kHz limit of hearing and the 22.05 kHz Nyquist frequency. Modern converters sidestep the problem by <strong>oversampling</strong>: they sample many times faster than needed with few bits, then filter and decimate digitally. Delta-sigma modulation, introduced by Hiroshi Inose, Yasuhiko Yasuda and Jun Murakami in 1962, pushes quantisation noise to high frequencies where it is filtered away. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Quantisation</h2>
+            <p>Sampling discretises time; <strong>quantisation</strong> discretises values. Rounding each sample to the nearest of 2<sup>b</sup> levels leaves an error of up to half a step. William Bennett showed in 1948 that for busy signals this error behaves like white noise with power Δ²/12, where Δ is the step size. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> For a full-scale sine wave the signal-to-noise ratio is then about 6.02b + 1.76 decibels, so each extra bit adds 6 dB. Small amounts of random <strong>dither</strong> added before quantising prevent the error from correlating with the signal, trading faint hiss for the absence of distortion.</p>
+            <figure class="fig" data-fig="fig-si2-quant">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Quantisation noise.</strong> A quantised sine and its error. Change the number of bits.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Sampling in Practice</h2>
+            <p>Sampling and quantisation together make <strong>pulse-code modulation</strong> (PCM), patented by Alec Reeves in 1938 and now the basis of digital audio, telephony and imaging. Telephone speech uses 8 kHz sampling, enough for frequencies below 4 kHz; CD audio uses 44.1 kHz and 16 bits; high-resolution audio and scientific instruments go far beyond. Cameras sample space as well as time: fine patterns finer than the pixel spacing produce moiré, the spatial version of aliasing, which is why many cameras include an optical low-pass filter. The sampling theorem’s simple condition, f<sub>s</sub> &gt; 2B, governs them all. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Minimum rate</div>
+              <p>A signal contains frequencies up to 15 kHz. What is the minimum sampling rate?</p>
+              <details><summary>Show solution</summary>
+              <p>More than 30 kHz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Alias</div>
+              <p>A 30 kHz tone is sampled at 44.1 kHz without filtering. Where does it appear?</p>
+              <details><summary>Show solution</summary>
+              <p>|30 − 44.1| = 14.1 kHz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Wagon wheel</div>
+              <p>A wheel with 8 spokes turns 3 times a second, filmed at 24 frames per second. What do you see?</p>
+              <details><summary>Show solution</summary>
+              <p>Spokes pass at 24 per second, exactly one per frame: the wheel appears stationary.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Bits for SNR</div>
+              <p>How many bits are needed for 90 dB SNR?</p>
+              <details><summary>Show solution</summary>
+              <p>(90 − 1.76)/6.02 ≈ 14.7, so 15 bits.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Step size</div>
+              <p>A 12-bit converter spans ±5 V. What is the step size?</p>
+              <details><summary>Show solution</summary>
+              <p>10 V/4096 ≈ 2.4 mV.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Telephone</div>
+              <p>Telephone PCM uses 8 kHz and 8 bits. What is the bit rate?</p>
+              <details><summary>Show solution</summary>
+              <p>64 kbit/s.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Sub-Nyquist sampling.</strong> When can sparse signals be captured with fewer samples than 2B?</li>
+                <li><strong>Converter limits.</strong> How do clock jitter and thermal noise limit very fast converters?</li>
+                <li><strong>Event-based sensing.</strong> Can sensors that report only changes replace regular sampling?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Standing still.</strong> In Figure 3, set f = f<sub>s</sub> and see the samples.</li>
+                <li><strong>Overlap.</strong> In Figure 4, lower f<sub>s</sub> until the copies touch.</li>
+                <li><strong>Perfect rebuild.</strong> In Figure 5, find the lowest rate that reproduces the signal.</li>
+                <li><strong>Audible bits.</strong> In Figure 6, compare 2 and 8 bits.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Sampling always loses information. <strong>Reality:</strong> Not for band-limited signals sampled fast enough.</li>
+                <li><strong>Myth:</strong> Digital audio is a staircase. <strong>Reality:</strong> Reconstruction gives a smooth waveform.</li>
+                <li><strong>Myth:</strong> Aliasing can be filtered out later. <strong>Reality:</strong> Once folded, it cannot be separated.</li>
+                <li><strong>Myth:</strong> More bits only help loud sounds. <strong>Reality:</strong> They lower the noise floor for everything.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Frequencies above f<sub>s</sub>/2 alias into lower ones.</li>
+                <li>Sampling replicates the spectrum at multiples of f<sub>s</sub>.</li>
+                <li>Band-limited signals with f<sub>s</sub> &gt; 2B are reconstructed exactly by sinc interpolation.</li>
+                <li>Anti-alias filters and oversampling handle real signals.</li>
+                <li>Quantisation adds noise; each bit gives about 6 dB of SNR.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edmund Whittaker</td>
+                <td style="padding:0.6rem 0.8rem;">1873–1956<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Cardinal series (1915)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied sinc interpolation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harry Nyquist</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1976<br>Sweden/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Pulse rate limit (1928)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed 2B pulses per second fit in bandwidth B.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vladimir Kotelnikov</td>
+                <td style="padding:0.6rem 0.8rem;">1908–2005<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Sampling theorem (1933)</td>
+                <td style="padding:0.6rem 0.8rem;">Stated the sampling theorem for communications.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alec Reeves</td>
+                <td style="padding:0.6rem 0.8rem;">1902–1971<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Pulse-code modulation (1938)</td>
+                <td style="padding:0.6rem 0.8rem;">Invented PCM.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William R. Bennett</td>
+                <td style="padding:0.6rem 0.8rem;">1904–1983<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Quantisation noise (1948)</td>
+                <td style="padding:0.6rem 0.8rem;">Analysed the spectra of quantised signals.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Claude Shannon</td>
+                <td style="padding:0.6rem 0.8rem;">1916–2001<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sampling theorem (1949)</td>
+                <td style="padding:0.6rem 0.8rem;">Founded information theory.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on sampling.</p>
+            <figure class="fig" data-fig="fig-quiz-si2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Nyquist, H.</strong> (1928). "Certain topics in telegraph transmission theory." <em>Transactions of the AIEE</em>, 47: 617–644.</li>
+              <li id="ref-2"><strong>Shannon, C. E.</strong> (1949). "Communication in the presence of noise." <em>Proceedings of the IRE</em>, 37: 10–21.</li>
+              <li id="ref-3"><strong>Whittaker, E. T.</strong> (1915). "On the functions which are represented by the expansions of the interpolation-theory." <em>Proceedings of the Royal Society of Edinburgh</em>, 35: 181–194.</li>
+              <li id="ref-4"><strong>Unser, M.</strong> (2000). "Sampling—50 years after Shannon." <em>Proceedings of the IEEE</em>, 88: 569–587.</li>
+              <li id="ref-5"><strong>Inose, H., Yasuda, Y. &amp; Murakami, J.</strong> (1962). "A telemetering system by code modulation—Δ-Σ modulation." <em>IRE Transactions on Space Electronics and Telemetry</em>, SET-8: 204–209.</li>
+              <li id="ref-6"><strong>Bennett, W. R.</strong> (1948). "Spectra of quantized signals." <em>Bell System Technical Journal</em>, 27: 446–472.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="signals-and-systems.html">← Part 1: Signals and Systems</a>
+    <a href="spectral-analysis-and-windowing.html">Part 3: Spectral Analysis and Windowing →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/sampling-and-aliasing.js"></script>
+</body>
+</html>

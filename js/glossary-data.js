@@ -15611,5 +15611,698 @@ window.RNLEARN_GLOSSARY = [
   "Rheobase",
   "The minimum steady current that makes a neuron fire.",
   []
+ ],
+ [
+  "Shunting inhibition",
+  "Inhibition that works by increasing membrane conductance near rest, dividing excitatory responses.",
+  []
+ ],
+ [
+  "Short-term depression",
+  "A temporary weakening of a synapse during repeated activity, often by vesicle depletion.",
+  []
+ ],
+ [
+  "Facilitation",
+  "A temporary strengthening of a synapse during repeated activity, often from residual calcium.",
+  []
+ ],
+ [
+  "Dendritic spike",
+  "A local regenerative electrical event generated in a dendrite.",
+  [
+   "dendritic spikes"
+  ]
+ ],
+ [
+  "Neural code",
+  "The relationship between stimuli or actions and the patterns of spikes that represent them.",
+  []
+ ],
+ [
+  "Rate code",
+  "Representing information by the number of spikes per unit time.",
+  [
+   "rate coding"
+  ]
+ ],
+ [
+  "Tuning curve",
+  "A neuron’s mean firing rate as a function of a stimulus property.",
+  [
+   "tuning curves"
+  ]
+ ],
+ [
+  "Population vector",
+  "A decoded direction formed by summing neurons’ preferred directions weighted by their activity.",
+  []
+ ],
+ [
+  "Latency code",
+  "Representing information by the time of a neuron’s first spike after a stimulus.",
+  []
+ ],
+ [
+  "Efficient coding hypothesis",
+  "The idea that sensory neurons represent inputs so as to remove redundancy and save resources.",
+  []
+ ],
+ [
+  "Centre–surround",
+  "A receptive field with a central region and an antagonistic surrounding ring.",
+  []
+ ],
+ [
+  "Lateral inhibition",
+  "Inhibition of neighbouring neurons, which enhances contrast and edges.",
+  []
+ ],
+ [
+  "Mach bands",
+  "Illusory light and dark stripes seen beside a luminance ramp, caused by lateral inhibition.",
+  []
+ ],
+ [
+  "Simple cell",
+  "A V1 neuron with separate excitatory and inhibitory subregions, tuned to edge orientation and position.",
+  [
+   "simple cells"
+  ]
+ ],
+ [
+  "Complex cell",
+  "A V1 neuron tuned to orientation but tolerant to the exact position of the edge.",
+  [
+   "complex cells"
+  ]
+ ],
+ [
+  "Hebbian learning",
+  "Strengthening a synapse when its input and output neurons are active together.",
+  [
+   "Hebb’s rule"
+  ]
+ ],
+ [
+  "Synaptic scaling",
+  "Homeostatic multiplication of all a neuron’s synaptic strengths to keep its firing in range.",
+  []
+ ],
+ [
+  "Attractor",
+  "A stable state or set of states toward which a dynamical system evolves.",
+  [
+   "attractors"
+  ]
+ ],
+ [
+  "Basin of attraction",
+  "The set of starting states that evolve into a given attractor.",
+  []
+ ],
+ [
+  "Continuous attractor",
+  "A network with a continuum of stable states, able to hold a continuous value.",
+  []
+ ],
+ [
+  "Prediction error",
+  "The difference between the outcome received and the outcome predicted.",
+  []
+ ],
+ [
+  "Temporal-difference learning",
+  "Learning predictions of future reward from the difference between successive predictions.",
+  [
+   "TD learning"
+  ]
+ ],
+ [
+  "Dopamine",
+  "A neuromodulator released by midbrain neurons, signalling reward prediction error among other roles.",
+  []
+ ],
+ [
+  "Drift-diffusion model",
+  "A model in which noisy evidence accumulates until it reaches one of two decision bounds.",
+  []
+ ],
+ [
+  "Speed–accuracy trade-off",
+  "Slower, more cautious decisions are more accurate; faster ones make more errors.",
+  []
+ ],
+ [
+  "Credit assignment",
+  "Deciding which connections are responsible for an outcome and should change.",
+  []
+ ],
+ [
+  "Predictive coding",
+  "The theory that higher brain areas predict lower-level activity and only prediction errors are passed forward.",
+  []
+ ],
+ [
+  "Neuromorphic",
+  "Hardware that computes with spiking, event-driven circuits inspired by nervous systems.",
+  []
+ ],
+ [
+  "Brain–computer interface",
+  "A device that decodes brain signals to control external devices.",
+  [
+   "brain–computer interfaces",
+   "BCI"
+  ]
+ ],
+ [
+  "Spontaneous emission",
+  "Random emission of a photon by an excited atom in the absence of applied light.",
+  []
+ ],
+ [
+  "Einstein coefficients",
+  "The A and B coefficients giving the rates of spontaneous emission, absorption and stimulated emission.",
+  []
+ ],
+ [
+  "Natural linewidth",
+  "The minimum width of a spectral line, set by the finite lifetime of the states.",
+  []
+ ],
+ [
+  "Lorentzian",
+  "The line shape produced by exponential decay or collisions, with slowly falling wings.",
+  []
+ ],
+ [
+  "Doppler broadening",
+  "Broadening of a spectral line by the spread of atomic velocities, giving a Gaussian shape.",
+  []
+ ],
+ [
+  "Voigt profile",
+  "The convolution of a Gaussian and a Lorentzian line shape.",
+  []
+ ],
+ [
+  "Inhomogeneous broadening",
+  "Broadening in which different atoms have different centre frequencies.",
+  []
+ ],
+ [
+  "Spectral hole burning",
+  "Selective saturation of one frequency group within an inhomogeneous line.",
+  []
+ ],
+ [
+  "Cross section",
+  "The effective area an atom presents for absorbing or emitting a photon.",
+  []
+ ],
+ [
+  "Rate equations",
+  "Equations tracking level populations under pumping, decay and stimulated transitions.",
+  []
+ ],
+ [
+  "Three-level laser",
+  "A laser whose transition ends on the ground state, needing more than half the atoms excited.",
+  []
+ ],
+ [
+  "Four-level laser",
+  "A laser whose lower level lies above the ground state and empties quickly.",
+  []
+ ],
+ [
+  "Gain coefficient",
+  "The fractional increase in intensity per unit length, g = σ(N₂ − N₁).",
+  []
+ ],
+ [
+  "Saturation intensity",
+  "The intensity at which stimulated emission halves the gain, hν/(στ).",
+  []
+ ],
+ [
+  "Optical resonator",
+  "An arrangement of mirrors that returns light repeatedly through a region, supporting discrete modes.",
+  []
+ ],
+ [
+  "Finesse",
+  "The ratio of a cavity’s mode spacing to its mode width.",
+  []
+ ],
+ [
+  "Photon lifetime",
+  "The average time light remains stored in a cavity.",
+  []
+ ],
+ [
+  "Stable resonator",
+  "A cavity whose curved mirrors keep paraxial rays confined, 0 ≤ g₁g₂ ≤ 1.",
+  [
+   "stable resonators"
+  ]
+ ],
+ [
+  "Laser threshold",
+  "The pump level at which round-trip gain equals round-trip loss and oscillation begins.",
+  []
+ ],
+ [
+  "Gain clamping",
+  "The fixing of the gain at its threshold value when a laser operates above threshold.",
+  []
+ ],
+ [
+  "Slope efficiency",
+  "The increase in laser output per unit increase in pump power above threshold.",
+  []
+ ],
+ [
+  "Relaxation oscillations",
+  "Damped oscillations of output and inversion after a laser is disturbed or switched on.",
+  []
+ ],
+ [
+  "Spontaneous emission factor",
+  "The fraction β of spontaneous emission that enters the lasing mode.",
+  []
+ ],
+ [
+  "Mode competition",
+  "The struggle between laser modes for shared gain, often leaving one dominant.",
+  []
+ ],
+ [
+  "Beam waist",
+  "The narrowest point of a Gaussian beam, with radius w₀.",
+  []
+ ],
+ [
+  "M² factor",
+  "A measure of beam quality comparing a beam’s spreading with an ideal Gaussian’s.",
+  []
+ ],
+ [
+  "Hermite–Gaussian mode",
+  "A transverse laser mode with rectangular nodal lines, TEMₘₙ.",
+  []
+ ],
+ [
+  "Gouy phase",
+  "The extra phase a focused beam acquires relative to a plane wave.",
+  []
+ ],
+ [
+  "Orbital angular momentum",
+  "Angular momentum carried by beams whose phase winds around the axis.",
+  []
+ ],
+ [
+  "Q-switching",
+  "Producing an intense laser pulse by holding cavity losses high while the inversion builds, then suddenly lowering them.",
+  []
+ ],
+ [
+  "Giant pulse",
+  "The intense nanosecond pulse produced by a Q-switched laser.",
+  []
+ ],
+ [
+  "Kerr-lens mode-locking",
+  "Passive mode-locking using intensity-dependent self-focusing in the gain medium.",
+  []
+ ],
+ [
+  "Pulse train",
+  "A regular sequence of pulses, such as the output of a mode-locked laser.",
+  []
+ ],
+ [
+  "Quasi-Fermi level",
+  "The Fermi level describing the occupation of one band when a semiconductor is driven out of equilibrium.",
+  [
+   "quasi-Fermi levels"
+  ]
+ ],
+ [
+  "Transparency",
+  "The carrier density at which a semiconductor neither absorbs nor amplifies light at a given energy.",
+  []
+ ],
+ [
+  "Double heterostructure",
+  "A thin active layer sandwiched between wider-gap layers that confine carriers and light.",
+  []
+ ],
+ [
+  "Quantum well",
+  "A layer thin enough that carrier motion across it is quantised.",
+  [
+   "quantum wells"
+  ]
+ ],
+ [
+  "VCSEL",
+  "A vertical-cavity surface-emitting laser, which emits perpendicular to the wafer.",
+  [
+   "VCSELs"
+  ]
+ ],
+ [
+  "Quantum cascade laser",
+  "A semiconductor laser using transitions between subbands, with wavelength set by layer design.",
+  []
+ ],
+ [
+  "Rabi frequency",
+  "The rate at which a resonant field drives a two-level system between its states, proportional to the field amplitude.",
+  []
+ ],
+ [
+  "Pulse area",
+  "The time integral of the Rabi frequency, equal to the rotation angle of the Bloch vector.",
+  []
+ ],
+ [
+  "π pulse",
+  "A pulse of area π that inverts a two-level system.",
+  [
+   "π pulses"
+  ]
+ ],
+ [
+  "Spin echo",
+  "The refocusing of dephased spins by a π pulse, producing a signal at twice the pulse delay.",
+  [
+   "spin echoes"
+  ]
+ ],
+ [
+  "Adiabatic rapid passage",
+  "Population transfer by sweeping a field slowly through resonance.",
+  []
+ ],
+ [
+  "Laser cooling",
+  "Reducing the motion of atoms using momentum exchange with laser light.",
+  []
+ ],
+ [
+  "Optical molasses",
+  "Opposing red-detuned laser beams that exert a friction force on atoms.",
+  []
+ ],
+ [
+  "Doppler limit",
+  "The lowest temperature of simple Doppler cooling, ħΓ/2k_B.",
+  []
+ ],
+ [
+  "Magneto-optical trap",
+  "A trap combining laser beams and a magnetic field gradient to confine and cool atoms.",
+  []
+ ],
+ [
+  "Ramsey fringes",
+  "Interference fringes from two separated pulses, whose width shrinks with the time between them.",
+  []
+ ],
+ [
+  "Optical lattice clock",
+  "An atomic clock using many atoms held in a standing wave of light at a magic wavelength.",
+  []
+ ],
+ [
+  "Signal",
+  "A varying quantity that carries information, such as a voltage, sound pressure or pixel brightness.",
+  [
+   "signals"
+  ]
+ ],
+ [
+  "LTI system",
+  "A system that is both linear and time-invariant.",
+  [
+   "LTI systems"
+  ]
+ ],
+ [
+  "Impulse response",
+  "The output of a system when the input is a single brief impulse.",
+  []
+ ],
+ [
+  "Frequency response",
+  "The complex gain H(f) by which an LTI system multiplies a sinusoid of frequency f.",
+  []
+ ],
+ [
+  "Quantisation",
+  "Rounding sample values to a finite set of levels.",
+  []
+ ],
+ [
+  "Anti-alias filter",
+  "A low-pass filter that removes frequencies above the Nyquist frequency before sampling.",
+  []
+ ],
+ [
+  "Dither",
+  "Small random noise added before quantisation to decorrelate the error from the signal.",
+  []
+ ],
+ [
+  "Pulse-code modulation",
+  "Representing a signal as a sequence of sampled, quantised numbers.",
+  []
+ ],
+ [
+  "Periodogram",
+  "An estimate of a signal’s power spectrum from the squared magnitude of its Fourier transform.",
+  []
+ ],
+ [
+  "Spectral leakage",
+  "The spreading of a tone’s energy into other frequencies because of a finite record.",
+  []
+ ],
+ [
+  "Window function",
+  "A taper applied to a record before a Fourier transform to reduce leakage.",
+  [
+   "windows"
+  ]
+ ],
+ [
+  "Zero-padding",
+  "Appending zeros to a record to evaluate its spectrum at more frequencies.",
+  []
+ ],
+ [
+  "Frequency resolution",
+  "The smallest frequency separation at which two tones can be distinguished, about 1/T.",
+  []
+ ],
+ [
+  "Bode plot",
+  "Plots of a system’s gain in decibels and phase against logarithmic frequency.",
+  [
+   "Bode plots"
+  ]
+ ],
+ [
+  "Convolution theorem",
+  "Convolution in one domain corresponds to multiplication in the Fourier domain.",
+  []
+ ],
+ [
+  "Butterworth filter",
+  "A filter design with a maximally flat passband.",
+  []
+ ],
+ [
+  "Corner frequency",
+  "The frequency at which a first-order filter’s gain has fallen by 3 dB.",
+  []
+ ],
+ [
+  "z-transform",
+  "The transform X(z) = Σ x[n] z⁻ⁿ that turns difference equations into algebra.",
+  []
+ ],
+ [
+  "Difference equation",
+  "A rule computing each output sample from current and past inputs and outputs.",
+  []
+ ],
+ [
+  "Pole",
+  "A value of z where a transfer function becomes infinite; poles shape resonances and stability.",
+  [
+   "poles"
+  ]
+ ],
+ [
+  "FIR filter",
+  "A digital filter without feedback, whose impulse response has finite length.",
+  [
+   "FIR filters"
+  ]
+ ],
+ [
+  "IIR filter",
+  "A digital filter with feedback, whose impulse response continues indefinitely.",
+  [
+   "IIR filters"
+  ]
+ ],
+ [
+  "Notch filter",
+  "A filter that removes a narrow band around one frequency.",
+  []
+ ],
+ [
+  "Thermal noise",
+  "Noise voltage across a resistor caused by thermal motion of charges; also Johnson–Nyquist noise.",
+  []
+ ],
+ [
+  "Power spectral density",
+  "How the power of a random signal is distributed over frequency.",
+  []
+ ],
+ [
+  "Pink noise",
+  "Noise whose power spectral density falls as 1/f.",
+  [
+   "1/f noise"
+  ]
+ ],
+ [
+  "Matched filter",
+  "The linear filter that maximises signal-to-noise ratio for a known pulse in white noise.",
+  []
+ ],
+ [
+  "Carrier",
+  "A high-frequency sinusoid whose amplitude, frequency or phase is varied to carry a message.",
+  []
+ ],
+ [
+  "Sideband",
+  "Spectral components above and below a carrier produced by modulation.",
+  [
+   "sidebands"
+  ]
+ ],
+ [
+  "Carson’s rule",
+  "FM bandwidth ≈ 2(β + 1) times the message frequency.",
+  []
+ ],
+ [
+  "Constellation",
+  "The set of I–Q points used as symbols in digital modulation.",
+  []
+ ],
+ [
+  "QAM",
+  "Quadrature amplitude modulation: digital symbols varying both amplitude and phase.",
+  []
+ ],
+ [
+  "OFDM",
+  "Orthogonal frequency-division multiplexing: data sent on many overlapping orthogonal subcarriers.",
+  []
+ ],
+ [
+  "Self-information",
+  "The information −log₂ p carried by an outcome of probability p.",
+  []
+ ],
+ [
+  "Prefix code",
+  "A code in which no codeword is the beginning of another, so it can be decoded without separators.",
+  []
+ ],
+ [
+  "Huffman code",
+  "The optimal prefix code, built by repeatedly merging the two least likely symbols.",
+  [
+   "Huffman codes"
+  ]
+ ],
+ [
+  "Source coding theorem",
+  "Shannon’s result that a source can be losslessly compressed to its entropy rate but not below.",
+  []
+ ],
+ [
+  "Lempel–Ziv compression",
+  "Universal dictionary methods that replace repeated strings with references.",
+  []
+ ],
+ [
+  "Mutual information",
+  "The reduction in uncertainty about one variable from observing another, I(X;Y) = H(Y) − H(Y|X).",
+  []
+ ],
+ [
+  "Channel capacity",
+  "The maximum rate at which information can be sent over a channel with arbitrarily small error.",
+  []
+ ],
+ [
+  "Binary symmetric channel",
+  "A channel that flips each bit independently with probability p.",
+  []
+ ],
+ [
+  "Shannon–Hartley theorem",
+  "C = B log₂(1 + S/N) for a bandwidth-limited channel with Gaussian noise.",
+  []
+ ],
+ [
+  "Syndrome",
+  "The pattern of failed parity checks that locates errors in a received word.",
+  []
+ ],
+ [
+  "Coding gain",
+  "The reduction in signal power a code allows for the same error rate.",
+  []
+ ],
+ [
+  "Kalman gain",
+  "The weight given to a new measurement relative to the prediction in a Kalman filter.",
+  []
+ ],
+ [
+  "State-space model",
+  "A description of a system by a state vector that evolves in time and is partly observed through measurements.",
+  []
+ ],
+ [
+  "Kalman filter",
+  "The optimal recursive estimator for linear systems with Gaussian noise, alternating prediction and update.",
+  []
+ ],
+ [
+  "Covariance matrix",
+  "A matrix of variances and covariances describing the uncertainty of a vector estimate.",
+  []
+ ],
+ [
+  "Particle filter",
+  "A recursive estimator that represents uncertainty by weighted random samples.",
+  [
+   "particle filters"
+  ]
  ]
 ];
