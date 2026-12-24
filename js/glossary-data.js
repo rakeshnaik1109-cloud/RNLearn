@@ -18409,5 +18409,30 @@ window.RNLEARN_GLOSSARY = [
   "Policy iteration",
   "Solving a Markov decision process by alternately evaluating a policy and improving it until it stops changing.",
   []
+ ],
+ [
+  "Q-learning",
+  "A reinforcement learning method that learns the value of each action in each state from experience, updating towards the reward plus the best value available next.",
+  []
+ ],
+ [
+  "SARSA",
+  "An on-policy reinforcement learning method that updates action values towards the reward plus the value of the action actually taken next.",
+  []
+ ],
+ [
+  "Deep Q-network",
+  "A neural network trained by Q-learning, with a replay memory of past experience, to estimate action values from raw inputs such as screen images.",
+  [
+   "deep Q-networks",
+   "DQN"
+  ]
+ ],
+ [
+  "Optimistic initialisation",
+  "Starting value estimates high so that a learning agent is drawn to try actions it has not yet explored.",
+  [
+   "optimistic initial values"
+  ]
  ]
 ];

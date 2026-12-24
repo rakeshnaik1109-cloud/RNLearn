@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q-Learning and Exploration — RNLearn</title>
+  <meta name="description" content="Temporal-difference and Monte Carlo learning, Q-learning in a maze, SARSA on the cliff, directed exploration, and TD-Gammon, Atari and AlphaGo.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/q-learning-and-exploration.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Q-Learning and Exploration — RNLearn">
+  <meta property="og:description" content="Temporal-difference and Monte Carlo learning, Q-learning in a maze, SARSA on the cliff, directed exploration, and TD-Gammon, Atari and AlphaGo.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/q-learning-and-exploration.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Q-Learning and Exploration — RNLearn">
+  <meta name="twitter:description" content="Temporal-difference and Monte Carlo learning, Q-learning in a maze, SARSA on the cliff, directed exploration, and TD-Gammon, Atari and AlphaGo.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Q-Learning and Exploration",
+    "description": "Temporal-difference and Monte Carlo learning, Q-learning in a maze, SARSA on the cliff, directed exploration, and TD-Gammon, Atari and AlphaGo.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/q-learning-and-exploration.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Q-Learning and Exploration</h1>
+        <p class="article-standfirst">
+          An agent that knows nothing about its world can still learn to act well, one step and one surprise at a time.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="markov-decision-processes.html">← Part 6: Markov Decision Processes</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Learning Without a Model</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Temporal Differences</a></li>
+              <li><a class="toc-link" href="#section-4">4. Q-Learning</a></li>
+              <li><a class="toc-link" href="#section-5">5. On-Policy and Off-Policy</a></li>
+              <li><a class="toc-link" href="#section-6">6. Exploring Wisely</a></li>
+              <li><a class="toc-link" href="#section-7">7. From Tables to Networks</a></li>
+              <li><a class="toc-link" href="#section-8">8. Games and Beyond</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> learning to act from experience alone, with no model of the world. We compare temporal-difference and Monte Carlo learning, watch Q-learning solve a maze, see why SARSA keeps away from a cliff, and test ways of exploring. We end with games mastered by self-play.</p>
+            <p><strong>You need:</strong> <a href="markov-decision-processes.html">Part 6</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: a random walk, a maze, a cliff and a chain, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Learning Without a Model</h2>
+            <p>Value iteration needs to know every transition probability and reward. A robot in a new building, or a program learning a game, does not. Model-free methods learn values directly from the states, actions and rewards they experience, one step at a time. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 covers Q-learning and exploration. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Samuel’s checkers to AlphaGo, 1959 to 2016.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Temporal Differences</h2>
+            <p>Arthur Samuel’s checkers program already adjusted its evaluation of a position towards its evaluation of later positions. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Richard Sutton formalised this as temporal-difference learning: update a prediction towards the next prediction, rather than waiting for the final outcome. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The same kind of error signal appears in dopamine neurons, as <a href="reward-prediction-and-decisions.html">How Brains Compute</a> describes.</p>
+            <figure class="fig" data-fig="fig-lw7-td">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. TD against Monte Carlo.</strong> Error in the values of a five-state random walk over 100 episodes. Change the learning rate.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Q-Learning</h2>
+            <p>Christopher Watkins’s Q-learning learns the value of each action in each state from experience, with a target that uses the best action available next. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Under mild conditions, including visiting every state and action often enough, it converges to the optimal values, whatever exploratory policy generated the experience.</p>
+            <figure class="fig" data-fig="fig-lw7-maze">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Q-learning in a maze.</strong> Learned values, best moves and the latest route, with steps per episode. Run episodes and change the learning rate and exploration.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. On-Policy and Off-Policy</h2>
+            <p>Gavin Rummery and Mahesan Niranjan described an alternative that updates towards the action actually taken next, later named SARSA. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> SARSA learns the value of the policy it follows, exploration included; Q-learning learns the value of the best policy while following another. The difference shows clearly when exploratory slips are costly.</p>
+            <figure class="fig" data-fig="fig-lw7-cliff">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Cliff walking.</strong> Routes learned by Q-learning and SARSA, and reward per episode. Change the exploration rate.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Exploring Wisely</h2>
+            <p>Random exploration works when rewards are near, but fails when they lie at the end of long sequences of unrewarding steps. Directed exploration, such as optimism about untried actions or bonuses for novelty, explores more systematically. Bellemare and colleagues used counts of visits to make progress on Atari games where rewards are rare. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw7-chain">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Exploring a long chain.</strong> Share of runs that find a distant reward, for random and optimistic exploration. Change the length of the chain.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. From Tables to Networks</h2>
+            <p>A table with one entry per state and action is hopeless for backgammon or video games. Gerald Tesauro’s TD-Gammon used a neural network to estimate values and learned by playing against itself, reaching close to the level of the best human players. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> DeepMind’s deep Q-network learned to play many Atari games from screen pixels and scores, using a replay memory of past experience to stabilise learning. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Games and Beyond</h2>
+            <p>AlphaGo combined networks trained on human games and by self-play with tree search, and defeated a top professional at Go in 2016; <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> its successor AlphaGo Zero learned from self-play alone. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Reinforcement learning is also used to fine-tune language models and to control robots, though learning from real-world trial and error remains slow and risky.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: TD update</div>
+              <p>V(s) = 0.5, reward 0, V(next) = 0.8, γ = 1, α = 0.1. New V(s)?</p>
+              <details><summary>Show solution</summary>
+              <p>0.5 + 0.1 × (0.8 − 0.5) = 0.53.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Q update</div>
+              <p>Q = 2, reward 1, best Q next = 4, γ = 0.9, α = 0.5. New Q?</p>
+              <details><summary>Show solution</summary>
+              <p>Target 1 + 3.6 = 4.6; Q = 2 + 0.5 × 2.6 = 3.3.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: SARSA update</div>
+              <p>Same as Problem 2, but the action actually taken next has Q = 1.</p>
+              <details><summary>Show solution</summary>
+              <p>Target 1 + 0.9 = 1.9; Q = 2 + 0.5 × (−0.1) = 1.95.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Random luck</div>
+              <p>With moves chosen at random (half right), the chance of 10 rights in a row?</p>
+              <details><summary>Show solution</summary>
+              <p>(1/2)<sup>10</sup> ≈ 1/1000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Table size</div>
+              <p>A game has 10<sup>20</sup> positions and 10 moves. Q-table entries?</p>
+              <details><summary>Show solution</summary>
+              <p>10<sup>21</sup>: far too many, so values must be approximated, for example by a network.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Monte Carlo update</div>
+              <p>V(s) = 0.5, the episode ends with return 1, α = 0.1. New V(s)?</p>
+              <details><summary>Show solution</summary>
+              <p>0.5 + 0.1 × 0.5 = 0.55.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Sample efficiency.</strong> Learning from far fewer trials.</li>
+                <li><strong>Safe exploration.</strong> Exploring without catastrophic mistakes.</li>
+                <li><strong>Generalisation.</strong> Skills that transfer to new situations.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Step size.</strong> In Figure 3, find where Monte Carlo catches TD.</li>
+                <li><strong>Learning.</strong> In Figure 4, run 1 episode at a time and watch value spread.</li>
+                <li><strong>No exploration.</strong> In Figure 5, set ε to 0.</li>
+                <li><strong>Long chains.</strong> In Figure 6, find the length where random exploration fails.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Reinforcement learning needs a map of the world. <strong>Reality:</strong> Model-free methods learn from experience.</li>
+                <li><strong>Myth:</strong> Random exploration is enough. <strong>Reality:</strong> It fails for distant rewards.</li>
+                <li><strong>Myth:</strong> The optimal policy is always best while learning. <strong>Reality:</strong> Exploring agents may prefer safer routes.</li>
+                <li><strong>Myth:</strong> Game-playing AI only searches. <strong>Reality:</strong> Learned values guide the search.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>TD learning updates predictions from later predictions.</li>
+                <li>Q-learning learns action values from experience, without a model.</li>
+                <li>SARSA learns on-policy; Q-learning off-policy.</li>
+                <li>Directed exploration beats random dithering for distant rewards.</li>
+                <li>Neural networks and self-play scaled these ideas to games.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arthur Samuel</td>
+                <td style="padding:0.6rem 0.8rem;">1901–1990<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Checkers</td>
+                <td style="padding:0.6rem 0.8rem;">Computer pioneer whose checkers program learned from play.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Christopher Watkins</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Q-learning</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist who introduced Q-learning.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrew Barto</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Reinforcement learning</td>
+                <td style="padding:0.6rem 0.8rem;">Co-founder of modern reinforcement learning with Richard Sutton.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gerald Tesauro</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">TD-Gammon</td>
+                <td style="padding:0.6rem 0.8rem;">Researcher who built the self-taught backgammon program TD-Gammon.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Silver</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">AlphaGo</td>
+                <td style="padding:0.6rem 0.8rem;">Researcher who led the AlphaGo project.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on Q-learning and exploration.</p>
+            <figure class="fig" data-fig="fig-quiz-lw7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Sutton, R. S. &amp; Barto, A. G.</strong> (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-2"><strong>Samuel, A. L.</strong> (1959). "Some studies in machine learning using the game of checkers." <em>IBM Journal of Research and Development</em>, 3(3): 210–229.</li>
+              <li id="ref-3"><strong>Sutton, R. S.</strong> (1988). "Learning to predict by the methods of temporal differences." <em>Machine Learning</em>, 3: 9–44.</li>
+              <li id="ref-4"><strong>Watkins, C. J. C. H. &amp; Dayan, P.</strong> (1992). "Q-learning." <em>Machine Learning</em>, 8: 279–292.</li>
+              <li id="ref-5"><strong>Rummery, G. A. &amp; Niranjan, M.</strong> (1994). "On-line Q-learning using connectionist systems." Technical report CUED/F-INFENG/TR 166, Cambridge University Engineering Department.</li>
+              <li id="ref-6"><strong>Bellemare, M. G., Srinivasan, S., Ostrovski, G., Schaul, T., Saxton, D. &amp; Munos, R.</strong> (2016). "Unifying count-based exploration and intrinsic motivation." <em>Advances in Neural Information Processing Systems</em>, 29: 1471–1479.</li>
+              <li id="ref-7"><strong>Tesauro, G.</strong> (1995). "Temporal difference learning and TD-Gammon." <em>Communications of the ACM</em>, 38(3): 58–68.</li>
+              <li id="ref-8"><strong>Mnih, V. et al.</strong> (2015). "Human-level control through deep reinforcement learning." <em>Nature</em>, 518: 529–533.</li>
+              <li id="ref-9"><strong>Silver, D. et al.</strong> (2016). "Mastering the game of Go with deep neural networks and tree search." <em>Nature</em>, 529: 484–489.</li>
+              <li id="ref-10"><strong>Silver, D. et al.</strong> (2017). "Mastering the game of Go without human knowledge." <em>Nature</em>, 550: 354–359.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="markov-decision-processes.html">← Part 6: Markov Decision Processes</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/q-learning-and-exploration.js"></script>
+</body>
+</html>
