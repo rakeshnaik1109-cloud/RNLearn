@@ -356,6 +356,16 @@ An eight-part series on natural hazards and disaster risk, from hazard, exposure
 - **Part 7: [Droughts and Wildfires](https://rakeshnaik1109-cloud.github.io/RNLearn/droughts-and-wildfires.html)**: defining and measuring drought with the SPI, causes and impacts, drought from rain to groundwater, how wildfires spread, fire weather and danger indices, and living with fire (figures: the SPI, drought propagation, fire spread, fire danger)
 - **Part 8: [Reducing Disaster Risk](https://rakeshnaik1109-cloud.github.io/RNLearn/reducing-disaster-risk.html)**: global frameworks from Hyogo to Sendai, the cost–loss model and the value of warnings, early warnings for all, loss exceedance curves and insurance, benefit–cost analysis, and combining measures (figures: the value of warnings, loss exceedance and insurance, benefits and costs, a mix of measures)
 
+### New Series: *Algorithms: How Computers Solve Problems* (subject: Electronics & Computing)
+A ten-part series on algorithms, from counting steps and big O to searching and sorting, divide and conquer, data structures, graphs and shortest paths, dynamic programming, greedy methods, hard problems and the limits of computation, with interactive figures and worked problems in every part (in progress):
+- **Part 1: [What Is an Algorithm?](https://rakeshnaik1109-cloud.github.io/RNLearn/what-is-an-algorithm.html)**: what makes an algorithm, Euclid’s algorithm, binary search, Babylonian square roots and counting steps (figures: Euclid’s algorithm, the guessing game, Babylonian square roots, counting steps)
+
+### New Series: *Learning Without a Teacher* (subject: AI & Machine Learning)
+A ten-part series on machine learning beyond labelled examples: finding clusters, mapping high-dimensional data, spotting anomalies and recommending, learning by trial and error with bandits, Markov decision processes and Q-learning, and generating new data with autoencoders, adversarial networks and diffusion models, with interactive figures and worked problems in every part (in progress):
+
+### New Series: *Networks and Complex Systems* (subject: Science)
+An eight-part series on networks and complex systems, from graphs and degree to small worlds, scale-free networks, epidemics on networks, cascades and tipping points, synchronisation, self-organisation, and robust and fragile networks, with interactive figures and worked problems in every part (in progress):
+
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:
 - **Part 1: [Inside the Earth](https://rakeshnaik1109-cloud.github.io/RNLearn/inside-the-earth.html)**: Cavendish’s mean density and the moment of inertia, seismic P and S waves, Oldham’s shadow zone, the Moho, Gutenberg’s core and Lehmann’s inner core, the PREM model, and Kelvin’s cooling age with Perry’s objection (figures: a dense core from mass and spin, seismic rays and the shadow zone, a journey to the centre, Kelvin’s cooling Earth)

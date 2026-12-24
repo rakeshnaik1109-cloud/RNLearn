@@ -254,6 +254,24 @@ SERIES = {
         "label": "Hazards and Risk Part",
         "lede": "An eight-part series on natural hazards and disaster risk, from hazard, exposure and vulnerability to earthquake risk, volcanic hazards, tsunamis, tropical cyclones, landslides, droughts and wildfires, and reducing disaster risk, with interactive figures and worked problems in every part.",
     },
+    "algorithms-series": {
+        "title": "Algorithms: How Computers Solve Problems",
+        "parts": 10,
+        "label": "Algorithms Part",
+        "lede": "A ten-part series on algorithms, from counting steps and big O to searching and sorting, divide and conquer, data structures, graphs and shortest paths, dynamic programming, greedy methods, hard problems and the limits of computation, with interactive figures and worked problems in every part.",
+    },
+    "learning-without-a-teacher": {
+        "title": "Learning Without a Teacher",
+        "parts": 10,
+        "label": "Learning Without a Teacher Part",
+        "lede": "A ten-part series on machine learning beyond labelled examples: finding clusters, mapping high-dimensional data, spotting anomalies and recommending, learning by trial and error with bandits, Markov decision processes and Q-learning, and generating new data with autoencoders, adversarial networks and diffusion models, with interactive figures and worked problems in every part.",
+    },
+    "networks-and-complex-systems": {
+        "title": "Networks and Complex Systems",
+        "parts": 8,
+        "label": "Networks and Complex Systems Part",
+        "lede": "An eight-part series on networks and complex systems, from graphs and degree to small worlds, scale-free networks, epidemics on networks, cascades and tipping points, synchronisation, self-organisation, and robust and fragile networks, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -752,6 +770,12 @@ def build_site(root_dir, check_mode=False):
                 lede += " Water on the Land: an eight-part series on hydrology and rivers, from drainage basins and groundwater to floods and water resources."
             if any((x.get("series") or {}).get("id") == "hazards-and-risk-series" for x in posts):
                 lede += " Hazards and Risk: an eight-part series on natural hazards, from earthquakes and tsunamis to cyclones, landslides and wildfires, and how to reduce disaster risk."
+            if any((x.get("series") or {}).get("id") == "algorithms-series" for x in posts):
+                lede += " Algorithms: How Computers Solve Problems: a ten-part series on algorithms, from sorting and shortest paths to dynamic programming, P versus NP and the limits of computation."
+            if any((x.get("series") or {}).get("id") == "learning-without-a-teacher" for x in posts):
+                lede += " Learning Without a Teacher: a ten-part series on unsupervised, reinforcement and generative learning, from clustering to Q-learning and diffusion models."
+            if any((x.get("series") or {}).get("id") == "networks-and-complex-systems" for x in posts):
+                lede += " Networks and Complex Systems: an eight-part series on networks and complex systems, from small worlds and hubs to epidemics, tipping points and synchronisation."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

@@ -18002,5 +18002,20 @@ window.RNLEARN_GLOSSARY = [
   "Benefit–cost ratio",
   "The discounted benefits of a measure divided by its cost.",
   []
+ ],
+ [
+  "Binary search",
+  "Searching a sorted list by repeatedly checking the middle and discarding the half that cannot contain the target.",
+  []
+ ],
+ [
+  "Linear search",
+  "Searching a list by checking each item in turn.",
+  []
+ ],
+ [
+  "Greatest common divisor",
+  "The largest whole number that divides two given numbers exactly.",
+  []
  ]
 ];
