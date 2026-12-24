@@ -17871,5 +17871,27 @@ window.RNLEARN_GLOSSARY = [
   "Failure forecast method",
   "Forecasting the time of failure by extrapolating the inverse rate of accelerating precursors to zero.",
   []
+ ],
+ [
+  "Tsunami",
+  "A series of long sea waves caused by the sudden displacement of water, usually by an undersea earthquake.",
+  [
+   "tsunamis"
+  ]
+ ],
+ [
+  "Green’s law",
+  "The height of a long wave grows as the water depth to the power −1/4.",
+  []
+ ],
+ [
+  "Run-up",
+  "The maximum height above sea level reached by a tsunami or wave on land.",
+  []
+ ],
+ [
+  "Vertical evacuation",
+  "Escaping a tsunami by climbing tall, strong buildings or structures.",
+  []
  ]
 ];
