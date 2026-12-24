@@ -18552,5 +18552,34 @@ window.RNLEARN_GLOSSARY = [
   "Average path length",
   "The mean, over all pairs of nodes, of the number of links on the shortest path between them.",
   []
+ ],
+ [
+  "Scale-free network",
+  "A network whose degree distribution follows a power law, so that hubs of every size occur and there is no typical number of links.",
+  [
+   "scale-free networks"
+  ]
+ ],
+ [
+  "Preferential attachment",
+  "A growth rule in which new nodes link to existing nodes with a chance proportional to the links they already have.",
+  []
+ ],
+ [
+  "Hub",
+  "In a network, a node with far more links than average.",
+  [
+   "hubs"
+  ]
+ ],
+ [
+  "Degree distribution",
+  "The share of nodes in a network that have each possible number of links.",
+  []
+ ],
+ [
+  "Friendship paradox",
+  "The observation that, on average, people’s friends have more friends than they do, because well-connected people appear on many friend lists.",
+  []
  ]
 ];

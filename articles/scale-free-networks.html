@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scale-Free Networks — RNLearn</title>
+  <meta name="description" content="Hubs and power laws: hubs in real networks, growth with preferential attachment, rich get richer, the friendship paradox, fitness, and how common power laws really are.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scale-free-networks.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Scale-Free Networks — RNLearn">
+  <meta property="og:description" content="Hubs and power laws: hubs in real networks, growth with preferential attachment, rich get richer, the friendship paradox, fitness, and how common power laws really are.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scale-free-networks.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scale-Free Networks — RNLearn">
+  <meta name="twitter:description" content="Hubs and power laws: hubs in real networks, growth with preferential attachment, rich get richer, the friendship paradox, fitness, and how common power laws really are.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Scale-Free Networks",
+    "description": "Hubs and power laws: hubs in real networks, growth with preferential attachment, rich get richer, the friendship paradox, fitness, and how common power laws really are.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scale-free-networks.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Scale-Free Networks</h1>
+        <p class="article-standfirst">
+          In many networks a few nodes have almost all the links. Growth and a preference for the popular explain why.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 3 of 8)</div>
+  <div class="series-banner-links">
+    <a href="small-worlds.html">← Part 2: Small Worlds</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Few Giants</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Hubs in Real Networks</a></li>
+              <li><a class="toc-link" href="#section-4">4. Growing a Network</a></li>
+              <li><a class="toc-link" href="#section-5">5. Rich Get Richer</a></li>
+              <li><a class="toc-link" href="#section-6">6. Your Friends Have More Friends</a></li>
+              <li><a class="toc-link" href="#section-7">7. Fitness and Latecomers</a></li>
+              <li><a class="toc-link" href="#section-8">8. How Common Are Power Laws?</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> why many networks have hubs. We grow networks by preferential attachment, compare degree distributions on log–log axes, meet the friendship paradox, let fit newcomers overtake pioneers, and ask how common power laws really are.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-network.html">Part 1</a>; logarithms help.</p>
+            <p><strong>Try:</strong> four interactive figures: growing a network, degree distributions, the friendship paradox and fitness, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Few Giants</h2>
+            <p>Most web pages are linked from a handful of others, but a few are linked from millions. Most airports have a few routes; a few hubs have hundreds. In such networks the average hides what matters: the rare, enormous hubs. Networks whose degrees follow a power law, with no typical scale, are called scale-free. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 covers scale-free networks. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From citations to second looks, 1955 to 2019.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Hubs in Real Networks</h2>
+            <p>Derek de Solla Price found that the numbers of citations to scientific papers have a long tail. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> In 1999 Réka Albert, Hawoong Jeong and Albert-László Barabási found similar tails in the links between web pages, <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> and Michalis, Petros and Christos Faloutsos found them in the connections between internet routers. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Metabolic networks in cells also have hub molecules. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Growing a Network</h2>
+            <p>Random graphs cannot produce hubs, because every node has the same chances. Barabási and Albert proposed two ingredients: networks <strong>grow</strong>, and new nodes prefer to link to nodes that already have many links. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw3-grow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Growing a network.</strong> Each new node brings two links, attached either preferentially or at random. Watch it grow.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Rich Get Richer</h2>
+            <p>The idea is old. Herbert Simon showed that “the rich get richer” processes produce skewed distributions of word frequencies and city sizes, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> and Price modelled papers gaining citations in proportion to those they already had, which he called cumulative advantage. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> On log–log axes a power law is a straight line, and its slope gives the exponent; the Barabási–Albert model gives an exponent of 3.</p>
+            <figure class="fig" data-fig="fig-nw3-dist">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Degree distributions.</strong> The share of nodes with at least k links for three kinds of network, on log–log axes. Choose one to highlight.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Your Friends Have More Friends</h2>
+            <p>Scott Feld pointed out that most people have fewer friends than their friends have, on average, because popular people are counted on many lists. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> The effect is strongest in networks with hubs, and it has been used to find well-connected people in a population, as <a href="epidemics-on-networks.html">Part 4</a> will use it against epidemics.</p>
+            <figure class="fig" data-fig="fig-nw3-friend">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The friendship paradox.</strong> The average number of friends of people and of their friends. Compare a network with hubs and a random one.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Fitness and Latecomers</h2>
+            <p>In the basic model the oldest nodes almost always lead. Ginestra Bianconi and Barabási added a fitness to each node, so that a late but sufficiently attractive node can outgrow early ones. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw3-fit">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Fitness lets a latecomer win.</strong> Degree over time of the first nodes and of a late, fitter node. Change its fitness.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. How Common Are Power Laws?</h2>
+            <p>Straight lines on log–log plots can mislead. Aaron Clauset, Cosma Shalizi and Mark Newman gave methods for fitting and testing power laws, and found that many claimed examples fit other long-tailed distributions as well or better. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Anna Broido and Clauset tested nearly a thousand networks and found strong evidence for power laws in only a few. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span> Hubs are common; exact power laws are not.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Slope</div>
+              <p>On log–log axes a line falls from (1, 1) to (100, 0.0001). What is the exponent?</p>
+              <details><summary>Show solution</summary>
+              <p>Down 4 decades over 2: slope −2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Ten times the links</div>
+              <p>If P(k) ∝ k<sup>−3</sup>, how much rarer are nodes with 100 links than with 10?</p>
+              <details><summary>Show solution</summary>
+              <p>10<sup>3</sup> = 1000 times rarer, but not exponentially rare.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Attachment chance</div>
+              <p>Three nodes have degrees 1, 3 and 6. With preferential attachment, what chance does each have of getting the next link?</p>
+              <details><summary>Show solution</summary>
+              <p>1/10, 3/10 and 6/10.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Friendship paradox</div>
+              <p>A star: one hub linked to 4 others, who have no other links. Average degree? Average degree of a friend?</p>
+              <details><summary>Show solution</summary>
+              <p>People: (4 + 1 + 1 + 1 + 1)/5 = 1.6. Friends, by following the 8 link ends: (4 × 4 + 4 × 1)/8 = 2.5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Fitness</div>
+              <p>A node with degree 5 and fitness 2 competes with one with degree 8 and fitness 1. Which is more attractive?</p>
+              <details><summary>Show solution</summary>
+              <p>10 against 8: the fitter node.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Largest hub</div>
+              <p>In the Barabási–Albert model the largest hub grows like √N. If it has 100 links at N = 10 000, about how many at N = 1 000 000?</p>
+              <details><summary>Show solution</summary>
+              <p>√100 = 10 times more: about 1000.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Mechanisms.</strong> Which processes besides preferential attachment create hubs.</li>
+                <li><strong>Measurement.</strong> How sampling distorts measured degree distributions.</li>
+                <li><strong>Exponents.</strong> Whether the measured exponents carry meaning.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Early lead.</strong> In Figure 3, see which nodes become hubs.</li>
+                <li><strong>Straight lines.</strong> In Figure 4, compare the three curves’ tails.</li>
+                <li><strong>Your friends.</strong> Count your friends’ friends and test the paradox.</li>
+                <li><strong>Overtaking.</strong> In Figure 6, find the smallest fitness that wins.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> All real networks are scale-free. <strong>Reality:</strong> Strong power laws are rare.</li>
+                <li><strong>Myth:</strong> A straight log–log line proves a power law. <strong>Reality:</strong> Other distributions can look straight.</li>
+                <li><strong>Myth:</strong> The average degree describes a network. <strong>Reality:</strong> With hubs it hides most of the story.</li>
+                <li><strong>Myth:</strong> The oldest node always wins. <strong>Reality:</strong> Fitness lets latecomers overtake.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Many networks have hubs with far more links than average.</li>
+                <li>Growth with preferential attachment produces power-law degrees.</li>
+                <li>Power laws are straight lines on log–log axes, with no typical scale.</li>
+                <li>Your friends tend to have more friends than you do.</li>
+                <li>Careful tests show exact power laws are less common than claimed.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Herbert A. Simon</td>
+                <td style="padding:0.6rem 0.8rem;">1916–2001<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Skewed distributions</td>
+                <td style="padding:0.6rem 0.8rem;">Economist and computer scientist who modelled rich-get-richer growth.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Derek de Solla Price</td>
+                <td style="padding:0.6rem 0.8rem;">1922–1983<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Cumulative advantage</td>
+                <td style="padding:0.6rem 0.8rem;">Historian of science who studied citation networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Albert-László Barabási</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Preferential attachment</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who, with Albert, explained hubs in growing networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Réka Albert</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Preferential attachment</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist and biologist, co-author of the Barabási–Albert model.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Aaron Clauset</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Testing power laws</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist who developed tests for power laws in data.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on scale-free networks.</p>
+            <figure class="fig" data-fig="fig-quiz-nw3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Barabási, A.-L.</strong> (2016). <em>Network Science</em>. Cambridge: Cambridge University Press.</li>
+              <li id="ref-2"><strong>Price, D. J. de S.</strong> (1965). "Networks of scientific papers." <em>Science</em>, 149(3683): 510–515.</li>
+              <li id="ref-3"><strong>Albert, R., Jeong, H. &amp; Barabási, A.-L.</strong> (1999). "Diameter of the World-Wide Web." <em>Nature</em>, 401: 130–131.</li>
+              <li id="ref-4"><strong>Faloutsos, M., Faloutsos, P. &amp; Faloutsos, C.</strong> (1999). "On power-law relationships of the Internet topology." <em>ACM SIGCOMM Computer Communication Review</em>, 29(4): 251–262.</li>
+              <li id="ref-5"><strong>Jeong, H., Tombor, B., Albert, R., Oltvai, Z. N. &amp; Barabási, A.-L.</strong> (2000). "The large-scale organization of metabolic networks." <em>Nature</em>, 407: 651–654.</li>
+              <li id="ref-6"><strong>Barabási, A.-L. &amp; Albert, R.</strong> (1999). "Emergence of scaling in random networks." <em>Science</em>, 286(5439): 509–512.</li>
+              <li id="ref-7"><strong>Simon, H. A.</strong> (1955). "On a class of skew distribution functions." <em>Biometrika</em>, 42(3/4): 425–440.</li>
+              <li id="ref-8"><strong>Price, D. de S.</strong> (1976). "A general theory of bibliometric and other cumulative advantage processes." <em>Journal of the American Society for Information Science</em>, 27(5): 292–306.</li>
+              <li id="ref-9"><strong>Feld, S. L.</strong> (1991). "Why your friends have more friends than you do." <em>American Journal of Sociology</em>, 96(6): 1464–1477.</li>
+              <li id="ref-10"><strong>Bianconi, G. &amp; Barabási, A.-L.</strong> (2001). "Competition and multiscaling in evolving networks." <em>Europhysics Letters</em>, 54(4): 436–442.</li>
+              <li id="ref-11"><strong>Clauset, A., Shalizi, C. R. &amp; Newman, M. E. J.</strong> (2009). "Power-law distributions in empirical data." <em>SIAM Review</em>, 51(4): 661–703.</li>
+              <li id="ref-12"><strong>Broido, A. D. &amp; Clauset, A.</strong> (2019). "Scale-free networks are rare." <em>Nature Communications</em>, 10: 1017.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 3 of 8)</div>
+  <div class="series-banner-links">
+    <a href="small-worlds.html">← Part 2: Small Worlds</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/scale-free-networks.js"></script>
+</body>
+</html>
