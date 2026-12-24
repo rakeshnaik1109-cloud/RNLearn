@@ -17117,5 +17117,43 @@ window.RNLEARN_GLOSSARY = [
   [
    "corridors"
   ]
+ ],
+ [
+  "Demography",
+  "The statistical study of human populations: their size, structure, births, deaths and movement.",
+  []
+ ],
+ [
+  "Rule of 70",
+  "The doubling time in years is about 70 divided by the percentage growth rate.",
+  []
+ ],
+ [
+  "Logistic growth",
+  "Growth that slows as a population approaches a ceiling, giving an S-shaped curve.",
+  [
+   "logistic curve"
+  ]
+ ],
+ [
+  "Crude birth rate",
+  "The number of births per year per thousand people.",
+  [
+   "birth rate",
+   "birth rates"
+  ]
+ ],
+ [
+  "Crude death rate",
+  "The number of deaths per year per thousand people.",
+  [
+   "death rate",
+   "death rates"
+  ]
+ ],
+ [
+  "Natural increase",
+  "Births minus deaths, usually expressed per year as a percentage.",
+  []
  ]
 ];

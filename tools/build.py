@@ -236,6 +236,12 @@ SERIES = {
         "label": "Climates and Biomes Part",
         "lede": "A ten-part series on why the world has the climates and living landscapes it does, from sunlight and the seasons, the global wind belts and monsoons to rain shadows, classifying climates, deserts, rainforests, the tundra, soils and shifting biomes, with interactive figures and worked problems in every part.",
     },
+    "people-on-the-planet-series": {
+        "title": "People on the Planet",
+        "parts": 10,
+        "label": "People on the Planet Part",
+        "lede": "A ten-part series on human geography, from how the world population grew and the demographic transition to population pyramids, where people live, migration, the growth of cities, the shape of cities, feeding the world, development and inequality, and a connected world, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -728,6 +734,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Maps and Mapping: a ten-part series on cartography, from projections and contours to GPS, remote sensing and GIS."
             if any((x.get("series") or {}).get("id") == "climates-and-biomes-series" for x in posts):
                 lede += " Climates and Biomes of the World: a ten-part series on world climates and biomes, from sunlight and wind belts to deserts, rainforests, tundra and soils."
+            if any((x.get("series") or {}).get("id") == "people-on-the-planet-series" for x in posts):
+                lede += " People on the Planet: a ten-part series on human geography, from population growth and migration to cities, food and development."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
