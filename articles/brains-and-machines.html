@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brains and Machines — RNLearn</title>
+  <meta name="description" content="Backpropagation and deep learning, deep networks as models of visual cortex, credit assignment, predictive coding, neuromorphic chips and brain–computer interfaces.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/brains-and-machines.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Brains and Machines — RNLearn">
+  <meta property="og:description" content="Backpropagation and deep learning, deep networks as models of visual cortex, credit assignment, predictive coding, neuromorphic chips and brain–computer interfaces.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/brains-and-machines.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brains and Machines — RNLearn">
+  <meta name="twitter:description" content="Backpropagation and deep learning, deep networks as models of visual cortex, credit assignment, predictive coding, neuromorphic chips and brain–computer interfaces.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Brains and Machines",
+    "description": "Backpropagation and deep learning, deep networks as models of visual cortex, credit assignment, predictive coding, neuromorphic chips and brain–computer interfaces.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/brains-and-machines.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Brains and Machines</h1>
+        <p class="article-standfirst">
+          Neural networks began as models of the brain; now they help explain it, while chips and implants put its principles to work.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="reward-prediction-and-decisions.html">← Part 9: Reward Prediction and Decisions</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Two Kinds of Computer</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Networks Borrowed from Brains</a></li>
+              <li><a class="toc-link" href="#section-4">4. Deep Networks as Models of the Brain</a></li>
+              <li><a class="toc-link" href="#section-5">5. Could Brains Use Backpropagation?</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Predictive Brain</a></li>
+              <li><a class="toc-link" href="#section-7">7. Neuromorphic Computing</a></li>
+              <li><a class="toc-link" href="#section-8">8. Brain–Computer Interfaces</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the series ends where brains and machines meet. We trace how artificial neural networks grew from ideas about neurons; see deep networks become the best models of visual cortex; ask whether brains could learn by backpropagation; explore predictive coding, the idea that the cortex predicts its inputs; meet neuromorphic chips that compute with spikes; and see brain–computer interfaces restore movement and communication.</p>
+            <p><strong>You need:</strong> the earlier parts of this series. For artificial networks, see <a href="the-deep-learning-revolution.html">The Deep Learning Revolution</a> and <a href="attention-is-all-you-need.html">Attention Is All You Need</a>; for brain-inspired hardware, see <a href="emerging-and-brain-inspired-memory.html">Emerging and Brain-Inspired Memory</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: deep network layers versus visual areas, predictive coding, event-driven computing, and decoding movement for a brain–computer interface, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Two Kinds of Computer</h2>
+            <p>Part 1 compared the brain with a digital computer: slow, noisy, parallel and frugal against fast, precise, serial and power-hungry. For decades the two developed separately. Today they inform each other. Artificial networks inspired by neurons now see, translate and play games; they in turn have become models for understanding the brain. New chips borrow the brain’s spikes to save energy, and electrodes in the cortex let paralysed people control computers. This final part surveys that exchange.</p>
+            <figure class="fig" data-fig="fig-br-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 10 completes the series. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-br10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From logical neurons to brain-to-text, 1943 to 2021.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Networks Borrowed from Brains</h2>
+            <p>Artificial neural networks began as abstractions of neurons: McCulloch and Pitts’s threshold units (Part 1), Rosenblatt’s perceptron and Fukushima’s Neocognitron (Part 6). The decisive step was an algorithm to train many layers. In 1986 David Rumelhart, Geoffrey Hinton and Ronald Williams showed how <strong>backpropagation</strong>, sending the output error backwards through the network to adjust every weight, lets hidden layers learn useful internal representations. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> With large data sets and fast hardware, this became deep learning.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Deep Networks as Models of the Brain</h2>
+            <p>If a network is trained to do what a brain area does, does it come to resemble that area? In 2014 Daniel Yamins, James DiCarlo and colleagues found that convolutional networks optimised for object recognition predicted the responses of neurons in monkey visual areas V4 and IT far better than earlier models designed by hand. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Intermediate layers matched V4 and top layers matched IT, echoing Hubel and Wiesel’s hierarchy. Similar comparisons now link language models to brain responses to speech. The differences matter too: networks can be fooled by imperceptible changes to images and need vastly more labelled examples than children do.</p>
+            <figure class="fig" data-fig="fig-br10-dnn">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Deep network layers and visual areas.</strong> Which layer best predicts which area. Change the layer.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Could Brains Use Backpropagation?</h2>
+            <p>Backpropagation needs each synapse to receive a precise error signal computed from the weights of downstream neurons, carried backwards along separate pathways. Real synapses seem to lack this. Yet the brain must solve the same <strong>credit assignment</strong> problem: which of billions of synapses should change to improve behaviour? Timothy Lillicrap, Geoffrey Hinton and colleagues reviewed how feedback connections, dendritic compartments (Part 4) and neuromodulators (Part 9) might approximate backpropagation. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Whether the brain does something equivalent, or something quite different, is one of the field’s central questions.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Predictive Brain</h2>
+            <p>Cortex has as many feedback connections as feedforward ones. In 1999 Rajesh Rao and Dana Ballard proposed that higher areas use feedback to send <strong>predictions</strong> of activity in lower areas, which send forward only the errors. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Their model explained puzzling “extra-classical” effects, such as neurons responding less to a line that extends beyond their receptive field, where it is predictable. Predictive coding unites efficient coding (Part 5), prediction errors (Part 9) and perception as inference, and it suggests one way the brain could learn from errors locally.</p>
+            <figure class="fig" data-fig="fig-br10-pc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Predictive coding.</strong> Input, prediction and prediction error. Choose a scenario and change the update rate.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Neuromorphic Computing</h2>
+            <p>The brain runs on about 20 watts; training a large artificial network can take megawatt-hours. In 1990 Carver Mead argued that electronics could gain enormously by computing the way nervous systems do, with analogue circuits and sparse events. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In 2014 IBM’s TrueNorth chip implemented a million spiking neurons and 256 million synapses on about 70 milliwatts. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Such <strong>neuromorphic</strong> chips process information only when spikes occur and keep memory beside computation, avoiding the costly shuttling of data in conventional processors.</p>
+            <figure class="fig" data-fig="fig-br10-ev">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Event-driven computing.</strong> Energy of dense versus spike-driven computation. Change the fraction of active neurons.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Brain–Computer Interfaces</h2>
+            <p>Population coding (Part 5) made it possible to read intentions from the brain. In 2006 Leigh Hochberg, John Donoghue and colleagues reported that a man with tetraplegia could move a computer cursor and open emails using signals from a 96-electrode array in his motor cortex. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> In 2021 Francis Willett, Krishna Shenoy and colleagues decoded imagined handwriting at about 90 characters per minute using a recurrent neural network. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Speech decoders have since gone further. These devices combine everything in this series: spikes, tuning, populations, plasticity as users learn, and machine learning to decode.</p>
+            <figure class="fig" data-fig="fig-br10-bci">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Decoding movement.</strong> An intended cursor path and the path decoded from simulated neurons. Change the number of neurons.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Power ratio</div>
+              <p>A GPU draws 400 W and the brain 20 W. What is the ratio?</p>
+              <details><summary>Show solution</summary>
+              <p>20 times.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Sparse savings</div>
+              <p>Event-driven cost is proportional to activity. How much energy does 2% activity save relative to 100%?</p>
+              <details><summary>Show solution</summary>
+              <p>A factor of 50, ignoring overheads.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Per-neuron power</div>
+              <p>TrueNorth: 70 mW for 1 million neurons. Power per neuron?</p>
+              <details><summary>Show solution</summary>
+              <p>70 nW.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Decoder noise</div>
+              <p>A decoder’s error is 40% with 25 neurons. Estimate the error with 100 independent neurons.</p>
+              <details><summary>Show solution</summary>
+              <p>40% × √(25/100) = 20%.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Typing rate</div>
+              <p>At 90 characters per minute and 5 characters per word, how many words per minute?</p>
+              <details><summary>Show solution</summary>
+              <p>18 words per minute.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Prediction error</div>
+              <p>A prediction is 1.0 and the input 1.6. With update rate 0.25, what is the new prediction?</p>
+              <details><summary>Show solution</summary>
+              <p>1.0 + 0.25 × 0.6 = 1.15.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Learning efficiency.</strong> Why do brains learn from so few examples?</li>
+                <li><strong>Credit assignment.</strong> What replaces backpropagation in the cortex?</li>
+                <li><strong>Interfaces.</strong> Can implanted devices last decades and restore touch as well as movement?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Hierarchy.</strong> In Figure 3, find the layer that best matches each area.</li>
+                <li><strong>Surprise.</strong> In Figure 4, compare a sudden change with an omission.</li>
+                <li><strong>Sparsity.</strong> In Figure 5, find the activity level at which the saving falls below 10 times.</li>
+                <li><strong>Neuron count.</strong> In Figure 6, find how many neurons give a smooth circle.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Artificial neural networks work like brains. <strong>Reality:</strong> They share principles but differ in learning, energy and robustness.</li>
+                <li><strong>Myth:</strong> BCIs read thoughts. <strong>Reality:</strong> They decode trained, specific signals such as intended movements.</li>
+                <li><strong>Myth:</strong> Neuromorphic chips are conscious. <strong>Reality:</strong> They are efficient processors.</li>
+                <li><strong>Myth:</strong> Neuroscience has nothing left to teach AI. <strong>Reality:</strong> Efficiency and fast learning remain open lessons.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Deep learning grew from models of neurons and is trained by backpropagation.</li>
+                <li>Task-trained networks predict responses along the visual hierarchy.</li>
+                <li>How brains solve credit assignment is still open.</li>
+                <li>Predictive coding proposes that cortex transmits prediction errors.</li>
+                <li>Neuromorphic chips and brain–computer interfaces put brain principles to work.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Rumelhart</td>
+                <td style="padding:0.6rem 0.8rem;">1942–2011<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Backpropagation (1986)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how multilayer networks learn representations.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Geoffrey Hinton</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom/Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Deep learning</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered backpropagation and deep networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carver Mead</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Neuromorphic engineering (1990)</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed chips that compute like nervous systems.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Dana Ballard</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Predictive coding (1999)</td>
+                <td style="padding:0.6rem 0.8rem;">Modelled cortex as predicting its inputs.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James DiCarlo</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Deep nets and vision (2014)</td>
+                <td style="padding:0.6rem 0.8rem;">Compared trained networks with visual cortex.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Krishna Shenoy</td>
+                <td style="padding:0.6rem 0.8rem;">1968–2023<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Brain–computer interfaces</td>
+                <td style="padding:0.6rem 0.8rem;">Advanced high-performance neural prostheses.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on brains and machines.</p>
+            <figure class="fig" data-fig="fig-quiz-br10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J.</strong> (1986). "Learning representations by back-propagating errors." <em>Nature</em>, 323: 533–536.</li>
+              <li id="ref-2"><strong>Yamins, D. L. K., Hong, H., Cadieu, C. F., Solomon, E. A., Seibert, D. &amp; DiCarlo, J. J.</strong> (2014). "Performance-optimized hierarchical models predict neural responses in higher visual cortex." <em>Proceedings of the National Academy of Sciences USA</em>, 111: 8619–8624.</li>
+              <li id="ref-3"><strong>Lillicrap, T. P., Santoro, A., Marris, L., Akerman, C. J. &amp; Hinton, G.</strong> (2020). "Backpropagation and the brain." <em>Nature Reviews Neuroscience</em>, 21: 335–346.</li>
+              <li id="ref-4"><strong>Rao, R. P. N. &amp; Ballard, D. H.</strong> (1999). "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects." <em>Nature Neuroscience</em>, 2: 79–87.</li>
+              <li id="ref-5"><strong>Mead, C.</strong> (1990). "Neuromorphic electronic systems." <em>Proceedings of the IEEE</em>, 78: 1629–1636.</li>
+              <li id="ref-6"><strong>Merolla, P. A. et al.</strong> (2014). "A million spiking-neuron integrated circuit with a scalable communication network and interface." <em>Science</em>, 345: 668–673.</li>
+              <li id="ref-7"><strong>Hochberg, L. R. et al.</strong> (2006). "Neuronal ensemble control of prosthetic devices by a human with tetraplegia." <em>Nature</em>, 442: 164–171.</li>
+              <li id="ref-8"><strong>Willett, F. R., Avansino, D. T., Hochberg, L. R., Henderson, J. M. &amp; Shenoy, K. V.</strong> (2021). "High-performance brain-to-text communication via handwriting." <em>Nature</em>, 593: 249–254.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="reward-prediction-and-decisions.html">← Part 9: Reward Prediction and Decisions</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/brains-and-machines.js"></script>
+</body>
+</html>
