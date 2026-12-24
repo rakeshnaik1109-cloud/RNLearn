@@ -18304,5 +18304,25 @@ window.RNLEARN_GLOSSARY = [
   "Scree plot",
   "A chart of the variance captured by each principal component, used to decide how many to keep.",
   []
+ ],
+ [
+  "Anomaly detection",
+  "Finding data points or events that differ markedly from the bulk of the data, usually without labelled examples.",
+  []
+ ],
+ [
+  "Local outlier factor",
+  "An anomaly score comparing a point’s local density with the densities of its nearest neighbours.",
+  []
+ ],
+ [
+  "Isolation forest",
+  "An anomaly detector that scores points by how few random splits are needed to separate them from the rest of the data.",
+  []
+ ],
+ [
+  "Precision and recall",
+  "Precision is the share of flagged cases that are truly positive; recall is the share of positive cases that are flagged.",
+  []
  ]
 ];
