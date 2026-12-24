@@ -17294,5 +17294,41 @@ window.RNLEARN_GLOSSARY = [
   "Net migration",
   "Immigrants minus emigrants over a period.",
   []
+ ],
+ [
+  "Urbanisation",
+  "The increase in the share of a population living in urban areas.",
+  [
+   "urbanization"
+  ]
+ ],
+ [
+  "Megacity",
+  "An urban area with more than ten million inhabitants.",
+  [
+   "megacities"
+  ]
+ ],
+ [
+  "Rank–size rule",
+  "The pattern in which the city of rank r has about 1/r of the population of the largest city.",
+  []
+ ],
+ [
+  "Zipf’s law",
+  "A power law in which an item’s size is inversely proportional to its rank.",
+  []
+ ],
+ [
+  "Primate city",
+  "A city much larger than any other in its country, dominating its urban system.",
+  [
+   "primate cities"
+  ]
+ ],
+ [
+  "Urban scaling",
+  "The power-law relationship between a city’s population and quantities such as output or infrastructure.",
+  []
  ]
 ];
