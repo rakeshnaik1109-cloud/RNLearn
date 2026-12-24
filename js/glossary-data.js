@@ -17733,5 +17733,37 @@ window.RNLEARN_GLOSSARY = [
   "Plunge pool",
   "A deep pool scoured at the foot of a waterfall.",
   []
+ ],
+ [
+  "Return period",
+  "The average interval between events at least as large as a given magnitude; the inverse of the annual exceedance probability.",
+  [
+   "return periods"
+  ]
+ ],
+ [
+  "Annual exceedance probability",
+  "The chance that a given flood magnitude is equalled or exceeded in any one year.",
+  []
+ ],
+ [
+  "Flood frequency analysis",
+  "Fitting a probability distribution to annual maximum flows to estimate rare floods.",
+  []
+ ],
+ [
+  "Gumbel distribution",
+  "An extreme value distribution often used to describe annual maximum floods.",
+  []
+ ],
+ [
+  "Levee effect",
+  "The tendency of flood protection to encourage development, increasing losses when it fails.",
+  []
+ ],
+ [
+  "Natural flood management",
+  "Reducing flood risk by slowing and storing water with natural features in the catchment.",
+  []
  ]
 ];
