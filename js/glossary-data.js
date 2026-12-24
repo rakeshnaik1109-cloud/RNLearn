@@ -18039,5 +18039,27 @@ window.RNLEARN_GLOSSARY = [
   "Doubling experiment",
   "Estimating an algorithm’s growth rate by timing it as the input size doubles.",
   []
+ ],
+ [
+  "Insertion sort",
+  "A sorting algorithm that inserts each item in turn into its place among the items already sorted.",
+  []
+ ],
+ [
+  "Merge sort",
+  "A sorting algorithm that sorts each half of a list and merges the two sorted halves; O(n log n) time.",
+  []
+ ],
+ [
+  "Quicksort",
+  "A sorting algorithm that partitions items around a pivot and sorts each side; O(n log n) on average.",
+  []
+ ],
+ [
+  "Comparison sort",
+  "A sorting algorithm that learns about the order only by comparing pairs of items.",
+  [
+   "comparison sorts"
+  ]
  ]
 ];

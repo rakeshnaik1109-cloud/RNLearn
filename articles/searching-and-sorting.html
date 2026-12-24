@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Searching and Sorting — RNLearn</title>
+  <meta name="description" content="Binary search, bubble and insertion sort, merge sort and heapsort, quicksort and its pivot, the n log n lower bound for comparison sorts, and sorting in practice.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/searching-and-sorting.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Searching and Sorting — RNLearn">
+  <meta property="og:description" content="Binary search, bubble and insertion sort, merge sort and heapsort, quicksort and its pivot, the n log n lower bound for comparison sorts, and sorting in practice.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/searching-and-sorting.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Searching and Sorting — RNLearn">
+  <meta name="twitter:description" content="Binary search, bubble and insertion sort, merge sort and heapsort, quicksort and its pivot, the n log n lower bound for comparison sorts, and sorting in practice.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Searching and Sorting",
+    "description": "Binary search, bubble and insertion sort, merge sort and heapsort, quicksort and its pivot, the n log n lower bound for comparison sorts, and sorting in practice.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/searching-and-sorting.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/electronics-computing.html" class="post-subject-tag" data-subject="electronics-computing">Electronics &amp; Computing</a>
+        </div>
+        <h1 class="article-title">Searching and Sorting</h1>
+        <p class="article-standfirst">
+          Sorting is the most studied problem in computing, and it comes with a speed limit that can be proved.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="measuring-speed-big-o.html">← Part 2: Measuring Speed: Big O</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Putting Things in Order</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Searching</a></li>
+              <li><a class="toc-link" href="#section-4">4. Simple Sorts</a></li>
+              <li><a class="toc-link" href="#section-5">5. Merge Sort and Heapsort</a></li>
+              <li><a class="toc-link" href="#section-6">6. Quicksort</a></li>
+              <li><a class="toc-link" href="#section-7">7. The n log n Barrier</a></li>
+              <li><a class="toc-link" href="#section-8">8. Sorting in Practice</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> searching and sorting, the most studied tasks in computing. We watch four sorting algorithms at work, count their comparisons, test quicksort’s pivot, and prove that no comparison sort can beat n log n.</p>
+            <p><strong>You need:</strong> <a href="measuring-speed-big-o.html">Part 2</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: sorting step by step, comparisons against size, quicksort’s pivot and a decision tree, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Putting Things in Order</h2>
+            <p>Sorting is everywhere: search results, spreadsheets, databases, leaderboards. Sorted data is also easier to search, merge and analyse, so sorting is a building block for many other algorithms. Donald Knuth devoted a whole volume of <em>The Art of Computer Programming</em> to sorting and searching. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-al-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 3 covers searching and sorting. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-al3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the EDVAC to library sorts, 1945 to 1993.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Searching</h2>
+            <p>Searching an unsorted list means checking every item. Searching a sorted list can use binary search, taking O(log n) steps. Binary search is simple to describe but notoriously easy to get wrong in code: Jon Bentley found that most professional programmers he tested wrote incorrect versions. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Sorting first, then searching many times, is often the best strategy.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Simple Sorts</h2>
+            <p>Bubble sort and insertion sort compare and move neighbouring items. They are easy to understand and fast for short or nearly sorted lists, but they take O(n²) time on random data. Donald Shell sped up insertion sort by first comparing items far apart, an early example of a clever change to a simple algorithm. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-al3-sort">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Sorting step by step.</strong> Four algorithms sorting the same shuffled bars. Choose an algorithm and move through its steps.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Merge Sort and Heapsort</h2>
+            <p>Merge sort, written by John von Neumann in 1945, splits a list in half, sorts each half, and merges them; it always takes O(n log n) time. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Heapsort, published by J. W. J. Williams in 1964, also takes O(n log n) time but sorts within the original array using a heap, a structure we meet in Part 5. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-al3-cmp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Comparisons against size.</strong> Measured comparisons for four sorts and the theoretical lower bound. Change the largest size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Quicksort</h2>
+            <p>Tony Hoare invented quicksort in 1961 while working on machine translation; it partitions the list around a pivot and sorts each side. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> It takes O(n log n) time on average and is fast in practice because it works on items close together in memory, but bad pivots make it quadratic. Robert Sedgewick analysed how to implement it well, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> and Jon Bentley and Doug McIlroy engineered the version used in many C libraries. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-al3-qs">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Quicksort and its pivot.</strong> Comparisons over 300 runs. Choose the input and how the pivot is chosen.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The n log n Barrier</h2>
+            <p>Any algorithm that sorts only by comparing pairs of items must, for some input, make at least log<sub>2</sub> n! comparisons, about n log<sub>2</sub> n. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> The proof draws every possible run of the algorithm as a decision tree whose leaves are the n! possible orderings. Merge sort and heapsort meet this bound, so they are optimal among comparison sorts.</p>
+            <figure class="fig" data-fig="fig-al3-tree">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A decision tree.</strong> Every comparison sort of three items is a tree with six leaves. Choose an input order.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Sorting in Practice</h2>
+            <p>Real sorting routines are hybrids. They use quicksort or merge sort for large lists, switch to insertion sort for short pieces, and take advantage of runs that are already in order. Sorting by digits rather than comparisons, as radix sort does, can beat n log n for keys such as fixed-length integers, because it uses more than yes-or-no comparisons.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Bubble sort</div>
+              <p>How many comparisons does bubble sort make in the worst case on 100 items?</p>
+              <details><summary>Show solution</summary>
+              <p>99 + 98 + … + 1 = 4 950.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Merging</div>
+              <p>At most how many comparisons merge two sorted lists of 50 items each?</p>
+              <details><summary>Show solution</summary>
+              <p>Each comparison outputs one item, and the last item needs none: 99.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Merge sort</div>
+              <p>Roughly how many comparisons does merge sort make on 1 024 items?</p>
+              <details><summary>Show solution</summary>
+              <p>About n log<sub>2</sub> n = 1 024 × 10 ≈ 10 000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Bad pivots</div>
+              <p>How many comparisons does quicksort make on 1 024 sorted items if it always picks the last item?</p>
+              <details><summary>Show solution</summary>
+              <p>1 023 + 1 022 + … + 1 ≈ 523 000, about fifty times more.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Lower bound</div>
+              <p>At least how many comparisons are needed in the worst case to sort 5 items?</p>
+              <details><summary>Show solution</summary>
+              <p>5! = 120 and 2<sup>7</sup> = 128, so at least 7.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Sort then search</div>
+              <p>You must search 10<sup>6</sup> unsorted items 1 000 times. Compare linear search with sorting once and then using binary search.</p>
+              <details><summary>Show solution</summary>
+              <p>Linear: 10<sup>9</sup> checks. Sort: about 2 × 10<sup>7</sup> comparisons, then 1 000 × 20 = 2 × 10<sup>4</sup>. Sorting wins by about fifty times.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Exact minimum.</strong> What is the fewest comparisons needed to sort n items for larger n?</li>
+                <li><strong>Memory hierarchies.</strong> Which sorts make the best use of caches?</li>
+                <li><strong>Learned sorting.</strong> Can models of the data distribution sort faster?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Watch.</strong> In Figure 3, compare how merge sort and quicksort make progress.</li>
+                <li><strong>Families.</strong> In Figure 4, see the quadratic and n log n families separate.</li>
+                <li><strong>Worst case.</strong> In Figure 5, combine sorted input with the last-item pivot.</li>
+                <li><strong>Paths.</strong> In Figure 6, find the inputs that need only two comparisons.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Quicksort is always O(n log n). <strong>Reality:</strong> Only on average; its worst case is O(n²).</li>
+                <li><strong>Myth:</strong> Simple sorts are useless. <strong>Reality:</strong> Insertion sort is fastest for short lists.</li>
+                <li><strong>Myth:</strong> Sorting can always be done in O(n). <strong>Reality:</strong> Not by comparisons alone.</li>
+                <li><strong>Myth:</strong> Binary search is too simple to get wrong. <strong>Reality:</strong> Many programmers do.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Sorted data can be searched in O(log n) time.</li>
+                <li>Simple sorts take O(n²); merge sort and heapsort take O(n log n).</li>
+                <li>Quicksort is fast on average; random pivots avoid its worst case.</li>
+                <li>Comparison sorts need at least log₂ n! ≈ n log n comparisons.</li>
+                <li>Practical sorts are carefully engineered hybrids.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John von Neumann</td>
+                <td style="padding:0.6rem 0.8rem;">1903–1957<br>Hungary/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Merge sort</td>
+                <td style="padding:0.6rem 0.8rem;">Wrote one of the first sorting programs for a stored-program computer.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Mauchly</td>
+                <td style="padding:0.6rem 0.8rem;">1907–1980<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Binary search</td>
+                <td style="padding:0.6rem 0.8rem;">Co-designer of ENIAC who described binary search.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Donald Shell</td>
+                <td style="padding:0.6rem 0.8rem;">1924–2015<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Shell sort</td>
+                <td style="padding:0.6rem 0.8rem;">Improved insertion sort with long-distance comparisons.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Sedgewick</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Quicksort analysis</td>
+                <td style="padding:0.6rem 0.8rem;">Analysed and engineered practical quicksorts.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jon Bentley</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Programming pearls</td>
+                <td style="padding:0.6rem 0.8rem;">Studied binary search pitfalls and co-engineered a library sort.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on searching and sorting.</p>
+            <figure class="fig" data-fig="fig-quiz-al3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Knuth, D. E.</strong> (1998). <em>The Art of Computer Programming, Volume 3: Sorting and Searching</em> (2nd ed.). Reading, MA: Addison-Wesley.</li>
+              <li id="ref-2"><strong>Bentley, J.</strong> (1986). <em>Programming Pearls</em>. Reading, MA: Addison-Wesley.</li>
+              <li id="ref-3"><strong>Shell, D. L.</strong> (1959). "A high-speed sorting procedure." <em>Communications of the ACM</em>, 2(7): 30–32.</li>
+              <li id="ref-4"><strong>Williams, J. W. J.</strong> (1964). "Algorithm 232: Heapsort." <em>Communications of the ACM</em>, 7(6): 347–348.</li>
+              <li id="ref-5"><strong>Hoare, C. A. R.</strong> (1962). "Quicksort." <em>The Computer Journal</em>, 5(1): 10–16.</li>
+              <li id="ref-6"><strong>Sedgewick, R.</strong> (1978). "Implementing Quicksort programs." <em>Communications of the ACM</em>, 21(10): 847–857.</li>
+              <li id="ref-7"><strong>Bentley, J. L. &amp; McIlroy, M. D.</strong> (1993). "Engineering a sort function." <em>Software: Practice and Experience</em>, 23(11): 1249–1265.</li>
+              <li id="ref-8"><strong>Cormen, T. H., Leiserson, C. E., Rivest, R. L. &amp; Stein, C.</strong> (2009). <em>Introduction to Algorithms</em> (3rd ed.). Cambridge, MA: MIT Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="measuring-speed-big-o.html">← Part 2: Measuring Speed: Big O</a>
+    <span>Part 4 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/searching-and-sorting.js"></script>
+</body>
+</html>
