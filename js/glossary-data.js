@@ -17922,5 +17922,34 @@ window.RNLEARN_GLOSSARY = [
   "Potential intensity",
   "The maximum wind speed a tropical cyclone could reach given the ocean and atmosphere around it.",
   []
+ ],
+ [
+  "Mass movement",
+  "The downslope movement of soil or rock under gravity, including falls, slides and flows.",
+  [
+   "mass movements"
+  ]
+ ],
+ [
+  "Factor of safety",
+  "The ratio of the forces resisting failure of a slope to those driving it; below 1 the slope fails.",
+  []
+ ],
+ [
+  "Effective stress",
+  "The stress carried by the grains of a soil, equal to the total stress minus the pore water pressure.",
+  []
+ ],
+ [
+  "Debris flow",
+  "A fast-moving slurry of water, soil and rock flowing down a channel.",
+  [
+   "debris flows"
+  ]
+ ],
+ [
+  "Runout",
+  "The distance a landslide travels from its source.",
+  []
  ]
 ];
