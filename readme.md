@@ -337,6 +337,7 @@ A ten-part series on human geography, from world population growth and the demog
 ### New Series: *Water on the Land* (subject: Geography)
 An eight-part series on water on the land, from the drainage basin and infiltration and runoff to the storm hydrograph, groundwater and aquifers, how rivers work, river landforms, floods and flood risk, and water for people, with interactive figures and worked problems in every part (in progress):
 - **Part 1: [The Drainage Basin](https://rakeshnaik1109-cloud.github.io/RNLearn/the-drainage-basin.html)**: the drainage basin as a system, the water balance, Budyko’s curve, basin shape and drainage density, stream order and the global water cycle (figures: the catchment system, a monthly water balance, Budyko’s curve, stream order)
+- **Part 2: [Infiltration and Runoff](https://rakeshnaik1109-cloud.github.io/RNLearn/infiltration-and-runoff.html)**: interception, infiltration capacity and Hortonian overland flow, variable source areas and saturation-excess runoff, throughflow, curve numbers and antecedent wetness (figures: interception, infiltration, variable source areas, curve numbers)
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:

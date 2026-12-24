@@ -17524,5 +17524,39 @@ window.RNLEARN_GLOSSARY = [
   "Drainage density",
   "The total length of streams in a basin divided by its area.",
   []
+ ],
+ [
+  "Infiltration capacity",
+  "The maximum rate at which a soil can absorb water.",
+  []
+ ],
+ [
+  "Infiltration-excess overland flow",
+  "Surface runoff that occurs when rainfall intensity exceeds infiltration capacity; also called Hortonian overland flow.",
+  [
+   "Hortonian overland flow"
+  ]
+ ],
+ [
+  "Saturation-excess overland flow",
+  "Surface runoff from ground that is already saturated, so rain cannot soak in.",
+  []
+ ],
+ [
+  "Variable source area",
+  "The part of a catchment, usually near streams, that becomes saturated and generates runoff; it grows and shrinks with wetness.",
+  [
+   "variable source areas"
+  ]
+ ],
+ [
+  "Throughflow",
+  "Downslope flow of water through the soil.",
+  []
+ ],
+ [
+  "Curve number",
+  "A number from about 30 to 100 summarising how readily soil and land cover produce storm runoff.",
+  []
  ]
 ];
