@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Organisation — RNLearn</title>
+  <meta name="description" content="Order without a leader: flocking and the Vicsek model, starling networks, sandpiles and self-organised criticality, ant trails and stigmergy, and Turing patterns.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/self-organisation.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Self-Organisation — RNLearn">
+  <meta property="og:description" content="Order without a leader: flocking and the Vicsek model, starling networks, sandpiles and self-organised criticality, ant trails and stigmergy, and Turing patterns.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/self-organisation.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Organisation — RNLearn">
+  <meta name="twitter:description" content="Order without a leader: flocking and the Vicsek model, starling networks, sandpiles and self-organised criticality, ant trails and stigmergy, and Turing patterns.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Self-Organisation",
+    "description": "Order without a leader: flocking and the Vicsek model, starling networks, sandpiles and self-organised criticality, ant trails and stigmergy, and Turing patterns.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/self-organisation.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Self-Organisation</h1>
+        <p class="article-standfirst">
+          Flocks, sandpiles, ant trails and leopard spots all organise themselves from simple local rules, with nobody in charge.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 7 of 8)</div>
+  <div class="series-banner-links">
+    <a href="synchronisation.html">← Part 6: Synchronisation</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Order Without a Leader</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Flocks</a></li>
+              <li><a class="toc-link" href="#section-4">4. Who Watches Whom</a></li>
+              <li><a class="toc-link" href="#section-5">5. Sandpiles and Avalanches</a></li>
+              <li><a class="toc-link" href="#section-6">6. Ants and Stigmergy</a></li>
+              <li><a class="toc-link" href="#section-7">7. Spots and Stripes</a></li>
+              <li><a class="toc-link" href="#section-8">8. Common Threads</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> order without a plan. We watch flocks align, sandpiles organise themselves to the edge of avalanches, ants find the shorter path without comparing lengths, and chemicals paint spots and stripes.</p>
+            <p><strong>You need:</strong> <a href="synchronisation.html">Part 6</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: flocking, the sandpile, ants choosing a bridge, and Turing patterns, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Order Without a Leader</h2>
+            <p>A murmuration of starlings wheels across the sky with no bird in charge; a termite mound is built with no architect; a leopard’s spots are laid down with no painter. In self-organisation, global order emerges from many local interactions, each following simple rules with only local information. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 covers self-organisation. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Turing’s patterns to starling flocks, 1952 to 2008.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Flocks</h2>
+            <p>Craig Reynolds animated lifelike flocks of “boids” with three rules: avoid crowding, match neighbours’ heading, and stay close to them. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Tamás Vicsek and colleagues kept only the alignment rule, plus noise, and found that collective motion appears suddenly as the noise falls, a new kind of phase transition. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw7-flock">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Flocking.</strong> Self-driven particles coloured by heading, and their alignment over time. Change the noise.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Who Watches Whom</h2>
+            <p>Tracking thousands of starlings in three dimensions over Rome, Michele Ballerini and colleagues found that each bird responds to a fixed number of nearest neighbours, about six or seven, whatever their distance. This network of interactions keeps the flock cohesive even when it stretches and thins. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Sandpiles and Avalanches</h2>
+            <p>Per Bak, Chao Tang and Kurt Wiesenfeld built a model sandpile in which grains are added slowly and topple when piles get too steep. The pile organises itself into a critical state in which avalanches of all sizes occur, following a power law, without any parameter being tuned. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Bak argued that this self-organised criticality underlies earthquakes, extinctions and more. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> John Beggs and Dietmar Plenz found “neuronal avalanches” of activity with power-law sizes in slices of brain tissue. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw7-sand">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The sandpile.</strong> Grain heights on a table, and the distribution of avalanche sizes. Drop grains.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Ants and Stigmergy</h2>
+            <p>Simon Goss and colleagues offered Argentine ants two bridges of different lengths to a food source; within minutes most traffic used the shorter one. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Jean-Louis Deneubourg and colleagues explained such choices by positive feedback through pheromone trails: each ant follows and reinforces the trails of others. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Coordination through traces left in the environment is called stigmergy; it also inspired ant-colony algorithms for routing problems.</p>
+            <figure class="fig" data-fig="fig-nw7-ants">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Ants choosing a bridge.</strong> The share of ants choosing bridge A over time, for eight colonies. Compare equal and unequal bridges.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Spots and Stripes</h2>
+            <p>Alan Turing showed that two chemicals that react and diffuse at different rates can turn a uniform state into a stable pattern, which he proposed could guide the development of embryos. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> John Pearson found a zoo of spots, stripes and waves in one simple reaction–diffusion model. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Shigeru Kondo and Takashi Miura reviewed evidence that such mechanisms pattern fish skin, hair follicles and fingers. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw7-turing">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Turing patterns.</strong> A pattern formed by two reacting and diffusing chemicals. Choose a setting.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Common Threads</h2>
+            <p>Self-organising systems share ingredients: many interacting parts, positive feedback that amplifies small fluctuations, negative feedback that limits them, and randomness that explores possibilities. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The result can be robust, with no single point of failure, but also hard to steer, since no part is in control, a theme <a href="robust-and-fragile-networks.html">Part 8</a> takes up for networks.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Alignment</div>
+              <p>Three birds head east, east and north. What is their alignment (length of the average heading vector)?</p>
+              <details><summary>Show solution</summary>
+              <p>Average (2/3, 1/3): length ≈ 0.75.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: A toppling</div>
+              <p>A middle site holding 4 grains topples. Its neighbours hold 3, 2, 3 and 1. What happens next?</p>
+              <details><summary>Show solution</summary>
+              <p>They become 4, 3, 4 and 2: the two that reach 4 topple in turn.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Ant choice</div>
+              <p>With k = 20, exponent 2, and pheromone 30 on A and 10 on B, what share chooses A?</p>
+              <details><summary>Show solution</summary>
+              <p>50² / (50² + 30²) = 2500/3400 ≈ 74 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Power-law avalanches</div>
+              <p>If the share of avalanches at least size s falls as s<sup>−0.2</sup>, how much rarer are avalanches of at least 1000 than of at least 10?</p>
+              <details><summary>Show solution</summary>
+              <p>(100)<sup>0.2</sup> ≈ 2.5 times rarer: big ones are common.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Seven neighbours</div>
+              <p>A flock of 10 000 starlings, each tracking 7 neighbours: how many interaction links?</p>
+              <details><summary>Show solution</summary>
+              <p>70 000 directed links, a sparse network.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Diffusion time</div>
+              <p>Diffusion time grows with the square of distance. If a chemical spreads 1 mm in 1 hour, how long for 3 mm?</p>
+              <details><summary>Show solution</summary>
+              <p>9 hours, which is why pattern scales are set by rates.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Criticality in brains.</strong> Whether the brain truly operates near a critical point.</li>
+                <li><strong>Swarm robots.</strong> Designing simple rules that give desired group behaviour.</li>
+                <li><strong>Development.</strong> How chemical patterns and mechanics shape embryos together.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Critical noise.</strong> In Figure 3, find the noise at which the flock loses its direction.</li>
+                <li><strong>Big ones.</strong> In Figure 4, drop 20 000 grains and find the largest avalanche.</li>
+                <li><strong>Lengths.</strong> In Figure 5, count how often the short bridge wins.</li>
+                <li><strong>Patterns.</strong> In Figure 6, compare the sizes of spots and stripes.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Flocks follow a leader. <strong>Reality:</strong> Each bird reacts only to a few neighbours.</li>
+                <li><strong>Myth:</strong> Complex patterns need complex rules. <strong>Reality:</strong> Simple local rules suffice.</li>
+                <li><strong>Myth:</strong> Ants know which path is shortest. <strong>Reality:</strong> Faster reinforcement does the work.</li>
+                <li><strong>Myth:</strong> Big avalanches need big causes. <strong>Reality:</strong> One grain can trigger any size.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Self-organisation produces global order from local rules without a leader.</li>
+                <li>Aligning with neighbours gives collective motion below a critical noise.</li>
+                <li>Sandpiles organise themselves to a critical state with power-law avalanches.</li>
+                <li>Positive feedback through shared traces lets ants choose paths.</li>
+                <li>Reaction and diffusion can create spots and stripes from uniformity.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alan Turing</td>
+                <td style="padding:0.6rem 0.8rem;">1912–1954<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Morphogenesis</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who proposed reaction–diffusion patterns.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Per Bak</td>
+                <td style="padding:0.6rem 0.8rem;">1948–2002<br>Denmark</td>
+                <td style="padding:0.6rem 0.8rem;">Self-organised criticality</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who proposed the sandpile model.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Tamás Vicsek</td>
+                <td style="padding:0.6rem 0.8rem;">Hungary</td>
+                <td style="padding:0.6rem 0.8rem;">Collective motion</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who modelled the onset of flocking.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Craig Reynolds</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Boids</td>
+                <td style="padding:0.6rem 0.8rem;">Computer graphics researcher who simulated flocks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jean-Louis Deneubourg</td>
+                <td style="padding:0.6rem 0.8rem;">Belgium</td>
+                <td style="padding:0.6rem 0.8rem;">Ant trails</td>
+                <td style="padding:0.6rem 0.8rem;">Biologist who modelled self-organised choices of ant colonies.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on self-organisation.</p>
+            <figure class="fig" data-fig="fig-quiz-nw7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Camazine, S., Deneubourg, J.-L., Franks, N. R., Sneyd, J., Theraulaz, G. &amp; Bonabeau, E.</strong> (2001). <em>Self-Organization in Biological Systems</em>. Princeton: Princeton University Press.</li>
+              <li id="ref-2"><strong>Reynolds, C. W.</strong> (1987). "Flocks, herds and schools: a distributed behavioral model." <em>Computer Graphics</em>, 21(4): 25–34.</li>
+              <li id="ref-3"><strong>Vicsek, T., Czirók, A., Ben-Jacob, E., Cohen, I. &amp; Shochet, O.</strong> (1995). "Novel type of phase transition in a system of self-driven particles." <em>Physical Review Letters</em>, 75(6): 1226–1229.</li>
+              <li id="ref-4"><strong>Ballerini, M. et al.</strong> (2008). "Interaction ruling animal collective behavior depends on topological rather than metric distance: evidence from a field study." <em>Proceedings of the National Academy of Sciences</em>, 105(4): 1232–1237.</li>
+              <li id="ref-5"><strong>Bak, P., Tang, C. &amp; Wiesenfeld, K.</strong> (1987). "Self-organized criticality: an explanation of the 1/f noise." <em>Physical Review Letters</em>, 59(4): 381–384.</li>
+              <li id="ref-6"><strong>Bak, P.</strong> (1996). <em>How Nature Works: The Science of Self-Organized Criticality</em>. New York: Copernicus.</li>
+              <li id="ref-7"><strong>Beggs, J. M. &amp; Plenz, D.</strong> (2003). "Neuronal avalanches in neocortical circuits." <em>Journal of Neuroscience</em>, 23(35): 11167–11177.</li>
+              <li id="ref-8"><strong>Goss, S., Aron, S., Deneubourg, J.-L. &amp; Pasteels, J. M.</strong> (1989). "Self-organized shortcuts in the Argentine ant." <em>Naturwissenschaften</em>, 76: 579–581.</li>
+              <li id="ref-9"><strong>Deneubourg, J.-L., Aron, S., Goss, S. &amp; Pasteels, J. M.</strong> (1990). "The self-organizing exploratory pattern of the Argentine ant." <em>Journal of Insect Behavior</em>, 3: 159–168.</li>
+              <li id="ref-10"><strong>Turing, A. M.</strong> (1952). "The chemical basis of morphogenesis." <em>Philosophical Transactions of the Royal Society of London B</em>, 237(641): 37–72.</li>
+              <li id="ref-11"><strong>Pearson, J. E.</strong> (1993). "Complex patterns in a simple system." <em>Science</em>, 261(5118): 189–192.</li>
+              <li id="ref-12"><strong>Kondo, S. &amp; Miura, T.</strong> (2010). "Reaction-diffusion model as a framework for understanding biological pattern formation." <em>Science</em>, 329(5999): 1616–1620.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 7 of 8)</div>
+  <div class="series-banner-links">
+    <a href="synchronisation.html">← Part 6: Synchronisation</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/self-organisation.js"></script>
+</body>
+</html>

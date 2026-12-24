@@ -18669,5 +18669,38 @@ window.RNLEARN_GLOSSARY = [
   [
    "pulse-coupled oscillators"
   ]
+ ],
+ [
+  "Self-organisation",
+  "The spontaneous emergence of order in a system from local interactions among its parts, without central control.",
+  [
+   "self-organization",
+   "self-organising",
+   "self-organizing"
+  ]
+ ],
+ [
+  "Self-organised criticality",
+  "The tendency of some driven systems, such as a model sandpile, to settle into a critical state in which events of all sizes occur.",
+  [
+   "self-organized criticality"
+  ]
+ ],
+ [
+  "Flocking",
+  "Coordinated collective motion of many individuals, such as birds or fish, arising from local interactions.",
+  []
+ ],
+ [
+  "Stigmergy",
+  "Indirect coordination in which individuals respond to traces, such as pheromone trails, left in the environment by others.",
+  []
+ ],
+ [
+  "Reaction–diffusion",
+  "A process in which chemicals react with each other while spreading out, which can form stable spatial patterns.",
+  [
+   "reaction-diffusion"
+  ]
  ]
 ];
