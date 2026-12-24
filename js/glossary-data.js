@@ -16287,5 +16287,38 @@ window.RNLEARN_GLOSSARY = [
   [
    "particle filters"
   ]
+ ],
+ [
+  "Thematic map",
+  "A map showing the spatial pattern of one subject, such as population or rainfall.",
+  [
+   "thematic maps"
+  ]
+ ],
+ [
+  "Choropleth map",
+  "A thematic map in which areas are shaded according to a value such as density.",
+  [
+   "choropleth"
+  ]
+ ],
+ [
+  "Grid reference",
+  "A position on a map grid given as easting followed by northing.",
+  [
+   "grid references"
+  ]
+ ],
+ [
+  "Easting",
+  "Distance east of a grid’s origin; the first part of a grid reference.",
+  []
+ ],
+ [
+  "Bearing",
+  "A direction measured clockwise from north in degrees.",
+  [
+   "bearings"
+  ]
  ]
 ];
