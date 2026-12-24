@@ -16861,5 +16861,27 @@ window.RNLEARN_GLOSSARY = [
   [
    "Rossby waves"
   ]
+ ],
+ [
+  "Monsoon",
+  "A seasonal reversal of the prevailing winds, usually bringing a wet and a dry season.",
+  [
+   "monsoons"
+  ]
+ ],
+ [
+  "Southern Oscillation",
+  "A see-saw of air pressure between the eastern and western tropical Pacific, coupled to El Niño.",
+  []
+ ],
+ [
+  "Global monsoon",
+  "The combined seasonal overturning of the tropical atmosphere that includes all regional monsoons.",
+  []
+ ],
+ [
+  "El Niño",
+  "A periodic warming of the central and eastern tropical Pacific that affects weather worldwide.",
+  []
  ]
 ];
