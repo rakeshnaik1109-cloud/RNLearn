@@ -17187,5 +17187,40 @@ window.RNLEARN_GLOSSARY = [
   "Transition multiplier",
   "The factor by which a population grows during its demographic transition.",
   []
+ ],
+ [
+  "Population pyramid",
+  "A pair of bar charts showing a population’s numbers of men and women by age group.",
+  [
+   "pyramid",
+   "pyramids"
+  ]
+ ],
+ [
+  "Cohort",
+  "A group of people born during the same period.",
+  [
+   "cohorts"
+  ]
+ ],
+ [
+  "Stable population",
+  "A population with constant birth and death rates, whose age structure and growth rate no longer change.",
+  []
+ ],
+ [
+  "Population momentum",
+  "Continued growth of a young population after fertility falls to replacement level.",
+  []
+ ],
+ [
+  "Dependency ratio",
+  "The number of people aged under 15 and 65 or over per person aged 15–64.",
+  []
+ ],
+ [
+  "Demographic dividend",
+  "Economic growth potential created when the working-age share of a population is large.",
+  []
  ]
 ];
