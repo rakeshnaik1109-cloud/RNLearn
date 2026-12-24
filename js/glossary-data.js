@@ -17635,5 +17635,52 @@ window.RNLEARN_GLOSSARY = [
   "Confined aquifer",
   "An aquifer lying between layers of low permeability, holding water under pressure.",
   []
+ ],
+ [
+  "Hydraulic radius",
+  "The cross-sectional area of flow divided by the wetted perimeter.",
+  []
+ ],
+ [
+  "Wetted perimeter",
+  "The length of bed and banks in contact with the water in a channel cross-section.",
+  []
+ ],
+ [
+  "Hydraulic geometry",
+  "The way channel width, depth and velocity change with discharge.",
+  []
+ ],
+ [
+  "Bedload",
+  "Sediment rolled, slid or bounced along a river bed.",
+  []
+ ],
+ [
+  "Suspended load",
+  "Fine sediment carried within the flow by turbulence.",
+  []
+ ],
+ [
+  "Long profile",
+  "The change in a river’s elevation from source to mouth.",
+  []
+ ],
+ [
+  "Knickpoint",
+  "A sharp steepening in a river’s long profile, often marked by a waterfall or rapids.",
+  [
+   "knickpoints"
+  ]
+ ],
+ [
+  "Base level",
+  "The lowest level to which a river can erode, usually sea level.",
+  []
+ ],
+ [
+  "Graded river",
+  "A river whose slope and channel are adjusted to carry the load supplied to it.",
+  []
  ]
 ];
