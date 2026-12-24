@@ -17017,5 +17017,35 @@ window.RNLEARN_GLOSSARY = [
   "Species–area relation",
   "The increase in the number of species with the area sampled, often S = cAᶻ.",
   []
+ ],
+ [
+  "Tundra",
+  "A treeless biome of low plants in cold climates beyond the treeline.",
+  []
+ ],
+ [
+  "Permafrost",
+  "Ground that remains at or below 0 °C for at least two consecutive years.",
+  []
+ ],
+ [
+  "Active layer",
+  "The top layer of ground above permafrost that thaws each summer.",
+  []
+ ],
+ [
+  "Sea ice",
+  "Ice formed by the freezing of seawater.",
+  []
+ ],
+ [
+  "Ice–albedo feedback",
+  "The amplification of temperature change as melting or growing ice changes how much sunlight is reflected.",
+  []
+ ],
+ [
+  "Arctic amplification",
+  "The faster warming of the Arctic compared with the global average.",
+  []
  ]
 ];
