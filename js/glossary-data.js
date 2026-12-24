@@ -18085,5 +18085,33 @@ window.RNLEARN_GLOSSARY = [
   "Karatsuba algorithm",
   "A divide-and-conquer method for multiplying large numbers with three half-size products instead of four.",
   []
+ ],
+ [
+  "Data structure",
+  "A way of organising data in memory so that particular operations, such as lookup or insertion, are efficient.",
+  [
+   "data structures"
+  ]
+ ],
+ [
+  "Hash table",
+  "A data structure that stores keys in buckets chosen by a hash function, giving fast average lookup.",
+  [
+   "hash tables"
+  ]
+ ],
+ [
+  "Binary search tree",
+  "A tree in which each node’s left subtree holds smaller keys and its right subtree larger keys.",
+  [
+   "binary search trees"
+  ]
+ ],
+ [
+  "Priority queue",
+  "A collection that repeatedly returns its smallest (or most urgent) item; often built with a binary heap.",
+  [
+   "priority queues"
+  ]
  ]
 ];
