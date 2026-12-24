@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maps of High-Dimensional Data — RNLearn</title>
+  <meta name="description" content="The curse of dimensionality, principal component analysis and scree plots, multidimensional scaling, Isomap and the Swiss roll, t-SNE and perplexity, and UMAP.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/maps-of-high-dimensional-data.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Maps of High-Dimensional Data — RNLearn">
+  <meta property="og:description" content="The curse of dimensionality, principal component analysis and scree plots, multidimensional scaling, Isomap and the Swiss roll, t-SNE and perplexity, and UMAP.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/maps-of-high-dimensional-data.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maps of High-Dimensional Data — RNLearn">
+  <meta name="twitter:description" content="The curse of dimensionality, principal component analysis and scree plots, multidimensional scaling, Isomap and the Swiss roll, t-SNE and perplexity, and UMAP.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Maps of High-Dimensional Data",
+    "description": "The curse of dimensionality, principal component analysis and scree plots, multidimensional scaling, Isomap and the Swiss roll, t-SNE and perplexity, and UMAP.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/maps-of-high-dimensional-data.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Maps of High-Dimensional Data</h1>
+        <p class="article-standfirst">
+          Data with thousands of dimensions can often be drawn faithfully on a page, if you choose what the map should preserve.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="finding-clusters.html">← Part 1: Finding Clusters</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Seeing the Unseeable</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Curse of Dimensionality</a></li>
+              <li><a class="toc-link" href="#section-4">4. Principal Components</a></li>
+              <li><a class="toc-link" href="#section-5">5. Maps from Distances</a></li>
+              <li><a class="toc-link" href="#section-6">6. Unrolling Curved Data</a></li>
+              <li><a class="toc-link" href="#section-7">7. Neighbourhood Maps: t-SNE</a></li>
+              <li><a class="toc-link" href="#section-8">8. UMAP and Beyond</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> drawing maps of data with many dimensions. We watch distances lose meaning as dimensions grow, flatten data with principal components, unroll a Swiss roll, and lay out clusters with t-SNE.</p>
+            <p><strong>You need:</strong> <a href="finding-clusters.html">Part 1</a>; <a href="svd-and-pca.html">SVD and PCA</a> gives the linear algebra.</p>
+            <p><strong>Try:</strong> four interactive figures: the curse of dimensionality, PCA, Isomap and t-SNE, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Seeing the Unseeable</h2>
+            <p>A photograph has millions of pixel values, a cell has thousands of gene measurements, a customer has hundreds of purchases. Each item is a point in a space with as many dimensions as measurements, far beyond what anyone can picture. Dimensionality reduction draws a faithful map of such data in two or three dimensions, so that people can see its structure and algorithms can work with fewer numbers. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 covers maps of high-dimensional data. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Pearson’s planes to UMAP, 1901 to 2018.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Curse of Dimensionality</h2>
+            <p>Richard Bellman called the explosive growth of space with dimension the curse of dimensionality. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> One symptom: for random data in many dimensions, the nearest and farthest neighbours of a point are almost equally far away, which undermines methods built on distance. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Fortunately real data usually lie near a much lower-dimensional surface.</p>
+            <figure class="fig" data-fig="fig-lw2-curse">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The curse of dimensionality.</strong> Distances between random points in a cube. Change the number of dimensions.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Principal Components</h2>
+            <p>Karl Pearson found the lines and planes of closest fit to a cloud of points in 1901, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> and Harold Hotelling developed the method as principal component analysis. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> PCA rotates the data so that the first axis carries the most variance, the second the most of what remains, and so on; keeping the first few gives the best linear map. The article <a href="svd-and-pca.html">SVD and PCA</a> shows how it is computed.</p>
+            <figure class="fig" data-fig="fig-lw2-pca">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Principal component analysis.</strong> A map of 20-dimensional data and the variance of each component. Change the noise.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Maps from Distances</h2>
+            <p>Sometimes only distances or dissimilarities are known, such as travel times between cities or how alike people judge colours to be. Warren Torgerson showed how to recover coordinates from a table of distances, the method of multidimensional scaling. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Like PCA it is linear, and for ordinary straight-line distances it gives the same map.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Unrolling Curved Data</h2>
+            <p>When data lie on a curved surface, straight-line distances mislead. Joshua Tenenbaum, Vin de Silva and John Langford’s Isomap measures distance by hops between nearby points and then applies multidimensional scaling, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> while Sam Roweis and Lawrence Saul’s locally linear embedding preserves how each point is built from its neighbours. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Both rely on a neighbour network, and both can fail if it has too few or too many links.</p>
+            <figure class="fig" data-fig="fig-lw2-iso">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Unrolling a Swiss roll.</strong> Points on a rolled sheet, and the maps made by PCA and Isomap. Choose a view and the number of neighbours.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Neighbourhood Maps: t-SNE</h2>
+            <p>Laurens van der Maaten and Geoffrey Hinton’s t-SNE turns distances into probabilities of being neighbours and arranges a map whose neighbourhoods match, using a heavy-tailed distribution so that clusters spread apart. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Its maps are striking but easy to misread: cluster sizes and distances between clusters carry little meaning, and results depend on the perplexity setting. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw2-tsne">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. t-SNE.</strong> Maps of five groups in 30 dimensions by PCA and t-SNE. Choose a method and the perplexity.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. UMAP and Beyond</h2>
+            <p>Leland McInnes, John Healy and James Melville’s UMAP builds a weighted neighbour network and lays it out in a way that is faster than t-SNE and keeps somewhat more of the large-scale arrangement. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Maps of single-cell gene expression made with these methods are now routine in biology, and the article <a href="plots-for-machine-learning.html">Plots for Machine Learning</a> discusses how to read them.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Corners</div>
+              <p>How many corners does a cube in 20 dimensions have?</p>
+              <details><summary>Show solution</summary>
+              <p>2<sup>20</sup> ≈ 10<sup>6</sup>: filling such a space with data is hopeless.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Shell</div>
+              <p>What fraction of a 100-dimensional unit ball lies in its outer 5 % shell?</p>
+              <details><summary>Show solution</summary>
+              <p>1 − 0.95<sup>100</sup> ≈ 99.4 %: almost all the volume is near the surface.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Explained variance</div>
+              <p>Component variances are 6, 3, 0.5, 0.5. What share do the first two explain?</p>
+              <details><summary>Show solution</summary>
+              <p>9/10 = 90 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Projection</div>
+              <p>Project the point (3, 4) onto the unit direction (0.6, 0.8).</p>
+              <details><summary>Show solution</summary>
+              <p>3 × 0.6 + 4 × 0.8 = 5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Geodesic</div>
+              <p>Two points on opposite sides of a circle of radius 1. Compare straight and along-the-circle distances.</p>
+              <details><summary>Show solution</summary>
+              <p>Straight 2; along the circle π ≈ 3.14.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Perplexity</div>
+              <p>A point’s neighbour probabilities are spread equally over 8 points. What is the perplexity?</p>
+              <details><summary>Show solution</summary>
+              <p>2<sup>entropy</sup> = 2<sup>3</sup> = 8: the effective number of neighbours.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Faithfulness.</strong> How much can any two-dimensional map be trusted?</li>
+                <li><strong>Global structure.</strong> Can neighbourhood maps also keep large distances?</li>
+                <li><strong>Scale.</strong> Mapping hundreds of millions of points.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Concentration.</strong> In Figure 3, watch the histogram narrow from 2 to 500 dimensions.</li>
+                <li><strong>Noise.</strong> In Figure 4, find the noise at which the groups merge.</li>
+                <li><strong>Neighbours.</strong> In Figure 5, find the range of neighbours where Isomap works.</li>
+                <li><strong>Perplexity.</strong> In Figure 6, compare perplexities 3 and 40.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A t-SNE map shows true distances. <strong>Reality:</strong> It preserves neighbourhoods, not distances.</li>
+                <li><strong>Myth:</strong> More dimensions always mean more information. <strong>Reality:</strong> Extra noisy dimensions can hide structure.</li>
+                <li><strong>Myth:</strong> PCA finds clusters. <strong>Reality:</strong> It finds directions of variance, which may or may not separate groups.</li>
+                <li><strong>Myth:</strong> Separate blobs on a map prove separate types. <strong>Reality:</strong> Settings can create or hide blobs.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>High-dimensional space is vast and distances concentrate.</li>
+                <li>PCA gives the best linear low-dimensional view.</li>
+                <li>Multidimensional scaling maps from distances.</li>
+                <li>Isomap and LLE unroll curved manifolds using neighbours.</li>
+                <li>t-SNE and UMAP preserve neighbourhoods; read them with care.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harold Hotelling</td>
+                <td style="padding:0.6rem 0.8rem;">1895–1973<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">PCA</td>
+                <td style="padding:0.6rem 0.8rem;">Developed principal component analysis.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Warren Torgerson</td>
+                <td style="padding:0.6rem 0.8rem;">1924–1999<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Scaling</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced classical multidimensional scaling.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joshua Tenenbaum</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Isomap</td>
+                <td style="padding:0.6rem 0.8rem;">Cognitive scientist and co-author of Isomap.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Laurens van der Maaten</td>
+                <td style="padding:0.6rem 0.8rem;">Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">t-SNE</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed t-SNE.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Geoffrey Hinton</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">t-SNE</td>
+                <td style="padding:0.6rem 0.8rem;">Neural network pioneer and co-author of t-SNE.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on mapping high-dimensional data.</p>
+            <figure class="fig" data-fig="fig-quiz-lw2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Hastie, T., Tibshirani, R. &amp; Friedman, J.</strong> (2009). <em>The Elements of Statistical Learning</em> (2nd ed.). New York: Springer.</li>
+              <li id="ref-2"><strong>Bellman, R.</strong> (1961). <em>Adaptive Control Processes: A Guided Tour</em>. Princeton, NJ: Princeton University Press.</li>
+              <li id="ref-3"><strong>Beyer, K., Goldstein, J., Ramakrishnan, R. &amp; Shaft, U.</strong> (1999). "When is “nearest neighbor” meaningful?" <em>Database Theory — ICDT’99</em>, Lecture Notes in Computer Science 1540: 217–235.</li>
+              <li id="ref-4"><strong>Pearson, K.</strong> (1901). "On lines and planes of closest fit to systems of points in space." <em>Philosophical Magazine</em>, 2(11): 559–572.</li>
+              <li id="ref-5"><strong>Hotelling, H.</strong> (1933). "Analysis of a complex of statistical variables into principal components." <em>Journal of Educational Psychology</em>, 24(6): 417–441.</li>
+              <li id="ref-6"><strong>Torgerson, W. S.</strong> (1952). "Multidimensional scaling: I. Theory and method." <em>Psychometrika</em>, 17(4): 401–419.</li>
+              <li id="ref-7"><strong>Tenenbaum, J. B., de Silva, V. &amp; Langford, J. C.</strong> (2000). "A global geometric framework for nonlinear dimensionality reduction." <em>Science</em>, 290(5500): 2319–2323.</li>
+              <li id="ref-8"><strong>Roweis, S. T. &amp; Saul, L. K.</strong> (2000). "Nonlinear dimensionality reduction by locally linear embedding." <em>Science</em>, 290(5500): 2323–2326.</li>
+              <li id="ref-9"><strong>van der Maaten, L. &amp; Hinton, G.</strong> (2008). "Visualizing data using t-SNE." <em>Journal of Machine Learning Research</em>, 9: 2579–2605.</li>
+              <li id="ref-10"><strong>Wattenberg, M., Viégas, F. &amp; Johnson, I.</strong> (2016). "How to use t-SNE effectively." <em>Distill</em>, 1(10): e2.</li>
+              <li id="ref-11"><strong>McInnes, L., Healy, J. &amp; Melville, J.</strong> (2018). "UMAP: Uniform manifold approximation and projection for dimension reduction." arXiv:1802.03426.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="finding-clusters.html">← Part 1: Finding Clusters</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/maps-of-high-dimensional-data.js"></script>
+</body>
+</html>

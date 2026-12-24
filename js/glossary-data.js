@@ -18284,5 +18284,25 @@ window.RNLEARN_GLOSSARY = [
   "Hierarchical clustering",
   "Clustering by repeatedly merging (or splitting) groups, producing a tree of nested clusters.",
   []
+ ],
+ [
+  "Dimensionality reduction",
+  "Representing data with many measurements by fewer numbers while keeping as much of its structure as possible.",
+  []
+ ],
+ [
+  "Multidimensional scaling",
+  "A method that places points in a few dimensions so that their distances match a given table of distances.",
+  []
+ ],
+ [
+  "Isomap",
+  "A dimensionality reduction method that measures distances along a network of nearest neighbours and then applies multidimensional scaling.",
+  []
+ ],
+ [
+  "Scree plot",
+  "A chart of the variance captured by each principal component, used to decide how many to keep.",
+  []
  ]
 ];
