@@ -18249,5 +18249,40 @@ window.RNLEARN_GLOSSARY = [
   "Collatz conjecture",
   "The unproved claim that repeatedly halving even numbers and replacing odd n by 3n + 1 always reaches 1.",
   []
+ ],
+ [
+  "K-means clustering",
+  "A clustering method that alternately assigns points to the nearest of k centres and moves each centre to the mean of its points.",
+  [
+   "k-means"
+  ]
+ ],
+ [
+  "Gaussian mixture model",
+  "A model of data as a weighted blend of several bell-shaped (Gaussian) distributions, each describing one cluster.",
+  [
+   "Gaussian mixture models",
+   "Gaussian mixture"
+  ]
+ ],
+ [
+  "Expectation–maximisation algorithm",
+  "An iterative method that fits models with hidden variables by alternating soft estimates of the hidden values with refits of the parameters.",
+  [
+   "EM algorithm",
+   "expectation–maximization"
+  ]
+ ],
+ [
+  "Silhouette score",
+  "A measure of how well a point fits its cluster, comparing its average distance to its own cluster with that to the nearest other cluster.",
+  [
+   "silhouette"
+  ]
+ ],
+ [
+  "Hierarchical clustering",
+  "Clustering by repeatedly merging (or splitting) groups, producing a tree of nested clusters.",
+  []
  ]
 ];

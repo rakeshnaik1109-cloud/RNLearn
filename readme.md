@@ -371,6 +371,7 @@ A ten-part series on algorithms, from counting steps and big O to searching and 
 
 ### New Series: *Learning Without a Teacher* (subject: AI & Machine Learning)
 A ten-part series on machine learning beyond labelled examples: finding clusters, mapping high-dimensional data, spotting anomalies and recommending, learning by trial and error with bandits, Markov decision processes and Q-learning, and generating new data with autoencoders, adversarial networks and diffusion models, with interactive figures and worked problems in every part (in progress):
+- **Part 1: [Finding Clusters](https://rakeshnaik1109-cloud.github.io/RNLearn/finding-clusters.html)**: unsupervised learning, k-means and k-means++, choosing k, Gaussian mixtures and EM, hierarchical and density-based clustering (figures: k-means step by step, how many clusters, Gaussian mixtures, hierarchical clustering)
 
 ### New Series: *Networks and Complex Systems* (subject: Science)
 An eight-part series on networks and complex systems, from graphs and degree to small worlds, scale-free networks, epidemics on networks, cascades and tipping points, synchronisation, self-organisation, and robust and fragile networks, with interactive figures and worked problems in every part (in progress):

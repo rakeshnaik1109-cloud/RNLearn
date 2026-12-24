@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finding Clusters — RNLearn</title>
+  <meta name="description" content="Clustering unlabelled data: k-means and k-means++, choosing k with elbows and silhouettes, Gaussian mixtures and EM, hierarchical clustering and dendrograms, and density-based clusters.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/finding-clusters.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Finding Clusters — RNLearn">
+  <meta property="og:description" content="Clustering unlabelled data: k-means and k-means++, choosing k with elbows and silhouettes, Gaussian mixtures and EM, hierarchical clustering and dendrograms, and density-based clusters.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/finding-clusters.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Finding Clusters — RNLearn">
+  <meta name="twitter:description" content="Clustering unlabelled data: k-means and k-means++, choosing k with elbows and silhouettes, Gaussian mixtures and EM, hierarchical clustering and dendrograms, and density-based clusters.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Finding Clusters",
+    "description": "Clustering unlabelled data: k-means and k-means++, choosing k with elbows and silhouettes, Gaussian mixtures and EM, hierarchical clustering and dendrograms, and density-based clusters.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/finding-clusters.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Finding Clusters</h1>
+        <p class="article-standfirst">
+          Give a computer data with no labels and ask it to find the groups: the oldest task in unsupervised learning.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 1 of 10)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Learning Without Answers</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. What Is a Cluster?</a></li>
+              <li><a class="toc-link" href="#section-4">4. k-means</a></li>
+              <li><a class="toc-link" href="#section-5">5. How Many Clusters?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Mixtures and the EM Algorithm</a></li>
+              <li><a class="toc-link" href="#section-7">7. Trees of Clusters</a></li>
+              <li><a class="toc-link" href="#section-8">8. Clusters of Any Shape</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> finding groups in data that nobody has labelled. We watch k-means settle, choose the number of clusters, fit Gaussian mixtures with the EM algorithm, and build a tree of clusters.</p>
+            <p><strong>You need:</strong> the idea of learning from data, from <a href="learning-from-data.html">Inside the Machine</a>; means and distances.</p>
+            <p><strong>Try:</strong> four interactive figures: k-means step by step, how many clusters, Gaussian mixtures and hierarchical clustering, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Learning Without Answers</h2>
+            <p>Most machine learning taught first is supervised: the computer sees examples with the right answers and learns to predict them. Much data comes with no answers at all: shoppers’ baskets, gene activity, photographs, sensor logs. Unsupervised learning looks for structure in such data on its own. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> This series covers it, then learning from rewards, then learning to generate new data. Clustering, finding natural groups, is the oldest unsupervised task. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 1 covers finding clusters. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw1-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Pearson’s crabs to k-means++, 1894 to 2007.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. What Is a Cluster?</h2>
+            <p>A cluster is a group of points more similar to each other than to points outside it. That definition hides choices: how to measure similarity, whether clusters must be round, whether every point must belong somewhere. Different choices give different methods and different answers, and there is no single correct clustering of most real data. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. k-means</h2>
+            <p>The most widely used method assigns each point to the nearest of k centres and moves each centre to the mean of its points, repeating until nothing changes. Hugo Steinhaus described the idea in 1956, <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Stuart Lloyd devised the iterative algorithm at Bell Labs in 1957 for quantising signals, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> and James MacQueen named it k-means. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Its result depends on the starting centres; David Arthur and Sergei Vassilvitskii’s k-means++ chooses them spread out, with a guarantee on the result. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw1-km">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. k-means step by step.</strong> Assignments and centres after each iteration. Change k, the starting method and the iterations.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. How Many Clusters?</h2>
+            <p>k-means needs k in advance. The total squared distance always falls as k grows, so analysts look for an elbow or use a score that balances tightness and separation. Peter Rousseeuw’s silhouette compares each point’s average distance to its own cluster with that to the nearest other cluster. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw1-elbow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. How many clusters?</strong> Within-cluster sum of squares and silhouette score for k from 1 to 8. Change the number of blobs and their spread.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Mixtures and the EM Algorithm</h2>
+            <p>Karl Pearson modelled a population of crabs as a mixture of two bell curves in 1894. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> A Gaussian mixture model generalises this, allowing each cluster its own shape and orientation. Arthur Dempster, Nan Laird and Donald Rubin’s expectation–maximisation (EM) algorithm fits it by alternating soft assignments with refits, increasing the likelihood at every step. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw1-gmm">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Gaussian mixtures.</strong> k-means and a Gaussian mixture fitted to elongated clusters. Choose a method and the number of iterations.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Trees of Clusters</h2>
+            <p>Hierarchical clustering builds a whole family of clusterings by repeatedly merging the closest groups, recorded in a tree called a dendrogram. Joe Ward merged the pair that increases the within-group spread least. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Biologists use such trees for gene expression and species, and the choice of linkage matters as much as the data.</p>
+            <figure class="fig" data-fig="fig-lw1-hier">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Hierarchical clustering.</strong> Points and their dendrogram, cut at a chosen height. Choose the linkage and the cut.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Clusters of Any Shape</h2>
+            <p>Some clusters are curved, nested or ringed. Density-based methods such as DBSCAN, from Martin Ester and colleagues, define clusters as regions where points are packed closely, linked through dense neighbours, and leave sparse points as noise. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> Spectral clustering uses the eigenvectors of a similarity network, an idea related to the <a href="what-is-a-network.html">networks</a> of a later series.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: One k-means step</div>
+              <p>Points 1, 2, 9, 10 on a line; centres 2 and 3. Do one assignment and update.</p>
+              <details><summary>Show solution</summary>
+              <p>Assign 1, 2 to 2 and 9, 10 to 3. New centres 1.5 and 9.5: the algorithm has found the groups.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Sum of squares</div>
+              <p>Compute the within-cluster sum of squares for {1, 2} and {9, 10} with centres 1.5 and 9.5.</p>
+              <details><summary>Show solution</summary>
+              <p>4 × 0.5² = 1.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Silhouette</div>
+              <p>A point is on average 1 from its own cluster and 4 from the nearest other. What is its silhouette?</p>
+              <details><summary>Show solution</summary>
+              <p>(4 − 1)/4 = 0.75.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Soft membership</div>
+              <p>Two equal clusters give a point likelihoods 0.03 and 0.01. What are its membership probabilities?</p>
+              <details><summary>Show solution</summary>
+              <p>0.03/0.04 = 0.75 and 0.25.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Linkage</div>
+              <p>Groups {0, 1} and {3, 7} on a line. Give single, complete and average linkage distances.</p>
+              <details><summary>Show solution</summary>
+              <p>Single 2, complete 7, average (3 + 7 + 2 + 6)/4 = 4.5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Cost</div>
+              <p>k-means with n = 10<sup>6</sup>, k = 100 and 50 iterations: how many distance calculations?</p>
+              <details><summary>Show solution</summary>
+              <p>10<sup>6</sup> × 100 × 50 = 5 × 10<sup>9</sup>: seconds on a modern machine.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Validation.</strong> How can clusters be judged without any ground truth?</li>
+                <li><strong>High dimensions.</strong> Distances become less informative as dimensions grow.</li>
+                <li><strong>Learned features.</strong> Clustering the representations of deep networks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Traps.</strong> In Figure 3, find a random start that splits one blob.</li>
+                <li><strong>Overlap.</strong> In Figure 4, raise the spread until the silhouette loses the true k.</li>
+                <li><strong>Shapes.</strong> In Figure 5, compare the errors of the two methods.</li>
+                <li><strong>Chains.</strong> In Figure 6, compare single and complete linkage at the same cut.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Data contains one true clustering. <strong>Reality:</strong> Different methods reveal different, valid structure.</li>
+                <li><strong>Myth:</strong> k-means always finds the best clusters. <strong>Reality:</strong> It finds a local optimum that depends on the start.</li>
+                <li><strong>Myth:</strong> More clusters fit better, so are better. <strong>Reality:</strong> The fit always improves; usefulness does not.</li>
+                <li><strong>Myth:</strong> Clusters prove real categories exist. <strong>Reality:</strong> Algorithms find groups even in random data.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Clustering finds groups in unlabelled data.</li>
+                <li>k-means alternates assignment and averaging; k-means++ starts it well.</li>
+                <li>Elbows and silhouettes help choose k.</li>
+                <li>Gaussian mixtures with EM allow soft, shaped clusters.</li>
+                <li>Hierarchical clustering gives a dendrogram; linkage matters.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Karl Pearson</td>
+                <td style="padding:0.6rem 0.8rem;">1857–1936<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Mixture models</td>
+                <td style="padding:0.6rem 0.8rem;">Fitted a mixture of two normal curves to crab measurements.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hugo Steinhaus</td>
+                <td style="padding:0.6rem 0.8rem;">1887–1972<br>Poland</td>
+                <td style="padding:0.6rem 0.8rem;">Dividing into parts</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed the centre-based partition behind k-means.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stuart Lloyd</td>
+                <td style="padding:0.6rem 0.8rem;">1923–2007<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Lloyd’s algorithm</td>
+                <td style="padding:0.6rem 0.8rem;">Devised the iterative k-means algorithm at Bell Labs.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nan Laird</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">EM algorithm</td>
+                <td style="padding:0.6rem 0.8rem;">Biostatistician and co-author of the EM algorithm paper.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Rousseeuw</td>
+                <td style="padding:0.6rem 0.8rem;">Belgium</td>
+                <td style="padding:0.6rem 0.8rem;">Silhouettes</td>
+                <td style="padding:0.6rem 0.8rem;">Statistician who introduced silhouettes for cluster validation.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on clustering.</p>
+            <figure class="fig" data-fig="fig-quiz-lw1">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Hastie, T., Tibshirani, R. &amp; Friedman, J.</strong> (2009). <em>The Elements of Statistical Learning</em> (2nd ed.). New York: Springer.</li>
+              <li id="ref-2"><strong>Jain, A. K.</strong> (2010). "Data clustering: 50 years beyond K-means." <em>Pattern Recognition Letters</em>, 31(8): 651–666.</li>
+              <li id="ref-3"><strong>Steinhaus, H.</strong> (1956). "Sur la division des corps matériels en parties." <em>Bulletin de l’Académie Polonaise des Sciences</em>, 4(12): 801–804.</li>
+              <li id="ref-4"><strong>Lloyd, S. P.</strong> (1982). "Least squares quantization in PCM." <em>IEEE Transactions on Information Theory</em>, 28(2): 129–137.</li>
+              <li id="ref-5"><strong>MacQueen, J.</strong> (1967). "Some methods for classification and analysis of multivariate observations." <em>Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</em>, 1: 281–297.</li>
+              <li id="ref-6"><strong>Arthur, D. &amp; Vassilvitskii, S.</strong> (2007). "k-means++: the advantages of careful seeding." <em>Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms</em>, 1027–1035.</li>
+              <li id="ref-7"><strong>Rousseeuw, P. J.</strong> (1987). "Silhouettes: a graphical aid to the interpretation and validation of cluster analysis." <em>Journal of Computational and Applied Mathematics</em>, 20: 53–65.</li>
+              <li id="ref-8"><strong>Pearson, K.</strong> (1894). "Contributions to the mathematical theory of evolution." <em>Philosophical Transactions of the Royal Society A</em>, 185: 71–110.</li>
+              <li id="ref-9"><strong>Dempster, A. P., Laird, N. M. &amp; Rubin, D. B.</strong> (1977). "Maximum likelihood from incomplete data via the EM algorithm." <em>Journal of the Royal Statistical Society B</em>, 39(1): 1–38.</li>
+              <li id="ref-10"><strong>Ward, J. H.</strong> (1963). "Hierarchical grouping to optimize an objective function." <em>Journal of the American Statistical Association</em>, 58(301): 236–244.</li>
+              <li id="ref-11"><strong>Ester, M., Kriegel, H.-P., Sander, J. &amp; Xu, X.</strong> (1996). "A density-based algorithm for discovering clusters in large spatial databases with noise." <em>Proceedings of the Second International Conference on Knowledge Discovery and Data Mining</em>, 226–231.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 1 of 10)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/finding-clusters.js"></script>
+</body>
+</html>
