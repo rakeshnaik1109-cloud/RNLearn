@@ -17392,9 +17392,7 @@ window.RNLEARN_GLOSSARY = [
  [
   "Land sparing",
   "Reducing the land needed for farming by raising yields.",
-  [
-   "spared"
-  ]
+  []
  ],
  [
   "Food security",
@@ -17431,8 +17429,56 @@ window.RNLEARN_GLOSSARY = [
   []
  ],
  [
-  "Convergence",
+  "Economic convergence",
   "The narrowing of income gaps as poorer economies grow faster than richer ones.",
+  []
+ ],
+ [
+  "Central place theory",
+  "Christaller’s theory explaining the number, size and spacing of settlements that supply goods to surrounding areas.",
+  [
+   "central places"
+  ]
+ ],
+ [
+  "Threshold population",
+  "In central place theory, the minimum demand needed to support a good or service.",
+  []
+ ],
+ [
+  "Range of a good",
+  "The maximum distance people will travel to obtain a good or service.",
+  []
+ ],
+ [
+  "Distance decay",
+  "The decline of interaction between places as the distance between them increases.",
+  []
+ ],
+ [
+  "Time-space compression",
+  "The shrinking of effective distance as transport and communication become faster.",
+  [
+   "time-space convergence"
+  ]
+ ],
+ [
+  "Hub-and-spoke network",
+  "A network in which routes connect through a central hub rather than directly.",
+  [
+   "hub-and-spoke networks"
+  ]
+ ],
+ [
+  "Globalisation",
+  "The growing flows of goods, money, people and ideas that connect places worldwide.",
+  [
+   "globalization"
+  ]
+ ],
+ [
+  "Residential segregation",
+  "The separation of social, ethnic or income groups into different neighbourhoods of a city.",
   []
  ]
 ];
