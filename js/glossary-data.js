@@ -18528,5 +18528,29 @@ window.RNLEARN_GLOSSARY = [
   [
    "random graphs"
   ]
+ ],
+ [
+  "Small-world network",
+  "A network with many triangles, like a lattice, but short distances between nodes, like a random graph.",
+  [
+   "small-world networks",
+   "small world",
+   "small worlds"
+  ]
+ ],
+ [
+  "Watts–Strogatz model",
+  "A model that turns a ring of nearest-neighbour links into a small-world network by rewiring links at random with probability p.",
+  []
+ ],
+ [
+  "Six degrees of separation",
+  "The idea that any two people are linked by a chain of about six acquaintances.",
+  []
+ ],
+ [
+  "Average path length",
+  "The mean, over all pairs of nodes, of the number of links on the shortest path between them.",
+  []
  ]
 ];

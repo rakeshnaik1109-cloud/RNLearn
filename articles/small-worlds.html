@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Worlds — RNLearn</title>
+  <meta name="description" content="Six degrees of separation: Milgram’s letters, the Watts–Strogatz model, clustering and path length, why shortcuts work, finding short chains, and distances in online networks.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/small-worlds.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Small Worlds — RNLearn">
+  <meta property="og:description" content="Six degrees of separation: Milgram’s letters, the Watts–Strogatz model, clustering and path length, why shortcuts work, finding short chains, and distances in online networks.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/small-worlds.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Small Worlds — RNLearn">
+  <meta name="twitter:description" content="Six degrees of separation: Milgram’s letters, the Watts–Strogatz model, clustering and path length, why shortcuts work, finding short chains, and distances in online networks.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Small Worlds",
+    "description": "Six degrees of separation: Milgram’s letters, the Watts–Strogatz model, clustering and path length, why shortcuts work, finding short chains, and distances in online networks.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/small-worlds.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Small Worlds</h1>
+        <p class="article-standfirst">
+          A few random shortcuts turn a world of close-knit neighbourhoods into one where everyone is a handful of steps away.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 2 of 8)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-network.html">← Part 1: What Is a Network?</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. It’s a Small World</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Milgram’s Letters</a></li>
+              <li><a class="toc-link" href="#section-4">4. Rewiring a Ring</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Small-World Curves</a></li>
+              <li><a class="toc-link" href="#section-6">6. Why Shortcuts Work So Well</a></li>
+              <li><a class="toc-link" href="#section-7">7. Finding the Way</a></li>
+              <li><a class="toc-link" href="#section-8">8. Six Degrees, Measured</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> why any two people are linked by short chains of acquaintances. We follow Milgram’s letters, rewire a ring into a small world, trace the small-world curves, ask how people find short chains, and estimate how fast reach grows.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-network.html">Part 1</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: rewiring a ring, the small-world curves, routing with local knowledge and friends of friends, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. It’s a Small World</h2>
+            <p>Strangers who meet often discover a friend in common. The popular phrase “six degrees of separation” says that any two people on Earth are linked by a short chain of acquaintances. Networks that combine tight local groups with such short chains are called small worlds, and they turn up in societies, brains and power grids. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 covers small worlds. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a short story to Facebook, 1929 to 2012.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Milgram’s Letters</h2>
+            <p>Stanley Milgram gave letters to people in Nebraska and Kansas, each addressed to a target person in Massachusetts, with the rule that a letter could only be passed to someone known on first-name terms. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> In a later study with Jeffrey Travers, the chains that arrived had about five intermediaries, though most chains were abandoned along the way. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Rewiring a Ring</h2>
+            <p>Duncan Watts and Steven Strogatz began with a ring in which each node is linked to its nearest neighbours, like people who know only those living nearby, and rewired each link at random with probability p. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> A ring is highly clustered but has long paths; a random graph has short paths but few triangles. In between lies something with both.</p>
+            <figure class="fig" data-fig="fig-nw2-ws">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Rewiring a ring.</strong> Shortcuts (red) appear as links are rewired at random. Change the rewiring probability.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Small-World Curves</h2>
+            <p>Watts and Strogatz found that clustering and path length fall at very different rates as p rises, and measured both in the film-actor network, the western United States power grid and the nervous system of <em>C. elegans</em>: all were small worlds. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Luís Amaral and colleagues later sorted small-world networks into classes by their degree distributions. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw2-curve">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The small-world curves.</strong> Clustering and average distance against rewiring probability, as fractions of the ring’s values. Move the marker.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Why Shortcuts Work So Well</h2>
+            <p>Each shortcut links two distant neighbourhoods, so it shortens paths for everyone near either end; a handful is enough to bring the average distance close to that of a random graph, which grows only with the logarithm of the network size. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Removing triangles, by contrast, needs many links to be rewired. Brain networks show the same combination, which may let them both process locally and integrate globally. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Finding the Way</h2>
+            <p>Jon Kleinberg pointed out that Milgram’s participants did not know the network; they simply passed the letter to someone who seemed closer to the target. He showed that such greedy search finds short chains only when long-range contacts are arranged in a particular way. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> In 2003 Peter Dodds, Roby Muhamad and Duncan Watts repeated the experiment by e-mail with targets in 13 countries; completed chains were again short, and most were steered by location and occupation. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw2-route">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Routing with local knowledge.</strong> People on a grid pass a message to whichever contact is closest to the target. Change how strongly shortcuts favour nearby people.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Six Degrees, Measured</h2>
+            <p>Online networks let the distance be measured for everyone at once. Lars Backstrom and colleagues computed it for all 721 million active Facebook users in 2011: the average was 4.74 steps, and it was shrinking as the network grew. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw2-reach">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Friends of friends.</strong> People reachable after each number of steps. Change the number of acquaintances and the overlap between circles.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Distance on a ring</div>
+              <p>On a ring of 1000 people, each linked only to the two next to them, what is the largest distance?</p>
+              <details><summary>Show solution</summary>
+              <p>500 steps, halfway round.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Counting shortcuts</div>
+              <p>A ring of 1000 nodes has 5000 links. With p = 0.01, about how many are rewired?</p>
+              <details><summary>Show solution</summary>
+              <p>About 50.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Reach</div>
+              <p>Each step multiplies reach by 50, starting from 100 friends. After how many steps is a billion passed?</p>
+              <details><summary>Show solution</summary>
+              <p>100 × 50<sup>s−1</sup>: s = 5 gives 625 million; s = 6 gives 31 billion. So 6 steps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Logarithmic growth</div>
+              <p>In a random graph, distance grows like log N / log k. With k = 100, compare N = 10<sup>6</sup> and N = 10<sup>10</sup>.</p>
+              <details><summary>Show solution</summary>
+              <p>6/2 = 3 against 10/2 = 5: ten thousand times more people adds only 2 steps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Ring clustering</div>
+              <p>In a ring where each node links to 2 neighbours on each side, a node’s 4 neighbours have 3 links among them. What is its clustering?</p>
+              <details><summary>Show solution</summary>
+              <p>3 of 6 pairs: 0.5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Attrition</div>
+              <p>If each person in a chain drops the letter with probability 0.25, what fraction of 6-step chains arrive?</p>
+              <details><summary>Show solution</summary>
+              <p>0.75<sup>6</sup> ≈ 18 %: long chains are rarely seen, which biases the measured length downwards.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Search.</strong> What real cues people use to route messages.</li>
+                <li><strong>Brains.</strong> How much small-world structure matters for brain function.</li>
+                <li><strong>Hidden links.</strong> How distances change when only part of a network is visible.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>First shortcut.</strong> In Figure 3, see how much one shortcut changes the average distance.</li>
+                <li><strong>The window.</strong> In Figure 4, find where distance has halved but clustering has not.</li>
+                <li><strong>Routing.</strong> In Figure 5, compare r = 0 with r = 4.</li>
+                <li><strong>Your circle.</strong> In Figure 6, set your own number of acquaintances.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Milgram proved six degrees. <strong>Reality:</strong> Few letters arrived, and the samples were small.</li>
+                <li><strong>Myth:</strong> Small worlds need many random links. <strong>Reality:</strong> A few shortcuts suffice.</li>
+                <li><strong>Myth:</strong> Short chains are easy to find. <strong>Reality:</strong> Existence and discovery are different problems.</li>
+                <li><strong>Myth:</strong> Small worlds are only social. <strong>Reality:</strong> Grids, brains and the web share the pattern.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Small-world networks combine high clustering with short distances.</li>
+                <li>A few random shortcuts collapse distances in a clustered ring.</li>
+                <li>Clustering survives until many links are rewired.</li>
+                <li>Finding short chains with local knowledge is a separate question.</li>
+                <li>Measured distances in large social networks are around four to six steps.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Frigyes Karinthy</td>
+                <td style="padding:0.6rem 0.8rem;">1887–1938<br>Hungary</td>
+                <td style="padding:0.6rem 0.8rem;">Chain links</td>
+                <td style="padding:0.6rem 0.8rem;">Writer whose 1929 story imagined linking everyone through five acquaintances.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stanley Milgram</td>
+                <td style="padding:0.6rem 0.8rem;">1933–1984<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Small-world experiment</td>
+                <td style="padding:0.6rem 0.8rem;">Social psychologist who traced chains of letters between strangers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Duncan Watts</td>
+                <td style="padding:0.6rem 0.8rem;">Australia</td>
+                <td style="padding:0.6rem 0.8rem;">Small-world model</td>
+                <td style="padding:0.6rem 0.8rem;">Sociologist and physicist who, with Strogatz, modelled small-world networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Steven Strogatz</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Small-world model</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who studies networks and synchronisation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jon Kleinberg</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Decentralised search</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist who asked how short chains can be found.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on small worlds.</p>
+            <figure class="fig" data-fig="fig-quiz-nw2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Watts, D. J.</strong> (1999). <em>Small Worlds: The Dynamics of Networks between Order and Randomness</em>. Princeton: Princeton University Press.</li>
+              <li id="ref-2"><strong>Milgram, S.</strong> (1967). "The small world problem." <em>Psychology Today</em>, 1(1): 61–67.</li>
+              <li id="ref-3"><strong>Travers, J. &amp; Milgram, S.</strong> (1969). "An experimental study of the small world problem." <em>Sociometry</em>, 32(4): 425–443.</li>
+              <li id="ref-4"><strong>Watts, D. J. &amp; Strogatz, S. H.</strong> (1998). "Collective dynamics of ‘small-world’ networks." <em>Nature</em>, 393: 440–442.</li>
+              <li id="ref-5"><strong>Amaral, L. A. N., Scala, A., Barthélémy, M. &amp; Stanley, H. E.</strong> (2000). "Classes of small-world networks." <em>Proceedings of the National Academy of Sciences</em>, 97(21): 11149–11152.</li>
+              <li id="ref-6"><strong>Newman, M. E. J.</strong> (2018). <em>Networks</em> (2nd ed.). Oxford: Oxford University Press.</li>
+              <li id="ref-7"><strong>Bassett, D. S. &amp; Bullmore, E.</strong> (2006). "Small-world brain networks." <em>The Neuroscientist</em>, 12(6): 512–523.</li>
+              <li id="ref-8"><strong>Kleinberg, J. M.</strong> (2000). "Navigation in a small world." <em>Nature</em>, 406: 845.</li>
+              <li id="ref-9"><strong>Dodds, P. S., Muhamad, R. &amp; Watts, D. J.</strong> (2003). "An experimental study of search in global social networks." <em>Science</em>, 301(5634): 827–829.</li>
+              <li id="ref-10"><strong>Backstrom, L., Boldi, P., Rosa, M., Ugander, J. &amp; Vigna, S.</strong> (2012). "Four degrees of separation." <em>Proceedings of the 4th Annual ACM Web Science Conference</em>, 33–42.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 2 of 8)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-network.html">← Part 1: What Is a Network?</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/small-worlds.js"></script>
+</body>
+</html>
