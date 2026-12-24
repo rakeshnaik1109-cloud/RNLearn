@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latitude, Longitude and the Shape of the Earth — RNLearn</title>
+  <meta name="description" content="Eratosthenes’ measurement, latitude and longitude on the globe, the longitude problem and Harrison’s clocks, great-circle distances, the ellipsoid and datums.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/latitude-longitude-and-the-shape-of-the-earth.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Latitude, Longitude and the Shape of the Earth — RNLearn">
+  <meta property="og:description" content="Eratosthenes’ measurement, latitude and longitude on the globe, the longitude problem and Harrison’s clocks, great-circle distances, the ellipsoid and datums.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/latitude-longitude-and-the-shape-of-the-earth.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Latitude, Longitude and the Shape of the Earth — RNLearn">
+  <meta name="twitter:description" content="Eratosthenes’ measurement, latitude and longitude on the globe, the longitude problem and Harrison’s clocks, great-circle distances, the ellipsoid and datums.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Latitude, Longitude and the Shape of the Earth",
+    "description": "Eratosthenes’ measurement, latitude and longitude on the globe, the longitude problem and Harrison’s clocks, great-circle distances, the ellipsoid and datums.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/latitude-longitude-and-the-shape-of-the-earth.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">Latitude, Longitude and the Shape of the Earth</h1>
+        <p class="article-standfirst">
+          Two angles locate anything on Earth. Fixing the second one took a prize, a watchmaker and two thousand years.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-map.html">← Part 1: What Is a Map?</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Place for Everything</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Measuring the Earth</a></li>
+              <li><a class="toc-link" href="#section-4">4. Latitude and Longitude</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Longitude Problem</a></li>
+              <li><a class="toc-link" href="#section-6">6. Great Circles and Distance</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Shape of the Earth</a></li>
+              <li><a class="toc-link" href="#section-8">8. Time Zones and the Date Line</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how do we say where anything is on a round, spinning planet? We repeat Eratosthenes’ measurement of the Earth, explore latitude and longitude on a globe, see why longitude at sea needed an accurate clock, find the shortest route between cities along great circles, and meet the slightly flattened ellipsoid that modern positions refer to.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-map.html">Part 1</a> and basic angles.</p>
+            <p><strong>Try:</strong> four interactive figures: Eratosthenes’ shadows, the graticule on a globe, longitude by clock, and great circles, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Place for Everything</h2>
+            <p>To put a city, a ship or a phone on a map we need coordinates that mean the same thing everywhere. The solution adopted two thousand years ago, and still used by every navigation app, is a pair of angles: latitude, measured from the equator, and longitude, measured around from a chosen meridian. Defining them required knowing the size and shape of the Earth; measuring them, especially longitude, required some of the best science and engineering of their day.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 2 continues the section on the Earth on paper. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Eratosthenes to WGS 84, c. 240 BCE to 1984.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Measuring the Earth</h2>
+            <p>Greek scholars knew the Earth was a sphere from the curved shadow it casts on the Moon during eclipses. Around 240 BCE Eratosthenes, librarian at Alexandria, estimated its size. At noon on the summer solstice the Sun stood overhead at Syene, but at Alexandria a vertical stick cast a shadow of about one-fiftieth of a circle. Since the Sun’s rays are parallel, that angle is the arc between the two cities, so the circumference is fifty times their distance. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> His answer was probably within a few per cent of the truth, though the value of his unit of distance is debated.</p>
+            <figure class="fig" data-fig="fig-mp2-erat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Eratosthenes’ measurement.</strong> Parallel sunlight and two sticks on a curved Earth. Change the shadow angle and distance.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Latitude and Longitude</h2>
+            <p>Hipparchus proposed a grid of parallels and meridians in the second century BCE, and Ptolemy used it to list places in his Geography. Latitude has natural zeros: the equator and the poles. It can be found from the height of the Pole Star or of the noon Sun. Longitude has no natural zero; Ptolemy counted from the Fortunate Isles, and different nations used Paris, Cadiz or Greenwich until the International Meridian Conference of 1884 chose Greenwich. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Together the two angles form the <strong>graticule</strong> drawn on globes and maps.</p>
+            <figure class="fig" data-fig="fig-mp2-globe">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The graticule.</strong> A globe with parallels, meridians and a point. Change the latitude and longitude.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Longitude Problem</h2>
+            <p>Because the Earth turns 15° an hour, longitude is a difference in time: compare local noon with the time at a reference meridian. On land, astronomers could use eclipses of Jupiter’s moons as a clock in the sky, but at sea ships navigated by dead reckoning and were often wrecked. In 1714 the British Parliament offered up to £20,000 for a method good to half a degree. John Harrison’s marine timekeepers, culminating in the H4 watch tested from 1761, proved that a clock could keep time at sea, while Nevil Maskelyne’s Nautical Almanac of 1767 made the lunar-distance method practical. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-mp2-long">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Longitude by clock.</strong> Position error from a drifting clock against days at sea. Change the drift rate and voyage length.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Great Circles and Distance</h2>
+            <p>On a sphere the shortest path between two points is an arc of a <strong>great circle</strong>, whose plane passes through the centre. The equator and all meridians are great circles; other parallels are not. The angle between two points follows from their coordinates, and navigators long used the haversine form of the calculation because it stays accurate for small distances. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Great-circle routes look curved on most flat maps, the first sign that flattening the globe distorts it (Part 3).</p>
+            <figure class="fig" data-fig="fig-mp2-gc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Great circles.</strong> Great-circle routes between cities on a rectangular world map. Choose a pair of cities.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Shape of the Earth</h2>
+            <p>Newton argued in 1687 that a spinning, fluid Earth should bulge at the equator. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Expeditions to Lapland and Peru in the 1730s confirmed it by finding that a degree of latitude is longer near the pole (Part 6). The Earth is best fitted by an <strong>ellipsoid</strong> with an equatorial radius of 6378.137 km and a polar radius about 21 km less, a flattening of 1/298.257 in the World Geodetic System 1984 used by GPS. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> The true surface of equal gravity potential, the geoid, departs from this ellipsoid by up to about 100 m. Coordinates are therefore always given relative to a stated <strong>datum</strong>; using the wrong one can shift a position by hundreds of metres.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Time Zones and the Date Line</h2>
+            <p>Longitude also organises clocks. Railways and telegraphs made local solar time unworkable, and in the 1880s standard time zones about 15° wide were adopted, each normally a whole number of hours from Greenwich. Opposite Greenwich, near 180°, the International Date Line marks where the calendar date changes. Political boundaries bend both: China uses a single time zone across more than 60° of longitude, and the date line zigzags around island nations.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Eratosthenes</div>
+              <p>A shadow angle of 7.2° and a distance of 800 km. What circumference results?</p>
+              <details><summary>Show solution</summary>
+              <p>360/7.2 × 800 = 40 000 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Degree of latitude</div>
+              <p>Using a circumference of 40 000 km, how long is one degree of latitude? One minute?</p>
+              <details><summary>Show solution</summary>
+              <p>About 111 km; a minute is about 1.85 km, one nautical mile.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Longitude from time</div>
+              <p>Local noon occurs when a Greenwich clock reads 15:20. What is the longitude?</p>
+              <details><summary>Show solution</summary>
+              <p>3 h 20 min × 15°/h = 50° W.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Shrinking degrees</div>
+              <p>How long is a degree of longitude at 60° N?</p>
+              <details><summary>Show solution</summary>
+              <p>111 × cos 60° ≈ 56 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Along the equator</div>
+              <p>Two points on the equator at 10° E and 40° E. What is the distance between them?</p>
+              <details><summary>Show solution</summary>
+              <p>30 × 111 ≈ 3340 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Flattening</div>
+              <p>With a = 6378.137 km and f = 1/298.257, find the polar radius b = a(1 − f).</p>
+              <details><summary>Show solution</summary>
+              <p>About 6356.75 km.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Moving reference frames.</strong> Continents drift centimetres a year; how should datums keep up?</li>
+                <li><strong>The geoid.</strong> How precisely can satellites map gravity and sea level?</li>
+                <li><strong>Eratosthenes’ stadion.</strong> Which length did he actually use?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Your city.</strong> In Figure 4, set your own coordinates.</li>
+                <li><strong>Near the pole.</strong> In Figure 4, move to 75° and compare degree lengths.</li>
+                <li><strong>A good watch.</strong> In Figure 5, find the drift rate that stays within the prize for 45 days.</li>
+                <li><strong>Southern route.</strong> In Figure 6, see why Sydney–Santiago flights pass near Antarctica.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Columbus proved the Earth was round. <strong>Reality:</strong> Its roundness was known since antiquity.</li>
+                <li><strong>Myth:</strong> All degrees are the same length. <strong>Reality:</strong> Degrees of longitude shrink toward the poles.</li>
+                <li><strong>Myth:</strong> The straight line on a map is the shortest route. <strong>Reality:</strong> Only great circles are shortest.</li>
+                <li><strong>Myth:</strong> Coordinates are absolute. <strong>Reality:</strong> They depend on the datum used.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Eratosthenes measured the Earth from shadow angles and distance.</li>
+                <li>Latitude is measured from the equator; longitude from the Greenwich meridian.</li>
+                <li>Longitude is a time difference: 15° per hour; finding it at sea needed accurate clocks.</li>
+                <li>The shortest route on a sphere is a great-circle arc.</li>
+                <li>The Earth is an oblate ellipsoid; positions refer to a datum such as WGS 84.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Eratosthenes</td>
+                <td style="padding:0.6rem 0.8rem;">c. 276–194 BCE<br>Cyrene/Alexandria</td>
+                <td style="padding:0.6rem 0.8rem;">Earth’s circumference</td>
+                <td style="padding:0.6rem 0.8rem;">Estimated the size of the Earth from shadow angles.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hipparchus</td>
+                <td style="padding:0.6rem 0.8rem;">c. 190–120 BCE<br>Greece</td>
+                <td style="padding:0.6rem 0.8rem;">Latitude and longitude</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed a grid of coordinates for locating places.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Isaac Newton</td>
+                <td style="padding:0.6rem 0.8rem;">1643–1727<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Principia (1687)</td>
+                <td style="padding:0.6rem 0.8rem;">Predicted the Earth’s equatorial bulge.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Harrison</td>
+                <td style="padding:0.6rem 0.8rem;">1693–1776<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Marine chronometer</td>
+                <td style="padding:0.6rem 0.8rem;">Built clocks accurate enough to find longitude at sea.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nevil Maskelyne</td>
+                <td style="padding:0.6rem 0.8rem;">1732–1811<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Nautical Almanac (1767)</td>
+                <td style="padding:0.6rem 0.8rem;">Made the lunar-distance method of finding longitude practical.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Sandford Fleming</td>
+                <td style="padding:0.6rem 0.8rem;">1827–1915<br>Scotland/Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Standard time</td>
+                <td style="padding:0.6rem 0.8rem;">Campaigned for worldwide standard time zones.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on coordinates and the Earth.</p>
+            <figure class="fig" data-fig="fig-quiz-mp2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Dutka, J.</strong> (1993). "Eratosthenes’ measurement of the Earth reconsidered." <em>Archive for History of Exact Sciences</em>, 46: 55–66.</li>
+              <li id="ref-2"><strong>Howse, D.</strong> (1980). <em>Greenwich Time and the Discovery of the Longitude</em>. Oxford: Oxford University Press.</li>
+              <li id="ref-3"><strong>Sobel, D.</strong> (1995). <em>Longitude</em>. New York: Walker.</li>
+              <li id="ref-4"><strong>Andrewes, W. J. H. (ed.)</strong> (1996). <em>The Quest for Longitude</em>. Cambridge, MA: Collection of Historical Scientific Instruments, Harvard University.</li>
+              <li id="ref-5"><strong>Sinnott, R. W.</strong> (1984). "Virtues of the haversine." <em>Sky and Telescope</em>, 68(2): 159.</li>
+              <li id="ref-6"><strong>Newton, I.</strong> (1687). <em>Philosophiæ Naturalis Principia Mathematica</em>. London: Royal Society.</li>
+              <li id="ref-7"><strong>National Imagery and Mapping Agency</strong> (2000). <em>Department of Defense World Geodetic System 1984: Its Definition and Relationships with Local Geodetic Systems</em>, 3rd ed. NIMA TR8350.2.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-map.html">← Part 1: What Is a Map?</a>
+    <span>Part 3 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/latitude-longitude-and-the-shape-of-the-earth.js"></script>
+</body>
+</html>

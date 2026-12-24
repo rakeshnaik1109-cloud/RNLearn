@@ -16500,5 +16500,39 @@ window.RNLEARN_GLOSSARY = [
   [
    "bearings"
   ]
+ ],
+ [
+  "Latitude",
+  "The angle of a place north or south of the equator.",
+  []
+ ],
+ [
+  "Longitude",
+  "The angle of a place east or west of the prime meridian.",
+  []
+ ],
+ [
+  "Graticule",
+  "The network of parallels and meridians drawn on a globe or map.",
+  []
+ ],
+ [
+  "Great circle",
+  "A circle on a sphere whose centre is the sphere’s centre; its arcs are shortest paths.",
+  [
+   "great circles"
+  ]
+ ],
+ [
+  "Ellipsoid",
+  "A flattened sphere used as the mathematical model of the Earth’s shape.",
+  []
+ ],
+ [
+  "Datum",
+  "A reference ellipsoid and origin to which coordinates are referred.",
+  [
+   "datums"
+  ]
  ]
 ];
