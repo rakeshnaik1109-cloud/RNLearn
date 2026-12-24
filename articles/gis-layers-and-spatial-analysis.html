@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIS Layers and Spatial Analysis — RNLearn</title>
+  <meta name="description" content="Geographic information systems: Snow’s cholera map and Voronoi regions, vector and raster layers, buffers and overlay, interpolation, and spatial autocorrelation with Moran’s I.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/gis-layers-and-spatial-analysis.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GIS Layers and Spatial Analysis — RNLearn">
+  <meta property="og:description" content="Geographic information systems: Snow’s cholera map and Voronoi regions, vector and raster layers, buffers and overlay, interpolation, and spatial autocorrelation with Moran’s I.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/gis-layers-and-spatial-analysis.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GIS Layers and Spatial Analysis — RNLearn">
+  <meta name="twitter:description" content="Geographic information systems: Snow’s cholera map and Voronoi regions, vector and raster layers, buffers and overlay, interpolation, and spatial autocorrelation with Moran’s I.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "GIS Layers and Spatial Analysis",
+    "description": "Geographic information systems: Snow’s cholera map and Voronoi regions, vector and raster layers, buffers and overlay, interpolation, and spatial autocorrelation with Moran’s I.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/gis-layers-and-spatial-analysis.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">GIS Layers and Spatial Analysis</h1>
+        <p class="article-standfirst">
+          A map that can answer questions: where, how near, how many, and is it clustered?
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="remote-sensing-from-above.html">← Part 8: Remote Sensing from Above</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Maps That Answer Questions</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Snow’s Map</a></li>
+              <li><a class="toc-link" href="#section-4">4. Vector and Raster</a></li>
+              <li><a class="toc-link" href="#section-5">5. Buffers and Overlay</a></li>
+              <li><a class="toc-link" href="#section-6">6. Filling the Gaps</a></li>
+              <li><a class="toc-link" href="#section-7">7. Near Things Are Related</a></li>
+              <li><a class="toc-link" href="#section-8">8. GIS Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how geographic information systems turn maps into tools for answering questions. We divide space among pumps as John Snow’s map invites, combine buffers and slopes to find suitable land, interpolate rainfall from scattered gauges, and measure whether values cluster in space.</p>
+            <p><strong>You need:</strong> <a href="contours-and-relief.html">Part 5</a>; averages and weighting.</p>
+            <p><strong>Try:</strong> four interactive figures: nearest-pump regions, buffers and overlay, interpolation, and Moran’s I, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Maps That Answer Questions</h2>
+            <p>A printed map shows; a <strong>geographic information system</strong> (GIS) also computes. It stores each theme, such as roads, rivers, soils or census counts, as a separate layer tied to coordinates, and provides operations that measure, combine and model them. Where is the nearest hospital? Which land is flat, dry and near a road? Does disease cluster? These questions were once answered with tracing paper and patience; now they take seconds, and the same methods guide planning, public health, ecology and business.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 9 continues the section on maps in the digital age. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Snow’s cholera map to commercial GIS, 1854 to 1982.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Snow’s Map</h2>
+            <p>During the 1854 cholera outbreak in Soho, London, the physician John Snow plotted deaths on a street map and found them concentrated around the public pump in Broad Street. He had already argued that cholera spread through contaminated water rather than foul air; the map, published in the second edition of his book, became a classic of spatial reasoning. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Snow also drew a line enclosing the area closer by walking distance to the Broad Street pump than to any other, an early version of what are now called <strong>Voronoi</strong> or Thiessen polygons.</p>
+            <figure class="fig" data-fig="fig-mp9-vor">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Nearest-pump regions.</strong> Synthetic deaths and pumps with regions of the nearest pump. Toggle the layers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Vector and Raster</h2>
+            <p>GIS represents the world in two main ways. <strong>Vector</strong> data store points, lines and polygons with coordinates, ideal for roads, boundaries and buildings, each carrying attributes in a table. <strong>Raster</strong> data store a grid of cells, ideal for continuous surfaces such as elevation, rainfall or satellite images. The first large GIS, the Canada Geographic Information System begun by Roger Tomlinson in the 1960s, digitised land-capability maps so that the area of each land class could be measured across the whole country. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Buffers and Overlay</h2>
+            <p>Two operations underlie much of GIS. A <strong>buffer</strong> marks everything within a distance of a feature: land within 500 m of a school, or more than 1 km from a river. An <strong>overlay</strong> combines layers, keeping places that satisfy every criterion. In <em>Design with Nature</em> (1969) the landscape architect Ian McHarg showed how to choose routes and sites by laying transparent sheets, each shaded by unsuitability, on top of one another. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Weighted versions, which score rather than exclude, are widely used in planning.</p>
+            <figure class="fig" data-fig="fig-mp9-over">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Buffers and overlay.</strong> Land suitable for building, combining river, road and slope layers. Change each criterion.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Filling the Gaps</h2>
+            <p>Many variables are measured at scattered points, such as rain gauges, weather stations or soil samples, but are needed everywhere. <strong>Interpolation</strong> estimates the values in between. Donald Shepard’s inverse distance weighting, published in 1968, averages nearby samples with weights that fall off with distance. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Geostatistical <strong>kriging</strong> chooses the weights from the measured pattern of spatial correlation and also estimates the uncertainty. Cross-validation, predicting each sample from the others, tests how well a method works.</p>
+            <figure class="fig" data-fig="fig-mp9-idw">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Interpolation.</strong> Rainfall interpolated from gauges by inverse distance weighting. Change the power and the number of gauges.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Near Things Are Related</h2>
+            <p>In 1970 Waldo Tobler wrote that “everything is related to everything else, but near things are more related than distant things”, now known as the first law of geography. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The statistic Patrick Moran introduced in 1950 measures it: <strong>Moran’s I</strong> compares each value with its neighbours, positive for clustering, negative for dispersion. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Local versions find hot spots of disease or crime. Spatial autocorrelation also warns that neighbouring observations are not independent, so ordinary statistical tests can be overconfident.</p>
+            <figure class="fig" data-fig="fig-mp9-moran">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Moran’s I.</strong> A grid of values from dispersed to clustered, with its Moran’s I. Change the pattern.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. GIS Everywhere</h2>
+            <p>From the 1980s commercial software such as ARC/INFO brought GIS to governments and companies; today the same operations run in open-source tools, web maps and phones. Routing apps solve shortest-path problems on road networks, delivery firms plan territories with Voronoi-like partitions, and epidemiologists map disease in near real time. The ideas, though, are those of Snow, McHarg and Tobler: layers, distance, overlay and the importance of place. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Buffer area</div>
+              <p>What is the area of a 2 km buffer around a single point?</p>
+              <details><summary>Show solution</summary>
+              <p>π × 2² ≈ 12.6 km².</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Road buffer</div>
+              <p>Approximately what area lies within 1 km of a straight 10 km road?</p>
+              <details><summary>Show solution</summary>
+              <p>10 × 2 + π × 1² ≈ 23.1 km².</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: IDW</div>
+              <p>Gauges 1 km and 2 km away read 10 mm and 20 mm. With p = 2, estimate the value.</p>
+              <details><summary>Show solution</summary>
+              <p>Weights 1 and 0.25: (10 + 5)/1.25 = 12 mm.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Overlay</div>
+              <p>Three independent criteria each exclude half the land. What fraction remains?</p>
+              <details><summary>Show solution</summary>
+              <p>(1/2)³ = 1/8, if independent.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Raster size</div>
+              <p>How many 10 m cells cover a 50 km × 40 km region?</p>
+              <details><summary>Show solution</summary>
+              <p>5000 × 4000 = 2 × 10⁷.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Expected Moran’s I</div>
+              <p>What is the expected Moran’s I for a random pattern of 100 cells?</p>
+              <details><summary>Show solution</summary>
+              <p>−1/(n − 1) = −1/99 ≈ −0.01.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Uncertainty.</strong> How should errors in input layers propagate through an overlay?</li>
+                <li><strong>Big spatial data.</strong> How can phone and sensor data be analysed while protecting privacy?</li>
+                <li><strong>Spatial machine learning.</strong> How should models account for autocorrelation?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Hide the regions.</strong> In Figure 3, could you guess the source from the deaths alone?</li>
+                <li><strong>Strict rules.</strong> In Figure 4, find settings that leave almost no suitable land.</li>
+                <li><strong>Few gauges.</strong> In Figure 5, use 5 gauges and compare with the true field.</li>
+                <li><strong>Checkerboard.</strong> In Figure 6, drag the slider fully left.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> GIS is just digital map drawing. <strong>Reality:</strong> Its power is analysis.</li>
+                <li><strong>Myth:</strong> Snow’s map alone ended the outbreak. <strong>Reality:</strong> The epidemic was already waning; the map supported his argument.</li>
+                <li><strong>Myth:</strong> Interpolated maps are measurements. <strong>Reality:</strong> Between samples they are estimates.</li>
+                <li><strong>Myth:</strong> Nearby observations are independent. <strong>Reality:</strong> They are usually autocorrelated.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>GIS stores themes as layers of vector or raster data.</li>
+                <li>Voronoi regions assign space to the nearest point.</li>
+                <li>Buffers and overlay find places meeting several criteria.</li>
+                <li>Interpolation estimates values between samples.</li>
+                <li>Moran’s I measures spatial autocorrelation.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Snow</td>
+                <td style="padding:0.6rem 0.8rem;">1813–1858<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Cholera map (1854)</td>
+                <td style="padding:0.6rem 0.8rem;">Mapped cholera deaths to argue for waterborne transmission.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Patrick Moran</td>
+                <td style="padding:0.6rem 0.8rem;">1917–1988<br>Australia</td>
+                <td style="padding:0.6rem 0.8rem;">Moran’s I (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced a measure of spatial autocorrelation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Roger Tomlinson</td>
+                <td style="padding:0.6rem 0.8rem;">1933–2014<br>England/Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Canada GIS</td>
+                <td style="padding:0.6rem 0.8rem;">Led the first large geographic information system.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ian McHarg</td>
+                <td style="padding:0.6rem 0.8rem;">1920–2001<br>Scotland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Design with Nature (1969)</td>
+                <td style="padding:0.6rem 0.8rem;">Popularised overlay analysis for planning.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Waldo Tobler</td>
+                <td style="padding:0.6rem 0.8rem;">1930–2018<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">First law of geography</td>
+                <td style="padding:0.6rem 0.8rem;">Stated that near things are more related than distant things.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jack Dangermond</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Commercial GIS</td>
+                <td style="padding:0.6rem 0.8rem;">Founded a company that brought GIS software to many organisations.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on GIS and spatial analysis.</p>
+            <figure class="fig" data-fig="fig-quiz-mp9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Snow, J.</strong> (1855). <em>On the Mode of Communication of Cholera</em>, 2nd ed. London: John Churchill.</li>
+              <li id="ref-2"><strong>Longley, P. A., Goodchild, M. F., Maguire, D. J. &amp; Rhind, D. W.</strong> (2015). <em>Geographic Information Science and Systems</em>, 4th ed. Hoboken, NJ: Wiley.</li>
+              <li id="ref-3"><strong>McHarg, I. L.</strong> (1969). <em>Design with Nature</em>. Garden City, NY: Natural History Press.</li>
+              <li id="ref-4"><strong>Shepard, D.</strong> (1968). "A two-dimensional interpolation function for irregularly-spaced data." <em>Proceedings of the 23rd ACM National Conference</em>, 517–524.</li>
+              <li id="ref-5"><strong>Tobler, W. R.</strong> (1970). "A computer movie simulating urban growth in the Detroit region." <em>Economic Geography</em>, 46: 234–240.</li>
+              <li id="ref-6"><strong>Moran, P. A. P.</strong> (1950). "Notes on continuous stochastic phenomena." <em>Biometrika</em>, 37: 17–23.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="remote-sensing-from-above.html">← Part 8: Remote Sensing from Above</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/gis-layers-and-spatial-analysis.js"></script>
+</body>
+</html>

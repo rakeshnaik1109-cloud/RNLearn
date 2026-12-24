@@ -16724,5 +16724,42 @@ window.RNLEARN_GLOSSARY = [
   [
    "mixed pixels"
   ]
+ ],
+ [
+  "Geographic information system",
+  "Software that stores, analyses and displays data tied to locations.",
+  [
+   "GIS"
+  ]
+ ],
+ [
+  "Voronoi polygons",
+  "Regions containing all places closer to one point than to any other; also called Thiessen polygons.",
+  [
+   "Voronoi",
+   "Thiessen polygons"
+  ]
+ ],
+ [
+  "Spatial autocorrelation",
+  "The tendency of values at nearby places to be similar (or, if negative, dissimilar).",
+  []
+ ],
+ [
+  "Overlay analysis",
+  "Combining map layers to find places that meet several conditions.",
+  [
+   "overlay"
+  ]
+ ],
+ [
+  "Inverse distance weighting",
+  "Interpolation that averages nearby samples with weights decreasing with distance.",
+  []
+ ],
+ [
+  "Moran’s I",
+  "A statistic measuring spatial autocorrelation: positive for clustering, negative for dispersion.",
+  []
  ]
 ];
