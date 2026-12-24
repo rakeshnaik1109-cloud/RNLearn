@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptive Fields and Vision — RNLearn</title>
+  <meta name="description" content="Hartline’s receptive fields, Kuffler’s centre–surround cells, lateral inhibition and Mach bands, Hubel and Wiesel’s edge detectors, the visual hierarchy and sparse coding.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/receptive-fields-and-vision.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Receptive Fields and Vision — RNLearn">
+  <meta property="og:description" content="Hartline’s receptive fields, Kuffler’s centre–surround cells, lateral inhibition and Mach bands, Hubel and Wiesel’s edge detectors, the visual hierarchy and sparse coding.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/receptive-fields-and-vision.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Receptive Fields and Vision — RNLearn">
+  <meta name="twitter:description" content="Hartline’s receptive fields, Kuffler’s centre–surround cells, lateral inhibition and Mach bands, Hubel and Wiesel’s edge detectors, the visual hierarchy and sparse coding.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Receptive Fields and Vision",
+    "description": "Hartline’s receptive fields, Kuffler’s centre–surround cells, lateral inhibition and Mach bands, Hubel and Wiesel’s edge detectors, the visual hierarchy and sparse coding.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/receptive-fields-and-vision.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Receptive Fields and Vision</h1>
+        <p class="article-standfirst">
+          From the retina to face cells, the visual system re-describes light as contrast, edges, shapes and objects, stage by stage.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-neural-code.html">← Part 5: The Neural Code</a>
+    <a href="hebbian-learning-and-plasticity.html">Part 7: Hebbian Learning and Plasticity →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Seeing Is Computing</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Receptive Fields</a></li>
+              <li><a class="toc-link" href="#section-4">4. Lateral Inhibition</a></li>
+              <li><a class="toc-link" href="#section-5">5. Edge Detectors</a></li>
+              <li><a class="toc-link" href="#section-6">6. Simple and Complex Cells</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Visual Hierarchy</a></li>
+              <li><a class="toc-link" href="#section-8">8. Why These Receptive Fields?</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> vision is the best-understood computation in the brain. We follow the receptive field from Hartline’s frog to Kuffler’s centre–surround ganglion cells, see how lateral inhibition sharpens edges, meet Hubel and Wiesel’s orientation-tuned simple and complex cells, climb the hierarchy of visual areas to cells that recognise particular faces, and see how these discoveries inspired convolutional neural networks and how efficient coding explains them.</p>
+            <p><strong>You need:</strong> Part 5 (tuning curves and efficient coding). For the artificial networks these cells inspired, see <a href="the-deep-learning-revolution.html">The Deep Learning Revolution</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: a centre–surround receptive field, edge enhancement and Mach bands, orientation tuning, and filtering an image, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Seeing Is Computing</h2>
+            <p>Your eyes deliver a pattern of light falling on about 120 million photoreceptors. From it the brain extracts edges, shapes, motion, depth, colour, objects and faces, so effortlessly that it feels like simply seeing what is there. Building machines that see showed how hard the problem is. Neuroscience has traced the computation stage by stage, from the retina to the higher visual cortex, and the principles found there now run in every phone camera that recognises faces.</p>
+            <figure class="fig" data-fig="fig-br-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 6 completes the section on coding and perception. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-br6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From receptive fields to concept cells, 1938 to 2005.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Receptive Fields</h2>
+            <p>In 1938 Haldan Keffer Hartline recorded from single optic nerve fibres in the frog and found that each responded only to light in a small region of the retina, which he called its <strong>receptive field</strong>. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> In 1953 Stephen Kuffler mapped the receptive fields of cat retinal ganglion cells and found a striking structure: a circular <strong>centre</strong> and an antagonistic <strong>surround</strong>. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> ON-centre cells are excited by light in the centre and inhibited by light in the surround; OFF-centre cells the reverse. A uniformly lit field barely affects them.</p>
+            <figure class="fig" data-fig="fig-br6-cs">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A centre–surround receptive field.</strong> Response against spot size. Choose a cell type and change the spot and surround.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Lateral Inhibition</h2>
+            <p>Centre–surround fields arise because retinal cells inhibit their neighbours. Hartline later studied this <strong>lateral inhibition</strong> in the eye of the horseshoe crab, where it could be measured precisely. Its effect is to emphasise change: uniform regions produce weak signals while edges produce strong ones. This explains <strong>Mach bands</strong>, illusory light and dark stripes seen beside a luminance ramp, and it is a form of efficient coding (Part 5). Natural images are highly redundant, so transmitting mainly the edges compresses the information through the narrow optic nerve.</p>
+            <figure class="fig" data-fig="fig-br6-mach">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Edge enhancement and Mach bands.</strong> A row of centre–surround cells viewing a pattern. Choose a pattern and change the surround strength.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Edge Detectors</h2>
+            <p>David Hubel and Torsten Wiesel recorded from the cat’s primary visual cortex (V1) in 1959. Spots of light did little, until a slide edge sweeping across the screen made a neuron fire vigorously. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> V1 neurons respond to bars and edges at a particular <strong>orientation</strong>; rotate the bar and the response falls. <strong>Simple cells</strong> have elongated excitatory and inhibitory subregions, and Hubel and Wiesel proposed that each combines several centre–surround inputs lying along a line. Neighbouring neurons share preferences, organised into columns that tile all orientations across the cortex.</p>
+            <figure class="fig" data-fig="fig-br6-ori">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Orientation tuning.</strong> A bar over a simple or complex cell’s receptive field. Choose a cell and rotate the bar.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Simple and Complex Cells</h2>
+            <p>Hubel and Wiesel also found <strong>complex cells</strong>, which prefer an orientation but respond wherever the bar falls within a larger field. In their 1962 paper they proposed a hierarchy: complex cells pool simple cells with the same orientation at different positions. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Alternating stages of feature detection (building more specific features) and pooling (building tolerance to position) became a central idea of visual neuroscience, and they shared the 1981 Nobel Prize.</p>
+            <figure class="fig" data-fig="fig-br6-img">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Filtering an image.</strong> A scene re-described by retinal and cortical filters. Choose a filter.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Visual Hierarchy</h2>
+            <p>Beyond V1 lie dozens of visual areas. Daniel Felleman and David Van Essen’s 1991 map of the macaque brain showed more than 30, linked by feedforward and feedback connections into a hierarchy. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Along the ventral stream, receptive fields grow larger and preferences more complex: from edges to shapes, to objects and faces in the inferotemporal cortex. In the human medial temporal lobe, Rodrigo Quian Quiroga and colleagues found neurons that responded to a particular person, whether shown in a photograph, a drawing or written name. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> In 1980 Kunihiko Fukushima built the Neocognitron, a layered network of simple- and complex-cell-like units <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span>, ancestor of today’s convolutional neural networks.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Why These Receptive Fields?</h2>
+            <p>Were V1 receptive fields designed by evolution, learned from experience, or both? In 1996 Bruno Olshausen and David Field trained a model to represent patches of natural images using as few active units as possible. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Without being told anything about orientation, the units developed localised, oriented, bandpass receptive fields strikingly like simple cells. Sparse, efficient coding of the statistics of natural scenes predicts the brain’s solution. Convolutional networks trained to recognise objects learn similar edge filters in their first layer, a remarkable convergence of biology and engineering.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Uniform light</div>
+              <p>An ON-centre cell’s centre and surround contributions are exactly balanced. What happens under uniform illumination?</p>
+              <details><summary>Show solution</summary>
+              <p>Excitation and inhibition cancel; the cell stays near its spontaneous rate.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Optimal spot</div>
+              <p>Why does the response of a centre–surround cell fall when a spot grows beyond the centre?</p>
+              <details><summary>Show solution</summary>
+              <p>The spot begins to cover the antagonistic surround.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Orientation</div>
+              <p>A simple cell prefers vertical bars. Will a horizontal bar through its centre drive it?</p>
+              <details><summary>Show solution</summary>
+              <p>Little: it covers both excitatory and inhibitory strips, which cancel.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Convolution count</div>
+              <p>A 9 × 9 filter is applied at every pixel of a 100 × 100 image. How many multiplications?</p>
+              <details><summary>Show solution</summary>
+              <p>81 × 10 000 = 810 000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Compression</div>
+              <p>About 120 million photoreceptors feed about 1 million ganglion cells. What is the convergence ratio?</p>
+              <details><summary>Show solution</summary>
+              <p>About 120 to 1 on average, much less in the fovea.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Complex cell</div>
+              <p>A complex cell pools 5 simple cells tuned to the same orientation at shifted positions. Why is its response position-tolerant?</p>
+              <details><summary>Show solution</summary>
+              <p>Wherever the bar falls, at least one of its inputs is driven strongly.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Feedback.</strong> What do the many connections running back down the hierarchy compute?</li>
+                <li><strong>Robustness.</strong> Why are brains so much harder to fool than deep networks with adversarial images?</li>
+                <li><strong>Seeing without V1.</strong> How do some people with V1 damage still respond to things they cannot consciously see?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Mach bands.</strong> Draw a grey ramp between flat dark and light areas and look for the illusory stripes.</li>
+                <li><strong>Hermann grid.</strong> Look at a grid of black squares on white and notice the grey dots at the crossings.</li>
+                <li><strong>Best spot.</strong> In Figure 3, find the spot size that gives the strongest response.</li>
+                <li><strong>Edge maps.</strong> In Figure 6, predict which shapes will light up under each filter before clicking.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The eye works like a camera sending pictures to the brain. <strong>Reality:</strong> The retina already transforms the image into contrast signals.</li>
+                <li><strong>Myth:</strong> Each object has its own neuron. <strong>Reality:</strong> Even concept cells respond to several related items and work in populations.</li>
+                <li><strong>Myth:</strong> Vision is purely feedforward. <strong>Reality:</strong> Feedback connections are as numerous.</li>
+                <li><strong>Myth:</strong> Deep networks are copies of the visual cortex. <strong>Reality:</strong> They share some principles but differ in many ways.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Retinal cells have centre–surround receptive fields that signal contrast.</li>
+                <li>Lateral inhibition enhances edges and compresses images.</li>
+                <li>V1 simple cells detect oriented edges; complex cells add position tolerance.</li>
+                <li>A hierarchy of areas builds complex, invariant representations.</li>
+                <li>Sparse coding of natural images predicts V1 receptive fields; CNNs borrow these principles.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Haldan Keffer Hartline</td>
+                <td style="padding:0.6rem 0.8rem;">1903–1983<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Receptive fields (1938)</td>
+                <td style="padding:0.6rem 0.8rem;">Recorded single optic nerve fibres and lateral inhibition.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stephen Kuffler</td>
+                <td style="padding:0.6rem 0.8rem;">1913–1980<br>Hungary/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Centre–surround (1953)</td>
+                <td style="padding:0.6rem 0.8rem;">Mapped retinal ganglion cell receptive fields.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Hubel</td>
+                <td style="padding:0.6rem 0.8rem;">1926–2013<br>Canada/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Orientation selectivity (1959)</td>
+                <td style="padding:0.6rem 0.8rem;">Discovered edge-detecting cortical neurons.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Torsten Wiesel</td>
+                <td style="padding:0.6rem 0.8rem;">Sweden</td>
+                <td style="padding:0.6rem 0.8rem;">Orientation selectivity (1959)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-discovered the organisation of visual cortex.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Kunihiko Fukushima</td>
+                <td style="padding:0.6rem 0.8rem;">Japan</td>
+                <td style="padding:0.6rem 0.8rem;">Neocognitron (1980)</td>
+                <td style="padding:0.6rem 0.8rem;">Built a forerunner of convolutional networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Bruno Olshausen</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sparse coding (1996)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed sparse coding predicts V1 receptive fields.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on vision.</p>
+            <figure class="fig" data-fig="fig-quiz-br6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Hartline, H. K.</strong> (1938). "The response of single optic nerve fibers of the vertebrate eye to illumination of the retina." <em>American Journal of Physiology</em>, 121: 400–415.</li>
+              <li id="ref-2"><strong>Kuffler, S. W.</strong> (1953). "Discharge patterns and functional organization of mammalian retina." <em>Journal of Neurophysiology</em>, 16: 37–68.</li>
+              <li id="ref-3"><strong>Hubel, D. H. &amp; Wiesel, T. N.</strong> (1959). "Receptive fields of single neurones in the cat’s striate cortex." <em>Journal of Physiology</em>, 148: 574–591.</li>
+              <li id="ref-4"><strong>Hubel, D. H. &amp; Wiesel, T. N.</strong> (1962). "Receptive fields, binocular interaction and functional architecture in the cat’s visual cortex." <em>Journal of Physiology</em>, 160: 106–154.</li>
+              <li id="ref-5"><strong>Felleman, D. J. &amp; Van Essen, D. C.</strong> (1991). "Distributed hierarchical processing in the primate cerebral cortex." <em>Cerebral Cortex</em>, 1: 1–47.</li>
+              <li id="ref-6"><strong>Quian Quiroga, R., Reddy, L., Kreiman, G., Koch, C. &amp; Fried, I.</strong> (2005). "Invariant visual representation by single neurons in the human brain." <em>Nature</em>, 435: 1102–1107.</li>
+              <li id="ref-7"><strong>Fukushima, K.</strong> (1980). "Neocognitron: a self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position." <em>Biological Cybernetics</em>, 36: 193–202.</li>
+              <li id="ref-8"><strong>Olshausen, B. A. &amp; Field, D. J.</strong> (1996). "Emergence of simple-cell receptive field properties by learning a sparse code for natural images." <em>Nature</em>, 381: 607–609.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/how-brains-compute-series.html">How Brains Compute</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-neural-code.html">← Part 5: The Neural Code</a>
+    <a href="hebbian-learning-and-plasticity.html">Part 7: Hebbian Learning and Plasticity →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/receptive-fields-and-vision.js"></script>
+</body>
+</html>

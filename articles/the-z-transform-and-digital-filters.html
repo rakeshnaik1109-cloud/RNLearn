@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The z-Transform and Digital Filters — RNLearn</title>
+  <meta name="description" content="Difference equations and the z-transform, poles and zeros, stability and the unit circle, windowed FIR design, IIR filters and a notch that removes mains hum.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-z-transform-and-digital-filters.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The z-Transform and Digital Filters — RNLearn">
+  <meta property="og:description" content="Difference equations and the z-transform, poles and zeros, stability and the unit circle, windowed FIR design, IIR filters and a notch that removes mains hum.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-z-transform-and-digital-filters.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The z-Transform and Digital Filters — RNLearn">
+  <meta name="twitter:description" content="Difference equations and the z-transform, poles and zeros, stability and the unit circle, windowed FIR design, IIR filters and a notch that removes mains hum.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The z-Transform and Digital Filters",
+    "description": "Difference equations and the z-transform, poles and zeros, stability and the unit circle, windowed FIR design, IIR filters and a notch that removes mains hum.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-z-transform-and-digital-filters.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The z-Transform and Digital Filters</h1>
+        <p class="article-standfirst">
+          A digital filter is a few multiplications per sample; where its poles and zeros sit on the z-plane decides everything it does.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="convolution-and-linear-filters.html">← Part 4: Convolution and Linear Filters</a>
+    <a href="noise-and-the-matched-filter.html">Part 6: Noise and the Matched Filter →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Filters as Recipes</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Difference Equations and the z-Transform</a></li>
+              <li><a class="toc-link" href="#section-4">4. Poles and Zeros</a></li>
+              <li><a class="toc-link" href="#section-5">5. Stability</a></li>
+              <li><a class="toc-link" href="#section-6">6. FIR Filters</a></li>
+              <li><a class="toc-link" href="#section-7">7. IIR Filters</a></li>
+              <li><a class="toc-link" href="#section-8">8. Design in Practice</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> a digital filter is a short recipe of multiplications and additions. We write filters as difference equations, analyse them with the z-transform, read frequency responses from poles and zeros, find the rule for stability, design finite impulse response filters with windows, and build an infinite impulse response notch that removes mains hum from a heartbeat signal.</p>
+            <p><strong>You need:</strong> Part 4, and complex numbers.</p>
+            <p><strong>Try:</strong> four interactive figures: poles, zeros and frequency response, stability, FIR design, and a notch filter, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Filters as Recipes</h2>
+            <p>Inside a phone, a hearing aid or an electrocardiograph, filtering is done by arithmetic. Each new output sample is computed from a few recent inputs and, sometimes, a few recent outputs, using a fixed set of coefficients. Change the numbers and the same hardware becomes a low-pass, a band-pass or a notch filter. Digital filters can be made far more precise and stable than analogue ones, never drift with temperature, and can be redesigned with a software update. The mathematics that describes them is the z-transform.</p>
+            <figure class="fig" data-fig="fig-si-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 continues the section on filters and noise. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-si5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From sampled-data servos to filter design, 1947 to 1975.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Difference Equations and the z-Transform</h2>
+            <p>A digital filter obeys a <strong>difference equation</strong> such as y[n] = b₀x[n] + b₁x[n−1] − a₁y[n−1]. The <strong>z-transform</strong> X(z) = Σ x[n] z<sup>−n</sup> turns each delay into multiplication by z<sup>−1</sup>, so the filter becomes a ratio of polynomials, H(z) = B(z)/A(z). Engineers designing control systems that acted on sampled radar data developed these methods in the late 1940s; John Ragazzini and Lotfi Zadeh gave the transform its name in 1952. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Eliahu Jury’s 1964 book made it the standard tool. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Poles and Zeros</h2>
+            <p>The roots of B(z) are the filter’s <strong>zeros</strong> and the roots of A(z) its <strong>poles</strong>. Evaluating H(z) on the unit circle, z = e<sup>jω</sup>, gives the frequency response, with ω running from 0 to π (the Nyquist frequency) around the upper half. Geometrically, the gain at any frequency is the product of distances from that point on the circle to the zeros, divided by the product of distances to the poles. Poles near the circle make peaks; zeros on the circle make exact nulls. This picture lets designers place resonances and notches by eye.</p>
+            <figure class="fig" data-fig="fig-si5-pz">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Poles, zeros and frequency response.</strong> The z-plane and the resulting gain. Choose the zeros and move the poles.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Stability</h2>
+            <p>A pole at radius r contributes a term r<sup>n</sup> to the impulse response. Inside the unit circle this decays; outside it grows without limit. A causal digital filter is therefore <strong>stable</strong> if and only if all its poles lie strictly inside the unit circle, the discrete counterpart of the analogue rule that poles must lie in the left half-plane. Jury gave a test for this using only the coefficients. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Poles exactly on the circle make a digital oscillator, used to synthesise tones.</p>
+            <figure class="fig" data-fig="fig-si5-stab">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Stability.</strong> Impulse response of a two-pole filter. Change the pole radius and angle.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. FIR Filters</h2>
+            <p>A <strong>finite impulse response</strong> (FIR) filter has no feedback: its output is a weighted sum of recent inputs only. It is always stable, and if its coefficients are symmetric it has exactly linear phase, delaying all frequencies equally. The simplest design truncates the ideal impulse response and tapers it with a window, a method set out by James Kaiser, who also introduced an adjustable window. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> In 1972 Thomas Parks and James McClellan published an algorithm that finds the FIR filter with the smallest maximum error, giving equal ripples across the bands. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-si5-fir">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Windowed-sinc FIR design.</strong> Taps and gain of a low-pass FIR filter. Choose a window and change the length and cut-off.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. IIR Filters</h2>
+            <p>An <strong>infinite impulse response</strong> (IIR) filter feeds outputs back, so a handful of coefficients can produce sharp responses. Classic analogue designs such as Butterworth filters (Part 4) are converted to digital form, for example with the bilinear transform. Bernard Gold and Charles Rader’s 1969 book was the first to collect these techniques. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> IIR filters are efficient but have nonlinear phase and can become unstable if their coefficients are rounded carelessly. A notch filter is a typical example: two zeros on the circle at the unwanted frequency and two poles just inside it.</p>
+            <figure class="fig" data-fig="fig-si5-notch">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Removing mains hum.</strong> A synthetic heartbeat signal with 50 Hz hum before and after a notch filter. Switch the notch and change its sharpness.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Design in Practice</h2>
+            <p>Designing a digital filter starts from a specification: passband edge, stopband edge, allowed ripple, required attenuation. Software then chooses FIR or IIR coefficients to meet it. FIR filters dominate where phase matters, as in audio crossovers, communications and image processing; IIR filters dominate where computation or delay must be minimal, as in control loops and hearing aids. Alan Oppenheim and Ronald Schafer’s 1975 textbook organised the field and remains the standard reference. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Transfer function</div>
+              <p>Find H(z) for y[n] = x[n] + 0.5y[n−1].</p>
+              <details><summary>Show solution</summary>
+              <p>H(z) = 1/(1 − 0.5z<sup>−1</sup>); pole at z = 0.5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Stability</div>
+              <p>Is y[n] = x[n] + 1.2y[n−1] stable?</p>
+              <details><summary>Show solution</summary>
+              <p>No: the pole at 1.2 lies outside the unit circle.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: DC gain</div>
+              <p>What is the gain at zero frequency of the filter in Problem 1?</p>
+              <details><summary>Show solution</summary>
+              <p>H(1) = 1/(1 − 0.5) = 2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Pole angle</div>
+              <p>Fs = 8 kHz. At what angle should poles sit for a 1 kHz resonance?</p>
+              <details><summary>Show solution</summary>
+              <p>ω = 2π × 1/8 = π/4, i.e. 45°.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: FIR delay</div>
+              <p>A symmetric 101-tap FIR at 48 kHz delays signals by how long?</p>
+              <details><summary>Show solution</summary>
+              <p>50 samples ≈ 1.04 ms.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Notch width</div>
+              <p>Poles at r = 0.99 with Fs = 500 Hz. Roughly how wide is the notch?</p>
+              <details><summary>Show solution</summary>
+              <p>(1 − r)Fs/π ≈ 1.6 Hz.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Low-power filtering.</strong> How can filters run on microwatts in implants and sensors?</li>
+                <li><strong>Finite precision.</strong> How should coefficients be chosen for fixed-point hardware?</li>
+                <li><strong>Learned filters.</strong> When should filter coefficients be learned from data instead of designed?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Sharp resonance.</strong> In Figure 3, move the poles to r = 0.98.</li>
+                <li><strong>Edge of stability.</strong> In Figure 4, slide r past 1.</li>
+                <li><strong>Gibbs.</strong> In Figure 5, compare truncation and Hamming at 101 taps.</li>
+                <li><strong>Ringing notch.</strong> In Figure 6, set r = 0.995 and watch the start.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Digital filters are always stable. <strong>Reality:</strong> IIR filters with poles outside the circle blow up.</li>
+                <li><strong>Myth:</strong> More taps always help. <strong>Reality:</strong> They add delay and computation.</li>
+                <li><strong>Myth:</strong> IIR filters are obsolete. <strong>Reality:</strong> They remain the most efficient choice in many systems.</li>
+                <li><strong>Myth:</strong> A notch removes only the hum. <strong>Reality:</strong> It also removes signal at that frequency.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>The z-transform turns difference equations into ratios of polynomials.</li>
+                <li>Frequency response is H on the unit circle; poles raise and zeros lower the gain.</li>
+                <li>Stability requires all poles inside the unit circle.</li>
+                <li>FIR filters are stable and can have linear phase; windows control their ripple.</li>
+                <li>IIR filters are efficient; notches and resonators are simple examples.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Witold Hurewicz</td>
+                <td style="padding:0.6rem 0.8rem;">1904–1956<br>Poland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sampled-data systems (1947)</td>
+                <td style="padding:0.6rem 0.8rem;">Analysed servos acting on pulsed data.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Ragazzini</td>
+                <td style="padding:0.6rem 0.8rem;">1912–1988<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">z-transform (1952)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed and named the z-transform.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lotfi Zadeh</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2017<br>Azerbaijan/United States</td>
+                <td style="padding:0.6rem 0.8rem;">z-transform (1952)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed the z-transform; later founded fuzzy logic.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Eliahu Jury</td>
+                <td style="padding:0.6rem 0.8rem;">1923–2020<br>Iraq/United States</td>
+                <td style="padding:0.6rem 0.8rem;">z-transform theory (1964)</td>
+                <td style="padding:0.6rem 0.8rem;">Developed z-transform methods and stability tests.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James Kaiser</td>
+                <td style="padding:0.6rem 0.8rem;">1929–2020<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Digital filters (1966)</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered digital filter design; the Kaiser window.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James McClellan</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Optimal FIR design (1972)</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed the Parks–McClellan algorithm.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on digital filters.</p>
+            <figure class="fig" data-fig="fig-quiz-si5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Ragazzini, J. R. &amp; Zadeh, L. A.</strong> (1952). "The analysis of sampled-data systems." <em>Transactions of the AIEE, Part II</em>, 71: 225–234.</li>
+              <li id="ref-2"><strong>Jury, E. I.</strong> (1964). <em>Theory and Application of the z-Transform Method</em>. New York: Wiley.</li>
+              <li id="ref-3"><strong>Kaiser, J. F.</strong> (1966). "Digital filters." In F. F. Kuo &amp; J. F. Kaiser (eds), <em>System Analysis by Digital Computer</em>, 218–285. New York: Wiley.</li>
+              <li id="ref-4"><strong>Parks, T. W. &amp; McClellan, J. H.</strong> (1972). "Chebyshev approximation for nonrecursive digital filters with linear phase." <em>IEEE Transactions on Circuit Theory</em>, 19: 189–194.</li>
+              <li id="ref-5"><strong>Gold, B. &amp; Rader, C. M.</strong> (1969). <em>Digital Processing of Signals</em>. New York: McGraw-Hill.</li>
+              <li id="ref-6"><strong>Oppenheim, A. V. &amp; Schafer, R. W.</strong> (1975). <em>Digital Signal Processing</em>. Englewood Cliffs, NJ: Prentice-Hall.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/signals-and-information-series.html">Signals and Information</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="convolution-and-linear-filters.html">← Part 4: Convolution and Linear Filters</a>
+    <a href="noise-and-the-matched-filter.html">Part 6: Noise and the Matched Filter →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-z-transform-and-digital-filters.js"></script>
+</body>
+</html>
