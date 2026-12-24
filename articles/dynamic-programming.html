@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Programming — RNLearn</title>
+  <meta name="description" content="Overlapping subproblems and memoisation, Bellman’s principle, making change, the knapsack problem, edit distance and sequence alignment, and the Viterbi and Held–Karp algorithms.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dynamic-programming.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dynamic Programming — RNLearn">
+  <meta property="og:description" content="Overlapping subproblems and memoisation, Bellman’s principle, making change, the knapsack problem, edit distance and sequence alignment, and the Viterbi and Held–Karp algorithms.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dynamic-programming.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dynamic Programming — RNLearn">
+  <meta name="twitter:description" content="Overlapping subproblems and memoisation, Bellman’s principle, making change, the knapsack problem, edit distance and sequence alignment, and the Viterbi and Held–Karp algorithms.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Dynamic Programming",
+    "description": "Overlapping subproblems and memoisation, Bellman’s principle, making change, the knapsack problem, edit distance and sequence alignment, and the Viterbi and Held–Karp algorithms.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/dynamic-programming.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/electronics-computing.html" class="post-subject-tag" data-subject="electronics-computing">Electronics &amp; Computing</a>
+        </div>
+        <h1 class="article-title">Dynamic Programming</h1>
+        <p class="article-standfirst">
+          Solve each small problem once, write down the answer, and build up: a simple idea that tames exponential searches.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="graphs-and-shortest-paths.html">← Part 6: Graphs and Shortest Paths</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Remember, Don’t Repeat</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Overlapping Subproblems</a></li>
+              <li><a class="toc-link" href="#section-4">4. Bellman’s Principle</a></li>
+              <li><a class="toc-link" href="#section-5">5. Making Change</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Knapsack Problem</a></li>
+              <li><a class="toc-link" href="#section-7">7. Comparing Sequences</a></li>
+              <li><a class="toc-link" href="#section-8">8. Dynamic Programming Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> dynamic programming, the technique of solving each subproblem once and remembering the answer. We tame the Fibonacci recursion, make change, pack a knapsack, and measure how far apart two words are.</p>
+            <p><strong>You need:</strong> <a href="divide-and-conquer.html">Part 4</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: Fibonacci call trees, making change, the knapsack table and edit distance, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Remember, Don’t Repeat</h2>
+            <p>Divide and conquer splits a problem into independent pieces. Many problems split into pieces that overlap, so a naive recursion solves the same subproblem over and over. Dynamic programming solves each subproblem once, stores the answer in a table, and builds larger answers from smaller ones. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> It turns many exponential searches into polynomial-time algorithms.</p>
+            <figure class="fig" data-fig="fig-al-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 covers dynamic programming. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-al7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Bellman to local alignment, the 1950s to 1981.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Overlapping Subproblems</h2>
+            <p>The Fibonacci recursion is the simplest example: F(n) calls F(n − 1) and F(n − 2), which both call F(n − 3), and so on, making an exponential number of calls. Donald Michie proposed “memo functions” that remember their results, so each value is computed once. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The same answer can be reached bottom-up by filling a table from the smallest case.</p>
+            <figure class="fig" data-fig="fig-al7-fib">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Fibonacci call trees.</strong> Every call made to compute F(n), with and without memoisation. Change n.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Bellman’s Principle</h2>
+            <p>Richard Bellman developed dynamic programming at the RAND Corporation for problems of making a sequence of decisions. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> His principle of optimality says that an optimal plan’s remaining steps must themselves be optimal for the state they start from. He later recalled choosing the name partly because it sounded impressive and hard to object to. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Making Change</h2>
+            <p>The fewest coins for an amount is one coin plus the fewest coins for what remains, tried for every coin. Filling the table for every amount up to the target takes time proportional to the amount times the number of coin types. The obvious greedy rule works for many national coin systems but fails for others, which dynamic programming handles correctly. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-al7-coin">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Making change.</strong> The fewest coins for each amount, compared with the greedy rule. Choose a coin set and an amount.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Knapsack Problem</h2>
+            <p>Choosing items to maximise value within a weight limit is the knapsack problem. Dynamic programming solves it with a table indexed by item and remaining capacity, in time proportional to their product. That is fast when the capacity is modest, but the knapsack problem is NP-hard in general, a theme of Part 9. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-al7-knap">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The knapsack table.</strong> Best value for each number of items and capacity, with the optimal choice traced back. Change the capacity.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Comparing Sequences</h2>
+            <p>Vladimir Levenshtein defined the distance between two strings as the fewest single-character edits between them. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Robert Wagner and Michael Fischer gave the table method for computing it, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> and the same idea aligns DNA and protein sequences: Saul Needleman and Christian Wunsch compared whole sequences, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> and Temple Smith and Michael Waterman found the best-matching regions. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <figure class="fig" data-fig="fig-al7-edit">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Edit distance.</strong> The table of distances between prefixes, with the optimal path and alignment. Choose a pair of strings.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Dynamic Programming Everywhere</h2>
+            <p>Andrew Viterbi’s algorithm finds the most likely sequence of hidden states behind a noisy signal and runs in mobile phones and speech recognisers. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Michael Held and Richard Karp used dynamic programming to solve the travelling salesman problem exactly in O(n² 2<sup>n</sup>) time, far faster than trying all n! tours though still exponential. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Reinforcement learning, met in the series <a href="learning-by-trial-and-error.html">Learning Without a Teacher</a>, is built on Bellman’s equations.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Fibonacci table</div>
+              <p>Fill the table F(0) = 0, F(1) = 1 up to F(10).</p>
+              <details><summary>Show solution</summary>
+              <p>0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55: ten additions.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Change</div>
+              <p>With coins 1, 7, 10, find the fewest coins for 14 and what greedy gives.</p>
+              <details><summary>Show solution</summary>
+              <p>DP: 7 + 7, 2 coins. Greedy: 10 + 1 + 1 + 1 + 1, 5 coins.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Knapsack</div>
+              <p>Items (weight, value): (1, 1), (3, 4), (4, 5). Capacity 4. Best value?</p>
+              <details><summary>Show solution</summary>
+              <p>(1, 1) + (3, 4) = 5 or (4, 5) = 5: best value 5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Edit distance</div>
+              <p>What is the edit distance from cat to cut, and from cat to cast?</p>
+              <details><summary>Show solution</summary>
+              <p>1 (substitute a→u) and 1 (insert s).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Table size</div>
+              <p>How many entries to align two sequences of 10 000 bases?</p>
+              <details><summary>Show solution</summary>
+              <p>About 10<sup>8</sup>: easy for a computer.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Held–Karp</div>
+              <p>Compare n! with n² 2<sup>n</sup> for n = 20.</p>
+              <details><summary>Show solution</summary>
+              <p>20! ≈ 2.4 × 10<sup>18</sup>; 400 × 2<sup>20</sup> ≈ 4.2 × 10<sup>8</sup>: about ten billion times fewer.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Beating the table.</strong> Can edit distance be computed much faster than O(n²)? There is evidence that it cannot.</li>
+                <li><strong>Memory.</strong> How to handle tables too large to store?</li>
+                <li><strong>Approximation.</strong> When are near-optimal answers enough?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Explosion.</strong> In Figure 3, count the red calls at n = 7.</li>
+                <li><strong>Greedy failures.</strong> In Figure 4, find the coin set where greedy never fails.</li>
+                <li><strong>Packing.</strong> In Figure 5, find a capacity where greedy loses.</li>
+                <li><strong>DNA.</strong> In Figure 6, align GATTACA and GCATGCA.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> “Programming” means writing code. <strong>Reality:</strong> Here it means planning with a table.</li>
+                <li><strong>Myth:</strong> Recursion is the problem. <strong>Reality:</strong> Repeated subproblems are; memoised recursion is fine.</li>
+                <li><strong>Myth:</strong> Greedy is good enough for change. <strong>Reality:</strong> Only for some coin systems.</li>
+                <li><strong>Myth:</strong> O(nW) knapsack is polynomial. <strong>Reality:</strong> W can be exponential in its number of digits.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Dynamic programming solves overlapping subproblems once and stores them.</li>
+                <li>It needs optimal substructure: Bellman’s principle of optimality.</li>
+                <li>Memoisation (top-down) and tables (bottom-up) are two styles.</li>
+                <li>Change-making, knapsack and edit distance are classic examples.</li>
+                <li>It underlies sequence alignment, decoding and reinforcement learning.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Bellman</td>
+                <td style="padding:0.6rem 0.8rem;">1920–1984<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Dynamic programming</td>
+                <td style="padding:0.6rem 0.8rem;">Developed the method and the principle of optimality.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Donald Michie</td>
+                <td style="padding:0.6rem 0.8rem;">1923–2007<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Memo functions</td>
+                <td style="padding:0.6rem 0.8rem;">AI pioneer who proposed functions that remember results.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vladimir Levenshtein</td>
+                <td style="padding:0.6rem 0.8rem;">1935–2017<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Edit distance</td>
+                <td style="padding:0.6rem 0.8rem;">Defined the distance between strings.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrew Viterbi</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Decoding</td>
+                <td style="padding:0.6rem 0.8rem;">Devised the Viterbi algorithm for noisy channels.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Michael Waterman</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sequence alignment</td>
+                <td style="padding:0.6rem 0.8rem;">Co-developed local alignment for biology.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on dynamic programming.</p>
+            <figure class="fig" data-fig="fig-quiz-al7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Cormen, T. H., Leiserson, C. E., Rivest, R. L. &amp; Stein, C.</strong> (2009). <em>Introduction to Algorithms</em> (3rd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-2"><strong>Michie, D.</strong> (1968). "‘Memo’ functions and machine learning." <em>Nature</em>, 218: 19–22.</li>
+              <li id="ref-3"><strong>Bellman, R.</strong> (1957). <em>Dynamic Programming</em>. Princeton, NJ: Princeton University Press.</li>
+              <li id="ref-4"><strong>Bellman, R.</strong> (1984). <em>Eye of the Hurricane: An Autobiography</em>. Singapore: World Scientific.</li>
+              <li id="ref-5"><strong>Levenshtein, V. I.</strong> (1966). "Binary codes capable of correcting deletions, insertions, and reversals." <em>Soviet Physics Doklady</em>, 10(8): 707–710.</li>
+              <li id="ref-6"><strong>Wagner, R. A. &amp; Fischer, M. J.</strong> (1974). "The string-to-string correction problem." <em>Journal of the ACM</em>, 21(1): 168–173.</li>
+              <li id="ref-7"><strong>Needleman, S. B. &amp; Wunsch, C. D.</strong> (1970). "A general method applicable to the search for similarities in the amino acid sequence of two proteins." <em>Journal of Molecular Biology</em>, 48(3): 443–453.</li>
+              <li id="ref-8"><strong>Smith, T. F. &amp; Waterman, M. S.</strong> (1981). "Identification of common molecular subsequences." <em>Journal of Molecular Biology</em>, 147(1): 195–197.</li>
+              <li id="ref-9"><strong>Viterbi, A.</strong> (1967). "Error bounds for convolutional codes and an asymptotically optimum decoding algorithm." <em>IEEE Transactions on Information Theory</em>, 13(2): 260–269.</li>
+              <li id="ref-10"><strong>Held, M. &amp; Karp, R. M.</strong> (1962). "A dynamic programming approach to sequencing problems." <em>Journal of the Society for Industrial and Applied Mathematics</em>, 10(1): 196–210.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="graphs-and-shortest-paths.html">← Part 6: Graphs and Shortest Paths</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/dynamic-programming.js"></script>
+</body>
+</html>

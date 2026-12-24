@@ -18142,5 +18142,30 @@ window.RNLEARN_GLOSSARY = [
   "A* search",
   "A shortest-path search that adds an estimate of the remaining cost to guide exploration toward the goal.",
   []
+ ],
+ [
+  "Dynamic programming",
+  "Solving a problem by breaking it into overlapping subproblems, solving each once and storing the answers in a table.",
+  []
+ ],
+ [
+  "Memoisation",
+  "Storing the results of function calls so that repeated calls with the same arguments are answered by lookup.",
+  [
+   "memoization",
+   "memoised"
+  ]
+ ],
+ [
+  "Knapsack problem",
+  "Choosing items with weights and values to maximise total value within a weight limit.",
+  []
+ ],
+ [
+  "Edit distance",
+  "The fewest insertions, deletions and substitutions needed to turn one string into another; also called Levenshtein distance.",
+  [
+   "Levenshtein distance"
+  ]
  ]
 ];
