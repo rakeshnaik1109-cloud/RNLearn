@@ -17765,5 +17765,32 @@ window.RNLEARN_GLOSSARY = [
   "Natural flood management",
   "Reducing flood risk by slowing and storing water with natural features in the catchment.",
   []
+ ],
+ [
+  "Water stress",
+  "A condition in which renewable water per person falls below about 1 700 m³ a year, or demand approaches supply.",
+  []
+ ],
+ [
+  "Virtual water",
+  "The water used to produce a traded good, such as food.",
+  []
+ ],
+ [
+  "Water footprint",
+  "The total volume of fresh water used to produce the goods and services consumed by a person or nation.",
+  []
+ ],
+ [
+  "Reliable yield",
+  "The supply a reservoir can deliver with a given reliability through droughts.",
+  []
+ ],
+ [
+  "Environmental flow",
+  "The quantity and timing of water left in a river to sustain its ecosystems.",
+  [
+   "environmental flows"
+  ]
  ]
 ];
