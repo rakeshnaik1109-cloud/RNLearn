@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scale and Generalisation — RNLearn</title>
+  <meta name="description" content="Representative fractions and scale bars, why small maps must leave things out, the coastline paradox, Douglas–Peucker line simplification and Töpfer’s radical law.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scale-and-generalisation.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Scale and Generalisation — RNLearn">
+  <meta property="og:description" content="Representative fractions and scale bars, why small maps must leave things out, the coastline paradox, Douglas–Peucker line simplification and Töpfer’s radical law.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scale-and-generalisation.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scale and Generalisation — RNLearn">
+  <meta name="twitter:description" content="Representative fractions and scale bars, why small maps must leave things out, the coastline paradox, Douglas–Peucker line simplification and Töpfer’s radical law.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Scale and Generalisation",
+    "description": "Representative fractions and scale bars, why small maps must leave things out, the coastline paradox, Douglas–Peucker line simplification and Töpfer’s radical law.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scale-and-generalisation.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">Scale and Generalisation</h1>
+        <p class="article-standfirst">
+          Shrinking a map is not just making it smaller. Something always has to go.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="map-projections-and-distortion.html">← Part 3: Map Projections and Distortion</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Map Is Smaller Than the Land</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Three Ways to State Scale</a></li>
+              <li><a class="toc-link" href="#section-4">4. Generalisation</a></li>
+              <li><a class="toc-link" href="#section-5">5. How Long Is a Coastline?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Simplifying Lines</a></li>
+              <li><a class="toc-link" href="#section-7">7. How Many Features to Keep</a></li>
+              <li><a class="toc-link" href="#section-8">8. Scale on Screens</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> what a map’s scale really means, and why shrinking a map is not just making it smaller. We see which objects survive at each scale, measure a coastline whose length depends on the ruler, simplify a line with the Douglas–Peucker algorithm, and decide how many towns to keep with Töpfer’s radical law.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-map.html">Part 1</a>; logarithms help.</p>
+            <p><strong>Try:</strong> four interactive figures: what fits at a scale, the coastline paradox, line simplification, and the radical law, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Map Is Smaller Than the Land</h2>
+            <p>Lewis Carroll imagined a map at a scale of a mile to the mile, which was never unfolded because it would cover the fields and block the sun. Every useful map is smaller than the land, and the ratio between them, the <strong>scale</strong>, decides not only how big things look but which things can be shown at all. Reducing scale forces choices: what to leave out, what to simplify, what to exaggerate. Cartographers call these choices <strong>generalisation</strong>.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 closes the section on the Earth on paper. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From one inch to the mile to digital generalisation, 1806 to 1992.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Three Ways to State Scale</h2>
+            <p>Scale can be written as a <strong>representative fraction</strong> such as 1 : 50 000, which needs no units; as a verbal statement, “two centimetres to one kilometre”; or as a <strong>scale bar</strong>, which stays correct when a map is enlarged or shown on a screen. A “large-scale” map has a large fraction and shows a small area in detail; a “small-scale” map, such as a world atlas page at 1 : 50 000 000, shows a large area with little detail. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> On a projected world map the scale also changes from place to place (Part 3), so a single fraction is strictly true only along certain lines.</p>
+            <figure class="fig" data-fig="fig-mp4-scale">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. What fits at a scale.</strong> The length on the map of everyday objects, on a logarithmic axis. Change the scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Generalisation</h2>
+            <p>At small scales a road 8 m wide would be a fraction of a hair’s width, so it is drawn as a line perhaps 0.5 mm thick, which on the ground would be hundreds of metres wide. Its neighbours must then be moved aside. Robert McMaster and Stuart Shea classified the operations involved: <strong>selection</strong> (deciding what to keep), <strong>simplification</strong> and <strong>smoothing</strong> of lines, <strong>aggregation</strong> of buildings into built-up areas, <strong>exaggeration</strong> of important but small features, and <strong>displacement</strong> to keep symbols apart. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Each national mapping agency publishes separate series at each scale because generalisation is not reversible: detail removed cannot be recovered by enlarging.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. How Long Is a Coastline?</h2>
+            <p>Lewis Fry Richardson, studying whether the length of a shared border affects the chance of war, noticed that published lengths of the same border differed widely. He measured coastlines and borders with dividers at different settings and found that the measured length grows as a power of the divider opening. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Benoit Mandelbrot interpreted the exponent as a <strong>fractional dimension</strong> between 1 and 2, a measure of how wiggly the line is at every scale. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The practical lesson for maps is that a line’s length is meaningful only when its scale is stated.</p>
+            <figure class="fig" data-fig="fig-mp4-coast">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The coastline paradox.</strong> A synthetic coastline measured with dividers, and the log–log plot of length against ruler length. Change the ruler.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Simplifying Lines</h2>
+            <p>Digital coastlines and rivers are stored as long lists of vertices, far more than a small-scale map can use. In 1973 David Douglas and Thomas Peucker published a simple recursive method: keep the end points, find the vertex furthest from the line joining them, and keep it if it lies outside a tolerance; then repeat on each half. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> It retains the points that matter most to a line’s shape, and it is built into almost every GIS. It can, however, make lines cross one another, so later methods add topological checks.</p>
+            <figure class="fig" data-fig="fig-mp4-dp">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Line simplification.</strong> Douglas–Peucker simplification of the synthetic coastline. Change the tolerance.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. How Many Features to Keep</h2>
+            <p>Friedrich Töpfer observed that the number of features cartographers kept when reducing a map followed a simple rule: proportional to the square root of the ratio of scale denominators. Halving the scale keeps about 71 per cent of the features, although the area of paper falls to a quarter. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The <strong>radical law</strong> gives how many to keep, not which; that choice depends on the map’s purpose and on each feature’s importance in its region.</p>
+            <figure class="fig" data-fig="fig-mp4-topfer">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The radical law.</strong> Settlements kept when a 1 : 25 000 map is reduced. Change the target scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Scale on Screens</h2>
+            <p>Web maps replace fixed sheets with zoom levels. Each level typically doubles the scale, and the map is pre-drawn as square tiles for each level, each generalised separately: motorways appear first, then main roads, then streets and buildings. The same questions remain, now answered by software rules for every zoom level. A scale bar remains essential, because the representative fraction of a map on a phone depends on the screen.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Map to ground</div>
+              <p>Two villages are 4.2 cm apart on a 1 : 25 000 map. How far apart are they?</p>
+              <details><summary>Show solution</summary>
+              <p>4.2 × 25 000 = 105 000 cm = 1.05 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Ground to map</div>
+              <p>A 3 km runway on a 1 : 250 000 map is how long?</p>
+              <details><summary>Show solution</summary>
+              <p>300 000 cm / 250 000 = 1.2 cm.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Line width</div>
+              <p>A road is drawn 0.5 mm wide at 1 : 1 000 000. How wide is that on the ground?</p>
+              <details><summary>Show solution</summary>
+              <p>0.5 mm × 10⁶ = 500 m.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Radical law</div>
+              <p>A 1 : 50 000 map shows 900 lakes. How many should a 1 : 200 000 map show?</p>
+              <details><summary>Show solution</summary>
+              <p>900 × √(50 000/200 000) = 450.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Coastline dimension</div>
+              <p>If halving the ruler increases a coast’s measured length by 19 per cent, what is D?</p>
+              <details><summary>Show solution</summary>
+              <p>2^(D−1) = 1.19, so D − 1 = log 1.19 / log 2 ≈ 0.25 and D ≈ 1.25.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Area on paper</div>
+              <p>A district covers 100 cm² at 1 : 25 000. How much paper does it cover at 1 : 100 000?</p>
+              <details><summary>Show solution</summary>
+              <p>Area scales with the square: 100 × (1/4)² = 6.25 cm².</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Automated generalisation.</strong> Can software match an experienced cartographer at every scale?</li>
+                <li><strong>Machine learning.</strong> Can learned models generalise buildings and roads convincingly?</li>
+                <li><strong>Multi-scale databases.</strong> How should one dataset serve every zoom level consistently?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Vanishing houses.</strong> In Figure 3, find the scale where houses become too small to draw.</li>
+                <li><strong>Shorter rulers.</strong> In Figure 4, halve the ruler and see how much the length grows.</li>
+                <li><strong>A few points.</strong> In Figure 5, find the tolerance that keeps about 50 vertices.</li>
+                <li><strong>Atlas scale.</strong> In Figure 6, see how many towns remain at 1 : 10 000 000.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A large-scale map covers a large area. <strong>Reality:</strong> It covers a small area in detail.</li>
+                <li><strong>Myth:</strong> Every coastline has a true length. <strong>Reality:</strong> Length depends on the measuring scale.</li>
+                <li><strong>Myth:</strong> Small-scale maps are reductions of large ones. <strong>Reality:</strong> Each is generalised separately.</li>
+                <li><strong>Myth:</strong> Map symbols are drawn to scale. <strong>Reality:</strong> Roads and rivers are usually exaggerated.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Scale is the ratio of map distance to ground distance.</li>
+                <li>Reducing scale requires generalisation: selection, simplification, aggregation, exaggeration, displacement.</li>
+                <li>Coastline length depends on ruler length, following a power law with a fractional dimension.</li>
+                <li>The Douglas–Peucker algorithm simplifies lines within a tolerance.</li>
+                <li>Töpfer’s radical law estimates how many features to keep.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Albrecht Penck</td>
+                <td style="padding:0.6rem 0.8rem;">1858–1945<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">International Map of the World</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed a uniform world map at 1 : 1 000 000.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lewis Fry Richardson</td>
+                <td style="padding:0.6rem 0.8rem;">1881–1953<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Coastline measurement</td>
+                <td style="padding:0.6rem 0.8rem;">Found that measured coastline length grows as the ruler shrinks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Benoit Mandelbrot</td>
+                <td style="padding:0.6rem 0.8rem;">1924–2010<br>Poland/France/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Fractal dimension</td>
+                <td style="padding:0.6rem 0.8rem;">Interpreted Richardson’s results as fractional dimensions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Friedrich Töpfer</td>
+                <td style="padding:0.6rem 0.8rem;">1916–1991<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Radical law</td>
+                <td style="padding:0.6rem 0.8rem;">Formulated a rule for how many features to keep at smaller scales.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Douglas</td>
+                <td style="padding:0.6rem 0.8rem;">1938–1985<br>Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Line simplification</td>
+                <td style="padding:0.6rem 0.8rem;">Co-devised the Douglas–Peucker algorithm.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Thomas Peucker</td>
+                <td style="padding:0.6rem 0.8rem;">1940–2015<br>Germany/Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Line simplification</td>
+                <td style="padding:0.6rem 0.8rem;">Co-devised the Douglas–Peucker algorithm and pioneered digital terrain models.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on scale and generalisation.</p>
+            <figure class="fig" data-fig="fig-quiz-mp4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Robinson, A. H., Morrison, J. L., Muehrcke, P. C., Kimerling, A. J. &amp; Guptill, S. C.</strong> (1995). <em>Elements of Cartography</em>, 6th ed. New York: Wiley.</li>
+              <li id="ref-2"><strong>McMaster, R. B. &amp; Shea, K. S.</strong> (1992). <em>Generalization in Digital Cartography</em>. Washington, DC: Association of American Geographers.</li>
+              <li id="ref-3"><strong>Richardson, L. F.</strong> (1961). "The problem of contiguity: an appendix to Statistics of Deadly Quarrels." <em>General Systems Yearbook</em>, 6: 139–187.</li>
+              <li id="ref-4"><strong>Mandelbrot, B.</strong> (1967). "How long is the coast of Britain? Statistical self-similarity and fractional dimension." <em>Science</em>, 156: 636–638.</li>
+              <li id="ref-5"><strong>Douglas, D. H. &amp; Peucker, T. K.</strong> (1973). "Algorithms for the reduction of the number of points required to represent a digitized line or its caricature." <em>The Canadian Cartographer</em>, 10(2): 112–122.</li>
+              <li id="ref-6"><strong>Töpfer, F. &amp; Pillewizer, W.</strong> (1966). "The principles of selection." <em>The Cartographic Journal</em>, 3(1): 10–16.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="map-projections-and-distortion.html">← Part 3: Map Projections and Distortion</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/scale-and-generalisation.js"></script>
+</body>
+</html>

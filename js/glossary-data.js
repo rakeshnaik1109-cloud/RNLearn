@@ -16570,5 +16570,39 @@ window.RNLEARN_GLOSSARY = [
    "rhumb lines",
    "loxodrome"
   ]
+ ],
+ [
+  "Representative fraction",
+  "A map scale written as a ratio such as 1 : 50 000, with no units.",
+  []
+ ],
+ [
+  "Scale bar",
+  "A drawn line marked with ground distances, which stays correct when a map is resized.",
+  []
+ ],
+ [
+  "Cartographic generalisation",
+  "Selecting, simplifying, exaggerating and displacing map features to suit a smaller scale.",
+  [
+   "generalisation"
+  ]
+ ],
+ [
+  "Fractal dimension",
+  "A number describing how a shape’s measured size grows with finer measurement; between 1 and 2 for wiggly lines.",
+  [
+   "fractional dimension"
+  ]
+ ],
+ [
+  "Douglas–Peucker algorithm",
+  "A recursive method of simplifying a line by keeping vertices further than a tolerance from a chord.",
+  []
+ ],
+ [
+  "Radical law",
+  "Töpfer’s rule that the number of features kept varies with the square root of the scale ratio.",
+  []
  ]
 ];
