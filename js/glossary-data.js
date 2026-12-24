@@ -17259,5 +17259,40 @@ window.RNLEARN_GLOSSARY = [
   "Population potential",
   "The sum over all places of population divided by distance, a measure of accessibility to people.",
   []
+ ],
+ [
+  "Migration",
+  "A change of usual place of residence, within or between countries.",
+  [
+   "migrants",
+   "migrant"
+  ]
+ ],
+ [
+  "Push and pull factors",
+  "Conditions that encourage people to leave a place and attract them to another.",
+  []
+ ],
+ [
+  "Gravity model",
+  "A model predicting flows between places as proportional to their sizes and decreasing with distance.",
+  [
+   "gravity models"
+  ]
+ ],
+ [
+  "Chain migration",
+  "Migration that follows earlier migrants from the same family or community.",
+  []
+ ],
+ [
+  "Remittances",
+  "Money sent by migrants to family or communities in their place of origin.",
+  []
+ ],
+ [
+  "Net migration",
+  "Immigrants minus emigrants over a period.",
+  []
  ]
 ];
