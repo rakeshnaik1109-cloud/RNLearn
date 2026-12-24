@@ -17047,5 +17047,44 @@ window.RNLEARN_GLOSSARY = [
   "Arctic amplification",
   "The faster warming of the Arctic compared with the global average.",
   []
+ ],
+ [
+  "Soil texture",
+  "The proportions of sand, silt and clay in a soil.",
+  []
+ ],
+ [
+  "Soil horizon",
+  "A layer in a soil profile with distinct properties formed by soil processes.",
+  [
+   "soil horizons"
+  ]
+ ],
+ [
+  "Soil profile",
+  "A vertical section through a soil showing its horizons.",
+  [
+   "soil profiles"
+  ]
+ ],
+ [
+  "Leaching",
+  "The removal of soluble substances from soil by water draining through it.",
+  [
+   "leached",
+   "leaches"
+  ]
+ ],
+ [
+  "Loam",
+  "A soil texture with a balanced mix of sand, silt and clay.",
+  []
+ ],
+ [
+  "Podzol",
+  "An acidic soil with a bleached leached layer over a rusty layer, typical of boreal forests.",
+  [
+   "podzols"
+  ]
  ]
 ];
