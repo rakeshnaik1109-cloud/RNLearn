@@ -17222,5 +17222,42 @@ window.RNLEARN_GLOSSARY = [
   "Demographic dividend",
   "Economic growth potential created when the working-age share of a population is large.",
   []
+ ],
+ [
+  "Population density",
+  "The number of people per unit of land area.",
+  []
+ ],
+ [
+  "Ecumene",
+  "The permanently inhabited part of the Earth’s surface.",
+  []
+ ],
+ [
+  "Possibilism",
+  "The view that environments offer possibilities and limits among which people choose.",
+  []
+ ],
+ [
+  "Environmental determinism",
+  "The discredited view that physical environment determines human cultures and societies.",
+  []
+ ],
+ [
+  "Lorenz curve",
+  "A curve showing the cumulative share of a quantity held by cumulative shares of a population, used to show inequality.",
+  [
+   "Lorenz curves"
+  ]
+ ],
+ [
+  "Nearest-neighbour index",
+  "The ratio of observed mean nearest-neighbour distance to that expected for a random pattern.",
+  []
+ ],
+ [
+  "Population potential",
+  "The sum over all places of population divided by distance, a measure of accessibility to people.",
+  []
  ]
 ];
