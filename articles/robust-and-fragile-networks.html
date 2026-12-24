@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robust and Fragile Networks — RNLearn</title>
+  <meta name="description" content="When networks hold together: error and attack tolerance, percolation, cascading overloads and blackouts, interdependent networks, and designing for resilience.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/robust-and-fragile-networks.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Robust and Fragile Networks — RNLearn">
+  <meta property="og:description" content="When networks hold together: error and attack tolerance, percolation, cascading overloads and blackouts, interdependent networks, and designing for resilience.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/robust-and-fragile-networks.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robust and Fragile Networks — RNLearn">
+  <meta name="twitter:description" content="When networks hold together: error and attack tolerance, percolation, cascading overloads and blackouts, interdependent networks, and designing for resilience.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Robust and Fragile Networks",
+    "description": "When networks hold together: error and attack tolerance, percolation, cascading overloads and blackouts, interdependent networks, and designing for resilience.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/robust-and-fragile-networks.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Robust and Fragile Networks</h1>
+        <p class="article-standfirst">
+          Hub networks shrug off accidents but fall to attacks, one failure can cascade, and coupled networks can collapse all at once.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 8 of 8)</div>
+  <div class="series-banner-links">
+    <a href="self-organisation.html">← Part 7: Self-Organisation</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. When Networks Fail</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Error and Attack</a></li>
+              <li><a class="toc-link" href="#section-4">4. Percolation and the Giant Component</a></li>
+              <li><a class="toc-link" href="#section-5">5. Cascades of Overload</a></li>
+              <li><a class="toc-link" href="#section-6">6. Blackouts</a></li>
+              <li><a class="toc-link" href="#section-7">7. Networks of Networks</a></li>
+              <li><a class="toc-link" href="#section-8">8. Designing for Resilience</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> when networks hold together and when they fall apart. We see why hub networks are robust to accidents but fragile to attacks, how one failure can cascade, why coupled networks can collapse abruptly, and how designers build in redundancy.</p>
+            <p><strong>You need:</strong> <a href="scale-free-networks.html">Part 3</a> and <a href="epidemics-on-networks.html">Part 4</a> help.</p>
+            <p><strong>Try:</strong> four interactive figures: error and attack, cascading overloads, interdependent networks and network designs, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. When Networks Fail</h2>
+            <p>Power grids, the internet, supply chains and banks are networks, and they fail in networked ways: what matters is not just which parts break but how the breaks spread and whether what remains still holds together. Network science gives a common language for robustness and fragility. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 covers robust and fragile networks. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From distributed communication to banking ecosystems, 1964 to 2011.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Error and Attack</h2>
+            <p>Paul Baran argued in 1964 that a communication network with many redundant paths could survive heavy damage where a centralised one could not. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Réka Albert, Hawoong Jeong and Albert-László Barabási showed that networks with hubs, like the web and the internet, stay connected when nodes fail at random but break apart quickly when the hubs are targeted. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw8-attack">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Error and attack.</strong> A small network with hubs after nodes are removed, and the size of the largest connected piece for random and hub networks. Choose failures or attack, and the share removed.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Percolation and the Giant Component</h2>
+            <p>Removing nodes at random is percolation: the giant component, a connected piece holding a finite share of all nodes, survives until a threshold. Michael Molloy and Bruce Reed found the condition for a giant component in random networks with any degree distribution. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Reuven Cohen and colleagues used it to show that for networks with heavy-tailed degrees the threshold can approach total removal: almost every node must fail before the network falls apart. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> This is the same arithmetic as the epidemic threshold of <a href="epidemics-on-networks.html">Part 4</a>.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Cascades of Overload</h2>
+            <p>In networks that carry flows, failure spreads. Adilson Motter and Ying-Cheng Lai modelled each node’s load as the number of shortest paths through it, with a capacity a little above its normal load. Removing one busy node reroutes its traffic, overloading others, which fail in turn. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw8-casc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Cascading overloads.</strong> A network after a cascade triggered by removing its busiest node, and the share left against spare capacity. Change the spare capacity.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Blackouts</h2>
+            <p>On 14 August 2003 a blackout spread across the north-eastern United States and Ontario, cutting power to about 50 million people; the official investigation traced it to a chain of line trips, overloads and failed alarms after lines sagged into trees. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Weeks later, most of Italy lost power after a line from Switzerland tripped. Studies of the grid as a network examine which lines are critical. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Networks of Networks</h2>
+            <p>Infrastructures depend on each other: power stations need control signals and communication nodes need power. Sergey Buldyrev and colleagues showed that two networks with such mutual dependencies can collapse abruptly, in a sudden transition, after damage that either network alone would survive. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw8-inter">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Interdependent networks.</strong> The share still working against the initial damage, for one network alone and for two interdependent networks. Change the initial damage.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Designing for Resilience</h2>
+            <p>Redundant paths, spare capacity, and avoiding single points of failure make networks robust, at a cost. Andrew Haldane and Robert May argued that the banking system before 2008 had become like a fragile ecosystem, too similar and too interconnected, and that regulators should consider the stability of the whole network. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw8-design">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Network designs compared.</strong> The share still connected after random failures and targeted attacks, for six ways of connecting 100 nodes. Change the share removed.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A random threshold</div>
+              <p>For a random network, the giant component survives random removal while the share kept exceeds 1/⟨k⟩. With ⟨k⟩ = 4, what share can fail?</p>
+              <details><summary>Show solution</summary>
+              <p>Keep more than 1/4, so up to 75 % can fail.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: The general rule</div>
+              <p>The kept share must exceed ⟨k⟩/(⟨k²⟩ − ⟨k⟩). For ⟨k⟩ = 4 and ⟨k²⟩ = 100, what share can fail?</p>
+              <details><summary>Show solution</summary>
+              <p>4/96 ≈ 4 % must remain, so about 96 % can fail.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Star attack</div>
+              <p>A star of 100 nodes loses its hub. How big is the largest piece left?</p>
+              <details><summary>Show solution</summary>
+              <p>1 node: 99 isolated leaves.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Spare capacity</div>
+              <p>A line normally carries 80 MW and its rating is 100 MW. What is its tolerance α?</p>
+              <details><summary>Show solution</summary>
+              <p>100 = (1 + α) × 80, so α = 0.25.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Links for redundancy</div>
+              <p>How many links does a tree on 100 nodes have, and a 10 × 10 grid?</p>
+              <details><summary>Show solution</summary>
+              <p>99 and 180: the grid’s 81 extra links are its spare paths.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Two dependencies</div>
+              <p>Each node works with chance 0.9 and needs its partner in another network, which also works with chance 0.9. Ignoring connectivity, what share of pairs works?</p>
+              <details><summary>Show solution</summary>
+              <p>0.81: dependencies multiply failures.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Early warning.</strong> Spotting a network close to a cascade.</li>
+                <li><strong>Renewable grids.</strong> Keeping grids stable with variable sources.</li>
+                <li><strong>Financial contagion.</strong> Measuring how losses spread between banks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Hubs first.</strong> In Figure 3, find the share of attacks that shatters the hub network.</li>
+                <li><strong>Margins.</strong> In Figure 4, find the spare capacity that stops the cascade.</li>
+                <li><strong>Collapse.</strong> In Figure 5, find where the coupled networks fall apart.</li>
+                <li><strong>Design.</strong> In Figure 6, compare the star and the mesh under attack.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Big failures need big causes. <strong>Reality:</strong> One trip can cascade.</li>
+                <li><strong>Myth:</strong> Hub networks are fragile. <strong>Reality:</strong> Only to attacks on hubs.</li>
+                <li><strong>Myth:</strong> Sound parts make a sound system. <strong>Reality:</strong> Interactions matter.</li>
+                <li><strong>Myth:</strong> More connections always help. <strong>Reality:</strong> They can also spread failure.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Hub networks survive random failures but fall to attacks on hubs.</li>
+                <li>Random removal is percolation, with a threshold for the giant component.</li>
+                <li>Failures in flow networks can cascade through overloads.</li>
+                <li>Interdependent networks can collapse abruptly.</li>
+                <li>Redundancy and spare capacity buy resilience at a cost.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Paul Baran</td>
+                <td style="padding:0.6rem 0.8rem;">1926–2011<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Distributed networks</td>
+                <td style="padding:0.6rem 0.8rem;">Engineer who designed survivable communication networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Réka Albert</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Error and attack tolerance</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who studied the robustness of complex networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Albert-László Barabási</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Scale-free networks</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who studied hubs and their weaknesses.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Shlomo Havlin</td>
+                <td style="padding:0.6rem 0.8rem;">Israel</td>
+                <td style="padding:0.6rem 0.8rem;">Percolation on networks</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who studied network breakdown and interdependent networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert May</td>
+                <td style="padding:0.6rem 0.8rem;">1936–2020<br>Australia</td>
+                <td style="padding:0.6rem 0.8rem;">Stability of complex systems</td>
+                <td style="padding:0.6rem 0.8rem;">Ecologist who applied ideas of stability to banking.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on robust and fragile networks.</p>
+            <figure class="fig" data-fig="fig-quiz-nw8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Barabási, A.-L.</strong> (2016). <em>Network Science</em>. Cambridge: Cambridge University Press.</li>
+              <li id="ref-2"><strong>Baran, P.</strong> (1964). "On distributed communications networks." <em>IEEE Transactions on Communications Systems</em>, 12(1): 1–9.</li>
+              <li id="ref-3"><strong>Albert, R., Jeong, H. &amp; Barabási, A.-L.</strong> (2000). "Error and attack tolerance of complex networks." <em>Nature</em>, 406: 378–382.</li>
+              <li id="ref-4"><strong>Molloy, M. &amp; Reed, B.</strong> (1995). "A critical point for random graphs with a given degree sequence." <em>Random Structures &amp; Algorithms</em>, 6(2–3): 161–180.</li>
+              <li id="ref-5"><strong>Cohen, R., Erez, K., ben-Avraham, D. &amp; Havlin, S.</strong> (2000). "Resilience of the Internet to random breakdowns." <em>Physical Review Letters</em>, 85(21): 4626–4628.</li>
+              <li id="ref-6"><strong>Motter, A. E. &amp; Lai, Y.-C.</strong> (2002). "Cascade-based attacks on complex networks." <em>Physical Review E</em>, 66: 065102.</li>
+              <li id="ref-7"><strong>U.S.–Canada Power System Outage Task Force</strong> (2004). <em>Final Report on the August 14, 2003 Blackout in the United States and Canada: Causes and Recommendations</em>.</li>
+              <li id="ref-8"><strong>Albert, R., Albert, I. &amp; Nakarado, G. L.</strong> (2004). "Structural vulnerability of the North American power grid." <em>Physical Review E</em>, 69: 025103.</li>
+              <li id="ref-9"><strong>Buldyrev, S. V., Parshani, R., Paul, G., Stanley, H. E. &amp; Havlin, S.</strong> (2010). "Catastrophic cascade of failures in interdependent networks." <em>Nature</em>, 464: 1025–1028.</li>
+              <li id="ref-10"><strong>Haldane, A. G. &amp; May, R. M.</strong> (2011). "Systemic risk in banking ecosystems." <em>Nature</em>, 469: 351–355.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 8 of 8)</div>
+  <div class="series-banner-links">
+    <a href="self-organisation.html">← Part 7: Self-Organisation</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/robust-and-fragile-networks.js"></script>
+</body>
+</html>

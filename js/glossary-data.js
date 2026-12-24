@@ -18702,5 +18702,38 @@ window.RNLEARN_GLOSSARY = [
   [
    "reaction-diffusion"
   ]
+ ],
+ [
+  "Robustness",
+  "The ability of a network or system to keep working when some of its parts fail or are removed.",
+  [
+   "robust"
+  ]
+ ],
+ [
+  "Giant component",
+  "A connected piece of a network that contains a finite share of all its nodes, even as the network grows large.",
+  [
+   "giant components"
+  ]
+ ],
+ [
+  "Percolation",
+  "The study of how connectivity across a network or lattice appears or disappears as nodes or links are randomly kept or removed.",
+  []
+ ],
+ [
+  "Cascading failure",
+  "A chain reaction in which the failure of one part shifts load or dependence onto others, causing them to fail in turn.",
+  [
+   "cascading failures"
+  ]
+ ],
+ [
+  "Interdependent networks",
+  "Networks whose nodes depend on nodes in another network, such as power stations and communication nodes, so failures pass between them.",
+  [
+   "interdependent network"
+  ]
  ]
 ];
