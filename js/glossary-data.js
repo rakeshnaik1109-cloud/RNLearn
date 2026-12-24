@@ -17368,5 +17368,37 @@ window.RNLEARN_GLOSSARY = [
   "Concentric zone model",
   "Burgess’s model of a city as rings of land use around the central business district.",
   []
+ ],
+ [
+  "Von Thünen model",
+  "A model in which transport costs arrange agricultural land uses in rings around a market.",
+  []
+ ],
+ [
+  "Land rent",
+  "The return from a piece of land after production and transport costs.",
+  []
+ ],
+ [
+  "Agricultural intensification",
+  "Raising output from a given area of land through more labour, inputs or technology.",
+  []
+ ],
+ [
+  "Green Revolution",
+  "The spread of high-yielding crop varieties, fertiliser and irrigation from the 1960s.",
+  []
+ ],
+ [
+  "Land sparing",
+  "Reducing the land needed for farming by raising yields.",
+  [
+   "spared"
+  ]
+ ],
+ [
+  "Food security",
+  "Reliable access for all people to enough safe and nutritious food.",
+  []
  ]
 ];
