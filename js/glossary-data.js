@@ -16918,5 +16918,34 @@ window.RNLEARN_GLOSSARY = [
   [
    "treelines"
   ]
+ ],
+ [
+  "Climograph",
+  "A chart of a place’s average monthly temperature and precipitation.",
+  [
+   "climographs"
+  ]
+ ],
+ [
+  "Köppen climate classification",
+  "A system that groups climates by monthly temperature and precipitation thresholds matched to vegetation.",
+  [
+   "Köppen–Geiger"
+  ]
+ ],
+ [
+  "Continentality",
+  "The degree to which a place’s climate is affected by distance from the sea, seen in a large annual temperature range.",
+  []
+ ],
+ [
+  "Mediterranean climate",
+  "A climate with hot, dry summers and mild, wet winters, found on west coasts near 30–45° latitude.",
+  []
+ ],
+ [
+  "Annual temperature range",
+  "The difference between the mean temperatures of the warmest and coldest months.",
+  []
  ]
 ];
