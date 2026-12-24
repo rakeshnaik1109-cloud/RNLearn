@@ -17951,5 +17951,27 @@ window.RNLEARN_GLOSSARY = [
   "Runout",
   "The distance a landslide travels from its source.",
   []
+ ],
+ [
+  "Standardized Precipitation Index",
+  "A drought index that expresses rainfall over a chosen period as a standard score relative to the long-term record.",
+  [
+   "SPI"
+  ]
+ ],
+ [
+  "Hydrological drought",
+  "A shortage of water in rivers, reservoirs and groundwater, usually lagging a lack of rain.",
+  []
+ ],
+ [
+  "Fire danger index",
+  "A number combining weather and fuel dryness to rate how dangerous fires would be.",
+  []
+ ],
+ [
+  "Wildland–urban interface",
+  "The zone where homes and other buildings meet or mix with flammable vegetation.",
+  []
  ]
 ];
