@@ -16981,5 +16981,41 @@ window.RNLEARN_GLOSSARY = [
   "Desertification",
   "Land degradation in drylands caused by climate variations and human activities.",
   []
+ ],
+ [
+  "Tropical rainforest",
+  "A dense, species-rich forest in hot climates with heavy rain throughout the year.",
+  [
+   "tropical rainforests",
+   "rainforests",
+   "rainforest"
+  ]
+ ],
+ [
+  "Canopy",
+  "The continuous upper layer of tree crowns in a forest.",
+  []
+ ],
+ [
+  "Emergent",
+  "A tree that rises above the main forest canopy.",
+  [
+   "emergents"
+  ]
+ ],
+ [
+  "Precipitation recycling",
+  "Rain that falls on a region after evaporating from that same region.",
+  []
+ ],
+ [
+  "Leaf area index",
+  "The total one-sided leaf area per unit of ground area.",
+  []
+ ],
+ [
+  "Species–area relation",
+  "The increase in the number of species with the area sampled, often S = cAᶻ.",
+  []
  ]
 ];
