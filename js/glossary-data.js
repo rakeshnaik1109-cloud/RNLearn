@@ -16604,5 +16604,38 @@ window.RNLEARN_GLOSSARY = [
   "Radical law",
   "Töpfer’s rule that the number of features kept varies with the square root of the scale ratio.",
   []
+ ],
+ [
+  "Contour interval",
+  "The difference in height between neighbouring contours.",
+  []
+ ],
+ [
+  "Hachures",
+  "Short strokes drawn downhill, thicker on steeper slopes, used to show relief.",
+  [
+   "hachure"
+  ]
+ ],
+ [
+  "Hillshading",
+  "Shading of a map computed from slope and aspect as if lit by a distant light.",
+  [
+   "shaded relief"
+  ]
+ ],
+ [
+  "Viewshed",
+  "The area visible from a given observation point.",
+  [
+   "viewsheds"
+  ]
+ ],
+ [
+  "Digital elevation model",
+  "A grid of ground heights used to compute relief, slopes and drainage.",
+  [
+   "DEM"
+  ]
  ]
 ];

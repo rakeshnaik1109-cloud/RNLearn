@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contours and Relief — RNLearn</title>
+  <meta name="description" content="Showing height on a flat map: contours and intervals, cross-sections and vertical exaggeration, hachures and computed hillshading, viewsheds, and digital elevation models.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/contours-and-relief.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Contours and Relief — RNLearn">
+  <meta property="og:description" content="Showing height on a flat map: contours and intervals, cross-sections and vertical exaggeration, hachures and computed hillshading, viewsheds, and digital elevation models.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/contours-and-relief.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contours and Relief — RNLearn">
+  <meta name="twitter:description" content="Showing height on a flat map: contours and intervals, cross-sections and vertical exaggeration, hachures and computed hillshading, viewsheds, and digital elevation models.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Contours and Relief",
+    "description": "Showing height on a flat map: contours and intervals, cross-sections and vertical exaggeration, hachures and computed hillshading, viewsheds, and digital elevation models.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/contours-and-relief.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">Contours and Relief</h1>
+        <p class="article-standfirst">
+          A flat sheet can show mountains. It takes conventions, and a light from the north-west.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="scale-and-generalisation.html">← Part 4: Scale and Generalisation</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Height on a Flat Sheet</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Contours</a></li>
+              <li><a class="toc-link" href="#section-4">4. Reading Contours</a></li>
+              <li><a class="toc-link" href="#section-5">5. Cross-Sections</a></li>
+              <li><a class="toc-link" href="#section-6">6. Hachures and Hillshading</a></li>
+              <li><a class="toc-link" href="#section-7">7. What Can Be Seen</a></li>
+              <li><a class="toc-link" href="#section-8">8. Digital Elevation Models</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how a flat map shows hills and valleys. We read contours at different intervals, draw a cross-section with vertical exaggeration, light a landscape to make shaded relief, and compute what can be seen from a tower.</p>
+            <p><strong>You need:</strong> <a href="scale-and-generalisation.html">Part 4</a>; slopes as rise over run.</p>
+            <p><strong>Try:</strong> four interactive figures: contour intervals, a cross-section, hillshading and a viewshed, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Height on a Flat Sheet</h2>
+            <p>Walkers, engineers and armies all need to know the shape of the ground: where it is steep, where water will flow, what can be seen from a hill. A map is flat, so height must be shown by convention. Over three centuries cartographers have used spot heights, hachures, contours, colour tints and shaded relief, and today computers derive all of them from grids of elevation measured from aircraft and satellites.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 opens the section on measuring the land. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From lines of equal depth to radar from space, 1752 to 2000.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Contours</h2>
+            <p>Lines of equal depth appeared on charts in the eighteenth century, notably Philippe Buache’s 1752 map of the English Channel. On land, Charles Hutton used lines of equal height in 1778 to organise survey measurements on the Scottish mountain Schiehallion, where Nevil Maskelyne had measured the deflection of a plumb line by the mountain’s gravity to estimate the density of the Earth. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Contours became standard on national maps during the nineteenth century. A <strong>contour</strong> is the line where a horizontal plane at a given height cuts the ground; the <strong>contour interval</strong> is the height step between them.</p>
+            <figure class="fig" data-fig="fig-mp5-cont">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Contour intervals.</strong> Contours over synthetic hills, with optional layer tints. Choose an interval.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Reading Contours</h2>
+            <p>Contours never cross, except at an overhanging cliff, and never split. Their spacing gives the gradient: horizontal distance between two contours divided into the interval. A set of closed loops marks a hill or, if marked with ticks, a hollow. Contours bend upstream where they cross a valley, forming V shapes that point uphill, and bend downhill around spurs. Layer tints, or <strong>hypsometric tints</strong>, fill the bands between contours with colours, often green for lowlands through browns to white, though this can falsely suggest that low ground is fertile and green. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Cross-Sections</h2>
+            <p>A <strong>profile</strong> or cross-section plots height against distance along a line. It is the easiest way to see whether a route climbs steadily or switches between ascents and descents, and whether one point is visible from another. Because relief is small compared with horizontal distance, profiles usually stretch the height axis. A vertical exaggeration of five makes a 10° slope look about 41° steep, so the exaggeration must always be stated.</p>
+            <figure class="fig" data-fig="fig-mp5-prof">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A cross-section.</strong> A section line across the contour map and the profile along it. Move the line and change the exaggeration.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Hachures and Hillshading</h2>
+            <p>Before contours were common, relief was drawn with <strong>hachures</strong>, short strokes running downhill, thicker on steeper slopes, systematised by Johann Georg Lehmann in 1799. The Swiss Dufour map, completed in 1864, lit its hachures from the north-west to give a vivid sense of form. Eduard Imhof developed painted shaded relief into an art. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Computers now compute <strong>hillshading</strong> from elevation grids using the slope and aspect of each cell and the direction of an imaginary light. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Lighting from the north-west is a convention: with light from the south-east, most people perceive relief inverted.</p>
+            <figure class="fig" data-fig="fig-mp5-shade">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Hillshading.</strong> Synthetic terrain lit by a distant sun. Change its direction and altitude.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. What Can Be Seen</h2>
+            <p>An elevation grid also answers questions no paper map can easily answer. A <strong>viewshed</strong> is the set of cells visible from an observer: for each target the computer tests whether the ground along the line of sight ever rises above it. Viewsheds help site radio masts and fire lookouts and assess the visibility of wind turbines. Results depend on grid resolution, the assumed heights of observer and target, and the algorithm, so they carry real uncertainty. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-mp5-view">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A viewshed.</strong> The area visible from an observer on synthetic terrain. Move the observer and change the tower height.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Digital Elevation Models</h2>
+            <p>A <strong>digital elevation model</strong> (DEM) stores height on a regular grid. In February 2000 the Shuttle Radar Topography Mission used radar interferometry to map heights across about 80 per cent of the land surface, between 60° N and 56° S, at roughly 30 m spacing. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Airborne lidar, which times laser pulses reflected from the ground, now maps many countries at metre resolution and can see through gaps in forest canopy to the ground beneath. Contours, shading, slopes, drainage networks and viewsheds are all derived from such grids.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Gradient</div>
+              <p>Two contours 10 m apart are 2 mm apart on a 1 : 25 000 map. What is the gradient?</p>
+              <details><summary>Show solution</summary>
+              <p>2 mm is 50 m on the ground, so 10/50 = 1 in 5, or 20 per cent (about 11°).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Counting contours</div>
+              <p>A path crosses 14 contours at a 10 m interval while climbing. How much height does it gain?</p>
+              <details><summary>Show solution</summary>
+              <p>About 140 m.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Exaggeration</div>
+              <p>A profile has a horizontal scale of 1 : 50 000 and a vertical scale of 1 : 10 000. What is the vertical exaggeration?</p>
+              <details><summary>Show solution</summary>
+              <p>50 000 / 10 000 = 5×.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Apparent slope</div>
+              <p>A 10° slope is drawn with 5× exaggeration. How steep does it look?</p>
+              <details><summary>Show solution</summary>
+              <p>atan(5 tan 10°) ≈ 41°.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Horizon distance</div>
+              <p>Ignoring terrain, how far is the horizon from an eye 100 m above a flat sea? Use d ≈ √(2Rh).</p>
+              <details><summary>Show solution</summary>
+              <p>√(2 × 6.371 × 10⁶ × 100) ≈ 35.7 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Grid size</div>
+              <p>How many values does a 30 m DEM of a 300 km × 300 km region hold?</p>
+              <details><summary>Show solution</summary>
+              <p>10 000 × 10 000 = 10⁸ heights.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Automated relief art.</strong> Can algorithms match hand-painted shaded relief?</li>
+                <li><strong>Global lidar.</strong> When will metre-scale elevation be available everywhere?</li>
+                <li><strong>Uncertainty.</strong> How should DEM errors be shown on derived maps?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Steepest slope.</strong> In Figure 3, find where contours crowd most.</li>
+                <li><strong>True scale.</strong> In Figure 4, set the exaggeration to 1×.</li>
+                <li><strong>Inversion.</strong> In Figure 5, light from 135° and see whether the hills turn into hollows.</li>
+                <li><strong>Hilltop.</strong> In Figure 6, move the observer onto the highest summit.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Green on a relief map means vegetation. <strong>Reality:</strong> It usually means low elevation.</li>
+                <li><strong>Myth:</strong> Profiles show true slopes. <strong>Reality:</strong> Most are vertically exaggerated.</li>
+                <li><strong>Myth:</strong> Shaded relief is physically correct lighting. <strong>Reality:</strong> It is a convention, usually lit from the north-west.</li>
+                <li><strong>Myth:</strong> A viewshed is exact. <strong>Reality:</strong> It depends on data resolution and assumptions.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Contours join points of equal height; spacing shows steepness.</li>
+                <li>Cross-sections plot height along a line, usually with vertical exaggeration.</li>
+                <li>Hillshading computes light on slopes, conventionally from the north-west.</li>
+                <li>Viewsheds test line of sight across an elevation grid.</li>
+                <li>Digital elevation models from radar and lidar underlie modern relief maps.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Philippe Buache</td>
+                <td style="padding:0.6rem 0.8rem;">1700–1773<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Isobaths (1752)</td>
+                <td style="padding:0.6rem 0.8rem;">Mapped lines of equal depth in the English Channel.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Hutton</td>
+                <td style="padding:0.6rem 0.8rem;">1737–1823<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Contours (1778)</td>
+                <td style="padding:0.6rem 0.8rem;">Used lines of equal height in the Schiehallion survey.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Johann Georg Lehmann</td>
+                <td style="padding:0.6rem 0.8rem;">1765–1811<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Hachures (1799)</td>
+                <td style="padding:0.6rem 0.8rem;">Systematised hachures to show slope.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Guillaume-Henri Dufour</td>
+                <td style="padding:0.6rem 0.8rem;">1787–1875<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Dufour map</td>
+                <td style="padding:0.6rem 0.8rem;">Led Switzerland’s first national topographic map.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Eduard Imhof</td>
+                <td style="padding:0.6rem 0.8rem;">1895–1986<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Relief presentation</td>
+                <td style="padding:0.6rem 0.8rem;">Perfected the art of shaded relief.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Berthold Horn</td>
+                <td style="padding:0.6rem 0.8rem;">1943–<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Computed hillshading</td>
+                <td style="padding:0.6rem 0.8rem;">Reviewed and analysed methods for computing shaded relief.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on showing relief.</p>
+            <figure class="fig" data-fig="fig-quiz-mp5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Hutton, C.</strong> (1778). "An account of the calculations made from the survey and measures taken at Schehallien, in order to ascertain the mean density of the Earth." <em>Philosophical Transactions of the Royal Society of London</em>, 68: 689–788.</li>
+              <li id="ref-2"><strong>Imhof, E.</strong> (1982). <em>Cartographic Relief Presentation</em>, ed. H. J. Steward. Berlin: de Gruyter.</li>
+              <li id="ref-3"><strong>Horn, B. K. P.</strong> (1981). "Hill shading and the reflectance map." <em>Proceedings of the IEEE</em>, 69(1): 14–47.</li>
+              <li id="ref-4"><strong>Fisher, P. F.</strong> (1993). "Algorithm and implementation uncertainty in viewshed analysis." <em>International Journal of Geographical Information Systems</em>, 7(4): 331–347.</li>
+              <li id="ref-5"><strong>Farr, T. G., et al.</strong> (2007). "The Shuttle Radar Topography Mission." <em>Reviews of Geophysics</em>, 45: RG2004.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="scale-and-generalisation.html">← Part 4: Scale and Generalisation</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/contours-and-relief.js"></script>
+</body>
+</html>
