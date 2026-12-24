@@ -16883,5 +16883,40 @@ window.RNLEARN_GLOSSARY = [
   "El Niño",
   "A periodic warming of the central and eastern tropical Pacific that affects weather worldwide.",
   []
+ ],
+ [
+  "Adiabatic cooling",
+  "Cooling of air as it expands without exchanging heat with its surroundings.",
+  [
+   "adiabatic"
+  ]
+ ],
+ [
+  "Orographic precipitation",
+  "Rain or snow produced when air is forced to rise over mountains.",
+  [
+   "orographic rain"
+  ]
+ ],
+ [
+  "Rain shadow",
+  "A dry region on the lee side of a mountain range.",
+  [
+   "rain shadows"
+  ]
+ ],
+ [
+  "Föhn",
+  "A warm, dry wind descending the lee side of mountains.",
+  [
+   "chinook"
+  ]
+ ],
+ [
+  "Treeline",
+  "The altitude or latitude beyond which trees cannot grow.",
+  [
+   "treelines"
+  ]
  ]
 ];
