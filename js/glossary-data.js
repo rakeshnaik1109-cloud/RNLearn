@@ -18581,5 +18581,33 @@ window.RNLEARN_GLOSSARY = [
   "Friendship paradox",
   "The observation that, on average, people’s friends have more friends than they do, because well-connected people appear on many friend lists.",
   []
+ ],
+ [
+  "SIR model",
+  "A model of an epidemic that divides a population into susceptible, infected and recovered people and follows how they move between the groups.",
+  []
+ ],
+ [
+  "Basic reproduction number",
+  "R₀: the average number of people infected by one case in a population where everyone is susceptible.",
+  []
+ ],
+ [
+  "Herd immunity",
+  "Protection of a population that arises when enough people are immune that each case infects fewer than one other, so outbreaks die out.",
+  []
+ ],
+ [
+  "Epidemic threshold",
+  "The level of transmissibility below which an infection cannot cause a large outbreak.",
+  []
+ ],
+ [
+  "Superspreading",
+  "Transmission in which a small fraction of infected individuals cause a large share of new infections.",
+  [
+   "superspreaders",
+   "superspreader"
+  ]
  ]
 ];

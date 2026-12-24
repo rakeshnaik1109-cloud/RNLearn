@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epidemics on Networks — RNLearn</title>
+  <meta name="description" content="How infections spread through contacts: the SIR model, R₀ and herd immunity, outbreaks on networks, superspreaders, hubs and the epidemic threshold, and smart vaccination.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/epidemics-on-networks.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Epidemics on Networks — RNLearn">
+  <meta property="og:description" content="How infections spread through contacts: the SIR model, R₀ and herd immunity, outbreaks on networks, superspreaders, hubs and the epidemic threshold, and smart vaccination.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/epidemics-on-networks.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Epidemics on Networks — RNLearn">
+  <meta name="twitter:description" content="How infections spread through contacts: the SIR model, R₀ and herd immunity, outbreaks on networks, superspreaders, hubs and the epidemic threshold, and smart vaccination.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Epidemics on Networks",
+    "description": "How infections spread through contacts: the SIR model, R₀ and herd immunity, outbreaks on networks, superspreaders, hubs and the epidemic threshold, and smart vaccination.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/epidemics-on-networks.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Epidemics on Networks</h1>
+        <p class="article-standfirst">
+          A disease travels along contacts, so the shape of the contact network decides how far it goes and whom to protect first.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 4 of 8)</div>
+  <div class="series-banner-links">
+    <a href="scale-free-networks.html">← Part 3: Scale-Free Networks</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Contagion Follows Contacts</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The SIR Model and R₀</a></li>
+              <li><a class="toc-link" href="#section-4">4. Outbreaks on a Network</a></li>
+              <li><a class="toc-link" href="#section-5">5. Superspreaders</a></li>
+              <li><a class="toc-link" href="#section-6">6. Hubs and the Epidemic Threshold</a></li>
+              <li><a class="toc-link" href="#section-7">7. Whom to Vaccinate</a></li>
+              <li><a class="toc-link" href="#section-8">8. Watching and Predicting</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how diseases, and ideas, spread through networks. We start with R₀ and herd immunity in the classic SIR model, run outbreaks on a network, see why hubs lower the epidemic threshold, and compare ways to vaccinate.</p>
+            <p><strong>You need:</strong> <a href="scale-free-networks.html">Part 3</a>; <a href="differential-equations.html">differential equations</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: R₀ and herd immunity, an outbreak on a network, thresholds with and without hubs, and whom to vaccinate, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Contagion Follows Contacts</h2>
+            <p>An infection passes from person to person along contacts: shared households, workplaces, flights. The pattern of those contacts decides how fast an epidemic grows, how large it gets and where to intervene. Network models of epidemics now guide public-health planning. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 covers epidemics on networks. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the SIR model to air-travel networks, 1927 to 2013.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The SIR Model and R₀</h2>
+            <p>William Kermack and Anderson McKendrick divided a population into susceptible, infected and recovered people, and showed that an epidemic ends before everyone is infected. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Roy Anderson and Robert May made the basic reproduction number R₀ the centre of disease control. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Herd immunity, where enough people are immune that cases fall, protects those who cannot be vaccinated. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw4-r0">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. R₀, outbreak size and herd immunity.</strong> The final share infected and the herd immunity threshold in a well-mixed population. Change R₀.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Outbreaks on a Network</h2>
+            <p>Real people do not meet everyone. On a network an infection can only follow links, so the same disease can fizzle out in one place and explode in another, and early chance matters a great deal. Mark Newman showed that the final size of an outbreak equals the size of the piece of network that remains connected after each link is kept with a probability equal to the transmissibility. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw4-sir">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. An outbreak on a network.</strong> Who was infected, and the number of cases each day. Change the chance of transmission and start new outbreaks.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Superspreaders</h2>
+            <p>Individuals differ greatly in how many others they infect. James Lloyd-Smith and colleagues showed that in SARS and other diseases a small fraction of cases caused most transmission; such outbreaks are more often extinguished by chance, but grow explosively when they take hold. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Hubs in a contact network are natural superspreaders.</p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Hubs and the Epidemic Threshold</h2>
+            <p>Romualdo Pastor-Satorras and Alessandro Vespignani found that on scale-free networks the threshold below which a disease dies out shrinks towards zero as the network grows: hubs are both infected early and infect many. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> The threshold depends on the mean of the squared degree, which hubs dominate.</p>
+            <figure class="fig" data-fig="fig-nw4-thresh">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Thresholds with and without hubs.</strong> Expected outbreak size against transmissibility for two networks with the same average number of contacts. Move the marker.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Whom to Vaccinate</h2>
+            <p>If hubs drive spread, vaccinating them is efficient, but they are hard to identify. Reuven Cohen, Shlomo Havlin and Daniel ben-Avraham proposed acquaintance immunisation: choose random people and vaccinate one of their contacts, who is likely to be well connected. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw4-vacc">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Whom to vaccinate.</strong> Expected outbreak size under three vaccination strategies. Change the share vaccinated.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Watching and Predicting</h2>
+            <p>Nicholas Christakis and James Fowler monitored Harvard students and found that friends named by randomly chosen students fell ill with flu about two weeks earlier, on average, than the random students themselves. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> On a global scale, Dirk Brockmann and Dirk Helbing replaced geographic distance by an “effective distance” through the air-travel network, from which arrival times of epidemics can be predicted. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> The same models describe the spread of rumours and behaviours, though social contagion can need more than one contact, as <a href="cascades-and-tipping-points.html">Part 5</a> shows.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Generations</div>
+              <p>With R₀ = 3, how many cases are in the fifth generation from one case, if nobody is yet immune?</p>
+              <details><summary>Show solution</summary>
+              <p>3<sup>5</sup> = 243.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Herd immunity</div>
+              <p>Measles has R₀ around 15. What share must be immune?</p>
+              <details><summary>Show solution</summary>
+              <p>1 − 1/15 ≈ 93 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Transmissibility</div>
+              <p>A contact is infected with chance 0.2 per day over 3 infectious days. What is the transmissibility?</p>
+              <details><summary>Show solution</summary>
+              <p>1 − 0.8<sup>3</sup> = 0.488.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Threshold</div>
+              <p>A network has ⟨k⟩ = 4 and ⟨k²⟩ = 20. What is the threshold transmissibility?</p>
+              <details><summary>Show solution</summary>
+              <p>4 / (20 − 4) = 0.25.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Hubs</div>
+              <p>Same ⟨k⟩ = 4 but ⟨k²⟩ = 100. Threshold?</p>
+              <details><summary>Show solution</summary>
+              <p>4/96 ≈ 0.04: a much weaker disease can spread.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Effective R</div>
+              <p>R₀ = 2.5 and 50 % are immune. What is the effective reproduction number?</p>
+              <details><summary>Show solution</summary>
+              <p>2.5 × 0.5 = 1.25: still growing, though more slowly.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Changing contacts.</strong> People alter their behaviour during an epidemic.</li>
+                <li><strong>Data.</strong> Measuring contact networks without invading privacy.</li>
+                <li><strong>Many diseases.</strong> How interacting infections spread together.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Threshold.</strong> In Figure 3, find R₀ for half the population to be infected.</li>
+                <li><strong>Luck.</strong> In Figure 4, repeat outbreaks and count how many fizzle.</li>
+                <li><strong>Hubs.</strong> In Figure 5, find a transmissibility where only the hub network sees outbreaks.</li>
+                <li><strong>Strategy.</strong> In Figure 6, find how many random doses match 10 % targeted ones.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> R₀ is a fixed property of a germ. <strong>Reality:</strong> It depends on contacts and behaviour.</li>
+                <li><strong>Myth:</strong> Epidemics infect everyone. <strong>Reality:</strong> They burn out once enough are immune.</li>
+                <li><strong>Myth:</strong> Average contacts are what matter. <strong>Reality:</strong> The spread of contacts matters as much.</li>
+                <li><strong>Myth:</strong> Targeting needs a full map of the network. <strong>Reality:</strong> Asking for a friend works surprisingly well.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>R₀ above 1 allows a large outbreak; herd immunity needs 1 − 1/R₀ immune.</li>
+                <li>On networks, outbreak size is the connected piece left after random thinning.</li>
+                <li>Hubs lower the epidemic threshold, towards zero in large scale-free networks.</li>
+                <li>Superspreading makes outbreaks rarer but more explosive.</li>
+                <li>Vaccinating friends of random people targets hubs without a map.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William O. Kermack</td>
+                <td style="padding:0.6rem 0.8rem;">1898–1970<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">SIR model</td>
+                <td style="padding:0.6rem 0.8rem;">Biochemist who, with McKendrick, founded epidemic modelling.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Anderson G. McKendrick</td>
+                <td style="padding:0.6rem 0.8rem;">1876–1943<br>United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">SIR model</td>
+                <td style="padding:0.6rem 0.8rem;">Physician and epidemiologist, co-author of the 1927 epidemic theory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert May</td>
+                <td style="padding:0.6rem 0.8rem;">1936–2020<br>Australia</td>
+                <td style="padding:0.6rem 0.8rem;">Disease control</td>
+                <td style="padding:0.6rem 0.8rem;">Ecologist who, with Anderson, developed the mathematics of infectious disease.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alessandro Vespignani</td>
+                <td style="padding:0.6rem 0.8rem;">Italy</td>
+                <td style="padding:0.6rem 0.8rem;">Epidemic threshold</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who studies epidemic spreading in complex networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Romualdo Pastor-Satorras</td>
+                <td style="padding:0.6rem 0.8rem;">Spain</td>
+                <td style="padding:0.6rem 0.8rem;">Epidemic threshold</td>
+                <td style="padding:0.6rem 0.8rem;">Physicist who showed that hubs remove the epidemic threshold.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on epidemics on networks.</p>
+            <figure class="fig" data-fig="fig-quiz-nw4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Pastor-Satorras, R., Castellano, C., Van Mieghem, P. &amp; Vespignani, A.</strong> (2015). "Epidemic processes in complex networks." <em>Reviews of Modern Physics</em>, 87(3): 925–979.</li>
+              <li id="ref-2"><strong>Kermack, W. O. &amp; McKendrick, A. G.</strong> (1927). "A contribution to the mathematical theory of epidemics." <em>Proceedings of the Royal Society of London A</em>, 115(772): 700–721.</li>
+              <li id="ref-3"><strong>Anderson, R. M. &amp; May, R. M.</strong> (1991). <em>Infectious Diseases of Humans: Dynamics and Control</em>. Oxford: Oxford University Press.</li>
+              <li id="ref-4"><strong>Fine, P., Eames, K. &amp; Heymann, D. L.</strong> (2011). "‘Herd immunity’: a rough guide." <em>Clinical Infectious Diseases</em>, 52(7): 911–916.</li>
+              <li id="ref-5"><strong>Newman, M. E. J.</strong> (2002). "Spread of epidemic disease on networks." <em>Physical Review E</em>, 66(1): 016128.</li>
+              <li id="ref-6"><strong>Lloyd-Smith, J. O., Schreiber, S. J., Kopp, P. E. &amp; Getz, W. M.</strong> (2005). "Superspreading and the effect of individual variation on disease emergence." <em>Nature</em>, 438: 355–359.</li>
+              <li id="ref-7"><strong>Pastor-Satorras, R. &amp; Vespignani, A.</strong> (2001). "Epidemic spreading in scale-free networks." <em>Physical Review Letters</em>, 86(14): 3200–3203.</li>
+              <li id="ref-8"><strong>Cohen, R., Havlin, S. &amp; ben-Avraham, D.</strong> (2003). "Efficient immunization strategies for computer networks and populations." <em>Physical Review Letters</em>, 91(24): 247901.</li>
+              <li id="ref-9"><strong>Christakis, N. A. &amp; Fowler, J. H.</strong> (2010). "Social network sensors for early detection of contagious outbreaks." <em>PLoS ONE</em>, 5(9): e12948.</li>
+              <li id="ref-10"><strong>Brockmann, D. &amp; Helbing, D.</strong> (2013). "The hidden geometry of complex, network-driven contagion phenomena." <em>Science</em>, 342(6164): 1337–1342.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 4 of 8)</div>
+  <div class="series-banner-links">
+    <a href="scale-free-networks.html">← Part 3: Scale-Free Networks</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/epidemics-on-networks.js"></script>
+</body>
+</html>
