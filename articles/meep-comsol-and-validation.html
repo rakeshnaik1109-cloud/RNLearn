@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD — RNLearn</title>
+  <meta name="description" content="Verification and validation, the silver sphere in Meep, the photonic crystal in MPB, a silver wire by finite elements, orders of convergence, and every check of the series in one table.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/meep-comsol-and-validation.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD — RNLearn">
+  <meta property="og:description" content="Verification and validation, the silver sphere in Meep, the photonic crystal in MPB, a silver wire by finite elements, orders of convergence, and every check of the series in one table.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/meep-comsol-and-validation.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD — RNLearn">
+  <meta name="twitter:description" content="Verification and validation, the silver sphere in Meep, the photonic crystal in MPB, a silver wire by finite elements, orders of convergence, and every check of the series in one table.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD",
+    "description": "Verification and validation, the silver sphere in Meep, the photonic crystal in MPB, a silver wire by finite elements, orders of convergence, and every check of the series in one table.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-23",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/meep-comsol-and-validation.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD</h1>
+        <p class="article-standfirst">
+          A simulation always gives an answer; checking it is the real work. The series’ own FDTD is set beside Meep, MPB and a finite element solver, the method of COMSOL, and every test of the series is gathered in one table.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-23">23 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>16 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 14 of 14)</div>
+  <div class="series-banner-links">
+    <a href="sers-hotspots.html">← Part 13: SERS Hotspots: Gaps Between Silver Nanorods, an Exact Two-Rod Solution, and a GLAD Film in Cross-Section</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Why Validate</a></li>
+              <li><a class="toc-link" href="#section-2">2. Meep and the Silver Sphere</a></li>
+              <li><a class="toc-link" href="#section-3">3. MPB and the Photonic Crystal</a></li>
+              <li><a class="toc-link" href="#section-4">4. Finite Elements: What COMSOL Does</a></li>
+              <li><a class="toc-link" href="#section-5">5. Orders of Convergence</a></li>
+              <li><a class="toc-link" href="#section-6">6. Every Check in the Series</a></li>
+              <li><a class="toc-link" href="#section-7">7. What a Simulation Cannot Check</a></li>
+              <li><a class="toc-link" href="#section-8">8. A Checklist</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how to know a simulation is right. We set the hand-written FDTD of this series beside three independent codes: Meep, the open-source FDTD code from MIT, for the silver sphere of Part 12; MPB, its frequency-domain sibling, for the photonic crystal of Part 10; and a finite element solver, the method of COMSOL, for the silver wire. We measure orders of convergence, gather every check of the series in one table, and end with what no simulation can check by itself.</p>
+            <p><strong>You need:</strong> <a href="periodic-structures-and-bloch-boundaries.html">Part 10</a> (the photonic crystal), <a href="plasmonic-nanoparticles.html">Part 12</a> (the silver sphere and wire) and <a href="sers-hotspots.html">Part 13</a> (the energy check).</p>
+            <p><strong>Try:</strong> an interactive chart of error against resolution for five benchmarks, and the quiz. Three Python programs and six worked problems. The programs need Meep and scikit-fem, both installable with pip.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Why Validate</h2>
+            <p>A simulation always gives an answer. Whether it is the right answer depends on the equations, the code, the grid, the materials and the geometry, and an error in any one of them looks just like physics on a colour map. Engineers separate two questions. Verification asks whether the equations are being solved correctly; validation asks whether they describe the experiment. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Everything in this series so far, and in this part, is verification. It rests on three kinds of evidence: exact solutions, convergence as the grid is refined, and agreement with independent codes that share nothing but Maxwell’s equations.</p>
+            <figure class="fig" data-fig="fig-fdtd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 14 checks the series’ methods against other codes and collects every test in one place.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. Meep and the Silver Sphere</h2>
+            <p>Meep is a free FDTD code written in C++ with a Python interface, developed at MIT since 2006 and used in thousands of papers. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> It implements the same Yee scheme, the same auxiliary-differential-equation metals and the same flux and running-Fourier-transform tools as this series, but every line of it was written by other people, and it adds subpixel averaging of the permittivity. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The first program gives Meep the silver sphere of Part 12, 40 nm across in air, with the identical Drude–Lorentz silver, and measures its extinction as Meep’s own Mie tutorial does.</p>
+<pre><code class="language-python">import os, time
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import spherical_jn, spherical_yn
+import meep as mp
+
+# The silver sphere of Part 12 (radius 20 nm, in air, Part 9 Drude-Lorentz silver) in Meep, the
+# open-source FDTD code from MIT. Meep length unit: 1 um, so frequencies are in 1/um and the time unit
+# is 3.34 fs. Scattering and absorption efficiencies from flux boxes, as in Meep's own Mie tutorial,
+# with and without Meep's subpixel averaging, against Mie theory with the same eps(w).
+# (Needs: pip install pymeep. Meep is written in C++; this program takes about ten minutes.)
+mp.verbosity(0)
+HC = 1.23984193                                      # h c in eV um: E[eV] = HC * f[1/um]
+AG = dict(einf=1.3300, wp=9.1046, g=0.0270, lor=[(1.7357, 4.9531, 0.2304)])
+R = 0.020                                            # um
+lam = np.linspace(0.300, 0.600, 151)
+
+def eps_ag(E):
+    e = AG["einf"] - AG["wp"] ** 2 / (E ** 2 + 1j * AG["g"] * E)
+    for de, E0, g in AG["lor"]:
+        e += de * E0 ** 2 / (E0 ** 2 - E ** 2 - 1j * g * E)
+    return e
+
+def mie(m, x):
+    nmax = int(x + 4 * x ** (1 / 3) + 6); nn = np.arange(1, nmax + 1)
+    psi = lambda r: r * spherical_jn(nn, r)
+    dpsi = lambda r: spherical_jn(nn, r) + r * spherical_jn(nn, r, True)
+    h = lambda r, dd=False: spherical_jn(nn, r, dd) + 1j * spherical_yn(nn, r, dd)
+    xi, dxi = lambda r: r * h(r), lambda r: h(r) + r * h(r, True)
+    an = (m * psi(m * x) * dpsi(x) - psi(x) * dpsi(m * x)) / (m * psi(m * x) * dxi(x) - xi(x) * dpsi(m * x))
+    bn = (psi(m * x) * dpsi(x) - m * psi(x) * dpsi(m * x)) / (psi(m * x) * dxi(x) - m * xi(x) * dpsi(m * x))
+    Qs = 2 / x ** 2 * np.sum((2 * nn + 1) * (abs(an) ** 2 + abs(bn) ** 2))
+    Qe = 2 / x ** 2 * np.sum((2 * nn + 1) * (an + bn).real)
+    return Qs, Qe - Qs
+
+# the same Drude-Lorentz silver as a Meep medium: Drude sigma f^2/(-f^2 - i f g), Lorentz sigma f0^2/(f0^2 - f^2 - i f g)
+silver = mp.Medium(epsilon=AG["einf"], E_susceptibilities=[mp.DrudeSusceptibility(frequency=AG["wp"] / HC, gamma=AG["g"] / HC, sigma=1.0)] +
+                   [mp.LorentzianSusceptibility(frequency=E0 / HC, gamma=g / HC, sigma=de) for de, E0, g in AG["lor"]])
+
+def run(resolution, averaging, T_after=24):
+    dpml, dair = 0.020, 0.020
+    s = 2 * (R + dair + dpml)
+    cell = mp.Vector3(s, s, s)
+    fmin, fmax = 1 / 0.62, 1 / 0.29
+    fcen, df = (fmin + fmax) / 2, fmax - fmin
+    src = [mp.Source(mp.GaussianSource(fcen, fwidth=df, is_integrated=True), center=mp.Vector3(0, 0, -0.5 * s + dpml),
+                     size=mp.Vector3(s, s, 0), component=mp.Ex)]
+    sym = [mp.Mirror(mp.X, phase=-1), mp.Mirror(mp.Y)]
+    freqs = 1 / lam
+    b = R + 0.008                                      # flux boxes: half-width 28 nm (scattering) and 24 nm (absorption)
+    def box(h):
+        regs = []
+        for ax, v in (("x", mp.Vector3(1, 0, 0)), ("y", mp.Vector3(0, 1, 0)), ("z", mp.Vector3(0, 0, 1))):
+            for sg in (1, -1):
+                size = mp.Vector3(2 * h, 2 * h, 2 * h); size = size - v * 2 * h
+                regs.append(mp.FluxRegion(center=v * sg * h, size=size, weight=sg))
+        return regs
+    def make(geom):
+        return mp.Simulation(resolution=resolution, cell_size=cell, boundary_layers=[mp.PML(dpml)], sources=src,
+                             k_point=mp.Vector3(), symmetries=sym, geometry=geom, eps_averaging=averaging)
+    # run 1: no sphere; incident intensity and the empty-box fields
+    sim = make([])
+    box_s = sim.add_flux(freqs, *box(b))
+    plane = sim.add_flux(freqs, mp.FluxRegion(center=mp.Vector3(0, 0, -b), size=mp.Vector3(2 * b, 2 * b, 0)))
+    sim.run(until_after_sources=T_after)
+    data = sim.get_flux_data(box_s)
+    I0 = np.array(mp.get_fluxes(plane)) / (2 * b) ** 2
+    sim.reset_meep()
+    # run 2: the sphere; scattered flux (incident fields subtracted) and absorbed (net inward total flux)
+    sim = make([mp.Sphere(R, material=silver)])
+    box_s = sim.add_flux(freqs, *box(b))
+    box_a = sim.add_flux(freqs, *box(b - 0.004))
+    sim.load_minus_flux_data(box_s, data)
+    t0 = time.time()
+    sim.run(until_after_sources=T_after)
+    Ps, Pa = np.array(mp.get_fluxes(box_s)), -np.array(mp.get_fluxes(box_a))
+    geo = np.pi * R ** 2
+    return Ps / I0 / geo, Pa / I0 / geo, time.time() - t0
+
+m = np.sqrt(eps_ag(HC / lam))
+Mq = np.array([mie(mi, 2 * np.pi * R / l) for mi, l in zip(m, lam)])
+Qe_mie = Mq.sum(1)
+def pk(Q):
+    i = int(np.argmax(Q)); y0, y1, y2 = Q[i - 1], Q[i], Q[i + 1]; d = 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2)
+    return (lam[i] + d * (lam[1] - lam[0])) * 1e3, y1 - 0.25 * (y0 - y2) * d
+lm, qm = pk(Qe_mie)
+print(f"Mie (Part 9 silver), R = 20 nm in air: extinction peak {lm:.1f} nm, Q_ext = {qm:.2f}")
+res = {}
+for resol, avg in [(250, False), (250, True), (500, False), (500, True)]:
+    Qs, Qa, secs = run(resol, avg)
+    Qe = Qs + Qa; res[(resol, avg)] = Qe
+    l, q = pk(Qe)
+    print(f"  Meep, {1000 / resol:.2f} nm cells, subpixel averaging {'on ' if avg else 'off'} ({secs:.0f} s): peak {l:.1f} nm ({l - lm:+.1f}), "
+          f"Q_ext = {q:.2f} ({100 * (q / qm - 1):+.0f}%)")
+
+fig, ax = plt.subplots(figsize=(6.4, 3.8))
+ax.plot(lam * 1e3, Qe_mie, "k-", lw=1.5, label="Mie")
+for (resol, avg), st in zip(res, ["C1:", "C1-", "C3--", "C3-"]):
+    ax.plot(lam * 1e3, res[(resol, avg)], st, lw=1.1, label=f"Meep, {1000 / resol:.2f} nm, averaging {'on' if avg else 'off'}")
+ax.set_xlim(320, 450); ax.set_xlabel("wavelength (nm)"); ax.set_ylabel("extinction efficiency")
+ax.set_title("A 40 nm silver sphere in Meep against Mie", fontsize=9); ax.legend(fontsize=7)
+plt.tight_layout(); plt.show()</code></pre>
+            <p>Mie theory puts the plasmon at 360.1 nm with an extinction efficiency of 13.63. Meep with 2 nm cells puts it at 358.7 nm with 9.21 (staircased) or 9.49 (with subpixel averaging), about 30 per cent too low; this series’ own Python FDTD in Part 12 gave 358 nm and 9.14. At 4 nm cells Meep gives 9.73 and 9.42, the Python code 9.37. Two independent codes agree within about 1 per cent at 2 nm cells and 4 per cent at 4 nm, and both disagree with Mie by the same 30 per cent. That settles where the error comes from: not a bug in either code, but the grid, which at 2 nm cannot describe a silver sphere’s surface well enough for its sharp plasmon. Meep’s averaging smooths the non-dispersive part of the permittivity and changed the peak by only 3 per cent; a metal’s resonant response needs other cures.</p>
+          </section>
+
+          <section id="section-3">
+            <h2>3. MPB and the Photonic Crystal</h2>
+            <p>MPB, also from MIT, computes photonic band structures directly in the frequency domain, by iterative eigensolvers in a plane-wave basis with its own subpixel smoothing. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Part 10 found the TM band gap of the alumina-rod crystal from 0.3224 to 0.4425 <em>c</em>/<em>a</em> with a plane-wave expansion written for that program, and FDTD within 0.0012 at 32 cells per period with averaging. The second program asks MPB.</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+import meep as mp
+from meep import mpb
+
+# The photonic crystal of Part 10 (square lattice of rods, eps = 8.9, radius 0.2a, TM) in MPB, the
+# MIT frequency-domain eigensolver that ships with Meep. MPB uses plane waves too, but with its own
+# discretisation and subpixel smoothing, so it is an independent check of Part 10's plane-wave expansion
+# (gap 0.3224 to 0.4425 c/a) and of its FDTD bands.
+mp.verbosity(0)
+PWE10 = (0.3224, 0.4425)                              # Part 10, 625 plane waves, converged to 1e-4
+geometry = [mp.Cylinder(0.2, material=mp.Medium(epsilon=8.9))]
+lattice = mp.Lattice(size=mp.Vector3(1, 1))
+kpts = mp.interpolate(5, [mp.Vector3(), mp.Vector3(0.5), mp.Vector3(0.5, 0.5), mp.Vector3()])
+bands = {}
+for res in [16, 32, 64]:
+    ms = mpb.ModeSolver(num_bands=4, k_points=kpts, geometry=geometry, geometry_lattice=lattice, resolution=res)
+    ms.run_tm()
+    f = np.array(ms.all_freqs)
+    bands[res] = f
+    lo, hi = f[:, 0].max(), f[:, 1].min()
+    print(f"MPB, {res} pixels per period: TM gap {lo:.4f} to {hi:.4f} c/a ({100 * 2 * (hi - lo) / (hi + lo):.1f}%); "
+          f"differences from Part 10's plane-wave expansion {lo - PWE10[0]:+.4f}, {hi - PWE10[1]:+.4f}")
+
+fig, ax = plt.subplots(figsize=(5.6, 3.8))
+x = np.arange(len(kpts))
+for b in range(4):
+    ax.plot(x, bands[64][:, b], "k-", lw=1.3)
+    ax.plot(x, bands[16][:, b], "o", color="C3", ms=3, mfc="none")
+ax.axhspan(*PWE10, color="C1", alpha=0.25, label="Part 10 plane-wave gap")
+ax.set_xticks([0, 6, 12, 18]); ax.set_xticklabels(["Γ", "X", "M", "Γ"])
+ax.set_ylabel("frequency (c/a)"); ax.set_title("Rods ε = 8.9, r = 0.2a, TM: MPB (lines 64, circles 16 px)", fontsize=9)
+ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
+            <p>MPB gives a gap from 0.3240 to 0.4418 <em>c</em>/<em>a</em> at 16 pixels per period, 0.3227 to 0.4424 at 32 and 0.3225 to 0.4425 at 64: it converges onto Part 10’s values, to within 0.0001 at the finest grid. The plane-wave expansion of Part 10, a few dozen lines of NumPy, was right.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Finite Elements: What COMSOL Does</h2>
+            <p>COMSOL Multiphysics, the commercial package used in many plasmonics labs, solves Maxwell’s equations in the frequency domain by the finite element method on an unstructured mesh of triangles or tetrahedra, with perfectly matched layers at the edges. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> COMSOL needs a licence and cannot be run here, so the third program uses scikit-fem, an open-source Python package that assembles the same kind of finite element equations. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> It is a check of the method, not of COMSOL itself. The mesh is built from rings, so element edges follow the silver wire’s surface; second-order elements carry the magnetic field <em>H</em><sub>z</sub>, the weak form is ∫(1/ε)∇<em>H</em>·∇<em>v</em> − <em>k</em><sup>2</sup><em>Hv</em> = 0, a radial PML closes the domain, and the absorption is integrated over the wire.</p>
+<pre><code class="language-python">import time
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import jv, jvp, hankel1, h1vp
+from scipy.sparse.linalg import spsolve
+from skfem import MeshTri, Basis, ElementTriP2, BilinearForm, LinearForm, Functional, asm, condense, solve
+from skfem.helpers import dot, grad
+
+# The silver wire of Part 12 (radius 20 nm, E across the wire) by the finite element method, the method
+# of COMSOL, here with the open-source scikit-fem. The mesh is built from rings, so the wire's surface is
+# followed by the element edges instead of a staircase. Second-order elements, a radial PML, and the
+# scattered-field formulation: (1/eps) grad Hs . grad v - k^2 Hs v = -(1/eps - 1) grad Hinc . grad v.
+# Absorption efficiency against the exact series, as the mesh is refined. Time factor e^{-iwt}.
+HC = 1239.84193
+AG = dict(einf=1.3300, wp=9.1046, g=0.0270, lor=[(1.7357, 4.9531, 0.2304)])
+R = 20.0                                              # nm
+
+def eps_ag(E):
+    e = AG["einf"] - AG["wp"] ** 2 / (E ** 2 + 1j * AG["g"] * E)
+    for de, E0, g in AG["lor"]:
+        e += de * E0 ** 2 / (E0 ** 2 - E ** 2 - 1j * g * E)
+    return e
+
+def exact_te(m, x, nmax=30):
+    n = np.arange(nmax + 1)
+    a = (m * jv(n, m * x) * jvp(n, x) - jv(n, x) * jvp(n, m * x)) / (m * jv(n, m * x) * h1vp(n, x) - hankel1(n, x) * jvp(n, m * x))
+    w = np.where(n == 0, 1, 2)
+    return 2 / x * np.sum(w * np.abs(a) ** 2), 2 / x * np.sum(w * a.real)
+
+def ring_mesh(ntheta, radii):
+    """Triangles between concentric rings (all with ntheta points) and a fan at the centre."""
+    th = 2 * np.pi * np.arange(ntheta) / ntheta
+    pts = [[0.0, 0.0]]
+    for r in radii:
+        pts += list(np.stack([r * np.cos(th), r * np.sin(th)], 1))
+    pts = np.array(pts).T
+    tris = []
+    idx = lambda k, j: 1 + k * ntheta + (j % ntheta)
+    for j in range(ntheta):
+        tris.append([0, idx(0, j), idx(0, j + 1)])
+    for k in range(len(radii) - 1):
+        for j in range(ntheta):
+            a, b, c, d = idx(k, j), idx(k, j + 1), idx(k + 1, j), idx(k + 1, j + 1)
+            tris += [[a, b, d], [a, d, c]]
+    return MeshTri(np.ascontiguousarray(pts), np.ascontiguousarray(np.array(tris).T))
+
+def solve_wire(lam_nm, level):
+    k = 2 * np.pi / lam_nm
+    eps = eps_ag(HC / lam_nm)
+    nt = 48 * 2 ** level                              # points around each ring
+    h = 2 * np.pi * R / nt                            # element size on the surface
+    r_pml, d_pml = R + 0.6 * lam_nm, 0.4 * lam_nm
+    radii = np.concatenate([np.linspace(0, R, int(np.ceil(R / h)) + 1)[1:],
+                            R + (r_pml - R) * np.linspace(0, 1, int(np.ceil(12 * 2 ** level * (r_pml - R) / lam_nm)) + 2)[1:] ** 1.6,
+                            r_pml + d_pml * np.linspace(0, 1, 6 * 2 ** level + 1)[1:]])
+    mesh = ring_mesh(nt, radii)
+    basis = Basis(mesh, ElementTriP2())
+    sig0 = 4.0
+    def coeffs(x, y):
+        r = np.sqrt(x ** 2 + y ** 2) + 1e-30
+        inside = r &lt; R
+        t = np.clip((r - r_pml) / d_pml, 0, None)
+        s = 1 + 1j * sig0 * t ** 2
+        rt = r + 1j * sig0 * d_pml * t ** 3 / 3        # stretched radius
+        arr, att, mm = rt / (r * s), r * s / rt, s * rt / r
+        c, sn = x / r, y / r
+        inv_eps = np.where(inside, 1 / eps, 1.0)
+        Axx = np.where(r &gt; r_pml, arr * c * c + att * sn * sn, inv_eps)
+        Ayy = np.where(r &gt; r_pml, arr * sn * sn + att * c * c, inv_eps)
+        Axy = np.where(r &gt; r_pml, (arr - att) * c * sn, 0)
+        return Axx, Axy, Ayy, np.where(r &gt; r_pml, mm, 1.0), inside
+    @BilinearForm(dtype=np.complex128)
+    def a(u, v, w):
+        Axx, Axy, Ayy, mm, _ = coeffs(w.x[0], w.x[1])
+        gu, gv = grad(u), grad(v)
+        return (Axx * gu[0] + Axy * gu[1]) * gv[0] + (Axy * gu[0] + Ayy * gu[1]) * gv[1] - k ** 2 * mm * u * v
+    @LinearForm(dtype=np.complex128)
+    def L(v, w):
+        _, _, _, _, inside = coeffs(w.x[0], w.x[1])
+        e = np.exp(1j * k * w.x[0])                    # incident Hz, travelling +x (E along y)
+        return -np.where(inside, 1 / eps - 1, 0) * (1j * k * e * grad(v)[0])
+    A, b = asm(a, basis), asm(L, basis)
+    Ac, bc, xc, I = condense(A, b, D=basis.get_dofs())
+    hs = np.zeros(basis.N, complex)
+    hs[I] = spsolve(Ac.tocsc(), bc, permc_spec="MMD_AT_PLUS_A")      # a fill-reducing ordering suited to this mesh
+    # absorption: (1/k) * integral over the wire of Im(eps)/|eps|^2 |grad H_total|^2
+    Hs = basis.interpolate(hs)
+    @Functional
+    def absorbed(w):
+        x, y = w.x
+        inside = np.sqrt(x ** 2 + y ** 2) &lt; R
+        e = np.exp(1j * k * x)
+        gx, gy = w["hs"].grad[0] + 1j * k * e, w["hs"].grad[1]
+        return np.where(inside, eps.imag / abs(eps) ** 2, 0) * (np.abs(gx) ** 2 + np.abs(gy) ** 2)
+    Cabs = absorbed.assemble(basis, hs=Hs) / k
+    return Cabs / (2 * R), basis.N
+
+lam = np.linspace(320, 420, 51)
+m = np.sqrt(eps_ag(HC / lam))
+ex = np.array([exact_te(mi, 2 * np.pi * R / l) for mi, l in zip(m, lam)])
+Qa_x = ex[:, 1] - ex[:, 0]
+def pk(Q):
+    i = int(np.argmax(Q)); y0, y1, y2 = Q[i - 1], Q[i], Q[i + 1]; d = 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2)
+    return lam[i] + d * (lam[1] - lam[0]), y1 - 0.25 * (y0 - y2) * d
+lx, qx = pk(Qa_x)
+print(f"Exact series: absorption peak {lx:.2f} nm, Q_abs = {qx:.4f} per diameter")
+res = {}
+for level in [0, 1, 2]:
+    t0 = time.time()
+    out = [solve_wire(l, level) for l in lam]
+    Qa = np.array([o[0] for o in out]).real
+    res[level] = Qa
+    l, q = pk(Qa)
+    print(f"  FEM, {48 * 2 ** level} elements around the wire ({out[0][1]} unknowns, {time.time() - t0:.0f} s for {len(lam)} wavelengths): "
+          f"peak {l:.2f} nm ({l - lx:+.2f}), Q_abs = {q:.4f} ({100 * (q / qx - 1):+.2f}%); largest difference {100 * np.max(np.abs(Qa - Qa_x)) / qx:.2f}% of the peak")
+
+fig, ax = plt.subplots(figsize=(6.4, 3.8))
+ax.plot(lam, Qa_x, "k-", lw=1.5, label="exact series")
+for level, col in zip(res, ["C1", "C2", "C3"]):
+    ax.plot(lam[::3], res[level][::3], "o", color=col, ms=3.5, mfc="none", label=f"FEM, {48 * 2 ** level} elements around")
+ax.set_xlabel("wavelength (nm)"); ax.set_ylabel("absorption per diameter")
+ax.set_title("A silver wire 40 nm across by the finite element method", fontsize=9)
+ax.legend(fontsize=7); plt.tight_layout(); plt.show()</code></pre>
+            <p>The exact series puts the absorption peak at 340.45 nm with an efficiency of 2.7667 per diameter. With 48 elements around the wire the finite element method finds the peak within 0.01 nm and its height 0.27 per cent low; with 96 and 192 elements, within 0.00 nm and 0.18 and 0.16 per cent low, the last part probably from the PML and the outer boundary. FDTD in Part 12 needed 0.5 nm cells, eighty across the wire, to get within 1.9 per cent. For a single smooth, curved metal surface the conforming mesh wins clearly; FDTD’s strengths are broadband results from one run, simple handling of complicated and changing geometries, and time-domain physics.</p>
+            <div class="callout callout-tip">
+              <div class="callout-header">Running the same check in COMSOL</div>
+              <ul>
+                <li>Wave Optics module, 2D, Electromagnetic Waves, Frequency Domain, scattered-field formulation with a background plane wave of H<sub>z</sub> travelling along x.</li>
+                <li>A circle of radius 20 nm for the silver, with ε(λ) from the Part 9 Drude–Lorentz formula as an analytic function; air around it, and a circular PML at about 0.6 λ.</li>
+                <li>Mesh: maximum element size on the circle about 1.5 nm; second-order elements (the default).</li>
+                <li>Parametric sweep of wavelength from 320 to 420 nm; integrate the resistive losses over the circle and divide by the incident intensity and the diameter.</li>
+                <li>Compare with the exact series of Part 12: the peak should be at 340.45 nm with an absorption efficiency near 2.767.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Orders of Convergence</h2>
+            <p>An error that falls as a power of the cell size, error ∝ <em>h</em><sup><em>p</em></sup>, has order <em>p</em>. The Yee scheme is second order in a uniform medium, so halving the cells should cut the error fourfold; Lewis Fry Richardson realised in 1911 that knowing <em>p</em> lets one extrapolate two coarse results to a better one. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Measured orders tell you whether a code behaves as designed. Interfaces lower them: a staircased surface is first order at best, which is why averaging the permittivity, or a mesh that follows the surface, matters so much. Metal corners lower them further.</p>
+            <figure class="fig" data-fig="fig-fdtd14-conv">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Error against resolution.</strong> Five benchmarks from Parts 10 to 14, on logarithmic axes, with first- and second-order guide lines. Choose a benchmark; the readout gives the order measured over the last refinement.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Every Check in the Series</h2>
+            <p>The table gathers the quantitative tests of Parts 6 to 14, with the reference each was checked against and the result at the finest resolution used.</p>
+            <div class="table-container" style="overflow-x:auto; margin:1.5rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.92rem; line-height:1.45;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.5rem 0.7rem;">Part</th>
+                    <th style="padding:0.5rem 0.7rem;">Test</th>
+                    <th style="padding:0.5rem 0.7rem;">Reference</th>
+                    <th style="padding:0.5rem 0.7rem;">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">6</td><td style="padding:0.5rem 0.7rem;">2D CPML, 10 cells</td><td style="padding:0.5rem 0.7rem;">Large reference grid</td><td style="padding:0.5rem 0.7rem;">−92 dB</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">6</td><td style="padding:0.5rem 0.7rem;">Glass rod</td><td style="padding:0.5rem 0.7rem;">Bessel series</td><td style="padding:0.5rem 0.7rem;">about 1%</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">7</td><td style="padding:0.5rem 0.7rem;">3D CPML; glass sphere</td><td style="padding:0.5rem 0.7rem;">Reference grid; Mie</td><td style="padding:0.5rem 0.7rem;">−91 dB; 0.18%</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">8</td><td style="padding:0.5rem 0.7rem;">Silver films (Drude ADE)</td><td style="padding:0.5rem 0.7rem;">Exact thin-film formula</td><td style="padding:0.5rem 0.7rem;">2 × 10<sup>−5</sup></td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">9</td><td style="padding:0.5rem 0.7rem;">Surface plasmon wavelength</td><td style="padding:0.5rem 0.7rem;">Exact dispersion relation</td><td style="padding:0.5rem 0.7rem;">0.006%</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">10</td><td style="padding:0.5rem 0.7rem;">Bragg mirror bands</td><td style="padding:0.5rem 0.7rem;">Exact formula</td><td style="padding:0.5rem 0.7rem;">1.1 × 10<sup>−4</sup> c/L</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">10, 14</td><td style="padding:0.5rem 0.7rem;">Photonic crystal gap</td><td style="padding:0.5rem 0.7rem;">Plane waves; MPB</td><td style="padding:0.5rem 0.7rem;">0.0012 c/a (FDTD); 0.0001 (PWE vs MPB)</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">10</td><td style="padding:0.5rem 0.7rem;">Kretschmann SPR at an angle</td><td style="padding:0.5rem 0.7rem;">Transfer matrix</td><td style="padding:0.5rem 0.7rem;">R<sub>min</sub> 0.1235 vs 0.1236</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">11</td><td style="padding:0.5rem 0.7rem;">Lossy rod far field</td><td style="padding:0.5rem 0.7rem;">Exact series</td><td style="padding:0.5rem 0.7rem;">0.1%</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">11</td><td style="padding:0.5rem 0.7rem;">Lossy sphere far field</td><td style="padding:0.5rem 0.7rem;">Mie</td><td style="padding:0.5rem 0.7rem;">0.5% (pattern), 0.2% (efficiencies)</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">12</td><td style="padding:0.5rem 0.7rem;">Gold sphere, 2 nm cells</td><td style="padding:0.5rem 0.7rem;">Mie</td><td style="padding:0.5rem 0.7rem;">+4 nm, +10%</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">12, 14</td><td style="padding:0.5rem 0.7rem;">Silver sphere, 2 nm cells</td><td style="padding:0.5rem 0.7rem;">Mie; Meep</td><td style="padding:0.5rem 0.7rem;">−33% vs Mie; within 1% of Meep</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">12, 14</td><td style="padding:0.5rem 0.7rem;">Silver wire plasmon</td><td style="padding:0.5rem 0.7rem;">Exact series</td><td style="padding:0.5rem 0.7rem;">FDTD −1.9% at 0.5 nm; FEM −0.16%</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">13</td><td style="padding:0.5rem 0.7rem;">Gap field, two rods</td><td style="padding:0.5rem 0.7rem;">Exact multipole solution</td><td style="padding:0.5rem 0.7rem;">2–4% at laser lines (≥10 cells across the gap)</td></tr>
+                  <tr style="border-bottom:1px solid var(--color-border, #eee);"><td style="padding:0.5rem 0.7rem;">13</td><td style="padding:0.5rem 0.7rem;">Row of rods, absorption</td><td style="padding:0.5rem 0.7rem;">Energy conservation</td><td style="padding:0.5rem 0.7rem;">within 0.003–0.013</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Two entries carry a lesson of their own. The silver sphere is the one large disagreement, and Meep shows it belongs to the grid, not the code. And the energy check of Part 13 is the one test that caught a real bug, a half-cell offset in an absorbing layer, after a convergence study had looked only odd.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. What a Simulation Cannot Check</h2>
+            <p>Every test above compares one solution of Maxwell’s equations with another. None of them says whether the inputs describe a real sample. For a GLAD silver SERS substrate the largest uncertainties are outside the solver: the rods’ actual shapes, tilt and spacing, which vary across a film and are best taken from electron microscopy; the optical constants of evaporated silver, which differ from Johnson and Christy’s and age as silver tarnishes; the layer of molecules or oxide on the surface; gaps below a nanometre where quantum effects appear; and the way the spectrometer collects light. Validation means measuring the same quantity on a real film, extinction or reflectance first, then SERS, and comparing. A converged, verified simulation that disagrees with a careful measurement is still informative: it says that an input is wrong.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. A Checklist</h2>
+            <ul>
+              <li><strong>Start from an exact case:</strong> a film, a sphere, a cylinder, a dimer. If the code fails there, it will fail on the real structure.</li>
+              <li><strong>Refine and measure the order:</strong> at least three resolutions; the error should fall at the expected rate.</li>
+              <li><strong>Conserve energy:</strong> R + T + A = 1, with A computed independently where possible.</li>
+              <li><strong>Vary what should not matter:</strong> box positions, PML thickness, run length, source position.</li>
+              <li><strong>Compare two methods:</strong> FDTD against FEM, or two FDTD codes, on the same problem.</li>
+              <li><strong>Then compare with experiment,</strong> with the measured geometry and optical constants.</li>
+            </ul>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Order from two runs</div>
+              <p>The rod’s far-field error was 0.6 per cent at 40 cells per wavelength and 0.1 per cent at 80. What is the order?</p>
+              <details><summary>Show solution</summary>
+              <p><em>p</em> = log(0.6/0.1)/log 2 = 2.6, slightly better than second order over that step; over 20 to 40 cells it was log(2.3/0.6)/log 2 = 1.9.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Richardson extrapolation</div>
+              <p>The rod’s scattering efficiency was 2.4221 at 40 cells per wavelength and 2.4325 at 80. Assuming second order, what is the extrapolated value?</p>
+              <details><summary>Show solution</summary>
+              <p><em>Q</em> ≈ 2.4325 + (2.4325 − 2.4221)/(2<sup>2</sup> − 1) = 2.4360, against the exact 2.4348: the extrapolation overshoots slightly, because the order over that step was a little above two.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Is it the code or the grid?</div>
+              <p>Your code and Meep agree within 1 per cent, and both differ from Mie by 30 per cent. What should you do next?</p>
+              <details><summary>Show solution</summary>
+              <p>Refine the grid (or improve the surface description) in one of them; the error is the discretisation’s. If both agreed with each other but not with Mie at every resolution, suspect a shared input such as the material model or the geometry.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Cost of a FEM sweep</div>
+              <p>The finest finite element run had 65 089 unknowns and took about 3 s per wavelength. How long for 400 wavelengths, and how does FDTD compare?</p>
+              <details><summary>Show solution</summary>
+              <p>About 20 minutes; one broadband FDTD run gives all 400 at once. In 3D the balance shifts further, because a frequency-domain solve grows faster with size than a time step.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: An energy mismatch</div>
+              <p>A lossless test gives R + T = 1.05 at some wavelengths and 0.95 at others, oscillating. What is the likely cause?</p>
+              <details><summary>Show solution</summary>
+              <p>A reflection somewhere in the grid, often from the absorbing layer, interfering with the main wave; that is exactly the pattern the half-cell offset of Part 13 produced.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Verification or validation?</div>
+              <p>Is comparing a simulated GLAD film’s extinction with a spectrum measured on that film verification or validation?</p>
+              <details><summary>Show solution</summary>
+              <p>Validation: it tests whether the model, inputs included, describes reality. It is meaningful only after verification has shown that the model is being solved correctly.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being worked out</div>
+              <ul>
+                <li><strong>Benchmarks for plasmonics.</strong> Shared, agreed test problems with error bars, beyond the sphere and cylinder, are still being assembled by the community.</li>
+                <li><strong>Smoothing metal surfaces in FDTD.</strong> Subpixel methods that restore second-order convergence for dispersive metals remain an active research topic.</li>
+                <li><strong>Uncertainty in inputs.</strong> Propagating the uncertainty of geometry and optical constants through a simulation, rather than reporting one number, is rarely done and badly needed.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Things to try</div>
+              <ul>
+                <li><strong>Meep at finer cells.</strong> Run the Meep sphere at 1 nm cells (several minutes on a laptop, or use MPI) and see how close it gets to Mie.</li>
+                <li><strong>A gold wire by FEM.</strong> Change the finite element program to gold and compare with Part 12’s FDTD.</li>
+                <li><strong>COMSOL.</strong> Set up the silver wire as in the box of section 4 and compare with the table.</li>
+                <li><strong>The dimer by FEM.</strong> Extend the ring mesh to two rods (or use a mesh generator) and check Part 13’s gap field.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Commercial codes do not need checking. <strong>Reality:</strong> Every code solves on a grid or mesh; the user chooses it, and the user must check it.</li>
+                <li><strong>Myth:</strong> Agreement between two codes proves the answer. <strong>Reality:</strong> It proves they solve the same problem the same way; both were 30 per cent off for the silver sphere at 2 nm cells.</li>
+                <li><strong>Myth:</strong> FDTD and FEM should give the same accuracy for the same effort. <strong>Reality:</strong> For one smooth metal surface FEM won easily; for broadband and complex geometries FDTD often does.</li>
+                <li><strong>Myth:</strong> A simulation that matches an experiment is verified. <strong>Reality:</strong> Errors can cancel; verify first, then validate.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Verification (solving the equations right) comes before validation (solving the right equations).</li>
+                <li>Meep reproduced this series’ silver sphere within 1 per cent at 2 nm cells; both are 30 per cent below Mie, which places the error on the grid.</li>
+                <li>MPB confirmed the Part 10 photonic crystal gap to 0.0001 c/a.</li>
+                <li>Finite elements, COMSOL’s method, got the silver wire within 0.2 per cent with a mesh that follows the surface.</li>
+                <li>Measured orders of convergence, energy conservation and independent codes together are the evidence that a simulation is right.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lewis Fry Richardson</td>
+                <td style="padding:0.6rem 0.8rem;">England, 1911</td>
+                <td style="padding:0.6rem 0.8rem;">Finite differences and extrapolation to zero cell size</td>
+                <td style="padding:0.6rem 0.8rem;">Showed how the order of a method turns two coarse results into a better one.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Steven G. Johnson and colleagues</td>
+                <td style="padding:0.6rem 0.8rem;">USA, from 2001</td>
+                <td style="padding:0.6rem 0.8rem;">MPB, Meep and subpixel smoothing</td>
+                <td style="padding:0.6rem 0.8rem;">Made accurate, free electromagnetic solvers available to everyone.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jian-Ming Jin</td>
+                <td style="padding:0.6rem 0.8rem;">USA, from the 1990s</td>
+                <td style="padding:0.6rem 0.8rem;">The finite element method in electromagnetics</td>
+                <td style="padding:0.6rem 0.8rem;">His textbook is the standard reference for the method behind COMSOL’s RF and wave-optics modules.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Patrick Roache</td>
+                <td style="padding:0.6rem 0.8rem;">USA, 1990s</td>
+                <td style="padding:0.6rem 0.8rem;">Verification and validation in computational science</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the vocabulary and practice of code and solution verification.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on validation.</p>
+            <figure class="fig" data-fig="fig-quiz-fdtd14">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Roache, P. J.</strong> (1998). <em>Verification and Validation in Computational Science and Engineering</em>. Albuquerque: Hermosa Publishers.</li>
+              <li id="ref-2"><strong>Oskooi, A. F., Roundy, D., Ibanescu, M., Bermel, P., Joannopoulos, J. D. &amp; Johnson, S. G.</strong> (2010). "Meep: A flexible free-software package for electromagnetic simulations by the FDTD method." <em>Computer Physics Communications</em>, 181(3): 687–702.</li>
+              <li id="ref-3"><strong>Oskooi, A. F., Kottke, C. &amp; Johnson, S. G.</strong> (2009). "Accurate finite-difference time-domain simulation of anisotropic media by subpixel smoothing." <em>Optics Letters</em>, 34(18): 2778–2780.</li>
+              <li id="ref-4"><strong>Johnson, S. G. &amp; Joannopoulos, J. D.</strong> (2001). "Block-iterative frequency-domain methods for Maxwell’s equations in a planewave basis." <em>Optics Express</em>, 8(3): 173–190.</li>
+              <li id="ref-5"><strong>Jin, J.-M.</strong> (2014). <em>The Finite Element Method in Electromagnetics</em>, 3rd edition. Hoboken, NJ: Wiley-IEEE Press.</li>
+              <li id="ref-6"><strong>Gustafsson, T. &amp; McBain, G. D.</strong> (2020). "scikit-fem: A Python package for finite element assembly." <em>Journal of Open Source Software</em>, 5(52): 2369.</li>
+              <li id="ref-7"><strong>Richardson, L. F.</strong> (1911). "The approximate arithmetical solution by finite differences of physical problems involving differential equations, with an application to the stresses in a masonry dam." <em>Philosophical Transactions of the Royal Society A</em>, 210: 307–357.</li>
+            </ol>
+          </section>
+
+
+          <!-- build:start cite -->
+<section class="article-cite" id="cite">
+            <h3>How to Cite This Article</h3>
+            <p>You are free to share and adapt this article, its figures and its interactive simulations, for any purpose, provided you give appropriate credit. Please cite it as:</p>
+            <p class="cite-text">Naik, Rakesh (2026). “Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD.” <em>RNLearn</em>, 23 December 2026. <a href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/meep-comsol-and-validation.html">https://rakeshnaik1109-cloud.github.io/RNLearn/articles/meep-comsol-and-validation.html</a></p>
+            <details>
+              <summary>BibTeX</summary>
+<pre><code>@misc{naik2026meep,
+  author = {Naik, Rakesh},
+  title  = {Validation: Meep, MPB and the Finite Element Method Against This Series’ FDTD},
+  year   = {2026},
+  howpublished = {RNLearn},
+  url    = {https://rakeshnaik1109-cloud.github.io/RNLearn/articles/meep-comsol-and-validation.html},
+  note   = {Licensed under CC BY 4.0}
+}</code></pre>
+            </details>
+            <p class="cite-license">Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+          </section>
+<!-- build:end cite -->
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/maxwell-on-a-grid.html">Maxwell on a Grid</a> (Part 14 of 14)</div>
+  <div class="series-banner-links">
+    <a href="sers-hotspots.html">← Part 13: SERS Hotspots: Gaps Between Silver Nanorods, an Exact Two-Rod Solution, and a GLAD Film in Cross-Section</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/meep-comsol-and-validation.js"></script>
+</body>
+</html>
