@@ -14713,6 +14713,23 @@ window.RNLEARN_GLOSSARY = [
   ]
  ],
  [
+  "Auxiliary differential equation",
+  "A way of including a frequency-dependent material in FDTD: the equation of motion of the material’s polarisation or current is written in the time domain and stepped alongside Maxwell’s equations.",
+  [
+   "auxiliary differential equations",
+   "ADE method"
+  ]
+ ],
+ [
+  "Debye relaxation",
+  "The frequency response of polar molecules that turn to follow a field against friction, ε(ω) = ε∞ + Δε/(1 − iωτ); it describes water and tissue at microwave frequencies.",
+  [
+   "Debye model",
+   "Debye medium",
+   "Debye media"
+  ]
+ ],
+ [
   "Light year",
   "The distance light travels in a year, about 9.46 trillion km.",
   [
