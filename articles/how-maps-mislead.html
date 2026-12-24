@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Maps Mislead — RNLearn</title>
+  <meta name="description" content="Honest data, misleading maps: choropleth classification schemes, counts versus rates, the modifiable areal unit problem, cartograms, and reading maps as arguments.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-maps-mislead.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Maps Mislead — RNLearn">
+  <meta property="og:description" content="Honest data, misleading maps: choropleth classification schemes, counts versus rates, the modifiable areal unit problem, cartograms, and reading maps as arguments.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-maps-mislead.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Maps Mislead — RNLearn">
+  <meta name="twitter:description" content="Honest data, misleading maps: choropleth classification schemes, counts versus rates, the modifiable areal unit problem, cartograms, and reading maps as arguments.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How Maps Mislead",
+    "description": "Honest data, misleading maps: choropleth classification schemes, counts versus rates, the modifiable areal unit problem, cartograms, and reading maps as arguments.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-maps-mislead.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">How Maps Mislead</h1>
+        <p class="article-standfirst">
+          The data can be true and the map still mislead. Learn to spot the choices behind the colours.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="gis-layers-and-spatial-analysis.html">← Part 9: GIS Layers and Spatial Analysis</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Every Map Is an Argument</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Choropleth Maps</a></li>
+              <li><a class="toc-link" href="#section-4">4. Choosing Classes</a></li>
+              <li><a class="toc-link" href="#section-5">5. Counts and Rates</a></li>
+              <li><a class="toc-link" href="#section-6">6. Drawing the Zones</a></li>
+              <li><a class="toc-link" href="#section-7">7. Cartograms</a></li>
+              <li><a class="toc-link" href="#section-8">8. Reading Maps Critically</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how honest data can make a misleading map. We reshade the same incomes with three classification schemes, compare counts with rates, regroup the same measurements into different zones, and resize districts by population to see who really voted.</p>
+            <p><strong>You need:</strong> <a href="gis-layers-and-spatial-analysis.html">Part 9</a>; averages and percentages.</p>
+            <p><strong>Try:</strong> four interactive figures: classification schemes, counts versus rates, the modifiable areal unit problem, and a cartogram, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Every Map Is an Argument</h2>
+            <p>This series began with a map as a selection, never the territory itself. The choices that make maps useful, projection, scale, generalisation, symbols and classes, also make them persuasive, and can make them misleading. Mark Monmonier put it bluntly: it is not only easy to lie with maps, it is essential, because a map that showed everything would show nothing. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The skill, for makers and readers alike, is to recognise which choices were made and what they do to the message.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 10 closes the series. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From the first choropleth to diffusion cartograms, 1826 to 2004.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Choropleth Maps</h2>
+            <p>In 1826 Charles Dupin shaded the departments of France from light to dark by the level of schooling, creating the first <strong>choropleth</strong> map. Choropleths are now everywhere, from election nights to public health dashboards. They are easy to read but carry hidden traps: large areas dominate the eye regardless of how many people live there, every place within an area receives the same shade, and the reader sees classes rather than values. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Choosing Classes</h2>
+            <p>Most choropleths group values into a few classes, and the breaks between classes change the picture. <strong>Equal-interval</strong> classes are easy to understand but leave most areas in one class when data are skewed. <strong>Quantiles</strong> put equal numbers of areas in each class, producing balanced, varied maps that can exaggerate tiny differences. <strong>Natural breaks</strong>, developed from George Jenks’s work, follow gaps in the data. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Studies of epidemiological maps found quantile classes served readers well for comparing map series, but no scheme is neutral. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-mp10-class">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Classification schemes.</strong> The same district incomes shaded three ways. Choose a scheme and number of classes.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Counts and Rates</h2>
+            <p>A map of the number of cases of a disease, customers or crimes in each district mostly shows where people live. To compare places, totals must be <strong>normalised</strong>: divided by population to give rates, by area to give densities, or by a total to give proportions. Rates based on small populations are unstable, swinging widely from year to year, so mappers often smooth them or show confidence intervals. When counts matter, as for planning hospital beds, proportional symbols are better than shading.</p>
+            <figure class="fig" data-fig="fig-mp10-rate">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Counts versus rates.</strong> Disease cases as counts, rates and population. Choose a map.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Drawing the Zones</h2>
+            <p>Data about people are usually reported for zones: census tracts, counties, electoral districts. Stan Openshaw named the consequence the <strong>modifiable areal unit problem</strong>: results change with the size of the zones (the scale effect) and with where their boundaries fall (the zoning effect). <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Averages, rankings and even the sign of correlations can change. The same effect, used deliberately, is gerrymandering: redrawing electoral districts so that one party wins more seats from the same votes.</p>
+            <figure class="fig" data-fig="fig-mp10-maup">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The modifiable areal unit problem.</strong> The same measurements averaged over five zoning schemes. Choose a zoning.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Cartograms</h2>
+            <p>A <strong>cartogram</strong> replaces land area with another quantity. Erwin Raisz described rectangular statistical cartograms in 1934; Danny Dorling popularised circles sized by population, kept near their true positions. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Michael Gastner and Mark Newman’s diffusion method produces continuous cartograms in which regions swell or shrink while staying connected. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Cartograms correct the bias of area in election and population maps, though readers need familiar shapes to find their way.</p>
+            <figure class="fig" data-fig="fig-mp10-carto">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A cartogram.</strong> Election results as an area map and as population circles. Choose a view.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Reading Maps Critically</h2>
+            <p>The historian Brian Harley argued that maps are not mirrors of nature but social documents, shaped by the interests of those who make them: what is named, what is left blank, where the centre lies. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Propaganda maps exploit projections, colours and arrows; advertising maps omit competitors; even well-meant maps reflect choices. A critical reader asks: what is mapped and what is missing, how are the data normalised and classified, what projection and zones were used, and who made the map, for whom? The interactive figures of this series are a way to practise those questions.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Rate</div>
+              <p>A district of 40 000 people has 120 cases. What is the rate per 1000?</p>
+              <details><summary>Show solution</summary>
+              <p>3 per 1000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Small numbers</div>
+              <p>A village of 500 has 3 cases one year and 0 the next. How do the rates per 1000 change?</p>
+              <details><summary>Show solution</summary>
+              <p>From 6 to 0: small populations give unstable rates.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Equal intervals</div>
+              <p>Values range from 10 to 70. What are the breaks for 4 equal-interval classes?</p>
+              <details><summary>Show solution</summary>
+              <p>25, 40, 55.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Quantiles</div>
+              <p>With 48 districts and 4 quantile classes, how many districts are in each?</p>
+              <details><summary>Show solution</summary>
+              <p>12.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Density</div>
+              <p>A county of 2500 km² has 75 000 people. What is its population density?</p>
+              <details><summary>Show solution</summary>
+              <p>30 people per km².</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Cartogram sizes</div>
+              <p>If circle area is proportional to population, how much larger is the radius for a district with 9 times the population?</p>
+              <details><summary>Show solution</summary>
+              <p>√9 = 3 times.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Showing uncertainty.</strong> How can maps display the reliability of each value?</li>
+                <li><strong>Fair districts.</strong> Can algorithms draw electoral boundaries that everyone accepts as fair?</li>
+                <li><strong>Interactive maps.</strong> Do dashboards that let readers change classes reduce or increase confusion?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Make it look poor.</strong> In Figure 3, choose the scheme that makes most districts lightest.</li>
+                <li><strong>Swap the story.</strong> In Figure 4, compare counts and rates.</li>
+                <li><strong>Hide the cluster.</strong> In Figure 5, find the zoning that conceals it best.</li>
+                <li><strong>Who won?</strong> In Figure 6, compare the two views.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Maps are objective. <strong>Reality:</strong> Every map reflects choices.</li>
+                <li><strong>Myth:</strong> A darker area has more of something. <strong>Reality:</strong> It may simply have more people.</li>
+                <li><strong>Myth:</strong> Classes are just a display detail. <strong>Reality:</strong> They can change the story.</li>
+                <li><strong>Myth:</strong> Big areas matter most. <strong>Reality:</strong> Land area is rarely the right weight.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Classification schemes change how a choropleth looks.</li>
+                <li>Map rates or densities, not raw counts, when comparing areas.</li>
+                <li>Zone size and boundaries change results: the modifiable areal unit problem.</li>
+                <li>Cartograms size regions by a quantity such as population.</li>
+                <li>Read every map as an argument: ask what was chosen and why.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Dupin</td>
+                <td style="padding:0.6rem 0.8rem;">1784–1873<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">First choropleth (1826)</td>
+                <td style="padding:0.6rem 0.8rem;">Shaded French departments by schooling.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Erwin Raisz</td>
+                <td style="padding:0.6rem 0.8rem;">1893–1968<br>Hungary/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Statistical cartograms</td>
+                <td style="padding:0.6rem 0.8rem;">Described rectangular cartograms sized by a variable.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Jenks</td>
+                <td style="padding:0.6rem 0.8rem;">1916–1996<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Natural breaks</td>
+                <td style="padding:0.6rem 0.8rem;">Studied classification for statistical maps.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Brian Harley</td>
+                <td style="padding:0.6rem 0.8rem;">1932–1991<br>England</td>
+                <td style="padding:0.6rem 0.8rem;">Deconstructing the map</td>
+                <td style="padding:0.6rem 0.8rem;">Argued that maps embody power and values.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Mark Monmonier</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">How to Lie with Maps</td>
+                <td style="padding:0.6rem 0.8rem;">Explained how map choices can mislead.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Danny Dorling</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Area cartograms</td>
+                <td style="padding:0.6rem 0.8rem;">Popularised population cartograms of circles.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on how maps mislead.</p>
+            <figure class="fig" data-fig="fig-quiz-mp10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Monmonier, M.</strong> (1991). <em>How to Lie with Maps</em>. Chicago: University of Chicago Press.</li>
+              <li id="ref-2"><strong>Jenks, G. F.</strong> (1967). "The data model concept in statistical mapping." <em>International Yearbook of Cartography</em>, 7: 186–190.</li>
+              <li id="ref-3"><strong>Brewer, C. A. &amp; Pickle, L.</strong> (2002). "Evaluation of methods for classifying epidemiological data on choropleth maps in series." <em>Annals of the Association of American Geographers</em>, 92(4): 662–681.</li>
+              <li id="ref-4"><strong>Openshaw, S.</strong> (1984). <em>The Modifiable Areal Unit Problem</em>. Concepts and Techniques in Modern Geography 38. Norwich: Geo Books.</li>
+              <li id="ref-5"><strong>Dorling, D.</strong> (1996). <em>Area Cartograms: Their Use and Creation</em>. Concepts and Techniques in Modern Geography 59. Norwich: University of East Anglia.</li>
+              <li id="ref-6"><strong>Gastner, M. T. &amp; Newman, M. E. J.</strong> (2004). "Diffusion-based method for producing density-equalizing maps." <em>Proceedings of the National Academy of Sciences</em>, 101(20): 7499–7504.</li>
+              <li id="ref-7"><strong>Harley, J. B.</strong> (1989). "Deconstructing the map." <em>Cartographica</em>, 26(2): 1–20.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="gis-layers-and-spatial-analysis.html">← Part 9: GIS Layers and Spatial Analysis</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/how-maps-mislead.js"></script>
+</body>
+</html>

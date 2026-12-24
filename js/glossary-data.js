@@ -16761,5 +16761,36 @@ window.RNLEARN_GLOSSARY = [
   "Moran’s I",
   "A statistic measuring spatial autocorrelation: positive for clustering, negative for dispersion.",
   []
+ ],
+ [
+  "Quantile classification",
+  "Grouping values into classes that each contain the same number of areas.",
+  [
+   "quantiles"
+  ]
+ ],
+ [
+  "Natural breaks",
+  "Class breaks placed to minimise variation within classes, following gaps in the data.",
+  []
+ ],
+ [
+  "Modifiable areal unit problem",
+  "The dependence of results on the size and boundaries of the zones used to aggregate data.",
+  [
+   "MAUP"
+  ]
+ ],
+ [
+  "Cartogram",
+  "A map in which region sizes represent a quantity such as population rather than land area.",
+  [
+   "cartograms"
+  ]
+ ],
+ [
+  "Gerrymandering",
+  "Drawing electoral boundaries to favour one party or group.",
+  []
  ]
 ];
