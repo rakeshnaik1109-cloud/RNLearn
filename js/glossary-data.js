@@ -18017,5 +18017,27 @@ window.RNLEARN_GLOSSARY = [
   "Greatest common divisor",
   "The largest whole number that divides two given numbers exactly.",
   []
+ ],
+ [
+  "Big O notation",
+  "Notation describing how a function, such as running time, grows for large inputs, ignoring constant factors.",
+  [
+   "big O"
+  ]
+ ],
+ [
+  "Time complexity",
+  "How the number of steps an algorithm takes grows with the size of its input.",
+  []
+ ],
+ [
+  "Polynomial time",
+  "Running time bounded by a power of the input size, such as n² or n³; the usual definition of efficient.",
+  []
+ ],
+ [
+  "Doubling experiment",
+  "Estimating an algorithm’s growth rate by timing it as the input size doubles.",
+  []
  ]
 ];
