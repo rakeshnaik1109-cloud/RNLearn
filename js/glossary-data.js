@@ -16947,5 +16947,39 @@ window.RNLEARN_GLOSSARY = [
   "Annual temperature range",
   "The difference between the mean temperatures of the warmest and coldest months.",
   []
+ ],
+ [
+  "Aridity index",
+  "Annual precipitation divided by potential evapotranspiration; low values mean dry climates.",
+  []
+ ],
+ [
+  "Potential evapotranspiration",
+  "The water that would evaporate and transpire from a surface with unlimited water supply.",
+  []
+ ],
+ [
+  "Dryland",
+  "Land with an aridity index below 0.65: arid, semi-arid or dry subhumid.",
+  [
+   "drylands"
+  ]
+ ],
+ [
+  "Barchan",
+  "A crescent-shaped dune with horns pointing downwind.",
+  [
+   "barchans"
+  ]
+ ],
+ [
+  "Saltation",
+  "The hopping movement of sand grains carried by wind or water.",
+  []
+ ],
+ [
+  "Desertification",
+  "Land degradation in drylands caused by climate variations and human activities.",
+  []
  ]
 ];
