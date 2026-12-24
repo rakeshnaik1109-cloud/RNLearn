@@ -18195,5 +18195,33 @@ window.RNLEARN_GLOSSARY = [
   [
    "approximation algorithms"
   ]
+ ],
+ [
+  "P versus NP problem",
+  "The open question of whether every problem whose answers can be checked in polynomial time can also be solved in polynomial time.",
+  [
+   "P versus NP"
+  ]
+ ],
+ [
+  "NP-complete",
+  "Describes problems in NP to which every NP problem can be reduced in polynomial time; the hardest problems in NP.",
+  [
+   "NP-completeness"
+  ]
+ ],
+ [
+  "Travelling salesman problem",
+  "Finding the shortest round trip that visits each of a set of cities exactly once.",
+  [
+   "traveling salesman problem"
+  ]
+ ],
+ [
+  "Boolean satisfiability problem",
+  "Deciding whether true/false values can be assigned to variables to make a logical formula true; the first problem shown NP-complete.",
+  [
+   "satisfiability"
+  ]
  ]
 ];
