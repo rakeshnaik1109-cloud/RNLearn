@@ -16826,5 +16826,40 @@ window.RNLEARN_GLOSSARY = [
    "polar circles",
    "Arctic Circle"
   ]
+ ],
+ [
+  "Hadley cell",
+  "The tropical circulation in which air rises near the equator and sinks near 30° latitude.",
+  [
+   "Hadley cells"
+  ]
+ ],
+ [
+  "Intertropical convergence zone",
+  "The band near the equator where the trade winds meet and air rises in heavy showers.",
+  [
+   "ITCZ"
+  ]
+ ],
+ [
+  "Trade winds",
+  "Steady easterly surface winds blowing toward the equator in the tropics.",
+  [
+   "trades"
+  ]
+ ],
+ [
+  "Jet stream",
+  "A narrow band of strong westerly wind near the tropopause.",
+  [
+   "jet streams"
+  ]
+ ],
+ [
+  "Rossby wave",
+  "A large-scale meander of the westerly winds caused by the change of the Coriolis effect with latitude.",
+  [
+   "Rossby waves"
+  ]
  ]
 ];
