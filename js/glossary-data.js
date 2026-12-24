@@ -18061,5 +18061,29 @@ window.RNLEARN_GLOSSARY = [
   [
    "comparison sorts"
   ]
+ ],
+ [
+  "Recursion",
+  "Solving a problem by having a procedure call itself on smaller instances, down to a simple base case.",
+  [
+   "recursive"
+  ]
+ ],
+ [
+  "Divide and conquer",
+  "An algorithm design strategy that splits a problem into smaller subproblems, solves them recursively and combines the results.",
+  []
+ ],
+ [
+  "Recurrence relation",
+  "An equation that defines a quantity, such as running time, in terms of its values on smaller inputs.",
+  [
+   "recurrence"
+  ]
+ ],
+ [
+  "Karatsuba algorithm",
+  "A divide-and-conquer method for multiplying large numbers with three half-size products instead of four.",
+  []
  ]
 ];

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divide and Conquer — RNLearn</title>
+  <meta name="description" content="Recursion and the Tower of Hanoi, recurrences and the master method, Karatsuba multiplication, powers by repeated squaring, Strassen’s matrices and the fast Fourier transform.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/divide-and-conquer.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Divide and Conquer — RNLearn">
+  <meta property="og:description" content="Recursion and the Tower of Hanoi, recurrences and the master method, Karatsuba multiplication, powers by repeated squaring, Strassen’s matrices and the fast Fourier transform.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/divide-and-conquer.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Divide and Conquer — RNLearn">
+  <meta name="twitter:description" content="Recursion and the Tower of Hanoi, recurrences and the master method, Karatsuba multiplication, powers by repeated squaring, Strassen’s matrices and the fast Fourier transform.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Divide and Conquer",
+    "description": "Recursion and the Tower of Hanoi, recurrences and the master method, Karatsuba multiplication, powers by repeated squaring, Strassen’s matrices and the fast Fourier transform.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/divide-and-conquer.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/electronics-computing.html" class="post-subject-tag" data-subject="electronics-computing">Electronics &amp; Computing</a>
+        </div>
+        <h1 class="article-title">Divide and Conquer</h1>
+        <p class="article-standfirst">
+          Split a problem into smaller copies, solve them, and combine: one idea behind many of the fastest algorithms.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="searching-and-sorting.html">← Part 3: Searching and Sorting</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Smaller Copies of the Same Problem</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Recursion</a></li>
+              <li><a class="toc-link" href="#section-4">4. Divide, Conquer, Combine</a></li>
+              <li><a class="toc-link" href="#section-5">5. Recurrences and the Master Method</a></li>
+              <li><a class="toc-link" href="#section-6">6. Multiplying Faster</a></li>
+              <li><a class="toc-link" href="#section-7">7. Powers by Squaring</a></li>
+              <li><a class="toc-link" href="#section-8">8. Matrices and Signals</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> divide and conquer, the art of solving a problem by solving smaller copies of it. We move the Tower of Hanoi, read recursion trees, multiply numbers the Karatsuba way, and raise numbers to huge powers.</p>
+            <p><strong>You need:</strong> <a href="searching-and-sorting.html">Part 3</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: the Tower of Hanoi, recursion trees, Karatsuba multiplication and fast powers, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Smaller Copies of the Same Problem</h2>
+            <p>Binary search and merge sort share a trick: they split a problem into smaller copies of itself, solve those, and combine the answers. This strategy, divide and conquer, produces some of the fastest algorithms known, for sorting, multiplying numbers and matrices, and transforming signals. Its natural language is recursion, a function that calls itself.</p>
+            <figure class="fig" data-fig="fig-al-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 4 covers divide and conquer. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-al4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Pingala to n log n multiplication, c. 200 BCE to 2019.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Recursion</h2>
+            <p>A recursive solution handles the smallest case directly and reduces every other case to smaller ones. Édouard Lucas’s Tower of Hanoi puzzle is the classic example: moving n discs reduces to moving n − 1 discs twice. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The recursive answer is not only short but optimal, and it shows how quickly 2<sup>n</sup> grows.</p>
+            <figure class="fig" data-fig="fig-al4-hanoi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The Tower of Hanoi.</strong> The recursive solution, move by move. Change the number of discs and step through the moves.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Divide, Conquer, Combine</h2>
+            <p>Divide and conquer has three steps: divide the input into parts, solve each part recursively, and combine the results. Its efficiency depends on how many parts there are, how much smaller they are, and how costly the combining is. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Merge sort divides cheaply and combines with a linear merge; quicksort divides with a linear partition and needs no combining at all.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Recurrences and the Master Method</h2>
+            <p>The running time of a divide-and-conquer algorithm obeys a recurrence such as T(n) = 2T(n/2) + n. Jon Bentley, Dorothea Haken and James Saxe gave a general recipe for such recurrences, now taught as the master method. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> It compares the work done at the top of the recursion tree with the number of leaves at the bottom.</p>
+            <figure class="fig" data-fig="fig-al4-rec">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Recursion trees.</strong> The work at each level of the recursion. Change the number of subproblems, how much smaller they are, and the cost of combining.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Multiplying Faster</h2>
+            <p>Andrey Kolmogorov conjectured that multiplying n-digit numbers needs about n² steps. In 1960 his student Anatoly Karatsuba disproved it with a divide-and-conquer method using three half-size multiplications instead of four. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Faster methods followed, and in 2019 David Harvey and Joris van der Hoeven reached O(n log n), believed to be the best possible. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-al4-kar">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Karatsuba multiplication.</strong> Digit multiplications for the school method and Karatsuba’s. Change the length of the numbers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Powers by Squaring</h2>
+            <p>Computing a large power by repeated squaring takes a number of steps proportional to the number of digits of the exponent rather than its size. Knuth traces the idea back more than two thousand years, and it is essential in modern cryptography. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-al4-pow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Fast powers.</strong> Squarings and multiplications from the binary digits of the exponent. Change the exponent.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Matrices and Signals</h2>
+            <p>Volker Strassen showed that two matrices can be multiplied with seven half-size products instead of eight, giving O(n<sup>2.81</sup>) time. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> James Cooley and John Tukey’s fast Fourier transform splits a signal into even and odd samples, computing its spectrum in O(n log n) rather than O(n²) time; it underlies digital audio, imaging and communications. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Hanoi</div>
+              <p>At one move per second, how long do 20 discs take?</p>
+              <details><summary>Show solution</summary>
+              <p>2<sup>20</sup> − 1 ≈ 1 048 575 s, about 12 days.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Unroll</div>
+              <p>Solve T(n) = T(n/2) + 1 with T(1) = 0 for n = 1 024.</p>
+              <details><summary>Show solution</summary>
+              <p>Ten halvings reach 1, so T(1 024) = 10 = log<sub>2</sub> n.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Master method</div>
+              <p>Solve T(n) = 4T(n/2) + n.</p>
+              <details><summary>Show solution</summary>
+              <p>log<sub>2</sub> 4 = 2 &gt; 1, so the leaves dominate: Θ(n²).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Karatsuba</div>
+              <p>Use Karatsuba’s trick on 12 × 34 with single digits.</p>
+              <details><summary>Show solution</summary>
+              <p>a₁b₁ = 3, a₀b₀ = 8, (1 + 2)(3 + 4) − 3 − 8 = 10. Result 300 + 100 + 8 = 408.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Squaring</div>
+              <p>How many multiplications compute x<sup>64</sup>?</p>
+              <details><summary>Show solution</summary>
+              <p>Six squarings: x², x⁴, x⁸, x¹⁶, x³², x⁶⁴.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Strassen</div>
+              <p>Solve T(n) = 7T(n/2) + n².</p>
+              <details><summary>Show solution</summary>
+              <p>log<sub>2</sub> 7 ≈ 2.81 &gt; 2, so Θ(n<sup>2.81</sup>).</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Matrix multiplication.</strong> Can it be done in about n² time?</li>
+                <li><strong>Practical crossovers.</strong> When do the fastest theoretical methods pay off?</li>
+                <li><strong>Parallelism.</strong> How best to split work across thousands of processors?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Pattern.</strong> In Figure 3, watch how often the smallest disc moves.</li>
+                <li><strong>Balance.</strong> In Figure 4, find settings where every level does the same work.</li>
+                <li><strong>Big numbers.</strong> In Figure 5, find the saving for a billion digits.</li>
+                <li><strong>Worst exponent.</strong> In Figure 6, find exponents needing the most steps.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Recursion is always slow. <strong>Reality:</strong> Many of the fastest algorithms are recursive.</li>
+                <li><strong>Myth:</strong> Multiplication needs n² steps. <strong>Reality:</strong> Karatsuba proved otherwise in 1960.</li>
+                <li><strong>Myth:</strong> Splitting a problem always helps. <strong>Reality:</strong> Only if combining is cheap enough.</li>
+                <li><strong>Myth:</strong> Big powers need many multiplications. <strong>Reality:</strong> Only about twice the number of binary digits.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Divide and conquer: split, solve recursively, combine.</li>
+                <li>Running times follow recurrences like T(n) = aT(n/b) + nᵈ.</li>
+                <li>The master method compares top-level work with the number of leaves.</li>
+                <li>Karatsuba and Strassen save one recursive product to beat the obvious method.</li>
+                <li>Repeated squaring computes powers in O(log n) steps.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Édouard Lucas</td>
+                <td style="padding:0.6rem 0.8rem;">1842–1891<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Tower of Hanoi</td>
+                <td style="padding:0.6rem 0.8rem;">Number theorist who invented the puzzle.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Anatoly Karatsuba</td>
+                <td style="padding:0.6rem 0.8rem;">1937–2008<br>Russia</td>
+                <td style="padding:0.6rem 0.8rem;">Fast multiplication</td>
+                <td style="padding:0.6rem 0.8rem;">Found the first method faster than n².</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Volker Strassen</td>
+                <td style="padding:0.6rem 0.8rem;">Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Matrix multiplication</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that matrices can be multiplied faster than n³.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James Cooley</td>
+                <td style="padding:0.6rem 0.8rem;">1926–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The FFT</td>
+                <td style="padding:0.6rem 0.8rem;">Co-author of the fast Fourier transform.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Tukey</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2000<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The FFT</td>
+                <td style="padding:0.6rem 0.8rem;">Statistician and co-author of the fast Fourier transform.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on divide and conquer.</p>
+            <figure class="fig" data-fig="fig-quiz-al4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Lucas, É.</strong> (1893). <em>Récréations mathématiques</em>, vol. 3. Paris: Gauthier-Villars.</li>
+              <li id="ref-2"><strong>Cormen, T. H., Leiserson, C. E., Rivest, R. L. &amp; Stein, C.</strong> (2009). <em>Introduction to Algorithms</em> (3rd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-3"><strong>Bentley, J. L., Haken, D. &amp; Saxe, J. B.</strong> (1980). "A general method for solving divide-and-conquer recurrences." <em>SIGACT News</em>, 12(3): 36–44.</li>
+              <li id="ref-4"><strong>Karatsuba, A. &amp; Ofman, Yu.</strong> (1962). "Multiplication of many-digital numbers by automatic computers." <em>Proceedings of the USSR Academy of Sciences</em>, 145: 293–294.</li>
+              <li id="ref-5"><strong>Harvey, D. &amp; van der Hoeven, J.</strong> (2021). "Integer multiplication in time O(n log n)." <em>Annals of Mathematics</em>, 193(2): 563–617.</li>
+              <li id="ref-6"><strong>Knuth, D. E.</strong> (1997). <em>The Art of Computer Programming, Volume 2: Seminumerical Algorithms</em> (3rd ed.). Reading, MA: Addison-Wesley.</li>
+              <li id="ref-7"><strong>Strassen, V.</strong> (1969). "Gaussian elimination is not optimal." <em>Numerische Mathematik</em>, 13: 354–356.</li>
+              <li id="ref-8"><strong>Cooley, J. W. &amp; Tukey, J. W.</strong> (1965). "An algorithm for the machine calculation of complex Fourier series." <em>Mathematics of Computation</em>, 19: 297–301.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="searching-and-sorting.html">← Part 3: Searching and Sorting</a>
+    <span>Part 5 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/divide-and-conquer.js"></script>
+</body>
+</html>
