@@ -18499,5 +18499,34 @@ window.RNLEARN_GLOSSARY = [
   "Classifier-free guidance",
   "A technique that steers a conditional diffusion model towards its prompt by extrapolating from its unconditional prediction to its conditional one.",
   []
+ ],
+ [
+  "Network",
+  "A set of nodes (things) joined by links (connections between pairs of them); also called a graph.",
+  [
+   "networks"
+  ]
+ ],
+ [
+  "Degree",
+  "In a network, the number of links attached to a node.",
+  []
+ ],
+ [
+  "Adjacency matrix",
+  "A table describing a network, with an entry for each pair of nodes that is non-zero when they are linked.",
+  []
+ ],
+ [
+  "Clustering coefficient",
+  "The fraction of pairs of a node’s neighbours that are linked to each other, measuring how many triangles a network contains.",
+  []
+ ],
+ [
+  "Random graph",
+  "A network built by a random process, most simply by linking each pair of nodes independently with the same probability.",
+  [
+   "random graphs"
+  ]
  ]
 ];

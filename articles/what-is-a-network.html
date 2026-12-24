@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is a Network? — RNLearn</title>
+  <meta name="description" content="The language of networks: Euler’s bridges, nodes, links and degree, paths, distance and diameter, clustering and triangles, random graphs and real networks.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-is-a-network.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Is a Network? — RNLearn">
+  <meta property="og:description" content="The language of networks: Euler’s bridges, nodes, links and degree, paths, distance and diameter, clustering and triangles, random graphs and real networks.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-is-a-network.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is a Network? — RNLearn">
+  <meta name="twitter:description" content="The language of networks: Euler’s bridges, nodes, links and degree, paths, distance and diameter, clustering and triangles, random graphs and real networks.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What Is a Network?",
+    "description": "The language of networks: Euler’s bridges, nodes, links and degree, paths, distance and diameter, clustering and triangles, random graphs and real networks.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-is-a-network.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">What Is a Network?</h1>
+        <p class="article-standfirst">
+          Friendships, flights, food webs and neurons share one skeleton: things and the connections between them.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 1 of 8)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Dots and Lines</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Euler’s Bridges</a></li>
+              <li><a class="toc-link" href="#section-4">4. Nodes, Links and Degree</a></li>
+              <li><a class="toc-link" href="#section-5">5. Paths and Distance</a></li>
+              <li><a class="toc-link" href="#section-6">6. Clustering and Triangles</a></li>
+              <li><a class="toc-link" href="#section-7">7. Random Networks</a></li>
+              <li><a class="toc-link" href="#section-8">8. Networks Everywhere</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the language of networks. We start with Euler’s bridges, then meet degree, paths and distance, clustering and triangles, random graphs, and the networks found in cells, brains, societies and the internet.</p>
+            <p><strong>You need:</strong> nothing beyond counting; <a href="graphs-and-shortest-paths.html">Algorithms Part 6</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: the bridges of Königsberg, degree in a random network, paths and distance, and clustering, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Dots and Lines</h2>
+            <p>Friendships, flights, food webs, power lines, neurons and web pages all have the same skeleton: things, and connections between them. Network science studies that skeleton, asking how the pattern of connections shapes what happens on it, from the spread of a virus to the failure of a power grid. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 1 introduces networks. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-nw1-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Euler’s bridges to hubs, 1736 to 1999.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Euler’s Bridges</h2>
+            <p>The citizens of Königsberg wondered whether they could walk through their city crossing each of its seven bridges exactly once. Leonhard Euler showed that the answer depends only on how many bridges touch each piece of land, not on distances or shapes: the first result of graph theory. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw1-euler">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The bridges of Königsberg.</strong> Land as nodes and bridges as links, with the number of bridges at each. Remove bridges to see when a walk becomes possible.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Nodes, Links and Degree</h2>
+            <p>A network, or graph, is a set of <strong>nodes</strong> joined by <strong>links</strong>. Links may have a direction (one web page links to another) or a weight (the traffic on a road). A node’s <strong>degree</strong> is its number of links. Jacob Moreno’s sociograms of the 1930s were among the first drawings of real social networks. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> A network can also be stored as an <strong>adjacency matrix</strong>, with a 1 in row i, column j when nodes i and j are linked, which is how PageRank treats the web in <a href="linear-algebra-at-work.html">Linear Algebra You Can See</a>.</p>
+            <figure class="fig" data-fig="fig-nw1-deg">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Degree in a random network.</strong> Node size shows degree, with a histogram below. Change the link probability.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Paths and Distance</h2>
+            <p>A path is a sequence of links from one node to another, and the distance is the length of the shortest path. In 1967 Stanley Milgram asked people in the American Midwest to pass a letter, through acquaintances only, towards a stranger in Boston; the letters that arrived took about six steps. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Short distances turn out to be the rule in large networks.</p>
+            <figure class="fig" data-fig="fig-nw1-path">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Paths and distance.</strong> Nodes coloured by their distance from a starting node. Change the start.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Clustering and Triangles</h2>
+            <p>Social networks are full of triangles: two of your friends are likely to know each other. The clustering coefficient measures this. Mark Granovetter argued that the few links between such tight groups, ties to acquaintances, are the ones that bring new information, such as news of jobs. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Duncan Watts and Steven Strogatz found high clustering together with short paths in networks as different as film actors, a power grid and a worm’s nervous system. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <figure class="fig" data-fig="fig-nw1-clust">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Clustering and triangles.</strong> Friend groups compared with the same number of random links. Switch between them.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Random Networks</h2>
+            <p>The simplest model links every pair of nodes independently with the same probability. Paul Erdős and Alfréd Rényi showed that such graphs change suddenly: when the average degree rises past 1, a single giant connected piece appears, holding a fixed fraction of all nodes. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Random graphs have short paths but little clustering, and their degrees bunch around the average, unlike many real networks. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Networks Everywhere</h2>
+            <p>John White and colleagues mapped all the connections among the 302 neurons of the worm <em>C. elegans</em>; <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> the internet, airline routes, protein interactions and scientific citations have since been mapped too. Steven Strogatz surveyed how network structure and the dynamics on it shape each other, <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span> and Albert-László Barabási and Réka Albert explained why many of these networks have hubs, as <a href="scale-free-networks.html">Part 3</a> shows. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Possible links</div>
+              <p>How many links could 20 people have among them?</p>
+              <details><summary>Show solution</summary>
+              <p>20 × 19 / 2 = 190.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Average degree</div>
+              <p>A network has 50 nodes and 120 links. What is its average degree?</p>
+              <details><summary>Show solution</summary>
+              <p>2 × 120 / 50 = 4.8.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Handshakes</div>
+              <p>Can a party of 7 people each have shaken hands with exactly 3 others?</p>
+              <details><summary>Show solution</summary>
+              <p>No: the degrees would add up to 21, but the sum must be even (twice the number of handshakes).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Clustering</div>
+              <p>A node has 4 neighbours, and 3 pairs of them are linked. What is its clustering coefficient?</p>
+              <details><summary>Show solution</summary>
+              <p>4 neighbours make 6 pairs; 3/6 = 0.5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: A walk</div>
+              <p>Five places have 2, 4, 3, 2 and 3 bridges. Can one walk cross each bridge once?</p>
+              <details><summary>Show solution</summary>
+              <p>Yes, if the bridges connect everything: exactly two places are odd, so start at one of them and end at the other.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Random links</div>
+              <p>In a random graph of 1001 nodes, with each pair linked with probability 0.002, what is the average degree? Is a giant piece expected?</p>
+              <details><summary>Show solution</summary>
+              <p>1000 × 0.002 = 2, above 1, so yes.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Missing data.</strong> How much do unmapped links distort what we measure?</li>
+                <li><strong>Changing networks.</strong> How to describe networks whose links appear and vanish over time.</li>
+                <li><strong>Beyond pairs.</strong> Interactions among three or more nodes at once.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Bridges.</strong> In Figure 3, find which single bridge removal makes a walk possible.</li>
+                <li><strong>Coming together.</strong> In Figure 4, find the link chance at which most nodes join one piece.</li>
+                <li><strong>Far corners.</strong> In Figure 5, find the starting node with the largest farthest distance.</li>
+                <li><strong>Your network.</strong> Draw your own friends as a network and count its triangles.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A network diagram’s layout carries meaning. <strong>Reality:</strong> Only the links matter; the positions are for display.</li>
+                <li><strong>Myth:</strong> “Six degrees” is a precise law. <strong>Reality:</strong> Milgram’s letters often failed to arrive; the number is rough.</li>
+                <li><strong>Myth:</strong> Close friends matter most for new opportunities. <strong>Reality:</strong> Weak ties often bring new information.</li>
+                <li><strong>Myth:</strong> Random networks look like real ones. <strong>Reality:</strong> Real networks have more triangles and more hubs.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A network is nodes joined by links; degree counts a node’s links.</li>
+                <li>Euler’s bridges showed that only connections matter.</li>
+                <li>Distance is the fewest links on a path; the diameter is the longest distance.</li>
+                <li>Clustering measures how often neighbours are linked.</li>
+                <li>Random graphs gain a giant connected piece once the average degree passes 1.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Leonhard Euler</td>
+                <td style="padding:0.6rem 0.8rem;">1707–1783<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Graph theory</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who solved the bridges of Königsberg problem.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jacob L. Moreno</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1974<br>Romania / United States</td>
+                <td style="padding:0.6rem 0.8rem;">Sociograms</td>
+                <td style="padding:0.6rem 0.8rem;">Psychiatrist who drew early diagrams of social networks.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Paul Erdős</td>
+                <td style="padding:0.6rem 0.8rem;">1913–1996<br>Hungary</td>
+                <td style="padding:0.6rem 0.8rem;">Random graphs</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who, with Rényi, founded random graph theory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alfréd Rényi</td>
+                <td style="padding:0.6rem 0.8rem;">1921–1970<br>Hungary</td>
+                <td style="padding:0.6rem 0.8rem;">Random graphs</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician who, with Erdős, studied how random graphs grow.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Mark Granovetter</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Weak ties</td>
+                <td style="padding:0.6rem 0.8rem;">Sociologist who showed the importance of acquaintances.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on networks.</p>
+            <figure class="fig" data-fig="fig-quiz-nw1">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Newman, M. E. J.</strong> (2018). <em>Networks</em> (2nd ed.). Oxford: Oxford University Press.</li>
+              <li id="ref-2"><strong>Barabási, A.-L.</strong> (2016). <em>Network Science</em>. Cambridge: Cambridge University Press.</li>
+              <li id="ref-3"><strong>Euler, L.</strong> (1741). "Solutio problematis ad geometriam situs pertinentis." <em>Commentarii Academiae Scientiarum Petropolitanae</em>, 8: 128–140.</li>
+              <li id="ref-4"><strong>Moreno, J. L.</strong> (1934). <em>Who Shall Survive?</em> Washington, DC: Nervous and Mental Disease Publishing Co.</li>
+              <li id="ref-5"><strong>Milgram, S.</strong> (1967). "The small world problem." <em>Psychology Today</em>, 1(1): 61–67.</li>
+              <li id="ref-6"><strong>Granovetter, M. S.</strong> (1973). "The strength of weak ties." <em>American Journal of Sociology</em>, 78(6): 1360–1380.</li>
+              <li id="ref-7"><strong>Watts, D. J. &amp; Strogatz, S. H.</strong> (1998). "Collective dynamics of ‘small-world’ networks." <em>Nature</em>, 393: 440–442.</li>
+              <li id="ref-8"><strong>Erdős, P. &amp; Rényi, A.</strong> (1959). "On random graphs I." <em>Publicationes Mathematicae Debrecen</em>, 6: 290–297.</li>
+              <li id="ref-9"><strong>Newman, M. E. J.</strong> (2003). "The structure and function of complex networks." <em>SIAM Review</em>, 45(2): 167–256.</li>
+              <li id="ref-10"><strong>White, J. G., Southgate, E., Thomson, J. N. &amp; Brenner, S.</strong> (1986). "The structure of the nervous system of the nematode <em>Caenorhabditis elegans</em>." <em>Philosophical Transactions of the Royal Society of London B</em>, 314(1165): 1–340.</li>
+              <li id="ref-11"><strong>Strogatz, S. H.</strong> (2001). "Exploring complex networks." <em>Nature</em>, 410: 268–276.</li>
+              <li id="ref-12"><strong>Barabási, A.-L. &amp; Albert, R.</strong> (1999). "Emergence of scaling in random networks." <em>Science</em>, 286(5439): 509–512.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/networks-and-complex-systems.html">Networks and Complex Systems</a> (Part 1 of 8)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <span>Part 2 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/what-is-a-network.js"></script>
+</body>
+</html>
