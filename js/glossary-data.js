@@ -17086,5 +17086,36 @@ window.RNLEARN_GLOSSARY = [
   [
    "podzols"
   ]
+ ],
+ [
+  "Whittaker biome diagram",
+  "A chart placing the world’s biomes by mean annual temperature and precipitation.",
+  []
+ ],
+ [
+  "Velocity of climate change",
+  "The speed at which a given climate moves across the land: warming rate divided by spatial temperature gradient.",
+  [
+   "climate velocity"
+  ]
+ ],
+ [
+  "Range shift",
+  "A change in the geographic area occupied by a species.",
+  [
+   "range shifts"
+  ]
+ ],
+ [
+  "Climax community",
+  "In older theory, the stable vegetation that develops under a region’s climate.",
+  []
+ ],
+ [
+  "Habitat corridor",
+  "A strip of habitat connecting areas so that organisms can move between them.",
+  [
+   "corridors"
+  ]
  ]
 ];
