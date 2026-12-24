@@ -18167,5 +18167,33 @@ window.RNLEARN_GLOSSARY = [
   [
    "Levenshtein distance"
   ]
+ ],
+ [
+  "Greedy algorithm",
+  "An algorithm that builds a solution by repeatedly making the choice that looks best at the moment, without revisiting it.",
+  [
+   "greedy algorithms"
+  ]
+ ],
+ [
+  "Minimum spanning tree",
+  "A set of edges connecting all vertices of a weighted graph with no cycles and the smallest possible total weight.",
+  [
+   "minimum spanning trees"
+  ]
+ ],
+ [
+  "Set cover problem",
+  "Choosing the fewest sets from a collection so that every item is in at least one chosen set; NP-hard.",
+  [
+   "set cover"
+  ]
+ ],
+ [
+  "Approximation algorithm",
+  "A fast algorithm for a hard optimisation problem that is guaranteed to come within a stated factor of the best answer.",
+  [
+   "approximation algorithms"
+  ]
  ]
 ];

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greedy Algorithms — RNLearn</title>
+  <meta name="description" content="Interval scheduling and exchange arguments, Huffman coding, minimum spanning trees from Borůvka to Kruskal and Prim, greedy set cover as an approximation, and matroids.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/greedy-algorithms.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Greedy Algorithms — RNLearn">
+  <meta property="og:description" content="Interval scheduling and exchange arguments, Huffman coding, minimum spanning trees from Borůvka to Kruskal and Prim, greedy set cover as an approximation, and matroids.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/greedy-algorithms.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Greedy Algorithms — RNLearn">
+  <meta name="twitter:description" content="Interval scheduling and exchange arguments, Huffman coding, minimum spanning trees from Borůvka to Kruskal and Prim, greedy set cover as an approximation, and matroids.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Greedy Algorithms",
+    "description": "Interval scheduling and exchange arguments, Huffman coding, minimum spanning trees from Borůvka to Kruskal and Prim, greedy set cover as an approximation, and matroids.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/greedy-algorithms.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/electronics-computing.html" class="post-subject-tag" data-subject="electronics-computing">Electronics &amp; Computing</a>
+        </div>
+        <h1 class="article-title">Greedy Algorithms</h1>
+        <p class="article-standfirst">
+          Always take the best-looking step: sometimes provably optimal, sometimes merely close, and the difference matters.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="dynamic-programming.html">← Part 7: Dynamic Programming</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Take the Best Step Now</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Scheduling</a></li>
+              <li><a class="toc-link" href="#section-4">4. Why Greedy Works, When It Does</a></li>
+              <li><a class="toc-link" href="#section-5">5. Huffman Coding</a></li>
+              <li><a class="toc-link" href="#section-6">6. Minimum Spanning Trees</a></li>
+              <li><a class="toc-link" href="#section-7">7. When Greedy Is Only Close</a></li>
+              <li><a class="toc-link" href="#section-8">8. The Theory of Greed</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> greedy algorithms, which always take the choice that looks best right now. We schedule bookings, build Huffman codes, connect towns with the least cable, and place radio stations, seeing when greed is optimal and when it is only close.</p>
+            <p><strong>You need:</strong> <a href="graphs-and-shortest-paths.html">Part 6</a>; <a href="dynamic-programming.html">Part 7</a> helps.</p>
+            <p><strong>Try:</strong> four interactive figures: interval scheduling, Huffman coding, a minimum spanning tree and set cover, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Take the Best Step Now</h2>
+            <p>A greedy algorithm makes one choice at a time, always the one that looks best at that moment, and never goes back. Such algorithms are simple and fast. Sometimes they are provably optimal; sometimes, as with making change in Part 7, they fail. The skill lies in telling the two apart. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-al-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 8 covers greedy algorithms. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-al8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From Borůvka to greedy set cover, 1926 to 1979.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Scheduling</h2>
+            <p>Given many requests for a single room, accept as many as possible without overlap. Several natural rules fail, but choosing the request that finishes first is always optimal. The proof is an exchange argument: any optimal schedule can be changed, one request at a time, into the greedy one without losing any bookings. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-al8-sched">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Interval scheduling.</strong> Requests accepted by four greedy rules. Choose a rule and generate new requests.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Why Greedy Works, When It Does</h2>
+            <p>A greedy algorithm is optimal when two things hold: some optimal solution begins with the greedy choice, and what remains is a smaller version of the same problem. Proofs usually show that the greedy solution “stays ahead” of any other, or that any other can be exchanged into it. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Without such a proof, a greedy rule is only a heuristic.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Huffman Coding</h2>
+            <p>As a graduate student, David Huffman found the optimal way to give symbols variable-length binary codes: merge the two rarest symbols, and repeat. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Huffman codes appear inside common compression formats for files and images, usually after other steps have found the patterns in the data. The series <a href="signals-and-information.html">Signals and Information</a> explains the limit set by entropy.</p>
+            <figure class="fig" data-fig="fig-al8-huff">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Huffman coding.</strong> The code tree built by merging the rarest symbols. Choose a text.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Minimum Spanning Trees</h2>
+            <p>Otakar Borůvka posed and solved the problem of connecting towns at least cost in 1926, while helping to plan an electricity network for Moravia. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Vojtěch Jarník gave another method in 1930, <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> rediscovered by Robert Prim, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> while Joseph Kruskal’s version sorts all links and adds the shortest that does not close a loop. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> All are greedy, and all are optimal.</p>
+            <figure class="fig" data-fig="fig-al8-mst">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A minimum spanning tree.</strong> Kruskal’s algorithm connecting towns. Move through the links considered and generate new towns.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. When Greedy Is Only Close</h2>
+            <p>For some problems no fast exact algorithm is known, and greedy offers a guaranteed approximation instead. In set cover, choosing the set that covers the most uncovered items each time uses at most about ln n times as many sets as the best solution, as Vašek Chvátal proved. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Such guarantees make greedy methods valuable even where they are not optimal.</p>
+            <figure class="fig" data-fig="fig-al8-cover">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Set cover.</strong> Greedy choice of radio stations to cover villages, compared with the true minimum. Change the range and generate new villages.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. The Theory of Greed</h2>
+            <p>Jack Edmonds showed that the greedy method is guaranteed optimal, for every choice of weights, exactly when the problem has the structure of a matroid, an abstraction of independence that covers spanning trees and many scheduling problems. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> This explains why greedy succeeds for minimum spanning trees but not for the knapsack problem.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Scheduling</div>
+              <p>Requests 9–12, 11–13, 12–14, 13–15. Apply earliest finish.</p>
+              <details><summary>Show solution</summary>
+              <p>Take 9–12, skip 11–13, take 12–14, skip 13–15: two bookings.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Shortest first fails</div>
+              <p>Find requests where shortest first loses.</p>
+              <details><summary>Show solution</summary>
+              <p>1–5, 4–6, 5–10: shortest (4–6) blocks both others, giving 1 instead of 2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Huffman</div>
+              <p>Symbols A 5, B 2, C 1, D 1. Build the code.</p>
+              <details><summary>Show solution</summary>
+              <p>Merge C, D (2); merge with B (4); merge with A (9). Codes A 0, B 10, C 110, D 111: 5 + 4 + 3 + 3 = 15 bits.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Kruskal</div>
+              <p>Edges AB 1, BC 2, AC 3, CD 4, BD 5. Find the MST.</p>
+              <details><summary>Show solution</summary>
+              <p>Take AB, BC; reject AC (loop); take CD. Total 7.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Tree size</div>
+              <p>How many links connect 1 000 towns in a spanning tree?</p>
+              <details><summary>Show solution</summary>
+              <p>999.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Guarantee</div>
+              <p>Set cover with 1 000 items has an optimum of 10 sets. At most how many does greedy use?</p>
+              <details><summary>Show solution</summary>
+              <p>About 10 × ln 1 000 ≈ 69, usually far fewer in practice.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Online choices.</strong> How well can greedy do when requests arrive one at a time?</li>
+                <li><strong>Faster spanning trees.</strong> Is there a simple deterministic linear-time MST algorithm?</li>
+                <li><strong>Approximation limits.</strong> How close to optimal can any fast algorithm get?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Defeat a rule.</strong> In Figure 3, find requests where shortest first loses.</li>
+                <li><strong>Skewed text.</strong> In Figure 4, compare the bits per symbol of each text.</li>
+                <li><strong>Loops.</strong> In Figure 5, watch which links get rejected.</li>
+                <li><strong>Range.</strong> In Figure 6, find a range where greedy needs an extra station.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Greedy algorithms are always wrong. <strong>Reality:</strong> Many are provably optimal.</li>
+                <li><strong>Myth:</strong> Greedy algorithms are always right. <strong>Reality:</strong> Without proof, they are heuristics.</li>
+                <li><strong>Myth:</strong> Any sensible rule will do. <strong>Reality:</strong> Of four natural scheduling rules, only one is optimal.</li>
+                <li><strong>Myth:</strong> An approximation is a guess. <strong>Reality:</strong> It can carry a proven guarantee.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Greedy algorithms commit to the locally best choice.</li>
+                <li>Earliest-finish scheduling, Huffman coding and MSTs are optimal greedy algorithms.</li>
+                <li>Exchange arguments prove optimality; matroids explain it.</li>
+                <li>Greedy set cover is a guaranteed approximation.</li>
+                <li>Always check whether greed is justified.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Otakar Borůvka</td>
+                <td style="padding:0.6rem 0.8rem;">1899–1995<br>Czech Republic</td>
+                <td style="padding:0.6rem 0.8rem;">Spanning trees</td>
+                <td style="padding:0.6rem 0.8rem;">Solved the minimum spanning tree problem for an electricity network.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Huffman</td>
+                <td style="padding:0.6rem 0.8rem;">1925–1999<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Optimal codes</td>
+                <td style="padding:0.6rem 0.8rem;">Invented Huffman coding as a graduate student.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Kruskal</td>
+                <td style="padding:0.6rem 0.8rem;">1928–2010<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Spanning trees</td>
+                <td style="padding:0.6rem 0.8rem;">Gave the edge-sorting MST algorithm.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Prim</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2021<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Spanning trees</td>
+                <td style="padding:0.6rem 0.8rem;">Bell Labs mathematician who grew trees from a vertex.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jack Edmonds</td>
+                <td style="padding:0.6rem 0.8rem;">United States/Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Matroids</td>
+                <td style="padding:0.6rem 0.8rem;">Characterised when greedy algorithms are optimal.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on greedy algorithms.</p>
+            <figure class="fig" data-fig="fig-quiz-al8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Kleinberg, J. &amp; Tardos, É.</strong> (2006). <em>Algorithm Design</em>. Boston, MA: Pearson/Addison-Wesley.</li>
+              <li id="ref-2"><strong>Cormen, T. H., Leiserson, C. E., Rivest, R. L. &amp; Stein, C.</strong> (2009). <em>Introduction to Algorithms</em> (3rd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-3"><strong>Huffman, D. A.</strong> (1952). "A method for the construction of minimum-redundancy codes." <em>Proceedings of the IRE</em>, 40(9): 1098–1101.</li>
+              <li id="ref-4"><strong>Borůvka, O.</strong> (1926). "O jistém problému minimálním." <em>Práce moravské přírodovědecké společnosti</em>, 3: 37–58.</li>
+              <li id="ref-5"><strong>Jarník, V.</strong> (1930). "O jistém problému minimálním." <em>Práce moravské přírodovědecké společnosti</em>, 6: 57–63.</li>
+              <li id="ref-6"><strong>Prim, R. C.</strong> (1957). "Shortest connection networks and some generalizations." <em>Bell System Technical Journal</em>, 36(6): 1389–1401.</li>
+              <li id="ref-7"><strong>Kruskal, J. B.</strong> (1956). "On the shortest spanning subtree of a graph and the traveling salesman problem." <em>Proceedings of the American Mathematical Society</em>, 7(1): 48–50.</li>
+              <li id="ref-8"><strong>Chvátal, V.</strong> (1979). "A greedy heuristic for the set-covering problem." <em>Mathematics of Operations Research</em>, 4(3): 233–235.</li>
+              <li id="ref-9"><strong>Edmonds, J.</strong> (1971). "Matroids and the greedy algorithm." <em>Mathematical Programming</em>, 1: 127–136.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/electronics-computing.html">Electronics & Computing</a> › Series: <a href="../series/algorithms-series.html">Algorithms: How Computers Solve Problems</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="dynamic-programming.html">← Part 7: Dynamic Programming</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/greedy-algorithms.js"></script>
+</body>
+</html>
