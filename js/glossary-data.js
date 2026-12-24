@@ -18350,5 +18350,36 @@ window.RNLEARN_GLOSSARY = [
   [
    "cold start"
   ]
+ ],
+ [
+  "Multi-armed bandit",
+  "A problem of repeatedly choosing among options with unknown reward rates so as to maximise total reward.",
+  [
+   "multi-armed bandits",
+   "bandit problem"
+  ]
+ ],
+ [
+  "Exploration–exploitation trade-off",
+  "The tension between choosing the option that seems best now and trying others to learn more about them.",
+  []
+ ],
+ [
+  "Regret",
+  "In decision making, the reward lost compared with always taking the best action in hindsight.",
+  []
+ ],
+ [
+  "Thompson sampling",
+  "A strategy that chooses each option with the probability, under current beliefs, that it is the best.",
+  []
+ ],
+ [
+  "A/B test",
+  "An experiment comparing two versions by randomly showing each to a share of users and measuring the outcome.",
+  [
+   "A/B testing",
+   "A/B tests"
+  ]
  ]
 ];

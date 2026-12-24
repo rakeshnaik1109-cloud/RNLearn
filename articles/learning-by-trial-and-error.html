@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning by Trial and Error — RNLearn</title>
+  <meta name="description" content="Rewards instead of labels: multi-armed bandits, exploration and exploitation, regret, ε-greedy, UCB and Thompson sampling, and bandits versus A/B tests.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/learning-by-trial-and-error.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Learning by Trial and Error — RNLearn">
+  <meta property="og:description" content="Rewards instead of labels: multi-armed bandits, exploration and exploitation, regret, ε-greedy, UCB and Thompson sampling, and bandits versus A/B tests.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/learning-by-trial-and-error.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learning by Trial and Error — RNLearn">
+  <meta name="twitter:description" content="Rewards instead of labels: multi-armed bandits, exploration and exploitation, regret, ε-greedy, UCB and Thompson sampling, and bandits versus A/B tests.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Learning by Trial and Error",
+    "description": "Rewards instead of labels: multi-armed bandits, exploration and exploitation, regret, ε-greedy, UCB and Thompson sampling, and bandits versus A/B tests.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/learning-by-trial-and-error.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/ai-machine-learning.html" class="post-subject-tag" data-subject="ai-machine-learning">AI &amp; Machine Learning</a>
+        </div>
+        <h1 class="article-title">Learning by Trial and Error</h1>
+        <p class="article-standfirst">
+          Every choice between the familiar and the untried is a gamble between earning now and learning for later.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>5 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="recommender-systems.html">← Part 4: Recommender Systems</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Learning from Rewards</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Explore or Exploit?</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Bandit Problem</a></li>
+              <li><a class="toc-link" href="#section-5">5. How Well Can We Do?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Optimism in the Face of Uncertainty</a></li>
+              <li><a class="toc-link" href="#section-7">7. Thompson Sampling</a></li>
+              <li><a class="toc-link" href="#section-8">8. Bandits at Work</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> learning from rewards rather than examples, starting with the simplest case: repeated choices among options with unknown payoffs. We play slot machines, compare strategies by their regret, watch Thompson sampling’s beliefs sharpen, and set a bandit against an A/B test.</p>
+            <p><strong>You need:</strong> probabilities and averages; <a href="bayesian-inference-from-prior-to-posterior.html">Bayesian updating</a> helps for Section 7.</p>
+            <p><strong>Try:</strong> four interactive figures: slot machines, regret, Thompson sampling and an A/B test, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Learning from Rewards</h2>
+            <p>So far the series has found structure in data without labels. Reinforcement learning goes further: an agent acts, receives rewards, and must discover by trial and error which actions are good. Nobody tells it the right answer, only how well it did. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Animals learn this way too, as <a href="reward-prediction-and-decisions.html">Reward Prediction and Decisions</a> describes.</p>
+            <figure class="fig" data-fig="fig-lw-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 5 begins reinforcement learning with bandits. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-lw5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From clinical trials to news recommendations, 1933 to 2011.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Explore or Exploit?</h2>
+            <p>Choosing a restaurant, a treatment or an advert means balancing two aims: using what you already know (exploiting) and finding out more (exploring). Lean too far either way and you lose. The multi-armed bandit, a row of slot machines with unknown payout rates, is the cleanest model of this trade-off. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-lw5-play">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Play the slot machines.</strong> Four machines with hidden win rates. Pull them yourself, let a strategy play, or reveal the odds.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Bandit Problem</h2>
+            <p>Herbert Robbins framed the sequential design of experiments as a choice among two or more populations, deciding at each step which to sample next so as to gain as much as possible overall. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Performance is measured by regret, the reward lost compared with someone who knew the best arm from the start. The simplest strategies are greedy play and ε-greedy, which explores at random a fixed fraction of the time.</p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. How Well Can We Do?</h2>
+            <p>John Gittins showed that when future rewards are discounted, the optimal policy gives each arm an index computed from its own history, and plays the arm with the highest index. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Tze Leung Lai and Herbert Robbins proved that any good strategy must have regret growing at least like the logarithm of time, and that this rate can be achieved. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Optimism in the Face of Uncertainty</h2>
+            <p>Peter Auer, Nicolò Cesa-Bianchi and Paul Fischer gave simple index rules, such as UCB1, that add to each arm’s average an uncertainty bonus that shrinks as the arm is tried, with guaranteed logarithmic regret at every time, not just in the limit. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Untried arms look attractive until evidence says otherwise.</p>
+            <figure class="fig" data-fig="fig-lw5-regret">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Regret of four strategies.</strong> Cumulative wins lost over 1000 pulls of five arms. Change ε and the gap between the best arms.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Thompson Sampling</h2>
+            <p>The oldest bandit strategy comes from William R. Thompson, who in 1933 proposed choosing between two treatments in proportion to the probability that each is the better one. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> Long neglected, it was shown by Olivier Chapelle and Lihong Li to perform very well in practice, <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> and it is now widely used.</p>
+            <figure class="fig" data-fig="fig-lw5-ts">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Thompson sampling.</strong> Belief curves about three arms, and the random draws that choose each play. Step through the plays.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Bandits at Work</h2>
+            <p>Websites test headlines, layouts and offers with bandits, and contextual bandits choose using information about the visitor: Lihong Li and colleagues used one to select news stories on Yahoo!’s front page. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Bandits are also proposed for adaptive clinical trials, the problem Thompson began with. The trade-off between earning and learning returns in every later part of the series.</p>
+            <figure class="fig" data-fig="fig-lw5-ab">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. An A/B test against a bandit.</strong> Share of visitors shown the better design over time. Change how much better it is.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Regret</div>
+              <p>Best arm pays 0.6, you play an arm paying 0.4 for 100 rounds. Regret?</p>
+              <details><summary>Show solution</summary>
+              <p>100 × 0.2 = 20 expected wins lost.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: ε-greedy</div>
+              <p>With ε = 0.1 and 5 arms, how often is the best arm played once its estimate is highest?</p>
+              <details><summary>Show solution</summary>
+              <p>0.9 + 0.1/5 = 92 % of the time.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Linear regret</div>
+              <p>Why does ε-greedy with fixed ε have regret growing linearly?</p>
+              <details><summary>Show solution</summary>
+              <p>It keeps playing bad arms a fixed fraction ε of the time forever, losing a constant amount per round.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: UCB bonus</div>
+              <p>At t = 100, an arm tried 8 times. UCB1 bonus √(2 ln t / n)?</p>
+              <details><summary>Show solution</summary>
+              <p>√(2 × 4.61/8) ≈ 1.07: large, so it will be tried again.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Beta belief</div>
+              <p>Starting from a flat prior, an arm wins 7 of 10 plays. What is the mean of the beta belief?</p>
+              <details><summary>Show solution</summary>
+              <p>Beta(8, 4): mean 8/12 ≈ 0.67.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: A/B cost</div>
+              <p>10 000 visitors split evenly; A converts 5 %, B 6 %. Conversions lost versus all-B?</p>
+              <details><summary>Show solution</summary>
+              <p>5000 × 0.01 = 50.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Changing worlds.</strong> Bandits whose payouts drift over time.</li>
+                <li><strong>Inference.</strong> Drawing valid conclusions from adaptively collected data.</li>
+                <li><strong>Ethics.</strong> When is adaptive allocation fair to trial participants?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Your strategy.</strong> In Figure 3, play 30 pulls, then reveal: did you find the best?</li>
+                <li><strong>Tuning ε.</strong> In Figure 4, find the ε with the lowest regret.</li>
+                <li><strong>Beliefs.</strong> In Figure 5, watch arm A’s curve stop narrowing once it is abandoned.</li>
+                <li><strong>No difference.</strong> In Figure 6, set the lift to 0 and watch the bandit wander.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Always pick the best so far. <strong>Reality:</strong> Greedy play can lock onto a poor choice.</li>
+                <li><strong>Myth:</strong> Exploration is wasted effort. <strong>Reality:</strong> It buys information that pays later.</li>
+                <li><strong>Myth:</strong> Bandits replace experiments. <strong>Reality:</strong> They earn more but measure less precisely.</li>
+                <li><strong>Myth:</strong> Thompson sampling is new. <strong>Reality:</strong> It dates from 1933.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Reinforcement learning learns from rewards, not labels.</li>
+                <li>Bandits capture the explore–exploit trade-off.</li>
+                <li>Regret measures the cost of learning.</li>
+                <li>UCB and Thompson sampling achieve logarithmic regret.</li>
+                <li>Bandits earn while testing; A/B tests measure more cleanly.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Herbert Robbins</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2001<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Bandits</td>
+                <td style="padding:0.6rem 0.8rem;">Statistician who posed the sequential design problem behind bandits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Gittins</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Index</td>
+                <td style="padding:0.6rem 0.8rem;">Statistician who found the index solution for discounted bandits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Auer</td>
+                <td style="padding:0.6rem 0.8rem;">Austria</td>
+                <td style="padding:0.6rem 0.8rem;">UCB</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist and co-author of the UCB1 analysis.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nicolò Cesa-Bianchi</td>
+                <td style="padding:0.6rem 0.8rem;">Italy</td>
+                <td style="padding:0.6rem 0.8rem;">UCB</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist working on online learning and bandits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Sutton</td>
+                <td style="padding:0.6rem 0.8rem;">Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Reinforcement learning</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneer of reinforcement learning and co-author of its standard textbook.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on bandits and exploration.</p>
+            <figure class="fig" data-fig="fig-quiz-lw5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Sutton, R. S. &amp; Barto, A. G.</strong> (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). Cambridge, MA: MIT Press.</li>
+              <li id="ref-2"><strong>Lattimore, T. &amp; Szepesvári, C.</strong> (2020). <em>Bandit Algorithms</em>. Cambridge: Cambridge University Press.</li>
+              <li id="ref-3"><strong>Robbins, H.</strong> (1952). "Some aspects of the sequential design of experiments." <em>Bulletin of the American Mathematical Society</em>, 58(5): 527–535.</li>
+              <li id="ref-4"><strong>Gittins, J. C.</strong> (1979). "Bandit processes and dynamic allocation indices." <em>Journal of the Royal Statistical Society, Series B</em>, 41(2): 148–177.</li>
+              <li id="ref-5"><strong>Lai, T. L. &amp; Robbins, H.</strong> (1985). "Asymptotically efficient adaptive allocation rules." <em>Advances in Applied Mathematics</em>, 6(1): 4–22.</li>
+              <li id="ref-6"><strong>Auer, P., Cesa-Bianchi, N. &amp; Fischer, P.</strong> (2002). "Finite-time analysis of the multiarmed bandit problem." <em>Machine Learning</em>, 47: 235–256.</li>
+              <li id="ref-7"><strong>Thompson, W. R.</strong> (1933). "On the likelihood that one unknown probability exceeds another in view of the evidence of two samples." <em>Biometrika</em>, 25(3–4): 285–294.</li>
+              <li id="ref-8"><strong>Chapelle, O. &amp; Li, L.</strong> (2011). "An empirical evaluation of Thompson sampling." <em>Advances in Neural Information Processing Systems</em>, 24: 2249–2257.</li>
+              <li id="ref-9"><strong>Li, L., Chu, W., Langford, J. &amp; Schapire, R. E.</strong> (2010). "A contextual-bandit approach to personalized news article recommendation." <em>Proceedings of the 19th International World Wide Web Conference</em>, 661–670.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/ai-machine-learning.html">AI & Machine Learning</a> › Series: <a href="../series/learning-without-a-teacher.html">Learning Without a Teacher</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="recommender-systems.html">← Part 4: Recommender Systems</a>
+    <span>Part 6 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/learning-by-trial-and-error.js"></script>
+</body>
+</html>
