@@ -17598,5 +17598,42 @@ window.RNLEARN_GLOSSARY = [
   "Sustainable drainage",
   "Drainage that stores, slows and infiltrates runoff close to where it falls, such as green roofs and ponds.",
   []
+ ],
+ [
+  "Water table",
+  "The surface below which the ground is saturated with water.",
+  []
+ ],
+ [
+  "Aquifer",
+  "A body of rock or sediment that stores and transmits useful quantities of groundwater.",
+  [
+   "aquifers"
+  ]
+ ],
+ [
+  "Hydraulic conductivity",
+  "A measure of how easily water flows through a porous material.",
+  []
+ ],
+ [
+  "Darcy’s law",
+  "Groundwater flux equals hydraulic conductivity times the hydraulic gradient.",
+  []
+ ],
+ [
+  "Hydraulic head",
+  "The height to which water would rise in a well at a point, which drives groundwater flow.",
+  []
+ ],
+ [
+  "Cone of depression",
+  "The lowering of the water table around a pumping well.",
+  []
+ ],
+ [
+  "Confined aquifer",
+  "An aquifer lying between layers of low permeability, holding water under pressure.",
+  []
  ]
 ];
