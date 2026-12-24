@@ -17682,5 +17682,56 @@ window.RNLEARN_GLOSSARY = [
   "Graded river",
   "A river whose slope and channel are adjusted to carry the load supplied to it.",
   []
+ ],
+ [
+  "Meander",
+  "A loop-like bend in a river channel that grows and migrates over time.",
+  [
+   "meanders",
+   "meandering"
+  ]
+ ],
+ [
+  "Point bar",
+  "A deposit of sediment on the inside of a river bend.",
+  [
+   "point bars"
+  ]
+ ],
+ [
+  "Oxbow lake",
+  "A crescent-shaped lake formed when a meander loop is cut off from the river.",
+  [
+   "oxbow lakes"
+  ]
+ ],
+ [
+  "Sinuosity",
+  "The ratio of a river’s channel length to the straight-line length of its valley.",
+  []
+ ],
+ [
+  "Braided river",
+  "A river that divides around many shifting bars of sediment.",
+  [
+   "braided rivers"
+  ]
+ ],
+ [
+  "Natural levee",
+  "A low ridge of sediment built beside a river channel by overbank floods.",
+  [
+   "natural levees"
+  ]
+ ],
+ [
+  "Avulsion",
+  "The sudden abandonment of a river channel for a new course.",
+  []
+ ],
+ [
+  "Plunge pool",
+  "A deep pool scoured at the foot of a waterfall.",
+  []
  ]
 ];
