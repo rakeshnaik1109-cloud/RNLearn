@@ -17792,5 +17792,27 @@ window.RNLEARN_GLOSSARY = [
   [
    "environmental flows"
   ]
+ ],
+ [
+  "Natural hazard",
+  "A natural process or event, such as an earthquake or flood, that can cause harm to people and property.",
+  [
+   "natural hazards"
+  ]
+ ],
+ [
+  "Disaster risk",
+  "The potential loss of life, injury or damage, determined by hazard, exposure and vulnerability.",
+  []
+ ],
+ [
+  "Pressure and release model",
+  "A model explaining disasters as the meeting of a hazard with vulnerability built up by root causes, dynamic pressures and unsafe conditions.",
+  []
+ ],
+ [
+  "Building back better",
+  "Using recovery after a disaster to rebuild more safely and reduce future risk.",
+  []
  ]
 ];

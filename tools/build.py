@@ -248,6 +248,12 @@ SERIES = {
         "label": "Water on the Land Part",
         "lede": "An eight-part series on water on the land, from the drainage basin, infiltration and runoff to storm hydrographs, groundwater, how rivers work, river landforms, floods and flood risk, and water for people, with interactive figures and worked problems in every part.",
     },
+    "hazards-and-risk-series": {
+        "title": "Hazards and Risk",
+        "parts": 8,
+        "label": "Hazards and Risk Part",
+        "lede": "An eight-part series on natural hazards and disaster risk, from hazard, exposure and vulnerability to earthquake risk, volcanic hazards, tsunamis, tropical cyclones, landslides, droughts and wildfires, and reducing disaster risk, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -744,6 +750,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " People on the Planet: a ten-part series on human geography, from population growth and migration to cities, food and development."
             if any((x.get("series") or {}).get("id") == "water-on-the-land-series" for x in posts):
                 lede += " Water on the Land: an eight-part series on hydrology and rivers, from drainage basins and groundwater to floods and water resources."
+            if any((x.get("series") or {}).get("id") == "hazards-and-risk-series" for x in posts):
+                lede += " Hazards and Risk: an eight-part series on natural hazards, from earthquakes and tsunamis to cyclones, landslides and wildfires, and how to reduce disaster risk."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
