@@ -16657,5 +16657,35 @@ window.RNLEARN_GLOSSARY = [
   "Sine rule",
   "In any triangle, each side divided by the sine of the opposite angle is the same.",
   []
+ ],
+ [
+  "GNSS",
+  "Global navigation satellite system, such as GPS, GLONASS, Galileo or BeiDou.",
+  []
+ ],
+ [
+  "Pseudorange",
+  "A range measured from signal travel time that includes the receiver clock error.",
+  [
+   "pseudoranges"
+  ]
+ ],
+ [
+  "Dilution of precision",
+  "The factor by which satellite geometry amplifies range errors into position errors.",
+  [
+   "DOP",
+   "HDOP"
+  ]
+ ],
+ [
+  "Differential GNSS",
+  "Improving satellite positioning with corrections from a reference station at a known position.",
+  []
+ ],
+ [
+  "Selective Availability",
+  "The deliberate degradation of civil GPS accuracy, switched off in 2000.",
+  []
  ]
 ];

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satellite Navigation and GPS — RNLearn</title>
+  <meta name="description" content="From Sputnik’s Doppler shift to GPS: ranging by timed signals, trilateration, the receiver clock as a fourth unknown, dilution of precision, and relativistic clock corrections.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/satellite-navigation-and-gps.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Satellite Navigation and GPS — RNLearn">
+  <meta property="og:description" content="From Sputnik’s Doppler shift to GPS: ranging by timed signals, trilateration, the receiver clock as a fourth unknown, dilution of precision, and relativistic clock corrections.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/satellite-navigation-and-gps.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Satellite Navigation and GPS — RNLearn">
+  <meta name="twitter:description" content="From Sputnik’s Doppler shift to GPS: ranging by timed signals, trilateration, the receiver clock as a fourth unknown, dilution of precision, and relativistic clock corrections.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Satellite Navigation and GPS",
+    "description": "From Sputnik’s Doppler shift to GPS: ranging by timed signals, trilateration, the receiver clock as a fourth unknown, dilution of precision, and relativistic clock corrections.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-24",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/satellite-navigation-and-gps.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/geography.html" class="post-subject-tag" data-subject="geography">Geography</a>
+        </div>
+        <h1 class="article-title">Satellite Navigation and GPS</h1>
+        <p class="article-standfirst">
+          Your phone finds itself by timing light to a few nanoseconds, and by correcting for Einstein.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-24">24 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="triangulation-and-the-great-surveys.html">← Part 6: Triangulation and the Great Surveys</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Where Am I?</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. From Doppler to Ranges</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Fourth Unknown</a></li>
+              <li><a class="toc-link" href="#section-5">5. Errors and Geometry</a></li>
+              <li><a class="toc-link" href="#section-6">6. Relativity in Orbit</a></li>
+              <li><a class="toc-link" href="#section-7">7. Better Than Metres</a></li>
+              <li><a class="toc-link" href="#section-8">8. Navigation for Everyone</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how a phone knows where it is to within a few metres. We locate a receiver from ranges to beacons, see why the receiver’s clock is a fourth unknown, measure how satellite geometry dilutes precision, and compute the relativistic clock drift that GPS must correct.</p>
+            <p><strong>You need:</strong> <a href="triangulation-and-the-great-surveys.html">Part 6</a>; the speed of light.</p>
+            <p><strong>Try:</strong> four interactive figures: trilateration, the receiver clock error, dilution of precision, and relativity in orbit, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Where Am I?</h2>
+            <p>For most of history, finding your position meant observing the Sun or stars, or reckoning from speed, heading and time. Today a chip costing a few dollars does it continuously, anywhere outdoors on Earth. Global navigation satellite systems (<strong>GNSS</strong>), of which the American GPS was the first fully operational, rest on two ideas: distances can be measured by timing radio signals, and atomic clocks in orbit can keep time to a few nanoseconds.</p>
+            <figure class="fig" data-fig="fig-mp-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> Part 7 closes the section on measuring the land. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mp7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From tracking Sputnik to four global systems, 1957 to 2020.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. From Doppler to Ranges</h2>
+            <p>Days after Sputnik’s launch in October 1957, William Guier and George Weiffenbach at the Johns Hopkins Applied Physics Laboratory found they could determine its orbit from the Doppler shift of its radio beeps. Their colleague Frank McClure saw that the problem could be inverted: a satellite of known orbit could locate a receiver. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The Navy’s Transit system, operational from 1964, did exactly that for ships and submarines, though a fix took several minutes. GPS replaced Doppler with direct ranging: every satellite transmits precisely timed signals, and the receiver turns travel times into distances.</p>
+            <figure class="fig" data-fig="fig-mp7-tri">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Trilateration.</strong> Range circles from two or three beacons. Choose the number of beacons and change the receiver position and noise.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Fourth Unknown</h2>
+            <p>Light travels 300 m in a microsecond, so ranging to metres requires timing to nanoseconds. The satellites carry atomic clocks, but putting one in every receiver would be impossibly expensive. Instead GPS treats the receiver’s clock error as an unknown, solved alongside the three coordinates. Measured ranges that include this common error are called <strong>pseudoranges</strong>, and four satellites are needed to solve for four unknowns. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The result is that every receiver also becomes an accurate clock, which is why GNSS now synchronises telecommunications networks and financial systems.</p>
+            <figure class="fig" data-fig="fig-mp7-bias">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The receiver clock error.</strong> Pseudorange circles shifted by a clock error. Change the error and solve for it.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Errors and Geometry</h2>
+            <p>Range errors come from the ionosphere and troposphere, which slow the signals; from satellite clock and orbit errors; from signals reflecting off buildings (multipath); and from receiver noise. How these turn into position error depends on geometry, summarised by the <strong>dilution of precision</strong>: widely spread satellites give a low DOP and a sharp fix, while satellites clustered in one part of the sky give a high DOP. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Because a receiver only sees satellites above the horizon, vertical accuracy is usually worse than horizontal.</p>
+            <figure class="fig" data-fig="fig-mp7-dop">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Dilution of precision.</strong> Four satellite directions and the scatter of fixes they produce. Change their spread.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Relativity in Orbit</h2>
+            <p>GPS satellites orbit at about 20 200 km altitude, completing two orbits a day at 3.9 km/s. Two effects change their clock rates relative to clocks on the ground: weaker gravity makes them run faster (general relativity), and their speed makes them run slower (special relativity). The net effect is a gain of about 38 microseconds per day, which would accumulate into kilometres of range error daily if not corrected; the satellite clocks are offset before launch to compensate. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> GPS is thus one of the most practical everyday applications of Einstein’s theories.</p>
+            <figure class="fig" data-fig="fig-mp7-rel">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Relativity in orbit.</strong> Daily clock offsets from gravity and speed against orbit radius. Change the orbit.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Better Than Metres</h2>
+            <p>Many errors are shared by nearby receivers. <strong>Differential</strong> GNSS uses a reference station at a precisely known position to measure and broadcast corrections, giving sub-metre accuracy; aircraft use satellite-based augmentation systems that work in the same way. Surveyors go further by tracking the phase of the carrier wave itself, whose wavelength is about 19 cm, reaching centimetre accuracy in real time. Networks of permanent stations measure the drift of continents and the rise of land after the ice ages, millimetres per year. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Navigation for Everyone</h2>
+            <p>GPS was built for the military. In 1983, after a Korean airliner strayed into Soviet airspace and was shot down, the United States announced that GPS would be available for civil aviation. Civil signals were deliberately degraded by Selective Availability until May 2000, when it was switched off and typical accuracy improved roughly tenfold. Russia’s GLONASS, Europe’s Galileo and China’s BeiDou now also provide global service, and a phone may use satellites from all four at once. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Range from time</div>
+              <p>A signal takes 67.3 ms to arrive. How far away is the satellite?</p>
+              <details><summary>Show solution</summary>
+              <p>0.0673 × 3 × 10⁸ ≈ 20 200 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Timing for 3 m</div>
+              <p>What timing accuracy gives 3 m in range?</p>
+              <details><summary>Show solution</summary>
+              <p>3 / (3 × 10⁸) = 10 ns.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Unknowns</div>
+              <p>A receiver at sea knows its height. How many satellites does it need?</p>
+              <details><summary>Show solution</summary>
+              <p>Three: latitude, longitude and clock error.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: DOP</div>
+              <p>Range errors are 4 m and HDOP is 1.5. What is the typical horizontal error?</p>
+              <details><summary>Show solution</summary>
+              <p>About 6 m.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Relativity</div>
+              <p>A clock gains 38 μs per day. What range error does that produce after one day?</p>
+              <details><summary>Show solution</summary>
+              <p>38 × 10⁻⁶ × 3 × 10⁸ ≈ 11 km.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Carrier phase</div>
+              <p>The GPS L1 frequency is 1575.42 MHz. What is its wavelength?</p>
+              <details><summary>Show solution</summary>
+              <p>3 × 10⁸ / 1.575 × 10⁹ ≈ 19 cm.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Jamming and spoofing.</strong> How can receivers detect fake or blocked signals?</li>
+                <li><strong>Indoors and in cities.</strong> What will replace GNSS where the sky is hidden?</li>
+                <li><strong>Dependence.</strong> How resilient are systems that rely on GNSS timing?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Ambiguity.</strong> In Figure 3, choose two beacons and find both intersections.</li>
+                <li><strong>A bad clock.</strong> In Figure 4, set 10 μs and compare the two buttons.</li>
+                <li><strong>Urban canyon.</strong> In Figure 5, squeeze the spread to 40°.</li>
+                <li><strong>Cancellation.</strong> In Figure 6, find the radius where the net offset is zero.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Phones send signals to GPS satellites. <strong>Reality:</strong> GPS is receive-only.</li>
+                <li><strong>Myth:</strong> Three satellites are enough. <strong>Reality:</strong> Four are needed, because of the receiver clock.</li>
+                <li><strong>Myth:</strong> Relativity is irrelevant to daily life. <strong>Reality:</strong> GPS must correct for it.</li>
+                <li><strong>Myth:</strong> GPS accuracy is fixed. <strong>Reality:</strong> It depends on geometry, atmosphere and surroundings.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>GNSS measures ranges by timing signals from satellites with atomic clocks.</li>
+                <li>The receiver clock error is a fourth unknown, so four satellites are needed.</li>
+                <li>Satellite geometry dilutes precision.</li>
+                <li>Relativity makes GPS clocks gain about 38 μs per day, which is corrected.</li>
+                <li>Differential and carrier-phase methods reach sub-metre to centimetre accuracy.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">William Guier</td>
+                <td style="padding:0.6rem 0.8rem;">1926–2011<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Doppler tracking</td>
+                <td style="padding:0.6rem 0.8rem;">Determined Sputnik’s orbit from its Doppler shift.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Weiffenbach</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2003<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Doppler tracking</td>
+                <td style="padding:0.6rem 0.8rem;">Co-discovered the Doppler method that led to Transit.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Frank McClure</td>
+                <td style="padding:0.6rem 0.8rem;">1916–1973<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Transit concept</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed inverting satellite tracking to locate receivers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Bradford Parkinson</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">GPS</td>
+                <td style="padding:0.6rem 0.8rem;">Led the programme that designed GPS.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ivan Getting</td>
+                <td style="padding:0.6rem 0.8rem;">1912–2003<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Satellite navigation</td>
+                <td style="padding:0.6rem 0.8rem;">Championed ranging-based satellite navigation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Roger L. Easton</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2014<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Timation</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneered satellites carrying precise clocks for navigation.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on satellite navigation.</p>
+            <figure class="fig" data-fig="fig-quiz-mp7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Guier, W. H. &amp; Weiffenbach, G. C.</strong> (1998). "Genesis of satellite navigation." <em>Johns Hopkins APL Technical Digest</em>, 19(1): 14–17.</li>
+              <li id="ref-2"><strong>Misra, P. &amp; Enge, P.</strong> (2006). <em>Global Positioning System: Signals, Measurements, and Performance</em>, 2nd ed. Lincoln, MA: Ganga-Jamuna Press.</li>
+              <li id="ref-3"><strong>Langley, R. B.</strong> (1999). "Dilution of precision." <em>GPS World</em>, 10(5): 52–59.</li>
+              <li id="ref-4"><strong>Ashby, N.</strong> (2003). "Relativity in the Global Positioning System." <em>Living Reviews in Relativity</em>, 6: 1.</li>
+              <li id="ref-5"><strong>Parkinson, B. W. &amp; Spilker, J. J. (eds.)</strong> (1996). <em>Global Positioning System: Theory and Applications</em>. Washington, DC: American Institute of Aeronautics and Astronautics.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/geography.html">Geography</a> › Series: <a href="../series/maps-and-mapping-series.html">Maps and Mapping</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="triangulation-and-the-great-surveys.html">← Part 6: Triangulation and the Great Surveys</a>
+    <span>Part 8 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/satellite-navigation-and-gps.js"></script>
+</body>
+</html>
