@@ -18735,5 +18735,68 @@ window.RNLEARN_GLOSSARY = [
   [
    "interdependent network"
   ]
+ ],
+ [
+  "Quantum sensor",
+  "A device that uses a quantum object or a quantum property such as coherence or entanglement to measure a physical quantity.",
+  [
+   "quantum sensors",
+   "quantum sensing"
+  ]
+ ],
+ [
+  "Quantum projection noise",
+  "The random scatter in a measurement that arises because each quantum probe is found in one definite state when measured.",
+  [
+   "projection noise"
+  ]
+ ],
+ [
+  "Sensitivity (quantum sensing)",
+  "The smallest signal a sensor can resolve after one second of measurement, quoted in signal units per root hertz.",
+  []
+ ],
+ [
+  "Pi pulse",
+  "A pulse of resonant radiation that swaps the two states of a two-level system, a half turn on the Bloch sphere.",
+  [
+   "π pulse",
+   "π/2 pulse"
+  ]
+ ],
+ [
+  "Detuning",
+  "The difference between the frequency of the driving radiation and the frequency of the transition it drives.",
+  [
+   "detuned"
+  ]
+ ],
+ [
+  "Quantum phase",
+  "The angle between the parts of a superposition, which turns at a rate set by the energy gap and carries the signal in a quantum sensor.",
+  []
+ ],
+ [
+  "Readout fidelity",
+  "The chance that a measurement reports the state of a quantum probe correctly.",
+  []
+ ],
+ [
+  "Ramsey interferometry",
+  "A measuring method in which two short pulses separated by a free wait turn a frequency difference into interference fringes.",
+  [
+   "Ramsey’s method",
+   "Ramsey interferometer"
+  ]
+ ],
+ [
+  "Fringe contrast",
+  "The size of interference fringes as a fraction of the largest possible, from 0 (none) to 1 (perfect).",
+  []
+ ],
+ [
+  "Phase estimation",
+  "The task of finding an unknown phase as precisely as possible from quantum measurements.",
+  []
  ]
 ];

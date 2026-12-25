@@ -272,6 +272,12 @@ SERIES = {
         "label": "Networks and Complex Systems Part",
         "lede": "An eight-part series on networks and complex systems, from graphs and degree to small worlds, scale-free networks, epidemics on networks, cascades and tipping points, synchronisation, self-organisation, and robust and fragile networks, with interactive figures and worked problems in every part.",
     },
+    "quantum-sensing-series": {
+        "title": "Quantum Sensing",
+        "parts": 10,
+        "label": "Quantum Sensing Part",
+        "lede": "A ten-part series on measuring with atoms and light, from the qubit as a probe, Ramsey interferometry and coherence to atomic clocks, atom interferometers, magnetometers, diamond NV centres, squeezed light in gravitational-wave detectors and the quantum limits of measurement, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -628,17 +634,20 @@ def build_glossary(root_dir, public_posts, files_to_write):
         h = h[a:b] if a >= 0 and b > a else h
         h = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
         texts[p["slug"]] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))
-    lowered = {k: v.lower() for k, v in texts.items()}
+    # Every run of letters in a whole-word match is itself a whole word of the text,
+    # so a set lookup rules out most articles before the regex runs.
+    run_rx = re.compile("[" + letters + "]+")
+    words = {k: set(run_rx.findall(v.lower())) for k, v in texts.items()}
     order = sorted(public_posts, key=lambda p: (list(SERIES).index((p.get("series") or {}).get("id")) if (p.get("series") or {}).get("id") in SERIES else 99, (p.get("series") or {}).get("part", 999), p.get("date", "")))
 
     def appears_in(e):
         forms = sorted([e["term"]] + e.get("forms", []), key=len, reverse=True)
         rx = re.compile("(?<![" + letters + "])(" + "|".join(re.escape(x) for x in forms) + ")(?![" + letters + "])", re.I)
-        low_forms = [x.lower() for x in forms]
+        form_runs = [run_rx.findall(x.lower()) for x in forms]
         found = []
         for p in order:
-            # cheap substring test first; the regex then checks whole-word boundaries
-            if p["slug"] in texts and any(x in lowered[p["slug"]] for x in low_forms) and rx.search(texts[p["slug"]]):
+            w = words.get(p["slug"])
+            if w is not None and any(w.issuperset(r) for r in form_runs) and rx.search(texts[p["slug"]]):
                 part = (p.get("series") or {}).get("part")
                 label = f'{series_meta(p["series"].get("id", ""))["label"]} {part}' if part else p["title"]
                 found.append(f'<a href="articles/{p["slug"]}.html" title="{xml_escape(p["title"])}">{label}</a>')
@@ -776,6 +785,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Learning Without a Teacher: a ten-part series on unsupervised, reinforcement and generative learning, from clustering to Q-learning and diffusion models."
             if any((x.get("series") or {}).get("id") == "networks-and-complex-systems" for x in posts):
                 lede += " Networks and Complex Systems: an eight-part series on networks and complex systems, from small worlds and hubs to epidemics, tipping points and synchronisation."
+            if any((x.get("series") or {}).get("id") == "quantum-sensing-series" for x in posts):
+                lede += " Quantum Sensing: a ten-part series on measuring with atoms and light, from Ramsey fringes and atomic clocks to diamond magnetometers, squeezed light and the Heisenberg limit."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

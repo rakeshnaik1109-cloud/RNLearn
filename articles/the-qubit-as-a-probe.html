@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Qubit as a Probe — RNLearn</title>
+  <meta name="description" content="The Bloch sphere, Rabi oscillations and pulses, how a signal becomes a phase, why phases wrap, and how photon counting reads out the answer.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-qubit-as-a-probe.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Qubit as a Probe — RNLearn">
+  <meta property="og:description" content="The Bloch sphere, Rabi oscillations and pulses, how a signal becomes a phase, why phases wrap, and how photon counting reads out the answer.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-qubit-as-a-probe.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Qubit as a Probe — RNLearn">
+  <meta name="twitter:description" content="The Bloch sphere, Rabi oscillations and pulses, how a signal becomes a phase, why phases wrap, and how photon counting reads out the answer.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Qubit as a Probe",
+    "description": "The Bloch sphere, Rabi oscillations and pulses, how a signal becomes a phase, why phases wrap, and how photon counting reads out the answer.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-qubit-as-a-probe.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Qubit as a Probe</h1>
+        <p class="article-standfirst">
+          A two-level system is the simplest measuring instrument there is: an arrow on a sphere that turns at a rate set by its surroundings.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-sensing-series.html">Quantum Sensing</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-quantum-sensor.html">← Part 1: What Is a Quantum Sensor?</a>
+    <a href="ramsey-interferometry.html">Part 3: Ramsey Interferometry →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Two Levels Are Enough</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Bloch Sphere</a></li>
+              <li><a class="toc-link" href="#section-4">4. Pulses Turn the Arrow</a></li>
+              <li><a class="toc-link" href="#section-5">5. A Signal Becomes a Phase</a></li>
+              <li><a class="toc-link" href="#section-6">6. Reading Out</a></li>
+              <li><a class="toc-link" href="#section-7">7. Poor Readout Still Works</a></li>
+              <li><a class="toc-link" href="#section-8">8. What Makes a Good Probe</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the working parts of a quantum sensor. We picture a two-level system as an arrow on a sphere, turn it with pulses, let a signal rotate it, and read it out by counting photons.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-quantum-sensor.html">Part 1</a>. Sines and cosines help; complex numbers appear only in passing.</p>
+            <p><strong>Try:</strong> four interactive figures: the Bloch sphere, Rabi oscillations, phase that wraps, and photon-count readout, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Two Levels Are Enough</h2>
+            <p>In 1922 Otto Stern and Walther Gerlach sent silver atoms through an uneven magnetic field and saw them land in two groups, not a smear. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> A spin measured along any direction gives one of two answers. A great many sensors rest on systems like this: a spin up or down, an atom in one of two energy levels, a circuit in one of two states.</p>
+            <p>Used for computing, such a system is called a qubit. Used for sensing, it is a probe, and the physics is the same.</p>
+            <figure class="fig" data-fig="fig-qs-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 2. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qs2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From two spots on a plate to near-perfect readout, 1922 to 2008.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Bloch Sphere</h2>
+            <p>Any pure state of a two-level system can be drawn as an arrow from the centre of a sphere to its surface. The poles are the two definite states. Everything else is a superposition, described by two angles: θ, which sets the chance of each outcome, and φ, the phase. Felix Bloch used such a vector for magnetic resonance in 1946, <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> and in 1957 Richard Feynman, Frank Vernon and Robert Hellwarth showed that it fits any two-level system, magnetic or not. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs2-bloch">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The Bloch sphere.</strong> A state and its measurement chances along three directions. Change the two angles.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Pulses Turn the Arrow</h2>
+            <p>Apply radiation at the transition frequency and the arrow turns from one pole towards the other and back. These are Rabi oscillations, from the formula Rabi derived in 1937. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Stopping after a quarter turn (a <strong>π/2 pulse</strong>) leaves an equal superposition; stopping after a half turn (a <strong>π pulse</strong>) swaps the states. If the frequency is slightly wrong, by a <strong>detuning</strong>, the turn is faster but incomplete.</p>
+            <figure class="fig" data-fig="fig-qs2-rabi">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Rabi oscillations.</strong> The chance of flipping against pulse length and against detuning. Change both.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. A Signal Becomes a Phase</h2>
+            <p>Leave the arrow on the equator and it turns around the vertical axis at a rate set by the energy gap. In a frame turning along with the reference oscillator, only the difference shows: a small extra magnetic field B turns an electron spin through a phase φ = 2πγBT in a time T, with γ = 28 Hz per nanotesla. The probe is a clock hand whose speed is the signal.</p>
+            <p>A clock hand has a drawback: it passes the same place on each turn. Beyond a certain phase the reading fits more than one field.</p>
+            <figure class="fig" data-fig="fig-qs2-phase">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Phase that wraps.</strong> The phase gained and the resulting signal against field. Lengthen the sensing time and watch the curve steepen and repeat.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Reading Out</h2>
+            <p>Many probes are read with light. A laser is tuned so that one state scatters photons again and again while the other stays dark. In 1986 three groups used this to watch single trapped ions jump between bright and dark. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> By 2008 Alice Myerson and colleagues could tell the two states of a calcium ion apart with 99.99 % fidelity. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs2-read">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Reading out by counting photons.</strong> Photon counts for the bright and dark states, with the best threshold. Change the two brightnesses.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Poor Readout Still Works</h2>
+            <p>Not every probe can be read in one go. A diamond defect at room temperature yields on average much less than one useful photon per attempt, so the experiment is repeated perhaps a million times and the counts added. Poor readout does not spoil the measurement; it multiplies the noise. Reviews express this as a readout efficiency C between 0 and 1: the uncertainty is 1/C times what perfect readout of the same probes would give. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What Makes a Good Probe</h2>
+            <p>David DiVincenzo’s 2000 checklist for quantum computers asks for well-defined qubits, a way to reset them, long coherence, a set of operations and a way to measure. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> A sensor needs nearly the same list with one change: where a computer’s qubit should ignore everything around it, a probe must respond strongly to one thing and ignore the rest. Finding or engineering that one-sided sensitivity is most of the craft.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Halfway up</div>
+              <p>A state has θ = 60° from |1⟩. What is the chance of finding |1⟩?</p>
+              <details><summary>Show solution</summary>
+              <p>(1 + cos 60°)/2 = 0.75.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Length of a pulse</div>
+              <p>The Rabi frequency is 50 kHz. How long are the π and π/2 pulses?</p>
+              <details><summary>Show solution</summary>
+              <p>A full cycle takes 20 µs, so a π pulse is 10 µs and a π/2 pulse 5 µs.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Off resonance</div>
+              <p>The detuning equals the Rabi frequency. What is the largest chance of flipping?</p>
+              <details><summary>Show solution</summary>
+              <p>1/(1 + 1) = 50 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Phase gained</div>
+              <p>An electron spin senses 10 nT for 5 µs. What phase does it gain?</p>
+              <details><summary>Show solution</summary>
+              <p>28 Hz/nT × 10 nT × 5 × 10<sup>−6</sup> s = 1.4 × 10<sup>−3</sup> turns, about half a degree. Small fields need long times.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Range</div>
+              <p>With T = 100 µs, what field gives a quarter turn?</p>
+              <details><summary>Show solution</summary>
+              <p>B = 1/(4 × 28 × 10<sup>−4</sup>) ≈ 89 nT.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Dark counts</div>
+              <p>The bright state gives 10 photons on average and the dark state none. What is the chance of mistaking bright for dark, calling any photon “bright”?</p>
+              <details><summary>Show solution</summary>
+              <p>e<sup>−10</sup> ≈ 4.5 × 10<sup>−5</sup>.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>More than two levels.</strong> Whether probes with many levels offer practical gains.</li>
+                <li><strong>Better readout at room temperature.</strong> Collecting more light and storing the result in nearby nuclear spins.</li>
+                <li><strong>Quieter control.</strong> Shaping pulses so that errors in strength and frequency cancel.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Invisible phase.</strong> In Figure 3, set θ to 90° and change φ. Which bars move?</li>
+                <li><strong>Name the pulse.</strong> In Figure 4, find the pulse lengths of the π/2, π and 2π pulses.</li>
+                <li><strong>Two answers.</strong> In Figure 5, set 10 µs and find two fields that give the same reading.</li>
+                <li><strong>Overlap.</strong> In Figure 6, lower the bright count until the readout is right only 90 % of the time.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A superposition means the state is secretly one or the other. <strong>Reality:</strong> The phase between the two parts has measurable effects.</li>
+                <li><strong>Myth:</strong> A detuned drive does nothing. <strong>Reality:</strong> It drives a faster, incomplete flip.</li>
+                <li><strong>Myth:</strong> Longer sensing is always better. <strong>Reality:</strong> Range shrinks as sensitivity grows.</li>
+                <li><strong>Myth:</strong> Poor readout makes a sensor useless. <strong>Reality:</strong> It adds noise that repetition can overcome.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A two-level state is an arrow on the Bloch sphere: height sets the chances, the angle around sets the phase.</li>
+                <li>Pulses turn the arrow; π/2 makes a superposition and π swaps the states.</li>
+                <li>A signal turns the arrow around the axis, giving a phase φ = 2πγBT.</li>
+                <li>Longer sensing gives a steeper signal but a smaller unambiguous range.</li>
+                <li>Readout often counts photons, and imperfect readout adds noise.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Otto Stern</td>
+                <td style="padding:0.6rem 0.8rem;">1888–1969<br>Germany/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Stern–Gerlach experiment (1922)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that atomic magnetism takes only certain directions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Walther Gerlach</td>
+                <td style="padding:0.6rem 0.8rem;">1889–1979<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Stern–Gerlach experiment (1922)</td>
+                <td style="padding:0.6rem 0.8rem;">Carried out the splitting of the silver beam.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Felix Bloch</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1983<br>Switzerland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Nuclear induction (1946)</td>
+                <td style="padding:0.6rem 0.8rem;">Described resonance with a turning vector.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Feynman</td>
+                <td style="padding:0.6rem 0.8rem;">1918–1988<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Geometric picture (1957)</td>
+                <td style="padding:0.6rem 0.8rem;">With Vernon and Hellwarth, extended the vector to any two-level system.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David DiVincenzo</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Criteria for qubits (2000)</td>
+                <td style="padding:0.6rem 0.8rem;">Listed what a physical qubit must provide.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the qubit as a probe.</p>
+            <figure class="fig" data-fig="fig-quiz-qs2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Gerlach, W. &amp; Stern, O.</strong> (1922). "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld." <em>Zeitschrift für Physik</em>, 9: 349–352.</li>
+              <li id="ref-2"><strong>Bloch, F.</strong> (1946). "Nuclear induction." <em>Physical Review</em>, 70: 460–474.</li>
+              <li id="ref-3"><strong>Feynman, R. P., Vernon, F. L. &amp; Hellwarth, R. W.</strong> (1957). "Geometrical representation of the Schrödinger equation for solving maser problems." <em>Journal of Applied Physics</em>, 28: 49–52.</li>
+              <li id="ref-4"><strong>Rabi, I. I.</strong> (1937). "Space quantization in a gyrating magnetic field." <em>Physical Review</em>, 51: 652–654.</li>
+              <li id="ref-5"><strong>Nagourney, W., Sandberg, J. &amp; Dehmelt, H.</strong> (1986). "Shelved optical electron amplifier: observation of quantum jumps." <em>Physical Review Letters</em>, 56: 2797–2799.</li>
+              <li id="ref-6"><strong>Myerson, A. H., Szwer, D. J., Webster, S. C., Allcock, D. T. C., Curtis, M. J., Imreh, G., Sherman, J. A., Stacey, D. N., Steane, A. M. &amp; Lucas, D. M.</strong> (2008). "High-fidelity readout of trapped-ion qubits." <em>Physical Review Letters</em>, 100: 200502.</li>
+              <li id="ref-7"><strong>Degen, C. L., Reinhard, F. &amp; Cappellaro, P.</strong> (2017). "Quantum sensing." <em>Reviews of Modern Physics</em>, 89: 035002.</li>
+              <li id="ref-8"><strong>DiVincenzo, D. P.</strong> (2000). "The physical implementation of quantum computation." <em>Fortschritte der Physik</em>, 48: 771–783.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-sensing-series.html">Quantum Sensing</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-quantum-sensor.html">← Part 1: What Is a Quantum Sensor?</a>
+    <a href="ramsey-interferometry.html">Part 3: Ramsey Interferometry →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-qubit-as-a-probe.js"></script>
+</body>
+</html>
