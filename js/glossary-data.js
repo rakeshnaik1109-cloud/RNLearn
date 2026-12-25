@@ -19716,5 +19716,60 @@ window.RNLEARN_GLOSSARY = [
   "Phase problem",
   "The difficulty that detectors record the strength of diffracted waves but not their phase.",
   []
+ ],
+ [
+  "Debye temperature",
+  "The temperature below which the vibrations of a solid begin to freeze. It is high for light atoms with stiff bonds.",
+  [
+   "Debye temperatures"
+  ]
+ ],
+ [
+  "Thermal expansion",
+  "The growth of a solid when it is warmed, caused by the lopsided forces between atoms.",
+  []
+ ],
+ [
+  "Zero-point motion",
+  "The trembling that remains even at absolute zero, required by quantum mechanics.",
+  []
+ ],
+ [
+  "Thermoelectric material",
+  "A material that turns a difference in temperature into electric voltage.",
+  [
+   "thermoelectric materials"
+  ]
+ ],
+ [
+  "Vacancy (crystal)",
+  "An empty place in a crystal where an atom is missing.",
+  []
+ ],
+ [
+  "Dislocation",
+  "A line in a crystal along which the rows of atoms do not fit. Its motion lets metals bend.",
+  [
+   "dislocations"
+  ]
+ ],
+ [
+  "Grain boundary",
+  "The surface where two crystals of different direction meet in a solid.",
+  [
+   "grain boundaries"
+  ]
+ ],
+ [
+  "Work hardening",
+  "The strengthening of a metal by bending or hammering, caused by tangled dislocations.",
+  []
+ ],
+ [
+  "Colour centre",
+  "A flaw in a crystal that absorbs visible light, for example an electron in an empty place.",
+  [
+   "colour centres"
+  ]
  ]
 ];
