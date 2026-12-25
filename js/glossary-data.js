@@ -19310,5 +19310,27 @@ window.RNLEARN_GLOSSARY = [
   "Finite-key analysis",
   "The study of how much secret key can be guaranteed from a limited number of photons.",
   []
+ ],
+ [
+  "Photon-number-splitting attack",
+  "An attack on quantum key distribution in which the eavesdropper keeps one photon from every pulse that contains several.",
+  []
+ ],
+ [
+  "Weak laser pulse",
+  "A laser pulse dimmed until it holds about one photon or less on average.",
+  [
+   "weak laser pulses"
+  ]
+ ],
+ [
+  "Device-independent quantum key distribution",
+  "Quantum key distribution whose security is certified by a Bell test and needs no trust in how the devices work.",
+  []
+ ],
+ [
+  "Monogamy of entanglement",
+  "The rule that two perfectly entangled particles cannot be entangled with a third.",
+  []
  ]
 ];
