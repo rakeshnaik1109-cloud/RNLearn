@@ -269,7 +269,7 @@
 
   /* Series map */
   var SER_PART = 5;
-  var SER_SLUGS = ['secrets-and-how-to-keep-them', 'photons-as-messengers', 'the-bb84-protocol', 'from-raw-bits-to-a-secret-key', 'weak-lasers-and-decoy-states', null, null, null, null, null];
+  var SER_SLUGS = ['secrets-and-how-to-keep-them', 'photons-as-messengers', 'the-bb84-protocol', 'from-raw-bits-to-a-secret-key', 'weak-lasers-and-decoy-states', 'keys-from-entanglement', 'beating-the-distance-limit', 'hacking-quantum-cryptography', 'satellites-and-quantum-networks', 'repeaters-and-the-quantum-internet'];
   var SER_PARTS = [
     ['Secrets and How to Keep Them', 'Ciphers, the one-time pad and the problem of sharing a key.'],
     ['Photons as Messengers', 'Putting a bit on a photon, and losing most of them.'],

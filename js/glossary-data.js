@@ -19369,5 +19369,31 @@ window.RNLEARN_GLOSSARY = [
   "Trojan-horse attack (optical)",
   "An attack that shines light into a quantum device and reads its settings from the reflection.",
   []
+ ],
+ [
+  "Trusted node",
+  "A guarded station in a quantum key distribution network that receives a key and passes it on, and therefore knows it.",
+  [
+   "trusted nodes"
+  ]
+ ],
+ [
+  "Quantum memory",
+  "A device that stores a quantum state, for example of a photon, and releases it later.",
+  [
+   "quantum memories"
+  ]
+ ],
+ [
+  "Entanglement purification",
+  "Making a few highly entangled pairs from many poorer ones by local operations and ordinary messages.",
+  [
+   "purification"
+  ]
+ ],
+ [
+  "Blind quantum computing",
+  "Having a distant quantum computer carry out a task without its owner learning what the task is.",
+  []
  ]
 ];
