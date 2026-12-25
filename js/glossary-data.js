@@ -19270,5 +19270,45 @@ window.RNLEARN_GLOSSARY = [
   "Conjugate bases",
   "Two ways of encoding a quantum state for which reading in one gives completely random results for states prepared in the other.",
   []
+ ],
+ [
+  "BB84",
+  "The first protocol for quantum key distribution, proposed by Charles Bennett and Gilles Brassard in 1984, which uses four polarisation states in two alphabets.",
+  []
+ ],
+ [
+  "Sifting",
+  "The step in quantum key distribution in which the bits measured in the wrong alphabet are discarded.",
+  []
+ ],
+ [
+  "Intercept–resend attack",
+  "An attack in which an eavesdropper measures each photon and sends a replacement.",
+  []
+ ],
+ [
+  "Authentication (cryptography)",
+  "Making sure that a message really comes from the person who claims to have sent it and has not been changed.",
+  []
+ ],
+ [
+  "Privacy amplification",
+  "Turning a long key that is partly known to an eavesdropper into a shorter one about which nobody else knows anything.",
+  []
+ ],
+ [
+  "Parity (of bits)",
+  "Whether the number of 1s in a group of bits is odd or even.",
+  []
+ ],
+ [
+  "Secret key fraction",
+  "The share of the kept bits in quantum key distribution that can be turned into a secret key.",
+  []
+ ],
+ [
+  "Finite-key analysis",
+  "The study of how much secret key can be guaranteed from a limited number of photons.",
+  []
  ]
 ];

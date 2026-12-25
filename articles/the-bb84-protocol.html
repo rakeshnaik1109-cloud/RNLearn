@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The BB84 Protocol — RNLearn</title>
+  <meta name="description" content="The first quantum key distribution protocol, photon by photon: random alphabets, sifting, why an eavesdropper causes errors, and how much she can learn.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-bb84-protocol.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The BB84 Protocol — RNLearn">
+  <meta property="og:description" content="The first quantum key distribution protocol, photon by photon: random alphabets, sifting, why an eavesdropper causes errors, and how much she can learn.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-bb84-protocol.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The BB84 Protocol — RNLearn">
+  <meta name="twitter:description" content="The first quantum key distribution protocol, photon by photon: random alphabets, sifting, why an eavesdropper causes errors, and how much she can learn.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The BB84 Protocol",
+    "description": "The first quantum key distribution protocol, photon by photon: random alphabets, sifting, why an eavesdropper causes errors, and how much she can learn.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-bb84-protocol.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The BB84 Protocol</h1>
+        <p class="article-standfirst">
+          Two alphabets, two coins and a stream of single photons. Anyone who listens in must guess, and one guess in four leaves a mark.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-communication-series.html">Quantum Communication</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="photons-as-messengers.html">← Part 2: Photons as Messengers</a>
+    <a href="from-raw-bits-to-a-secret-key.html">Part 4: From Raw Bits to a Secret Key →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Two Alphabets</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The Protocol</a></li>
+              <li><a class="toc-link" href="#section-4">4. Eve Has to Guess</a></li>
+              <li><a class="toc-link" href="#section-5">5. Catching Her</a></li>
+              <li><a class="toc-link" href="#section-6">6. Why She Can’t Just Copy</a></li>
+              <li><a class="toc-link" href="#section-7">7. How Much Can Eve Know?</a></li>
+              <li><a class="toc-link" href="#section-8">8. What It Does and Doesn’t Do</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the protocol that started it all. We send photons one by one, let Eve try to read them in every possible way, count the errors she leaves, and find the exact error rate at which secrecy ends.</p>
+            <p><strong>You need:</strong> <a href="photons-as-messengers.html">Part 2</a>, for polarisation and the two alphabets.</p>
+            <p><strong>Try:</strong> four interactive figures: the protocol, Eve’s best angle, the chance of catching her, and information against errors, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Two Alphabets</h2>
+            <p>Around 1970 a young physicist, Stephen Wiesner, imagined banknotes that could not be forged. Each would hold a row of trapped photons, polarised in directions known only to the bank. A forger who tried to read them would not know which way to turn the analyser, and would spoil them. Journals turned the paper down, and it appeared only in 1983. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>Charles Bennett knew of the idea and shared it with Gilles Brassard. Storing photons in banknotes was hopeless. But photons are made to travel. In 1984 the two turned unforgeable money into a way of sending keys, <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> now called <strong>BB84</strong> after its authors and year.</p>
+            <figure class="fig" data-fig="fig-qk-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 3. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qk3-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From quantum money to a proof, 1970 to 2000.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The Protocol</h2>
+            <p>Alice wants to share random bits with Bob. For every photon she chooses a random bit and a random alphabet, ✚ or ✕. Bob measures each photon in an alphabet that he too picks at random.</p>
+            <p>Afterwards they announce their alphabets, never the bits, on an open line. Where the alphabets differ, Bob’s result is worthless and both discard it. Where they agree, Bob holds Alice’s bit. Last, they compare a random sample of the bits to see whether anyone has interfered.</p>
+            <figure class="fig" data-fig="fig-qk3-step">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. BB84, photon by photon.</strong> Twelve photons and what becomes of them. Go through the steps, then let Eve listen.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Eve Has to Guess</h2>
+            <p>Suppose Eve catches each photon, measures it and sends Bob a new one. This is the <strong>intercept–resend attack</strong>. She does not know the alphabet either. Half the time she guesses wrong, gets a random result, and sends on a photon in the wrong alphabet. Bob, measuring in the right one, then has an even chance of an error. Half of a half: one kept bit in four is wrong.</p>
+            <p>Could she find a cleverer angle? She can indeed guess the bits better. But the figure shows something remarkable about the errors.</p>
+            <figure class="fig" data-fig="fig-qk3-ang">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. No quiet angle.</strong> Eve’s chance of guessing a bit, and the errors she causes. Turn her analyser.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Catching Her</h2>
+            <p>One error in four is easy to see. Compare thirty bits, and the chance that a full eavesdropper has left no trace is about one in five thousand. Compare two hundred and it is hopeless for her.</p>
+            <p>The order of events matters. Alice and Bob check <em>before</em> they use the key. If Eve has listened, they have lost nothing but time, because the bits she knows were random numbers that will never be used.</p>
+            <figure class="fig" data-fig="fig-qk3-catch">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The chance of going unnoticed.</strong> How it falls as more bits are compared. Change the sample and Eve’s greed.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Why She Can’t Just Copy</h2>
+            <p>Eve’s dream would be to copy each photon, keep one, and wait until the alphabets are announced. Then she could measure every copy correctly. The <strong>no-cloning theorem</strong> of Part 2 rules this out.</p>
+            <p>It is worth seeing why the two alphabets are essential. If Alice used only ✚, Eve could measure in ✚ and send on perfect replacements. If the states can all be told apart, they can be copied. It is only because ✚ and ✕ states overlap that reading leaves a mark.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. How Much Can Eve Know?</h2>
+            <p>In a real link there are always some errors, from dust, drift and dark counts. Alice and Bob cannot tell them from Eve’s work. So they assume the worst: <em>every</em> error is due to her. The question becomes: at a given error rate, how much can she know?</p>
+            <p>For attacks on one photon at a time the answer was found in 1997. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> In 2000 Peter Shor and John Preskill gave a short proof covering every attack that quantum physics allows, even with a quantum computer. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Up to 11 % errors, a secret key can still be distilled.</p>
+            <figure class="fig" data-fig="fig-qk3-info">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Bob against Eve.</strong> What each can know at a given error rate. Change the error rate.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What It Does and Doesn’t Do</h2>
+            <p>In 1989 the first quantum key crossed 32 centimetres of air on a bench. Brassard later joked that the power supplies made a different noise for each setting, so the link was secure against any eavesdropper who happened to be deaf. The full experiment was published in 1992. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> We shall come back to such leaks in Part 8.</p>
+            <p>One condition is easily overlooked. If Eve could take over the open line as well, she could play Bob to Alice and Alice to Bob. So the open messages must be <strong>authenticated</strong>. There is a method for this with perfect security, using a short secret key shared beforehand. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> BB84 therefore turns a short key into a long one. Strictly speaking, it is quantum key <em>growing</em>.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Sifting</div>
+              <p>Alice sends 10 million photons and 1 % reach Bob. How many bits remain after sifting?</p>
+              <details><summary>Show solution</summary>
+              <p>100 000 arrive and about 50 000 are kept.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: By hand</div>
+              <p>Alice sends bits 1, 0, 0, 1 in ✚, ✕, ✕, ✚. Bob measures in ✚, ✚, ✕, ✕. Which bits are kept?</p>
+              <details><summary>Show solution</summary>
+              <p>The first (1) and the third (0).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: One in four</div>
+              <p>Eve measures 40 % of the photons. What error rate does she cause?</p>
+              <details><summary>Show solution</summary>
+              <p>0.4 × 25 % = 10 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Sample</div>
+              <p>How many bits must be compared to catch a full eavesdropper with 99.9 % certainty?</p>
+              <details><summary>Show solution</summary>
+              <p>0.75<sup><em>n</em></sup> = 0.001 gives <em>n</em> ≈ 24.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Eve’s luck</div>
+              <p>Eve uses the ✚ alphabet throughout. How often does she know the kept bit correctly?</p>
+              <details><summary>Show solution</summary>
+              <p>Always for ✚ photons, half the time for ✕: 75 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Secret bits</div>
+              <p>The error rate is 5 %, for which <em>h</em> = 0.286. How many secret bits per kept bit does the bound allow?</p>
+              <details><summary>Show solution</summary>
+              <p>1 − 2 × 0.286 = 0.43.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>More than 11 %?</strong> With two-way processing keys are possible at higher error rates. The exact limit is not known.</li>
+                <li><strong>Fewer or more states.</strong> Protocols with three, six or many states have different strengths.</li>
+                <li><strong>Simpler proofs.</strong> Security proofs that cover every detail of real devices are long, and are still being checked and improved.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>With and without Eve.</strong> In Figure 3, compare the error rates at step 4.</li>
+                <li><strong>Look for a quiet angle.</strong> In Figure 4, try to lower the amber line.</li>
+                <li><strong>A modest thief.</strong> In Figure 5, let Eve measure 10 % and find how many bits reveal her.</li>
+                <li><strong>Play it.</strong> With coins and paper arrows, play Alice, Bob and Eve with two friends for 40 rounds.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Eve can listen if she is careful enough. <strong>Reality:</strong> Any information she gains causes errors, by the laws of quantum physics.</li>
+                <li><strong>Myth:</strong> BB84 stops eavesdropping. <strong>Reality:</strong> It detects it. Eve can always force them to give up.</li>
+                <li><strong>Myth:</strong> The secret message is sent by photons. <strong>Reality:</strong> Only random bits are, and they are used only after the test.</li>
+                <li><strong>Myth:</strong> It needs nothing in advance. <strong>Reality:</strong> A short shared key is needed to make sure who is speaking.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Alice sends random bits in random alphabets, and Bob measures in random alphabets.</li>
+                <li>They keep the bits where the alphabets agree, about half.</li>
+                <li>An eavesdropper who measures everything causes 25 % errors, whatever angle she uses.</li>
+                <li>The error rate limits what Eve can know. Below 11 % a secret key can be made.</li>
+                <li>The open line must be authenticated with a short key shared beforehand.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stephen Wiesner</td>
+                <td style="padding:0.6rem 0.8rem;">1942–2021<br>United States/Israel</td>
+                <td style="padding:0.6rem 0.8rem;">Conjugate coding</td>
+                <td style="padding:0.6rem 0.8rem;">His idea of quantum money inspired the whole field.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Charles Bennett</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">BB84</td>
+                <td style="padding:0.6rem 0.8rem;">Also a discoverer of quantum teleportation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Gilles Brassard</td>
+                <td style="padding:0.6rem 0.8rem;">Canada</td>
+                <td style="padding:0.6rem 0.8rem;">BB84</td>
+                <td style="padding:0.6rem 0.8rem;">Computer scientist who built the protocol with Bennett.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Christopher Fuchs</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Optimal eavesdropping (1997)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied what information costs in disturbance.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Preskill</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Security proof (2000)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave a short proof with Peter Shor.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on BB84.</p>
+            <figure class="fig" data-fig="fig-quiz-qk3">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Wiesner, S.</strong> (1983). "Conjugate coding." <em>ACM SIGACT News</em>, 15(1): 78–88.</li>
+              <li id="ref-2"><strong>Bennett, C. H. &amp; Brassard, G.</strong> (1984). "Quantum cryptography: public key distribution and coin tossing." <em>Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing</em>, Bangalore: 175–179. Reprinted 2014 in <em>Theoretical Computer Science</em>, 560: 7–11.</li>
+              <li id="ref-3"><strong>Fuchs, C. A., Gisin, N., Griffiths, R. B., Niu, C.-S. &amp; Peres, A.</strong> (1997). "Optimal eavesdropping in quantum cryptography. I. Information bound and optimal strategy." <em>Physical Review A</em>, 56: 1163–1172.</li>
+              <li id="ref-4"><strong>Shor, P. W. &amp; Preskill, J.</strong> (2000). "Simple proof of security of the BB84 quantum key distribution protocol." <em>Physical Review Letters</em>, 85: 441–444.</li>
+              <li id="ref-5"><strong>Bennett, C. H., Bessette, F., Brassard, G., Salvail, L. &amp; Smolin, J.</strong> (1992). "Experimental quantum cryptography." <em>Journal of Cryptology</em>, 5: 3–28.</li>
+              <li id="ref-6"><strong>Wegman, M. N. &amp; Carter, J. L.</strong> (1981). "New hash functions and their use in authentication and set equality." <em>Journal of Computer and System Sciences</em>, 22: 265–279.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-communication-series.html">Quantum Communication</a> (Part 3 of 10)</div>
+  <div class="series-banner-links">
+    <a href="photons-as-messengers.html">← Part 2: Photons as Messengers</a>
+    <a href="from-raw-bits-to-a-secret-key.html">Part 4: From Raw Bits to a Secret Key →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-bb84-protocol.js"></script>
+</body>
+</html>
