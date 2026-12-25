@@ -233,7 +233,7 @@
 
   /* Series map */
   var SER_PART = 6;
-  var SER_SLUGS = ['why-solids-hold-together', 'the-order-of-crystals', 'seeing-atoms-with-x-rays', 'the-trembling-lattice', 'flaws-that-matter', 'electrons-in-metals', 'why-some-solids-conduct', null, null, null];
+  var SER_SLUGS = ['why-solids-hold-together', 'the-order-of-crystals', 'seeing-atoms-with-x-rays', 'the-trembling-lattice', 'flaws-that-matter', 'electrons-in-metals', 'why-some-solids-conduct', 'why-iron-is-magnetic', 'electricity-without-resistance', 'new-states-of-matter'];
   var SER_PARTS = [
     ['Why Solids Hold Together', 'The glue between atoms, and how strong it is.'],
     ['The Order of Crystals', 'Few patterns, endless repetition.'],

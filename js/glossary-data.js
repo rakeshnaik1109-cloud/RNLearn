@@ -19823,5 +19823,94 @@ window.RNLEARN_GLOSSARY = [
   [
    "Mott insulators"
   ]
+ ],
+ [
+  "Antiferromagnet",
+  "A solid whose neighbouring spins point against each other, so that nothing is felt outside.",
+  [
+   "antiferromagnets",
+   "antiferromagnetic"
+  ]
+ ],
+ [
+  "Ferrimagnet",
+  "A magnet in which unequal spins oppose each other and leave a remainder, such as magnetite.",
+  [
+   "ferrimagnets"
+  ]
+ ],
+ [
+  "Altermagnet",
+  "A solid whose spins cancel outwards but whose electrons still move differently for each spin.",
+  [
+   "altermagnets"
+  ]
+ ],
+ [
+  "Magnon",
+  "The quantum of a wave in the order of a magnet.",
+  [
+   "magnons"
+  ]
+ ],
+ [
+  "Hysteresis (magnetic)",
+  "The lagging of magnetisation behind the outer field, which gives magnets their memory.",
+  []
+ ],
+ [
+  "Isotope effect (superconductivity)",
+  "The lowering of the transition temperature when the atoms of a metal are heavier.",
+  []
+ ],
+ [
+  "Type-II superconductor",
+  "A superconductor that lets a magnetic field enter in thin threads and withstands strong fields.",
+  [
+   "type-II superconductors"
+  ]
+ ],
+ [
+  "Vortex (superconductor)",
+  "A thread of magnetic field in a superconductor with a current whirling round it.",
+  []
+ ],
+ [
+  "High-temperature superconductor",
+  "A superconductor, often a copper oxide, that works at unusually high temperature, some above liquid nitrogen.",
+  [
+   "high-temperature superconductors"
+  ]
+ ],
+ [
+  "Quantum Hall effect",
+  "The appearance of exact steps in the Hall resistance of a flat electron layer in a strong magnetic field.",
+  []
+ ],
+ [
+  "Landau level",
+  "One of the few energies that electrons in a flat layer may have in a magnetic field.",
+  [
+   "Landau levels"
+  ]
+ ],
+ [
+  "Topological insulator",
+  "A solid that insulates inside but must conduct at its edge or surface.",
+  [
+   "topological insulators"
+  ]
+ ],
+ [
+  "Graphene",
+  "A single layer of carbon atoms in a honeycomb pattern.",
+  []
+ ],
+ [
+  "Moiré pattern",
+  "The large pattern that appears when two fine patterns are laid on each other with a slight twist.",
+  [
+   "moiré patterns"
+  ]
  ]
 ];
