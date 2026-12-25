@@ -19395,5 +19395,74 @@ window.RNLEARN_GLOSSARY = [
   "Blind quantum computing",
   "Having a distant quantum computer carry out a task without its owner learning what the task is.",
   []
+ ],
+ [
+  "Integrated photonics",
+  "Making many optical parts, such as guides, splitters, modulators and detectors, together on one chip.",
+  []
+ ],
+ [
+  "Photonic integrated circuit",
+  "A chip on which light is guided, split, switched and detected.",
+  [
+   "photonic integrated circuits",
+   "photonic chip",
+   "photonic chips"
+  ]
+ ],
+ [
+  "Index contrast",
+  "The difference in refractive index between a light guide and its surroundings.",
+  []
+ ],
+ [
+  "Optical transceiver",
+  "A module that turns electrical data into light and back again.",
+  [
+   "optical transceivers"
+  ]
+ ],
+ [
+  "Optical waveguide",
+  "A structure that leads light along a path because its refractive index is higher than that around it.",
+  [
+   "optical waveguides",
+   "waveguide",
+   "waveguides"
+  ]
+ ],
+ [
+  "Effective index",
+  "The refractive index that a guided wave appears to feel, between that of the core and that of the surroundings.",
+  [
+   "effective indices"
+  ]
+ ],
+ [
+  "Sidewall roughness",
+  "Small ripples in the etched walls of a waveguide, which scatter light out of it.",
+  []
+ ],
+ [
+  "Silicon nitride photonics",
+  "Photonic circuits with guides of silicon nitride, valued for very low loss.",
+  []
+ ],
+ [
+  "Directional coupler",
+  "Two waveguides running so close together that light passes from one to the other.",
+  [
+   "directional couplers"
+  ]
+ ],
+ [
+  "Multimode interference coupler",
+  "A wide, short waveguide in which many modes form images of the input, used to split or combine light.",
+  []
+ ],
+ [
+  "Extinction ratio",
+  "The ratio between the bright and the dark state of an optical switch or signal, usually in decibels.",
+  []
  ]
 ];

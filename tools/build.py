@@ -290,6 +290,12 @@ SERIES = {
         "label": "Quantum Communication Part",
         "lede": "A ten-part series on sending secrets and quantum states with light, from the one-time pad and single photons to the BB84 protocol, privacy amplification, decoy states, entanglement-based keys, twin-field links, hacking, satellites, networks and quantum repeaters, with interactive figures and worked problems in every part.",
     },
+    "photonics-on-a-chip-series": {
+        "title": "Photonics on a Chip",
+        "parts": 10,
+        "label": "Photonics on a Chip Part",
+        "lede": "A ten-part series on guiding, splitting, switching and detecting light on a chip, from waveguides, couplers and ring resonators to grating couplers, modulators, on-chip lasers, fabrication, data-centre links, optical computing and sensors, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -803,6 +809,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Quantum Computing from Scratch: a ten-part series that builds quantum computing step by step, from one qubit to Grover’s and Shor’s algorithms, real hardware and error correction."
             if any((x.get("series") or {}).get("id") == "quantum-communication-series" for x in posts):
                 lede += " Quantum Communication: a ten-part series on sending secrets and quantum states with light, from the one-time pad and BB84 to satellites, quantum repeaters and the quantum internet."
+            if any((x.get("series") or {}).get("id") == "photonics-on-a-chip-series" for x in posts):
+                lede += " Photonics on a Chip: a ten-part series on circuits that run on light, from waveguides and ring resonators to modulators, lasers, data links, optical computing and sensors."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

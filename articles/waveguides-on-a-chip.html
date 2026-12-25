@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waveguides on a Chip — RNLearn</title>
+  <meta name="description" content="How a strip of silicon thinner than the wavelength guides light: modes, the field outside the core, effective index, bends, and why nanometres of roughness matter.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/waveguides-on-a-chip.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Waveguides on a Chip — RNLearn">
+  <meta property="og:description" content="How a strip of silicon thinner than the wavelength guides light: modes, the field outside the core, effective index, bends, and why nanometres of roughness matter.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/waveguides-on-a-chip.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Waveguides on a Chip — RNLearn">
+  <meta name="twitter:description" content="How a strip of silicon thinner than the wavelength guides light: modes, the field outside the core, effective index, bends, and why nanometres of roughness matter.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Waveguides on a Chip",
+    "description": "How a strip of silicon thinner than the wavelength guides light: modes, the field outside the core, effective index, bends, and why nanometres of roughness matter.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/waveguides-on-a-chip.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Waveguides on a Chip</h1>
+        <p class="article-standfirst">
+          A wire for light is a strip of silicon two hundred times thinner than a hair. A good part of the light does not even travel inside it.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/photonics-on-a-chip-series.html">Photonics on a Chip</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="why-put-light-on-a-chip.html">← Part 1: Why Put Light on a Chip?</a>
+    <a href="couplers-and-interferometers.html">Part 3: Couplers and Interferometers →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Light Follows the Water</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Patterns That Fit</a></li>
+              <li><a class="toc-link" href="#section-4">4. A Silicon Wire</a></li>
+              <li><a class="toc-link" href="#section-5">5. Round the Corner</a></li>
+              <li><a class="toc-link" href="#section-6">6. Walls Smooth to a Few Atoms</a></li>
+              <li><a class="toc-link" href="#section-7">7. One Mode, One Polarisation</a></li>
+              <li><a class="toc-link" href="#section-8">8. When Loss Is Everything</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the most basic part of a photonic chip. We watch patterns of light fit into a layer, choose the width of a silicon wire, see how sharply it can turn, and find out why its walls must be smooth to a few atoms.</p>
+            <p><strong>You need:</strong> <a href="why-put-light-on-a-chip.html">Part 1</a>. Some idea of waves helps, for example from <a href="lasers-beams-and-fibres.html">Lasers, Beams and Fibres</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: modes, a silicon wire, bends, and rough walls, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Light Follows the Water</h2>
+            <p>In 1841 Daniel Colladon surprised an audience in Geneva by letting light shine into a jet of water. The light did not go straight on. It followed the curve of the falling water. At the surface it was reflected back again and again, because water has a higher refractive index than air. This is <strong>total internal reflection</strong>.</p>
+            <p>A <strong>waveguide</strong> on a chip works by the same principle, with silicon for water and glass for air. But it is so small, narrower than the wavelength, that one can no longer speak of rays bouncing to and fro. We must treat the light as a wave.</p>
+            <figure class="fig" data-fig="fig-ph-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 2. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ph2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a fountain to quiet guides, 1841 to 2021.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Patterns That Fit</h2>
+            <p>A guitar string can only vibrate in certain patterns. The light in a guide is similar. Only certain patterns across the guide travel along without changing shape. They are called <strong>modes</strong>. The simplest has one hump, the next two humps with opposite signs, and so on. A narrow guide has room for only one.</p>
+            <p>There is one great difference from the string. The wave does not stop at the edge. It reaches a little way into the glass, dying away exponentially. This <strong>evanescent field</strong> carries real light along. It will be the key to couplers, sensors and much else.</p>
+            <figure class="fig" data-fig="fig-ph2-mode">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Modes of a thin layer.</strong> The field across a guide. Choose a mode and change the width and the index.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. A Silicon Wire</h2>
+            <p>The standard guide of silicon photonics is a strip about 450 nanometres wide and 220 nanometres high, on a layer of glass and covered with glass. Such rectangular guides were first calculated by Enrique Marcatili in 1969. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>Two numbers describe it. The <strong>effective index</strong> says how fast the crests of the wave move and how strongly the light is held. The <strong>group index</strong> says how fast a pulse moves. In a silicon wire the group index is above 4, larger than in solid silicon, because the guiding itself changes with colour.</p>
+            <figure class="fig" data-fig="fig-ph2-wire">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Choosing the width.</strong> The effective index of a silicon wire 220 nm high. Change its width and the colour of the light.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Round the Corner</h2>
+            <p>A circuit needs corners. In a bend, the outer part of the wave has further to go and must move faster to keep up. At some distance it would have to outrun light in glass. It cannot, and so it breaks away and is lost. Dietrich Marcuse gave the theory in 1971. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>The loss depends exponentially on the radius. That makes for a simple rule: below a certain radius almost everything is lost, above it almost nothing. For a silicon wire it is one or two micrometres. For a fibre it is centimetres.</p>
+            <figure class="fig" data-fig="fig-ph2-bend">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. How sharp may it be?</strong> Light that survives a quarter turn. Choose a material and change the radius.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Walls Smooth to a Few Atoms</h2>
+            <p>Silicon itself is clear for this light. What limits a silicon wire is its shape. The walls are etched, and they come out slightly wavy. Each ripple scatters a little light. Frank Payne and Jonathan Lacey showed that the loss grows with the square of the roughness, with the index contrast, and with the light present at the wall. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <p>In 2004 Yurii Vlasov and Sharee McNab at IBM measured about 3.6 decibels per centimetre in wires 445 by 220 nanometres, and very little in bends. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Production lines now do better, at around one or two. That is ten thousand times or more the loss of a fibre, but a chip is only centimetres long.</p>
+            <figure class="fig" data-fig="fig-ph2-rough">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The price of ripples.</strong> Loss from rough side walls. Change the roughness and the width.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. One Mode, One Polarisation</h2>
+            <p>A designer usually wants just one mode. Light in different modes travels at different speeds, and a signal would arrive smeared out. The height of 220 nanometres became a common standard partly because it allows a single mode vertically.</p>
+            <p>Polarisation matters as well. A flat wire holds light whose field lies in the plane of the chip much better than light whose field stands upright. The two see quite different effective indices. But a fibre delivers light with any polarisation, and it may change from hour to hour. So a receiver chip must split the two and handle each. That is one reason why real chips are more complicated than drawings.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. When Loss Is Everything</h2>
+            <p>Some uses need light to travel metres on a chip, or to circulate thousands of times. Then silicon is not the best choice. In <strong>silicon nitride</strong> the contrast is lower. The light spreads further, the parts are larger, and the ripples count for less. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <p>With wide, very thin guides and careful polishing, losses have been brought down to a fraction of a decibel per <em>metre</em>. A resonator reported in 2021 kept light for hundreds of millions of oscillations. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> There is no best guide, only a best guide for a purpose. Now that we can move light about, the next step is to split it and bring it together again.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Shorter waves</div>
+              <p>Light of 1.55 µm travels with an effective index of 2.4. How long is the wave in the guide?</p>
+              <details><summary>Show solution</summary>
+              <p>0.65 µm.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Slow pulses</div>
+              <p>The group index is 4.2. How long does a pulse need for 1 cm?</p>
+              <details><summary>Show solution</summary>
+              <p>4.2 × 0.01 m / (3 × 10<sup>8</sup> m/s) = 140 ps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Evanescent</div>
+              <p>The field outside falls by a factor e every 0.1 µm. What is left at 0.5 µm?</p>
+              <details><summary>Show solution</summary>
+              <p>e<sup>−5</sup> = 0.7 % of the field, or 0.005 % of the intensity.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Loss</div>
+              <p>A guide loses 2 dB/cm. What share of the light is left after 5 cm?</p>
+              <details><summary>Show solution</summary>
+              <p>10 dB, so a tenth.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Smoother walls</div>
+              <p>Roughness falls from 3 nm to 1 nm. How does the scattering loss change?</p>
+              <details><summary>Show solution</summary>
+              <p>It falls ninefold.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: How many turns?</div>
+              <p>Each 90° bend costs 0.01 dB. How many bends cost 1 dB?</p>
+              <details><summary>Show solution</summary>
+              <p>100.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Smooth and small.</strong> Can silicon wires with the loss of nitride be made on ordinary production lines?</li>
+                <li><strong>Slower light.</strong> Periodic structures slow light greatly. Can that be used without paying too much in loss?</li>
+                <li><strong>Air inside.</strong> Guides with a hollow or slotted core let light travel mostly outside the solid. Where is that worth the trouble?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Count the modes.</strong> In Figure 3, with an index of 2.85, find the width at which a third mode appears.</li>
+                <li><strong>Too thin.</strong> In Figure 3, make the core 0.1 µm wide and see where the light goes.</li>
+                <li><strong>The edge of the cliff.</strong> In Figure 5, find for each material the radius at which half the light gets round.</li>
+                <li><strong>Colladon’s jet.</strong> Make a hole in a clear bottle of water, shine a torch from behind, and catch the light where the jet lands.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The light is all inside the guide. <strong>Reality:</strong> Part of it always travels outside.</li>
+                <li><strong>Myth:</strong> Light bounces along the guide like a ball. <strong>Reality:</strong> In a guide this small only the wave picture works.</li>
+                <li><strong>Myth:</strong> Silicon wires lose light because silicon absorbs it. <strong>Reality:</strong> At these wavelengths nearly all of the loss comes from rough walls.</li>
+                <li><strong>Myth:</strong> Smaller guides are always better. <strong>Reality:</strong> Larger ones with lower contrast lose far less.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A guide holds light because its refractive index is higher than that around it.</li>
+                <li>Only certain patterns, the modes, travel unchanged. A narrow guide has just one.</li>
+                <li>Part of the light runs outside the core, as an evanescent field.</li>
+                <li>Strong contrast allows bends of a few micrometres.</li>
+                <li>Loss comes mostly from wall roughness and grows with its square.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daniel Colladon</td>
+                <td style="padding:0.6rem 0.8rem;">1802–1893<br>Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Light in a water jet (1841)</td>
+                <td style="padding:0.6rem 0.8rem;">Also measured the speed of sound in Lake Geneva.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Tyndall</td>
+                <td style="padding:0.6rem 0.8rem;">1820–1893<br>Ireland/United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Total internal reflection</td>
+                <td style="padding:0.6rem 0.8rem;">Made the water jet famous in his lectures.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Yurii Vlasov</td>
+                <td style="padding:0.6rem 0.8rem;">Russia/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Low-loss silicon wires (2004)</td>
+                <td style="padding:0.6rem 0.8rem;">Led silicon photonics at IBM for many years.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daniel Blumenthal</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Silicon nitride guides</td>
+                <td style="padding:0.6rem 0.8rem;">Works on guides with extremely low loss.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on waveguides.</p>
+            <figure class="fig" data-fig="fig-quiz-ph2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Marcatili, E. A. J.</strong> (1969). "Dielectric rectangular waveguide and directional coupler for integrated optics." <em>Bell System Technical Journal</em>, 48: 2071–2102.</li>
+              <li id="ref-2"><strong>Marcuse, D.</strong> (1971). "Bending losses of the asymmetric slab waveguide." <em>Bell System Technical Journal</em>, 50: 2551–2563.</li>
+              <li id="ref-3"><strong>Payne, F. P. &amp; Lacey, J. P. R.</strong> (1994). "A theoretical analysis of scattering loss from planar optical waveguides." <em>Optical and Quantum Electronics</em>, 26: 977–986.</li>
+              <li id="ref-4"><strong>Vlasov, Y. A. &amp; McNab, S. J.</strong> (2004). "Losses in single-mode silicon-on-insulator strip waveguides and bends." <em>Optics Express</em>, 12: 1622–1631.</li>
+              <li id="ref-5"><strong>Blumenthal, D. J., Heideman, R., Geuzebroek, D., Leinse, A. &amp; Roeloffzen, C.</strong> (2018). "Silicon nitride in silicon photonics." <em>Proceedings of the IEEE</em>, 106: 2209–2231.</li>
+              <li id="ref-6"><strong>Puckett, M. W., Liu, K., Chauhan, N., et al.</strong> (2021). "422 million intrinsic quality factor planar integrated all-waveguide resonator with sub-MHz linewidth." <em>Nature Communications</em>, 12: 934.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/photonics-on-a-chip-series.html">Photonics on a Chip</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="why-put-light-on-a-chip.html">← Part 1: Why Put Light on a Chip?</a>
+    <a href="couplers-and-interferometers.html">Part 3: Couplers and Interferometers →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/waveguides-on-a-chip.js"></script>
+</body>
+</html>
