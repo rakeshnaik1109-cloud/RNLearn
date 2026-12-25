@@ -19101,5 +19101,37 @@ window.RNLEARN_GLOSSARY = [
   [
    "quadratic speed-ups"
   ]
+ ],
+ [
+  "Quantum Fourier transform",
+  "A quantum circuit that replaces the amplitudes of a register by their Fourier transform, turning the spacing of a pattern into the position of peaks.",
+  [
+   "QFT"
+  ]
+ ],
+ [
+  "Quantum phase estimation",
+  "A quantum algorithm that reads the phase an operation gives to one of its eigenstates, one binary digit for each counting qubit.",
+  []
+ ],
+ [
+  "RSA",
+  "A public-key method of encryption, published in 1978, whose security rests on the difficulty of factoring the product of two large primes.",
+  []
+ ],
+ [
+  "Public-key cryptography",
+  "Methods in which a message can be locked with a public key but unlocked only with a secret one.",
+  []
+ ],
+ [
+  "Post-quantum cryptography",
+  "Cryptographic methods for ordinary computers that are believed to resist attack by quantum computers.",
+  []
+ ],
+ [
+  "Period (of a sequence)",
+  "The number of steps after which a repeating sequence starts again.",
+  []
  ]
 ];

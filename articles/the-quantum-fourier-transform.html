@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Quantum Fourier Transform — RNLearn</title>
+  <meta name="description" content="How a few hundred gates find the rhythm hidden in a billion amplitudes: the quantum Fourier transform, its circuit, its catch, and quantum phase estimation.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-fourier-transform.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Quantum Fourier Transform — RNLearn">
+  <meta property="og:description" content="How a few hundred gates find the rhythm hidden in a billion amplitudes: the quantum Fourier transform, its circuit, its catch, and quantum phase estimation.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-fourier-transform.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Quantum Fourier Transform — RNLearn">
+  <meta name="twitter:description" content="How a few hundred gates find the rhythm hidden in a billion amplitudes: the quantum Fourier transform, its circuit, its catch, and quantum phase estimation.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Quantum Fourier Transform",
+    "description": "How a few hundred gates find the rhythm hidden in a billion amplitudes: the quantum Fourier transform, its circuit, its catch, and quantum phase estimation.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-fourier-transform.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Quantum Fourier Transform</h1>
+        <p class="article-standfirst">
+          Behind the most powerful quantum algorithms is one circuit. It finds hidden rhythms, and it turns a phase, which cannot be seen, into a number that can.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="grovers-search.html">← Part 5: Grover’s Search</a>
+    <a href="shors-algorithm.html">Part 7: Shor’s Algorithm →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Hidden Rhythms</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Spacing Becomes Position</a></li>
+              <li><a class="toc-link" href="#section-4">4. Numbers as Clock Hands</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Circuit</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Catch</a></li>
+              <li><a class="toc-link" href="#section-7">7. Reading a Phase</a></li>
+              <li><a class="toc-link" href="#section-8">8. What It Is Good For</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the engine of the great quantum algorithms. We turn spacing into position, picture numbers as clock hands, build the circuit, face the problem of reading it out, and use it to measure a phase digit by digit.</p>
+            <p><strong>You need:</strong> <a href="the-first-quantum-algorithms.html">Part 4</a>. <a href="fourier-transform-and-fft.html">The Fourier Transform</a> explains the classical idea.</p>
+            <p><strong>Try:</strong> four interactive figures: spacing in and out, numbers as dials, the circuit, and phase estimation, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Hidden Rhythms</h2>
+            <p>Play a chord and your ear picks out its notes. It is doing what Joseph Fourier described two centuries ago: splitting a complicated signal into simple waves. The <strong>Fourier transform</strong> takes a list of values and tells you how much of each rhythm it contains.</p>
+            <p>The Hadamards of Part 4 did something similar for patterns of plus and minus signs. The quantum Fourier transform, or QFT, does it for repeating patterns of any spacing. That is what we need to find the period of a sequence of numbers, and with it, in Part 7, to break codes.</p>
+            <figure class="fig" data-fig="fig-qc-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 6. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qc6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From heat to hidden periods, 1822 to 2009.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Spacing Becomes Position</h2>
+            <p>Take <em>n</em> qubits, with <em>N</em> = 2<sup><em>n</em></sup> amplitudes. The QFT treats that list of amplitudes as a signal and replaces it by its Fourier transform. If the amplitudes have peaks every <em>r</em> places, the result has peaks every <em>N</em>/<em>r</em> places.</p>
+            <p>The most useful property is what it ignores. Slide the whole input pattern sideways and only the phases of the output change, not the chances. So the result tells us the spacing and forgets the starting point.</p>
+            <figure class="fig" data-fig="fig-qc6-four">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A comb in, a comb out.</strong> Chances before and after the transform. Change the spacing, then the shift.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Numbers as Clock Hands</h2>
+            <p>What does the QFT do to a single number? It spreads it over all <em>N</em> results with equal chances, so the number seems to vanish. In fact it is now written in the phases, and in a very orderly way.</p>
+            <p>Think of each qubit as a dial. One turns half a turn for every unit of the number, the next a quarter, the next an eighth. Coarse and fine hands together give the number exactly, much as an hour and a minute hand give the time.</p>
+            <figure class="fig" data-fig="fig-qc6-dials">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A number written in directions.</strong> Four qubits after the transform. Change the number.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Circuit</h2>
+            <p>Don Coppersmith worked out the efficient circuit in 1994. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Each qubit gets a Hadamard, then small phase turns controlled by the qubits after it, which add the finer part of its angle. That makes about <em>n</em>²/2 gates.</p>
+            <p>The classical <strong>fast Fourier transform</strong>, published by James Cooley and John Tukey in 1965 and used in nearly every electronic device, needs about <em>n</em>2<sup><em>n</em></sup> steps for the same list. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The two circuits are close relatives. The quantum one gains because each gate acts on all the amplitudes together. In 2001 a group ran it on three nuclear spins. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-qc6-circ">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The circuit.</strong> Hadamards, controlled phases and swaps. Add qubits.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Catch</h2>
+            <p>Does this make quantum computers wonderful for sound and images? No, for two reasons. The result is a list of amplitudes, and measuring gives only a single random sample from it. And putting an ordinary list of a billion numbers into the amplitudes in the first place would take about a billion steps.</p>
+            <p>The QFT helps only when a quantum program itself creates the pattern and when one sample, or a few, is all we need. A hidden period is exactly such a case: any peak gives a clue about the spacing.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Reading a Phase</h2>
+            <p>Many quantum operations have special states, called <strong>eigenstates</strong>, that they leave unchanged except for a phase. That phase often contains just what we want to know, such as an energy. How can it be read?</p>
+            <p>Alexei Kitaev showed how in 1995. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Take a set of counting qubits. Use the first to control one application of the operation, the second two, the third four, and so on. By kickback, each counting qubit turns by its share of the phase, and we have our clock hands. A reversed QFT reads the clock. This is <strong>quantum phase estimation</strong>.</p>
+            <figure class="fig" data-fig="fig-qc6-pe">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Phase estimation.</strong> The chance of each estimate. Change the phase and the number of counting qubits.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What It Is Good For</h2>
+            <p>Phase estimation is perhaps the most important single tool in quantum computing. Applied to multiplication by a number, it gives Shor’s algorithm. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Applied to the motion of a molecule, it gives the molecule’s energy, as we shall see in Part 8.</p>
+            <p>In 2009 Aram Harrow, Avinatan Hassidim and Seth Lloyd used it to solve large systems of linear equations, in a certain sense exponentially faster. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> The sense matters: the solution is a quantum state, not a list, and the data must be easy to load. Scott Aaronson’s advice about such algorithms is to read the fine print. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: One qubit</div>
+              <p>Write the QFT of the two amplitudes (<em>a</em>, <em>b</em>).</p>
+              <details><summary>Show solution</summary>
+              <p>(<em>a</em> + <em>b</em>)/√2 and (<em>a</em> − <em>b</em>)/√2: the Hadamard gate.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Spacing</div>
+              <p>On 10 qubits the input has peaks every 32 places. How far apart are the output peaks?</p>
+              <details><summary>Show solution</summary>
+              <p>1024/32 = 32.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Back to the period</div>
+              <p>On 8 qubits the output peaks are 64 apart. What is the input spacing?</p>
+              <details><summary>Show solution</summary>
+              <p>256/64 = 4.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Gate count</div>
+              <p>How many gates (without swaps) for 20 qubits?</p>
+              <details><summary>Show solution</summary>
+              <p>20 × 21/2 = 210.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Binary fractions</div>
+              <p>A phase is 0.101 in binary. What fraction of a turn is it, and how many counting qubits read it exactly?</p>
+              <details><summary>Show solution</summary>
+              <p>½ + ⅛ = 0.625 of a turn. Three qubits.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: The price</div>
+              <p>Phase estimation with 10 counting qubits uses the operation how many times?</p>
+              <details><summary>Show solution</summary>
+              <p>1 + 2 + 4 + … + 512 = 1023.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Loading data.</strong> Whether a practical quantum memory can be built to feed large data sets to such algorithms.</li>
+                <li><strong>Fewer qubits, shorter runs.</strong> How to estimate phases on early machines that cannot run long circuits.</li>
+                <li><strong>Other hidden patterns.</strong> The transform has relatives for other kinds of symmetry, but few have yet led to fast algorithms.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Uncertain spacing.</strong> In Figure 3, compare spacings of 8 and 9. Which gives the cleaner output?</li>
+                <li><strong>Read the clock.</strong> In Figure 4, set a number, look away, and work it out from the dials alone.</li>
+                <li><strong>Half way.</strong> In Figure 6, choose a phase exactly between two answers. What are their chances?</li>
+                <li><strong>Hum.</strong> Use a spectrum app on a phone to see the Fourier transform of your own voice.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The QFT is a faster way to do ordinary Fourier transforms. <strong>Reality:</strong> It changes amplitudes that cannot be read out.</li>
+                <li><strong>Myth:</strong> A phase cannot be measured. <strong>Reality:</strong> Relative phases can, once turned into bits.</li>
+                <li><strong>Myth:</strong> More counting qubits cost nothing. <strong>Reality:</strong> Each doubles the length of the calculation.</li>
+                <li><strong>Myth:</strong> Every input can be loaded at once. <strong>Reality:</strong> Loading arbitrary data can take as long as solving the problem.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>The quantum Fourier transform turns the spacing of a pattern into the position of peaks.</li>
+                <li>It ignores where the pattern starts.</li>
+                <li>It needs only about <em>n</em>²/2 gates for 2<sup><em>n</em></sup> amplitudes.</li>
+                <li>Its output can only be sampled, so it suits problems with a hidden rhythm.</li>
+                <li>Phase estimation reads the phase of an operation, one binary digit per counting qubit.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Joseph Fourier</td>
+                <td style="padding:0.6rem 0.8rem;">1768–1830<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Fourier analysis (1822)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that complicated shapes can be built from waves.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John Tukey</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2000<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Fast Fourier transform (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">Published the fast method with James Cooley.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Don Coppersmith</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">The quantum circuit (1994)</td>
+                <td style="padding:0.6rem 0.8rem;">Found the efficient circuit, with small rotations left out.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alexei Kitaev</td>
+                <td style="padding:0.6rem 0.8rem;">Russia/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Phase estimation (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Gave a general way to read the phase of an operation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Seth Lloyd</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Quantum algorithms</td>
+                <td style="padding:0.6rem 0.8rem;">Worked on simulation and on quantum methods for linear equations.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the quantum Fourier transform.</p>
+            <figure class="fig" data-fig="fig-quiz-qc6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Coppersmith, D.</strong> (1994). "An approximate Fourier transform useful in quantum factoring." IBM Research Report RC19642. Available as arXiv:quant-ph/0201067.</li>
+              <li id="ref-2"><strong>Cooley, J. W. &amp; Tukey, J. W.</strong> (1965). "An algorithm for the machine calculation of complex Fourier series." <em>Mathematics of Computation</em>, 19: 297–301.</li>
+              <li id="ref-3"><strong>Weinstein, Y. S., Pravia, M. A., Fortunato, E. M., Lloyd, S. &amp; Cory, D. G.</strong> (2001). "Implementation of the quantum Fourier transform." <em>Physical Review Letters</em>, 86: 1889–1891.</li>
+              <li id="ref-4"><strong>Kitaev, A. Y.</strong> (1995). "Quantum measurements and the Abelian stabilizer problem." arXiv:quant-ph/9511026.</li>
+              <li id="ref-5"><strong>Shor, P. W.</strong> (1997). "Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer." <em>SIAM Journal on Computing</em>, 26: 1484–1509.</li>
+              <li id="ref-6"><strong>Harrow, A. W., Hassidim, A. &amp; Lloyd, S.</strong> (2009). "Quantum algorithm for linear systems of equations." <em>Physical Review Letters</em>, 103: 150502.</li>
+              <li id="ref-7"><strong>Aaronson, S.</strong> (2015). "Read the fine print." <em>Nature Physics</em>, 11: 291–293.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="grovers-search.html">← Part 5: Grover’s Search</a>
+    <a href="shors-algorithm.html">Part 7: Shor’s Algorithm →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-quantum-fourier-transform.js"></script>
+</body>
+</html>
