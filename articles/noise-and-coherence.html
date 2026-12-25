@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noise and Coherence — RNLearn</title>
+  <meta name="description" content="Why quantum probes forget: T₁, T₂ and T₂*, spin echoes, dynamical decoupling, filter functions that tune a sensor like a radio, and the best sensing time.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-and-coherence.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Noise and Coherence — RNLearn">
+  <meta property="og:description" content="Why quantum probes forget: T₁, T₂ and T₂*, spin echoes, dynamical decoupling, filter functions that tune a sensor like a radio, and the best sensing time.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-and-coherence.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Noise and Coherence — RNLearn">
+  <meta name="twitter:description" content="Why quantum probes forget: T₁, T₂ and T₂*, spin echoes, dynamical decoupling, filter functions that tune a sensor like a radio, and the best sensing time.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Noise and Coherence",
+    "description": "Why quantum probes forget: T₁, T₂ and T₂*, spin echoes, dynamical decoupling, filter functions that tune a sensor like a radio, and the best sensing time.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-and-coherence.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Noise and Coherence</h1>
+        <p class="article-standfirst">
+          A quantum probe can only sense for as long as it remembers its phase. Making it remember longer is half the art of quantum sensing.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>6 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-sensing-series.html">Quantum Sensing</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="ramsey-interferometry.html">← Part 3: Ramsey Interferometry</a>
+    <a href="atomic-clocks.html">Part 5: Atomic Clocks →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Memory Sets the Limit</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Two Kinds of Forgetting</a></li>
+              <li><a class="toc-link" href="#section-4">4. Out of Step</a></li>
+              <li><a class="toc-link" href="#section-5">5. Bringing the Signal Back</a></li>
+              <li><a class="toc-link" href="#section-6">6. Many Pulses</a></li>
+              <li><a class="toc-link" href="#section-7">7. A Tunable Filter</a></li>
+              <li><a class="toc-link" href="#section-8">8. How Long to Sense</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how quantum probes lose their memory and how to protect it. We separate the ways a probe decays, bring lost signals back with an echo, use trains of pulses as a tunable filter, and find how long to sense.</p>
+            <p><strong>You need:</strong> <a href="ramsey-interferometry.html">Part 3</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: dephasing and the echo, coherence curves, filter functions and the best sensing time, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Memory Sets the Limit</h2>
+            <p>The longer a probe senses, the more phase it gains and the finer the measurement. So why not sense for an hour? Because the probe forgets. Stray fields, vibrations and neighbouring atoms disturb the phase, and after a while the reading carries no information about when it started.</p>
+            <p>The time a probe keeps its phase is its <strong>coherence time</strong>. It ranges from microseconds for electron spins in ordinary solids to minutes for some trapped ions and atoms.</p>
+            <figure class="fig" data-fig="fig-qs-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 4. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qs4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From two relaxation times to a quantum lock-in, 1946 to 2011.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Two Kinds of Forgetting</h2>
+            <p>Felix Bloch’s 1946 equations for nuclear spins used two separate times. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> <strong>T₁</strong> is how long a probe takes to exchange energy with its surroundings and settle down. <strong>T₂</strong> is how long it keeps its phase. Losing energy also ruins the phase, so T₂ can be at most 2T₁. It is usually far shorter, since a phase can be scrambled without any energy changing hands.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Out of Step</h2>
+            <p>There is a third, shorter time, <strong>T₂*</strong> (“T-two-star”), for a group of probes, or for one probe measured many times. Each spin sees a slightly different field and turns at a slightly different rate. The spins fall out of step and their average fades, even though no single spin has forgotten anything.</p>
+            <p>One cure is a cleaner home. In diamond, much of the noise comes from the 1 % of carbon atoms that are carbon-13, whose nuclei are magnetic. By growing diamond with only 0.3 % carbon-13, Gopalakrishnan Balasubramanian and colleagues reached a T₂ of 1.8 ms at room temperature. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Bringing the Signal Back</h2>
+            <p>In 1950 Erwin Hahn found a better cure: turn the clock hands over. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> A π pulse half way through reverses the order, so spins that had run ahead are now behind by the same amount. If their fields have not changed, they all arrive together at the end, and the signal reappears as an <strong>echo</strong>. Whatever is constant cancels, unknown fields included. The price is that a steady signal cancels too.</p>
+            <figure class="fig" data-fig="fig-qs4-echo">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Dephasing and the echo.</strong> Spins fan out and return. Move the time, then let the noise change during the run.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Many Pulses</h2>
+            <p>If the noise changes during the sequence, flip more often. Herman Carr and Edward Purcell used trains of echoes in 1954, <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> and in 1998 Lorenza Viola and Seth Lloyd put the idea to work for qubits as <strong>dynamical decoupling</strong>. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> In 2010 Gijs de Lange and colleagues applied up to 136 pulses to a single spin in diamond and found that its coherence time grew as the two-thirds power of the number of pulses. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs4-decay">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Coherence with and without pulses.</strong> How coherence falls with time. Add pulses until T₁ takes over.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. A Tunable Filter</h2>
+            <p>A pulse train does more than protect. It cancels anything that varies slowly compared with the pulses, and averages out anything much faster, but a signal that reverses in step with the pulses adds up. The probe becomes a narrow-band receiver, tuned by the pulse spacing. Shlomi Kotler and colleagues called this a quantum lock-in amplifier when they used it with a single strontium ion in 2011. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <p>Read backwards, the method measures noise. Step the pulse spacing, see how fast the coherence decays at each setting, and you have a spectrum of the surroundings. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs4-filter">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Pulses as a filter.</strong> The signal as the probe counts it, and the response at each frequency. Change the number of pulses and the signal frequency.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. How Long to Sense</h2>
+            <p>With a fixed total time, many short shots gain too little phase and a few long ones lose their contrast. The uncertainty is smallest at about half the coherence time, with the exact figure depending on the shape of the decay. This leads to a rule of thumb used throughout the field: sensitivity improves as one over the square root of T₂.</p>
+            <figure class="fig" data-fig="fig-qs4-best">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The best sensing time.</strong> Uncertainty after a fixed total time, for three kinds of decay. Change the sensing time.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: The T₁ ceiling</div>
+              <p>A spin has T₁ = 5 ms. What is the longest possible T₂?</p>
+              <details><summary>Show solution</summary>
+              <p>10 ms.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Spread and T₂*</div>
+              <p>Spins see fields that differ by about 100 nT. Roughly how long before electron spins are out of step? (28 Hz/nT; use 1/(2π × spread))</p>
+              <details><summary>Show solution</summary>
+              <p>Spread 2800 Hz, so 1/(2π × 2800) ≈ 57 µs.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Pulses and power laws</div>
+              <p>An echo gives T₂ = 40 µs. If T₂ grows as n<sup>2/3</sup>, what do 64 pulses give?</p>
+              <details><summary>Show solution</summary>
+              <p>64<sup>2/3</sup> = 16, so 640 µs.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Tuning</div>
+              <p>You want to detect a 250 kHz signal in a 100 µs sequence. How many π pulses?</p>
+              <details><summary>Show solution</summary>
+              <p>n = 2fT = 2 × 250 000 × 10<sup>−4</sup> = 50.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Best time</div>
+              <p>Coherence decays as exp(−T/T₂) with T₂ = 200 µs. What is the best sensing time?</p>
+              <details><summary>Show solution</summary>
+              <p>T₂/2 = 100 µs.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Worth the trouble?</div>
+              <p>Purifying a sample raises T₂ from 100 µs to 900 µs. By how much does the sensitivity improve?</p>
+              <details><summary>Show solution</summary>
+              <p>√9 = 3 times.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Noise at surfaces.</strong> Why probes close to a surface lose coherence faster, and how to prevent it.</li>
+                <li><strong>Best sequences.</strong> Which pulse patterns suit a given noise when the pulses are themselves imperfect.</li>
+                <li><strong>Error correction for sensors.</strong> Correcting noise without correcting away the signal.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Watch the echo.</strong> In Figure 3, move the time slowly from 0 to 2 and watch the red and blue spins swap.</li>
+                <li><strong>Spoil it.</strong> In Figure 3, set the change to 50 % and read the echo size.</li>
+                <li><strong>Hit the ceiling.</strong> In Figure 4, set T₁ to 0.2 ms and find how many pulses are worth using.</li>
+                <li><strong>Tune in.</strong> In Figure 5, find the number of pulses that best detects 40 kHz.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Lost coherence is always gone for good. <strong>Reality:</strong> An echo recovers whatever was lost to constant offsets.</li>
+                <li><strong>Myth:</strong> T₂ and T₂* are the same. <strong>Reality:</strong> T₂* includes differences that an echo removes.</li>
+                <li><strong>Myth:</strong> Pulses block all noise. <strong>Reality:</strong> They shift the band the probe listens to.</li>
+                <li><strong>Myth:</strong> Sense for as long as you can. <strong>Reality:</strong> About half of T₂ is best.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>T₁ is the time to lose energy, T₂ the time to lose phase, and T₂ is at most 2T₁.</li>
+                <li>T₂* is shorter because different probes see different fields.</li>
+                <li>A π pulse half way through makes an echo and cancels anything constant.</li>
+                <li>Many pulses block slow noise and tune the sensor to a frequency near n/(2T).</li>
+                <li>The best sensing time is around half of T₂, and sensitivity improves as √T₂.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Felix Bloch</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1983<br>Switzerland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Relaxation times (1946)</td>
+                <td style="padding:0.6rem 0.8rem;">Separated the loss of energy from the loss of phase.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Erwin Hahn</td>
+                <td style="padding:0.6rem 0.8rem;">1921–2016<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Spin echo (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that dephased spins can be brought back into step.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edward Purcell</td>
+                <td style="padding:0.6rem 0.8rem;">1912–1997<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Echo trains (1954)</td>
+                <td style="padding:0.6rem 0.8rem;">With Carr, extended echoes to many pulses.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lorenza Viola</td>
+                <td style="padding:0.6rem 0.8rem;">Italy/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Dynamical decoupling (1998)</td>
+                <td style="padding:0.6rem 0.8rem;">Turned pulse trains into a tool for protecting qubits.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on noise and coherence.</p>
+            <figure class="fig" data-fig="fig-quiz-qs4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bloch, F.</strong> (1946). "Nuclear induction." <em>Physical Review</em>, 70: 460–474.</li>
+              <li id="ref-2"><strong>Balasubramanian, G. et al.</strong> (2009). "Ultralong spin coherence time in isotopically engineered diamond." <em>Nature Materials</em>, 8: 383–387.</li>
+              <li id="ref-3"><strong>Hahn, E. L.</strong> (1950). "Spin echoes." <em>Physical Review</em>, 80: 580–594.</li>
+              <li id="ref-4"><strong>Carr, H. Y. &amp; Purcell, E. M.</strong> (1954). "Effects of diffusion on free precession in nuclear magnetic resonance experiments." <em>Physical Review</em>, 94: 630–638.</li>
+              <li id="ref-5"><strong>Viola, L. &amp; Lloyd, S.</strong> (1998). "Dynamical suppression of decoherence in two-state quantum systems." <em>Physical Review A</em>, 58: 2733–2744.</li>
+              <li id="ref-6"><strong>de Lange, G., Wang, Z. H., Ristè, D., Dobrovitski, V. V. &amp; Hanson, R.</strong> (2010). "Universal dynamical decoupling of a single solid-state spin from a spin bath." <em>Science</em>, 330: 60–63.</li>
+              <li id="ref-7"><strong>Kotler, S., Akerman, N., Glickman, Y., Keselman, A. &amp; Ozeri, R.</strong> (2011). "Single-ion quantum lock-in amplifier." <em>Nature</em>, 473: 61–65.</li>
+              <li id="ref-8"><strong>Degen, C. L., Reinhard, F. &amp; Cappellaro, P.</strong> (2017). "Quantum sensing." <em>Reviews of Modern Physics</em>, 89: 035002.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-sensing-series.html">Quantum Sensing</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="ramsey-interferometry.html">← Part 3: Ramsey Interferometry</a>
+    <a href="atomic-clocks.html">Part 5: Atomic Clocks →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/noise-and-coherence.js"></script>
+</body>
+</html>

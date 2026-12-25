@@ -18798,5 +18798,56 @@ window.RNLEARN_GLOSSARY = [
   "Phase estimation",
   "The task of finding an unknown phase as precisely as possible from quantum measurements.",
   []
+ ],
+ [
+  "Relaxation time (T₁)",
+  "The time a quantum system takes to exchange energy with its surroundings and settle towards equilibrium.",
+  [
+   "T₁"
+  ]
+ ],
+ [
+  "Dephasing",
+  "The loss of a definite phase relation, either within one quantum system over time or between the members of a group.",
+  [
+   "dephased"
+  ]
+ ],
+ [
+  "Dynamical decoupling",
+  "The use of a train of pulses to cancel the effect of slowly varying noise on a quantum system.",
+  []
+ ],
+ [
+  "Filter function",
+  "A curve showing how strongly a pulse sequence responds to signals or noise at each frequency.",
+  [
+   "filter functions"
+  ]
+ ],
+ [
+  "Atomic fountain",
+  "A device that tosses laser-cooled atoms upwards so that they pass the same field twice, giving a long time between measurements.",
+  [
+   "atomic fountains",
+   "fountain clock"
+  ]
+ ],
+ [
+  "Allan deviation",
+  "A measure of how much a clock’s or sensor’s readings scatter as a function of averaging time.",
+  [
+   "Allan variance"
+  ]
+ ],
+ [
+  "Magic wavelength",
+  "A wavelength of trapping light that shifts both states of a clock transition equally, leaving the transition frequency unchanged.",
+  []
+ ],
+ [
+  "Relativistic geodesy",
+  "The measurement of height or gravitational potential by comparing the rates of distant clocks.",
+  []
  ]
 ];
