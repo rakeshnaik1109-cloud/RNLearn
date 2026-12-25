@@ -20020,5 +20020,108 @@ window.RNLEARN_GLOSSARY = [
   [
    "FRET"
   ]
+ ],
+ [
+  "Confocal microscope",
+  "A microscope that lights one point at a time and blocks light from other depths with a pinhole.",
+  [
+   "confocal microscopy",
+   "confocal microscopes"
+  ]
+ ],
+ [
+  "Light-sheet microscopy",
+  "Microscopy in which a thin sheet of light from the side lights only the layer in focus.",
+  [
+   "light sheet microscopy"
+  ]
+ ],
+ [
+  "Optical sectioning",
+  "Getting sharp images of single layers in a thick sample without cutting it.",
+  []
+ ],
+ [
+  "Tissue clearing",
+  "Making tissue transparent by removing fat and matching the refractive index of the liquid.",
+  []
+ ],
+ [
+  "STED microscopy",
+  "Microscopy in which a ring of light switches off the glow around a tiny central spot.",
+  [
+   "STED"
+  ]
+ ],
+ [
+  "Localisation microscopy",
+  "A method that builds an image from the exactly determined centres of many single glowing molecules.",
+  [
+   "single-molecule localisation"
+  ]
+ ],
+ [
+  "Structured illumination",
+  "Lighting a sample with fine stripes, from which a computer works out details up to twice as fine.",
+  [
+   "structured illumination microscopy"
+  ]
+ ],
+ [
+  "Expansion microscopy",
+  "Enlarging a sample evenly in a swelling gel before looking at it.",
+  []
+ ],
+ [
+  "Magnetic lens",
+  "A coil whose field bends electrons towards the axis and so focuses them.",
+  [
+   "magnetic lenses"
+  ]
+ ],
+ [
+  "Scanning electron microscope",
+  "A microscope in which a fine electron beam runs over a surface line by line.",
+  [
+   "scanning electron microscopes"
+  ]
+ ],
+ [
+  "Transmission electron microscope",
+  "A microscope in which electrons pass through a very thin sample.",
+  [
+   "transmission electron microscopy"
+  ]
+ ],
+ [
+  "Aberration corrector",
+  "A set of lenses that are not round and cancel the fault of a round magnetic lens.",
+  []
+ ],
+ [
+  "Cryo-electron microscopy",
+  "Electron microscopy of molecules or cells frozen in glassy ice.",
+  [
+   "cryo-EM"
+  ]
+ ],
+ [
+  "Vitrification",
+  "Cooling a liquid so fast that it becomes a glass without crystals.",
+  [
+   "vitrified"
+  ]
+ ],
+ [
+  "Single-particle analysis",
+  "Working out the shape of a molecule from many noisy pictures of equal copies.",
+  []
+ ],
+ [
+  "Tomography",
+  "Working out the inside of a body from its shadows in many directions.",
+  [
+   "electron tomography"
+  ]
  ]
 ];

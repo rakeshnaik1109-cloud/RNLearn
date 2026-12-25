@@ -464,6 +464,10 @@ A ten-part series on microscopes, from the first glass beads through the limit o
 - **Part 2: [How Small Can Light See?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-small-can-light-see.html)**: Abbe's limit, oil and empty magnification
 - **Part 3: [Making the Invisible Visible](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-the-invisible-visible.html)**: stains, dark field, phase contrast and polarised light
 - **Part 4: [Cells That Glow](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/cells-that-glow.html)**: fluorescence, the jellyfish gene, bleaching and a ruler of dyes
+- **Part 5: [Slicing with Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/slicing-with-light.html)**: the confocal hole, two photons and the sheet of light
+- **Part 6: [Breaking the Light Barrier](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/breaking-the-light-barrier.html)**: rings, twinkling molecules, stripes and swelling gels
+- **Part 7: [Seeing with Electrons](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/seeing-with-electrons.html)**: electron waves, magnetic lenses and corrected faults
+- **Part 8: [Molecules in Ice](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/molecules-in-ice.html)**: glassy ice, averaging, shadows and dose
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:
