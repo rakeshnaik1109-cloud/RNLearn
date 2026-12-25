@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The First Quantum Algorithms — RNLearn</title>
+  <meta name="description" content="Asking a function many questions at once: oracles, phase kickback, and the algorithms of Deutsch, Deutsch and Jozsa, Bernstein and Vazirani, and Simon.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-first-quantum-algorithms.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The First Quantum Algorithms — RNLearn">
+  <meta property="og:description" content="Asking a function many questions at once: oracles, phase kickback, and the algorithms of Deutsch, Deutsch and Jozsa, Bernstein and Vazirani, and Simon.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-first-quantum-algorithms.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The First Quantum Algorithms — RNLearn">
+  <meta name="twitter:description" content="Asking a function many questions at once: oracles, phase kickback, and the algorithms of Deutsch, Deutsch and Jozsa, Bernstein and Vazirani, and Simon.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The First Quantum Algorithms",
+    "description": "Asking a function many questions at once: oracles, phase kickback, and the algorithms of Deutsch, Deutsch and Jozsa, Bernstein and Vazirani, and Simon.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-first-quantum-algorithms.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The First Quantum Algorithms</h1>
+        <p class="article-standfirst">
+          Hide a string inside a black box. A classical computer must dig it out bit by bit; a quantum computer can ask one question and read off the answer.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="entangling-qubits.html">← Part 3: Entangling Qubits</a>
+    <a href="grovers-search.html">Part 5: Grover’s Search →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Questions to a Black Box</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. What an Oracle Does</a></li>
+              <li><a class="toc-link" href="#section-4">4. Phase Kickback</a></li>
+              <li><a class="toc-link" href="#section-5">5. Constant or Balanced?</a></li>
+              <li><a class="toc-link" href="#section-6">6. A Hidden String</a></li>
+              <li><a class="toc-link" href="#section-7">7. Simon’s Problem</a></li>
+              <li><a class="toc-link" href="#section-8">8. What the Speed-Ups Mean</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> four small algorithms that show how quantum speed-ups work. We meet phase kickback, tell constant functions from balanced ones, read a hidden string with one question, and find the first exponential advantage.</p>
+            <p><strong>You need:</strong> <a href="entangling-qubits.html">Parts 1 to 3</a>. <a href="what-is-an-algorithm.html">What Is an Algorithm?</a> is useful background.</p>
+            <p><strong>Try:</strong> four interactive figures: kickback, constant or balanced, the hidden string, and Simon’s problem, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Questions to a Black Box</h2>
+            <p>How can we prove that a quantum computer is faster at something? Counting every step is hard. A cleaner way is to hide a function in a black box, let both kinds of computer ask it questions, and count the questions. This count is called the <strong>query complexity</strong>.</p>
+            <p>The problems in this part are puzzles, invented to be solved. Hardly anyone needs their answers. But each shows one idea in its purest form, and together they lead straight to Shor’s algorithm.</p>
+            <figure class="fig" data-fig="fig-qc-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 4. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qc4-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a single question to an exponential gap, 1985 to 1998.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. What an Oracle Does</h2>
+            <p>The black box is called an <strong>oracle</strong>. It must be reversible, so it cannot simply replace <em>x</em> by <em>f</em>(<em>x</em>). Instead it keeps <em>x</em> and flips an extra qubit if <em>f</em>(<em>x</em>) = 1, just like the adder in Part 3.</p>
+            <p>Give it a superposition of inputs and it acts on all of them in one go. As we saw, that alone is useless, since a measurement returns one input and one value. Something must be done with the superposition first.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Phase Kickback</h2>
+            <p>Here is the trick. Prepare the extra qubit as |−⟩ = (|0⟩ − |1⟩)/√2. Flipping it swaps the two parts, which only multiplies it by −1. So the extra qubit stays the same, and every input with <em>f</em>(<em>x</em>) = 1 gains a minus sign. The answer has been written into the <em>signs</em> of the inputs. This is <strong>phase kickback</strong>.</p>
+            <p>In 1985 David Deutsch used an early form of this to find whether <em>f</em>(0) and <em>f</em>(1) are equal by asking only once. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The clean version shown here came later. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-qc4-kick">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Phase kickback.</strong> Deutsch’s algorithm. Choose one of the four possible functions and go through the steps.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Constant or Balanced?</h2>
+            <p>In 1992 Deutsch and Richard Jozsa took the idea to functions of <em>n</em> bits. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> You are promised that <em>f</em> is either <em>constant</em>, the same for every input, or <em>balanced</em>, 1 for exactly half of them. Which is it?</p>
+            <p>Put all <em>n</em> qubits through Hadamards, ask once, and apply Hadamards again. If <em>f</em> is constant the result is always 00…0; if balanced, never. To be certain, a classical computer may have to try just over half of all 2<sup><em>n</em></sup> inputs. But if a tiny chance of error is allowed, a few random tries are enough, so the practical gain is small.</p>
+            <figure class="fig" data-fig="fig-qc4-dj">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. One question, four bits.</strong> A function of 16 inputs and the result of one quantum run. Choose the kind of function.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. A Hidden String</h2>
+            <p>Next, suppose the box hides a string <em>s</em>. Asked about <em>x</em>, it tells you whether <em>x</em> and <em>s</em> have an odd or even number of 1s in common. A classical computer learns at most one bit from each question, so it needs <em>n</em>.</p>
+            <p>The quantum circuit is the same as before, and one question reveals the whole string. Ethan Bernstein and Umesh Vazirani used a problem of this kind in their founding work on quantum complexity. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The Hadamards here act as a kind of Fourier transform: they turn a pattern of signs into its “frequency”.</p>
+            <figure class="fig" data-fig="fig-qc4-bv">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Reading a hidden string.</strong> Amplitudes and chances at each step. Change the string.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Simon’s Problem</h2>
+            <p>In 1994 Daniel Simon found the first problem where the quantum advantage is exponential even if errors are allowed. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> The function now gives the same value for exactly two inputs, <em>x</em> and <em>x</em> with the bits of a hidden string flipped.</p>
+            <p>A classical computer can only try inputs until two values match, as in the birthday puzzle. Each quantum run gives a random clue that halves the possibilities, and about <em>n</em> clues suffice. Ordinary algebra finishes the job. Peter Shor saw that the hidden string is a kind of repeating pattern, and that a similar method could find periods of numbers.</p>
+            <figure class="fig" data-fig="fig-qc4-simon">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Halving the possibilities.</strong> How f pairs the inputs, and the strings still possible. Run until one is left.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What the Speed-Ups Mean</h2>
+            <p>In 1998 two groups ran Deutsch’s algorithm on nuclear spins in liquids, the first quantum algorithms carried out in a laboratory. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <p>Two cautions follow from this part. First, every speed-up relied on a <em>promise</em>, some structure in the function. Without any structure the best possible gain is much smaller, as Part 5 will show. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> Second, a black box is an ideal. For a real advantage we need a real problem whose box we can build cheaply. Shor found one.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Kick by hand</div>
+              <p>Apply X to |−⟩ = (|0⟩ − |1⟩)/√2.</p>
+              <details><summary>Show solution</summary>
+              <p>(|1⟩ − |0⟩)/√2 = −|−⟩. Only the sign changes.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Signs</div>
+              <p>If f(0) = 1 and f(1) = 0, what is the top qubit after the oracle, starting from |+⟩?</p>
+              <details><summary>Show solution</summary>
+              <p>(−|0⟩ + |1⟩)/√2 = −|−⟩. After H it is |1⟩ (with a sign that does not matter).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Worst case</div>
+              <p>For a promise function of 10 bits, how many classical questions guarantee an answer?</p>
+              <details><summary>Show solution</summary>
+              <p>2<sup>9</sup> + 1 = 513.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Being nearly sure</div>
+              <p>You try 10 random inputs of a balanced function. What is the chance that all give the same value?</p>
+              <details><summary>Show solution</summary>
+              <p>About 2 × (½)<sup>10</sup> ≈ 0.2 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: A classical attack</div>
+              <p>How would you find a hidden 4-bit string <em>s</em> with four questions?</p>
+              <details><summary>Show solution</summary>
+              <p>Ask about 1000, 0100, 0010 and 0001. Each answer is one bit of <em>s</em>.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Simon’s clue</div>
+              <p>Runs for 3 bits give 011 and 101. What is the hidden string?</p>
+              <details><summary>Show solution</summary>
+              <p>It must share an even number of 1s with both. That gives 111 (two in common with each).</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>How large can the gap be?</strong> The greatest possible difference between quantum and classical question counts, for problems without a promise, is still studied.</li>
+                <li><strong>Natural black boxes.</strong> Which real problems contain a hidden structure like Simon’s.</li>
+                <li><strong>Proof without boxes.</strong> Nobody has proved that quantum computers are faster once the box is opened.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>All four.</strong> In Figure 3, run all four functions. What does the top qubit do at step 2?</li>
+                <li><strong>Break the promise.</strong> In Figure 4, choose “Neither” several times. What is the chance of 0000?</li>
+                <li><strong>Fingerprints.</strong> In Figure 5, compare the sign patterns of 00001 and 10000.</li>
+                <li><strong>How many runs?</strong> In Figure 6, repeat the search ten times and find the average number of runs.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Asking a superposition gives you all the answers. <strong>Reality:</strong> Interference extracts one joint property.</li>
+                <li><strong>Myth:</strong> The kickback changes the target qubit. <strong>Reality:</strong> The target stays put; the sign goes to the control.</li>
+                <li><strong>Myth:</strong> These algorithms are useful programs. <strong>Reality:</strong> They are proofs of principle.</li>
+                <li><strong>Myth:</strong> Any problem can be sped up exponentially. <strong>Reality:</strong> Exponential gains need special structure.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Query complexity counts how often a black box is asked.</li>
+                <li>Phase kickback writes a function’s values into the signs of the inputs.</li>
+                <li>Hadamards turn patterns of signs into readable strings.</li>
+                <li>Simon’s problem shows an exponential gap even when errors are allowed.</li>
+                <li>Large speed-ups need structure in the problem.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Deutsch</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">First quantum algorithm (1985)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that a quantum computer can learn a joint property with one question.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Jozsa</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Deutsch–Jozsa algorithm (1992)</td>
+                <td style="padding:0.6rem 0.8rem;">Extended the idea to functions of many bits.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Umesh Vazirani</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Quantum complexity</td>
+                <td style="padding:0.6rem 0.8rem;">Laid the foundations of the theory with Ethan Bernstein.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ethan Bernstein</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Hidden string problem</td>
+                <td style="padding:0.6rem 0.8rem;">Co-founder of quantum complexity theory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Daniel Simon</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Simon’s problem (1994)</td>
+                <td style="padding:0.6rem 0.8rem;">Found the first exponential gap for algorithms allowed to err.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the first quantum algorithms.</p>
+            <figure class="fig" data-fig="fig-quiz-qc4">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Deutsch, D.</strong> (1985). "Quantum theory, the Church–Turing principle and the universal quantum computer." <em>Proceedings of the Royal Society A</em>, 400: 97–117.</li>
+              <li id="ref-2"><strong>Cleve, R., Ekert, A., Macchiavello, C. &amp; Mosca, M.</strong> (1998). "Quantum algorithms revisited." <em>Proceedings of the Royal Society A</em>, 454: 339–354.</li>
+              <li id="ref-3"><strong>Deutsch, D. &amp; Jozsa, R.</strong> (1992). "Rapid solution of problems by quantum computation." <em>Proceedings of the Royal Society A</em>, 439: 553–558.</li>
+              <li id="ref-4"><strong>Bernstein, E. &amp; Vazirani, U.</strong> (1997). "Quantum complexity theory." <em>SIAM Journal on Computing</em>, 26: 1411–1473.</li>
+              <li id="ref-5"><strong>Simon, D. R.</strong> (1997). "On the power of quantum computation." <em>SIAM Journal on Computing</em>, 26: 1474–1483.</li>
+              <li id="ref-6"><strong>Chuang, I. L., Vandersypen, L. M. K., Zhou, X., Leung, D. W. &amp; Lloyd, S.</strong> (1998). "Experimental realization of a quantum algorithm." <em>Nature</em>, 393: 143–146.</li>
+              <li id="ref-7"><strong>Jones, J. A. &amp; Mosca, M.</strong> (1998). "Implementation of a quantum algorithm on a nuclear magnetic resonance quantum computer." <em>Journal of Chemical Physics</em>, 109: 1648–1653.</li>
+              <li id="ref-8"><strong>Bennett, C. H., Bernstein, E., Brassard, G. &amp; Vazirani, U.</strong> (1997). "Strengths and weaknesses of quantum computing." <em>SIAM Journal on Computing</em>, 26: 1510–1523.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 4 of 10)</div>
+  <div class="series-banner-links">
+    <a href="entangling-qubits.html">← Part 3: Entangling Qubits</a>
+    <a href="grovers-search.html">Part 5: Grover’s Search →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-first-quantum-algorithms.js"></script>
+</body>
+</html>

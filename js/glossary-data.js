@@ -19066,5 +19066,40 @@ window.RNLEARN_GLOSSARY = [
    "ancilla",
    "ancillas"
   ]
+ ],
+ [
+  "Quantum oracle",
+  "A black box in a quantum algorithm that computes a function reversibly, on superpositions of inputs if asked.",
+  [
+   "oracle",
+   "oracles"
+  ]
+ ],
+ [
+  "Phase kickback",
+  "An effect in which an operation on a target qubit leaves it unchanged and puts a phase on the control qubit instead.",
+  []
+ ],
+ [
+  "Query complexity",
+  "The number of questions an algorithm must ask a black box to solve a problem.",
+  []
+ ],
+ [
+  "Amplitude amplification",
+  "A quantum method that raises the chance of a wanted result, reaching it in about the square root of the number of repeats otherwise needed.",
+  []
+ ],
+ [
+  "Unstructured search",
+  "The task of finding a marked item when nothing about the items hints at where it is.",
+  []
+ ],
+ [
+  "Quadratic speed-up",
+  "A gain in which the number of steps falls to about its square root.",
+  [
+   "quadratic speed-ups"
+  ]
  ]
 ];
