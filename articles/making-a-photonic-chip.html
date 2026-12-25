@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making a Photonic Chip — RNLearn</title>
+  <meta name="description" content="Photonic chips come from the factories that make electronic ones, but light is fussier than current. Materials, one-nanometre errors, tuning, yield and shared wafers.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-a-photonic-chip.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Making a Photonic Chip — RNLearn">
+  <meta property="og:description" content="Photonic chips come from the factories that make electronic ones, but light is fussier than current. Materials, one-nanometre errors, tuning, yield and shared wafers.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-a-photonic-chip.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Making a Photonic Chip — RNLearn">
+  <meta name="twitter:description" content="Photonic chips come from the factories that make electronic ones, but light is fussier than current. Materials, one-nanometre errors, tuning, yield and shared wafers.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Making a Photonic Chip",
+    "description": "Photonic chips come from the factories that make electronic ones, but light is fussier than current. Materials, one-nanometre errors, tuning, yield and shared wafers.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-a-photonic-chip.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Making a Photonic Chip</h1>
+        <p class="article-standfirst">
+          A transistor does not mind if it is a nanometre too wide. A ring for light changes its colour. This difference runs through everything in this part.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/photonics-on-a-chip-series.html">Photonics on a Chip</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="lasers-and-detectors-on-a-chip.html">← Part 7: Lasers and Detectors on a Chip</a>
+    <a href="many-colours-in-one-fibre.html">Part 9: Many Colours in One Fibre →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Fortunate Sandwich</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Which Material?</a></li>
+              <li><a class="toc-link" href="#section-4">4. The Trouble with a Nanometre</a></li>
+              <li><a class="toc-link" href="#section-5">5. Heat as a Remedy</a></li>
+              <li><a class="toc-link" href="#section-6">6. Counting the Good Ones</a></li>
+              <li><a class="toc-link" href="#section-7">7. Sharing a Wafer</a></li>
+              <li><a class="toc-link" href="#section-8">8. One Chip or Two?</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how photonic chips are made, and why it is harder than it looks. We compare four materials, watch identical rings disagree across a wafer, tune them with as little heat as possible, and count the chips that work.</p>
+            <p><strong>You need:</strong> <a href="ring-resonators.html">Part 4</a> and <a href="switching-light.html">Part 6</a>. <a href="making-chips.html">Making Chips</a> describes lithography and etching in general.</p>
+            <p><strong>Try:</strong> four interactive figures: materials, scatter on a wafer, tuning, and yield, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Fortunate Sandwich</h2>
+            <p>Silicon photonics began with a piece of luck. For electronics, engineers had developed wafers in which a thin film of perfect silicon lies on a layer of glass. The glass insulates the transistors. By chance it is also just what light needs: a high index above a low one.</p>
+            <p>So photonic chips could be made with machines that already existed, and which had cost others thousands of millions. The light-guiding film is drawn, exposed and etched like a transistor layer. The smallest features are about a tenth of a micrometre, coarse by the standards of today’s processors. One might think that nothing could be easier.</p>
+            <figure class="fig" data-fig="fig-ph-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 8. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ph8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a borrowed wafer to shared factories, the 1980s to 2018.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Which Material?</h2>
+            <p>Silicon is not the only choice. <strong>Indium phosphide</strong> can do everything, including lasers, but its wafers are small, brittle and expensive. <a href="waveguides-on-a-chip.html">Silicon nitride</a> has the lowest losses but is passive. Lithium niobate has the best modulators but is hard to etch.</p>
+            <p>Each is called a <strong>platform</strong>, with its own factories and followers. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The trend is to combine them. A modern photonic chip may have silicon guides, a layer of nitride above, germanium detectors, and pieces of other crystals bonded on top. Each added material makes the chip more able, and the process longer and more delicate.</p>
+            <figure class="fig" data-fig="fig-ph8-plat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Nobody has everything.</strong> Loss against bend radius for four materials. Choose one.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. The Trouble with a Nanometre</h2>
+            <p>Now the catch. A transistor is a switch. If it is slightly too wide it still switches. A photonic part works with the phase of light, and phase adds up over length. One nanometre more in the width of a small ring moves its resonance by almost a nanometre. One nanometre in thickness moves it by even more. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>A nanometre is about four atoms of silicon. Modern machines hold widths to within a nanometre or two across a wafer, <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> an astonishing feat, and yet too little by a factor of ten or more. So rings that were drawn exactly alike all come out different. Nobody knows in advance which colour a given ring will choose.</p>
+            <figure class="fig" data-fig="fig-ph8-var">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. All alike on paper.</strong> The same ring all over a wafer. Change the scatter in width and in thickness.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Heat as a Remedy</h2>
+            <p>If the parts cannot be made exactly, they must be adjusted afterwards. Mostly this is done with the heaters of <a href="switching-light.html">Part 6</a>. That works, but it costs power for as long as the chip runs, and with many rings it adds up to more than the data themselves need.</p>
+            <p>Clever organisation helps. In a group of rings side by side all deviate in about the same way. So instead of dragging each ring to its own colour, one lets each take the next colour that comes, and lets electronics sort the data afterwards. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Other methods change the ring once and for all, for instance by local heating with a laser after production. This is called <strong>trimming</strong>.</p>
+            <figure class="fig" data-fig="fig-ph8-tune">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The shortest way to a colour.</strong> Rings moved by heat to their channels. Compare the two strategies.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Counting the Good Ones</h2>
+            <p>The price of a chip depends less on what a wafer costs than on how many good chips it yields. A circuit works only if all of its parts work. With two hundred parts, each with a chance of 99.5 per cent, only a little more than a third of the chips are good.</p>
+            <p>Electronics solved this over decades with extreme cleanliness and statistics. Photonics is following, with fewer parts per chip but more ways to fail: a rough wall, a coupler with the wrong ratio, a fibre glued on askew. Testing whole wafers through gratings, as described in <a href="getting-light-onto-a-chip.html">Part 5</a>, is therefore not a luxury.</p>
+            <figure class="fig" data-fig="fig-ph8-yield">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The arithmetic of yield.</strong> Chips that work against the number of parts. Change reliability, number and area.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Sharing a Wafer</h2>
+            <p>A set of masks costs as much as a house, or a street of houses. No university could pay that for an experiment. The answer is the <strong>multi-project wafer</strong>. Many customers each rent a few square millimetres, all are exposed together, and each receives a handful of chips. The factory supplies a catalogue of tested building blocks with known behaviour. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <p>This way of working made the microchip industry great, and it has done the same for photonics. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> A student can now design a circuit on a laptop, send off a file and get chips back months later. The waiting time, sadly, has hardly become shorter.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. One Chip or Two?</h2>
+            <p>Should the electronics that drive the modulators sit on the same chip? It would shorten the wires. In 2018 a team from several American universities added photonics to an advanced transistor process on one wafer. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> But transistors shrink with every generation, while light does not. Guides take up expensive area on a wafer made for tiny transistors.</p>
+            <p>So most products use two chips, each made by the process that suits it, stacked face to face with thousands of tiny copper joints. The path between them is then a few hundredths of a millimetre. With this we have everything we need for the largest market of photonics: links that carry many colours at once.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Four atoms</div>
+              <p>A silicon wire is 450 nm wide, with atoms about 0.235 nm apart. How many atoms is that across?</p>
+              <details><summary>Show solution</summary>
+              <p>About 1,900.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: A shift</div>
+              <p>A ring comes out 2 nm too wide and 1 nm too thin. Use 0.9 and 1.3 nm per nm.</p>
+              <details><summary>Show solution</summary>
+              <p>1.8 − 1.3 = +0.5 nm.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Tuning power</div>
+              <p>64 rings must each be moved by 3 nm at 4 mW per nm. What power is that?</p>
+              <details><summary>Show solution</summary>
+              <p>768 mW.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Yield</div>
+              <p>A chip has 100 parts, each with a chance of 99 %. What share of chips works?</p>
+              <details><summary>Show solution</summary>
+              <p>0.99<sup>100</sup> = 37 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Better parts</div>
+              <p>Which chance per part gives 90 % yield with 100 parts?</p>
+              <details><summary>Show solution</summary>
+              <p>0.9<sup>0.01</sup> = 99.9 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Sharing</div>
+              <p>A run costs 300,000 euros and is shared by 40 customers. What does each pay?</p>
+              <details><summary>Show solution</summary>
+              <p>7,500 euros.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>A ring that comes out right.</strong> Can measurement and correction during production make tuning unnecessary?</li>
+                <li><strong>One platform for all.</strong> Which combination of materials will become the standard, if any does?</li>
+                <li><strong>Small factories.</strong> Photonics needs fewer chips than electronics. Can it live with factories built for thousands of millions?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>A perfect layer.</strong> In Figure 4, set the scatter in thickness to 0 and see how much remains.</li>
+                <li><strong>Compare.</strong> In Figure 5, set a common shift of 6 nm and switch between the two strategies.</li>
+                <li><strong>Double it.</strong> In Figure 6, go from 200 to 400 parts and compare the yields.</li>
+                <li><strong>Scatter in the kitchen.</strong> Cut ten slices of bread as evenly as you can and measure them. What is your scatter in per cent? A chip factory manages 0.3.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Photonic chips need the finest lithography. <strong>Reality:</strong> They need coarser features than processors, but held with extreme uniformity.</li>
+                <li><strong>Myth:</strong> Two rings from the same drawing have the same colour. <strong>Reality:</strong> A nanometre of difference shifts them by many times the width of their dip.</li>
+                <li><strong>Myth:</strong> Silicon photonics makes everything of silicon. <strong>Reality:</strong> Germanium, nitride, metals and often bonded crystals are part of it.</li>
+                <li><strong>Myth:</strong> Putting everything on one chip is always best. <strong>Reality:</strong> Transistors and guides have different ideal processes, so two stacked chips are often cheaper.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Photonic chips are made with the tools of electronics, on a thin silicon film over glass.</li>
+                <li>No material does everything, so platforms are combined.</li>
+                <li>An error of one nanometre shifts a small ring by about one nanometre in wavelength.</li>
+                <li>Heaters correct errors but cost power. Clever assignment of colours saves much of it.</li>
+                <li>Yield, testing and shared wafers decide what photonics costs.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Meint Smit</td>
+                <td style="padding:0.6rem 0.8rem;">Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Generic photonic integration</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneer of circuits in indium phosphide at Eindhoven.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Wim Bogaerts</td>
+                <td style="padding:0.6rem 0.8rem;">Belgium</td>
+                <td style="padding:0.6rem 0.8rem;">Design of silicon circuits</td>
+                <td style="padding:0.6rem 0.8rem;">Works at Ghent and imec.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lukas Chrostowski</td>
+                <td style="padding:0.6rem 0.8rem;">Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Teaching photonic design</td>
+                <td style="padding:0.6rem 0.8rem;">Has taught a great many students to design and test real chips.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vladimir Stojanović</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Photonics with transistors (2018)</td>
+                <td style="padding:0.6rem 0.8rem;">One of the leaders of the work on joining the two on one chip.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on manufacture.</p>
+            <figure class="fig" data-fig="fig-quiz-ph8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Siew, S. Y., Li, B., Gao, F., et al.</strong> (2021). "Review of silicon photonics technology and platform development." <em>Journal of Lightwave Technology</em>, 39: 4374–4389.</li>
+              <li id="ref-2"><strong>Zortman, W. A., Trotter, D. C. &amp; Watts, M. R.</strong> (2010). "Silicon photonics manufacturing." <em>Optics Express</em>, 18: 23598–23607.</li>
+              <li id="ref-3"><strong>Selvaraja, S. K., Bogaerts, W., Dumon, P., Van Thourhout, D. &amp; Baets, R.</strong> (2010). "Subnanometer linewidth uniformity in silicon nanophotonic waveguide devices using CMOS fabrication technology." <em>IEEE Journal of Selected Topics in Quantum Electronics</em>, 16: 316–324.</li>
+              <li id="ref-4"><strong>Krishnamoorthy, A. V., Zheng, X., Li, G., et al.</strong> (2011). "Exploiting CMOS manufacturing to reduce tuning requirements for resonant optical devices." <em>IEEE Photonics Journal</em>, 3: 567–579.</li>
+              <li id="ref-5"><strong>Smit, M., Leijtens, X., Ambrosius, H., et al.</strong> (2014). "An introduction to InP-based generic integration technology." <em>Semiconductor Science and Technology</em>, 29: 083001.</li>
+              <li id="ref-6"><strong>Bogaerts, W. &amp; Chrostowski, L.</strong> (2018). "Silicon photonics circuit design: methods, tools and challenges." <em>Laser &amp; Photonics Reviews</em>, 12: 1700237.</li>
+              <li id="ref-7"><strong>Atabaki, A. H., Moazeni, S., Pavanello, F., et al.</strong> (2018). "Integrating photonics with silicon nanoelectronics for the next generation of systems on a chip." <em>Nature</em>, 556: 349–354.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/photonics-on-a-chip-series.html">Photonics on a Chip</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="lasers-and-detectors-on-a-chip.html">← Part 7: Lasers and Detectors on a Chip</a>
+    <a href="many-colours-in-one-fibre.html">Part 9: Many Colours in One Fibre →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/making-a-photonic-chip.js"></script>
+</body>
+</html>

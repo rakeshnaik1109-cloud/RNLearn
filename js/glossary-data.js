@@ -19564,5 +19564,53 @@ window.RNLEARN_GLOSSARY = [
   "Vernier effect",
   "Two scales or combs with slightly different spacing agree at only a few places, which allows fine selection.",
   []
+ ],
+ [
+  "Silicon on insulator",
+  "A wafer with a thin film of silicon on a layer of glass, used for fast electronics and for photonics.",
+  []
+ ],
+ [
+  "Multi-project wafer",
+  "A wafer shared by the designs of many customers to divide the cost.",
+  [
+   "multi-project wafers"
+  ]
+ ],
+ [
+  "Trimming (photonics)",
+  "Correcting an optical part permanently after it has been made.",
+  []
+ ],
+ [
+  "Photonic platform",
+  "A material system with its manufacturing process and tested building blocks for optical circuits.",
+  [
+   "photonic platforms"
+  ]
+ ],
+ [
+  "Arrayed waveguide grating",
+  "A fan of waveguides of steadily increasing length that sorts light by colour.",
+  [
+   "arrayed waveguide gratings"
+  ]
+ ],
+ [
+  "Co-packaged optics",
+  "Optical links placed in the same package as a processor or switch chip.",
+  []
+ ],
+ [
+  "Pluggable module",
+  "An exchangeable unit at the front of a network device that turns electrical signals into light and back.",
+  [
+   "pluggable modules"
+  ]
+ ],
+ [
+  "Bandwidth density",
+  "The data rate per millimetre of chip edge, or per area.",
+  []
  ]
 ];

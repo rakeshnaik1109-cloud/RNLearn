@@ -441,6 +441,8 @@ A ten-part series on circuits that run on light, from waveguides, couplers and r
 - **Part 5: [Getting Light onto a Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/getting-light-onto-a-chip.html)**: mode overlap, inverse tapers, grating couplers and alignment (figures: overlap, taper, grating, misalignment)
 - **Part 6: [Switching Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/switching-light.html)**: heaters, plasma dispersion, Pockels modulators and eye diagrams (figures: heater switch, free charges, modulator drive, eye diagram)
 - **Part 7: [Lasers and Detectors on a Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/lasers-and-detectors-on-a-chip.html)**: indirect band gap, bonded lasers, germanium detectors and link budgets (figures: energy bands, two-ring laser, absorption, link budget)
+- **Part 8: [Making a Photonic Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-a-photonic-chip.html)**: materials, variation, tuning, yield and shared wafers (figures: platforms, wafer scatter, tuning strategies, yield)
+- **Part 9: [Many Colours in One Fibre](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/many-colours-in-one-fibre.html)**: wavelength-division multiplexing, arrayed waveguide gratings and co-packaged optics (figures: channel grid, fan of guides, chip edge, energy)
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:
