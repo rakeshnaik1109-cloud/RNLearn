@@ -278,6 +278,12 @@ SERIES = {
         "label": "Quantum Sensing Part",
         "lede": "A ten-part series on measuring with atoms and light, from the qubit as a probe, Ramsey interferometry and coherence to atomic clocks, atom interferometers, magnetometers, diamond NV centres, squeezed light in gravitational-wave detectors and the quantum limits of measurement, with interactive figures and worked problems in every part.",
     },
+    "quantum-computing-series": {
+        "title": "Quantum Computing from Scratch",
+        "parts": 10,
+        "label": "Quantum Computing Part",
+        "lede": "A ten-part series on quantum computing from the ground up, from qubits, gates and entangling circuits to the first quantum algorithms, Grover’s search, the quantum Fourier transform, Shor’s factoring algorithm, simulating nature, hardware and quantum error correction, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -787,6 +793,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Networks and Complex Systems: an eight-part series on networks and complex systems, from small worlds and hubs to epidemics, tipping points and synchronisation."
             if any((x.get("series") or {}).get("id") == "quantum-sensing-series" for x in posts):
                 lede += " Quantum Sensing: a ten-part series on measuring with atoms and light, from Ramsey fringes and atomic clocks to diamond magnetometers, squeezed light and the Heisenberg limit."
+            if any((x.get("series") or {}).get("id") == "quantum-computing-series" for x in posts):
+                lede += " Quantum Computing from Scratch: a ten-part series that builds quantum computing step by step, from one qubit to Grover’s and Shor’s algorithms, real hardware and error correction."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

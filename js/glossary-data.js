@@ -18979,5 +18979,92 @@ window.RNLEARN_GLOSSARY = [
   "Quantum metrology",
   "The study of how quantum effects such as entanglement and squeezing can improve measurements.",
   []
+ ],
+ [
+  "Quantum computer",
+  "A machine that computes by changing the amplitudes of the states of qubits, using interference to make useful results likely.",
+  [
+   "quantum computers"
+  ]
+ ],
+ [
+  "Probability amplitude",
+  "A number, possibly negative or complex, attached to each possible result of a quantum system; the square of its size is the probability.",
+  [
+   "probability amplitudes"
+  ]
+ ],
+ [
+  "Quantum advantage",
+  "The solving of some problem by a quantum computer markedly faster or better than any known classical method.",
+  []
+ ],
+ [
+  "Noisy intermediate-scale quantum (NISQ)",
+  "The present stage of quantum computing, with tens to thousands of qubits but too many errors for long calculations.",
+  [
+   "NISQ"
+  ]
+ ],
+ [
+  "Hadamard gate",
+  "A gate on one qubit that turns |0⟩ and |1⟩ into equal superpositions, and turns them back again.",
+  [
+   "Hadamard gates"
+  ]
+ ],
+ [
+  "Pauli gates",
+  "The gates X, Y and Z, half turns of a qubit about the three axes of the Bloch sphere.",
+  [
+   "Pauli gate"
+  ]
+ ],
+ [
+  "T gate",
+  "A gate that turns a qubit by 45° about the vertical axis of the Bloch sphere; with simpler gates it makes any computation possible, but it is costly to protect from errors.",
+  [
+   "T gates"
+  ]
+ ],
+ [
+  "Global phase",
+  "A phase multiplying a whole quantum state, which has no observable effect.",
+  []
+ ],
+ [
+  "CNOT gate",
+  "A gate on two qubits that flips the target qubit when the control qubit is 1. It can create entanglement.",
+  [
+   "controlled-NOT",
+   "CNOT gates"
+  ]
+ ],
+ [
+  "Quantum circuit",
+  "A diagram or list of gates and measurements applied to qubits in order, the usual form of a quantum program.",
+  [
+   "quantum circuits"
+  ]
+ ],
+ [
+  "Toffoli gate",
+  "A reversible gate that flips a target bit or qubit when two control bits are both 1.",
+  [
+   "Toffoli gates"
+  ]
+ ],
+ [
+  "Reversible computing",
+  "Computing in which every step can be undone, so that no information is thrown away.",
+  []
+ ],
+ [
+  "Ancilla qubit",
+  "An extra qubit used as a helper in a quantum circuit, for example to check for errors.",
+  [
+   "ancilla",
+   "ancillas"
+  ]
  ]
 ];

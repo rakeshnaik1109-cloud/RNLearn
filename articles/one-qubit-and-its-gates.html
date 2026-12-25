@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Qubit and Its Gates — RNLearn</title>
+  <meta name="description" content="The state of a single qubit, the Bloch sphere, the X, Z, Hadamard, S and T gates as rotations, how a hidden phase becomes a visible result, and why real gates drift.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/one-qubit-and-its-gates.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Qubit and Its Gates — RNLearn">
+  <meta property="og:description" content="The state of a single qubit, the Bloch sphere, the X, Z, Hadamard, S and T gates as rotations, how a hidden phase becomes a visible result, and why real gates drift.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/one-qubit-and-its-gates.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Qubit and Its Gates — RNLearn">
+  <meta name="twitter:description" content="The state of a single qubit, the Bloch sphere, the X, Z, Hadamard, S and T gates as rotations, how a hidden phase becomes a visible result, and why real gates drift.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "One Qubit and Its Gates",
+    "description": "The state of a single qubit, the Bloch sphere, the X, Z, Hadamard, S and T gates as rotations, how a hidden phase becomes a visible result, and why real gates drift.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/one-qubit-and-its-gates.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">One Qubit and Its Gates</h1>
+        <p class="article-standfirst">
+          One qubit is the smallest quantum computer. Learn to turn an arrow on a sphere and you know half of everything a quantum program does.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-quantum-computer.html">← Part 1: What Is a Quantum Computer?</a>
+    <a href="entangling-qubits.html">Part 3: Entangling Qubits →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Smallest Quantum Computer</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. The State of a Qubit</a></li>
+              <li><a class="toc-link" href="#section-4">4. An Arrow on a Sphere</a></li>
+              <li><a class="toc-link" href="#section-5">5. Gates Are Rotations</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Hadamard Gate</a></li>
+              <li><a class="toc-link" href="#section-7">7. Real Gates</a></li>
+              <li><a class="toc-link" href="#section-8">8. A Small Set Is Enough</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> a single qubit, in full. We write down its state, see it as an arrow on a sphere, apply gates as rotations, turn a hidden sign into a visible flip, and build any rotation from three simple gates.</p>
+            <p><strong>You need:</strong> <a href="what-is-a-quantum-computer.html">Part 1</a>. <a href="complex-numbers-and-phasors.html">Complex Numbers and Phasors</a> and <a href="matrices-as-transformations.html">Matrices as Transformations</a> help but are not essential.</p>
+            <p><strong>Try:</strong> four interactive figures: the state, a gate playground, building any rotation, and imperfect gates, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Smallest Quantum Computer</h2>
+            <p>A qubit is any quantum system with two states that we can tell apart and control: an atom in one of two energy levels, an electron spinning up or down, a tiny circuit with one or two units of energy. The physics differs but the mathematics is the same, so this part ignores the hardware. It comes back in Part 9.</p>
+            <p>We call the two states |0⟩ and |1⟩. The brackets, due to Paul Dirac, only mean “the state called”.</p>
+            <figure class="fig" data-fig="fig-qc-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 2. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qc2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From spinning electrons to a qubit on a chip, 1893 to 1999.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. The State of a Qubit</h2>
+            <p>In general a qubit is in the state <em>a</em>|0⟩ + <em>b</em>|1⟩, where <em>a</em> and <em>b</em> are complex amplitudes. Measured, it gives 0 with chance |<em>a</em>|² and 1 with chance |<em>b</em>|², and is left in the state that was found. The two chances must add to 1. The word <em>qubit</em> entered print in 1995, in a paper by Benjamin Schumacher. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>Multiplying both amplitudes by the same phase changes nothing anyone can observe. What counts is the size of <em>a</em> and <em>b</em>, and the phase <em>between</em> them.</p>
+          </section>
+
+          <section id="section-4">
+            <h2>4. An Arrow on a Sphere</h2>
+            <p>That leaves just two numbers, which can be drawn as two angles. Put |0⟩ at the north pole and |1⟩ at the south pole. Every other state is an arrow to some point of the surface, called the <strong>Bloch sphere</strong> after Felix Bloch’s picture of spins. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The height gives the chances and the direction around gives the phase.</p>
+            <p>Two points on the equator have names of their own: |+⟩, which is |0⟩ and |1⟩ with equal amplitudes, and |−⟩, the same with a minus sign.</p>
+            <figure class="fig" data-fig="fig-qc2-state">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. One qubit, two angles.</strong> The state as an arrow, and the chances if measured. Change the angles, then measure.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Gates Are Rotations</h2>
+            <p>A step of a quantum program is a <strong>gate</strong>, and every gate on one qubit is a rotation of the sphere. Rotations can always be undone, so quantum gates are reversible. Measurement is the only step that is not.</p>
+            <p><strong>X</strong> is a half turn that swaps |0⟩ and |1⟩, the quantum NOT. <strong>Z</strong> is a half turn about the vertical axis, which leaves |0⟩ alone and flips the sign of |1⟩. <strong>S</strong> and <strong>T</strong> are a quarter and an eighth of a turn about the same axis. X, Y and Z are the matrices that Wolfgang Pauli introduced for spin. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-qc2-gates">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A gate playground.</strong> Build a sequence of gates and follow the arrow.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Hadamard Gate</h2>
+            <p>The most used gate in quantum computing is the <strong>Hadamard</strong> gate, H. It takes |0⟩ to |+⟩ and |1⟩ to |−⟩, and since it is a half turn, it takes them back again. It moves between two worlds: in one the information is in <em>which</em> state, in the other it is in the <em>sign</em>.</p>
+            <p>That is the trick behind most of this series. Begin with |0⟩, apply H, then a gate that changes only the sign of |1⟩, then H again. A measurement in the middle would show nothing, yet the final result is 1 with certainty. The hidden sign has become a visible flip.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Real Gates</h2>
+            <p>In a laboratory, a gate is a pulse of microwaves or laser light of the right strength and length. The strength or length can be slightly wrong, and there is no snapping back: a classical circuit pulls a sagging 1 up to a clean 1 at every step, while an arrow on a sphere has no preferred place to return to. In 1999 Yasunobu Nakamura and colleagues first showed such control of a superconducting circuit. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Today the best single-qubit gates fail less than once in ten thousand times.</p>
+            <figure class="fig" data-fig="fig-qc2-pulse">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Small errors add up.</strong> Many flips in a row, each turning slightly too far. Change the error and the number of flips.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. A Small Set Is Enough</h2>
+            <p>There are infinitely many rotations but a machine can offer only a few. It turns out that H and T alone are enough: strings of them come as close as you like to any rotation. The theorem of Robert Solovay and Alexei Kitaev says that the strings need not be long, and a direct method finds them. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Together with one gate on two qubits, the subject of Part 3, they can run any quantum program at all. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-qc2-approx">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Any rotation from H, S and T.</strong> The error of the best sequence for the rotation you ask for. Allow more T gates.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Check a state</div>
+              <p>Is 0.6|0⟩ − 0.8|1⟩ a proper state? What are the chances?</p>
+              <details><summary>Show solution</summary>
+              <p>Yes: 0.36 + 0.64 = 1. The sign does not matter for the chances.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Hadamard twice</div>
+              <p>Apply H to |+⟩ = (|0⟩ + |1⟩)/√2 by hand.</p>
+              <details><summary>Show solution</summary>
+              <p>H|0⟩ + H|1⟩ = (|0⟩ + |1⟩ + |0⟩ − |1⟩)/√2, and dividing by √2 leaves |0⟩. The two parts of |1⟩ cancel.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Phase into flip</div>
+              <p>Work out H Z H applied to |0⟩.</p>
+              <details><summary>Show solution</summary>
+              <p>H gives |+⟩, Z gives |−⟩, H gives |1⟩.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Angles</div>
+              <p>At what angle θ from the top is the chance of 1 equal to 25 %?</p>
+              <details><summary>Show solution</summary>
+              <p>sin²(θ/2) = 0.25, so θ/2 = 30° and θ = 60°.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Eight Ts</div>
+              <p>What do two, four and eight T gates make?</p>
+              <details><summary>Show solution</summary>
+              <p>T² = S, T⁴ = Z, T⁸ = nothing at all.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Drift</div>
+              <p>Each X gate turns 1 % too far. What is the total error in angle after 50 gates?</p>
+              <details><summary>Show solution</summary>
+              <p>50 × 1.8° = 90°. The arrow ends on the equator, so the result is random.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>The perfect gate.</strong> How far gate errors can be pushed down in large machines, not only in small ones.</li>
+                <li><strong>More than two levels.</strong> Whether systems with three or more states, called qudits, would make better computers.</li>
+                <li><strong>Fewer costly gates.</strong> How to compile programs to use as few T gates as possible.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Same chances, different states.</strong> In Figure 3, find two states with equal chances but opposite arrows on the equator.</li>
+                <li><strong>Undo it.</strong> In Figure 4, apply H, S, T. Which gates bring the arrow back?</li>
+                <li><strong>The exact angle.</strong> In Figure 6, ask for 45°. How many T gates are needed, and why?</li>
+                <li><strong>Spoil it.</strong> In Figure 5, find how many flips of 2 % error give a coin toss.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A qubit is 0 and 1 at the same time. <strong>Reality:</strong> It is in a definite state, an arrow, that is neither.</li>
+                <li><strong>Myth:</strong> The phase is only a mathematical extra. <strong>Reality:</strong> It changes results after another gate.</li>
+                <li><strong>Myth:</strong> Superposition is just not knowing. <strong>Reality:</strong> A hidden coin would never give certainty after a second Hadamard.</li>
+                <li><strong>Myth:</strong> Measuring reveals the amplitudes. <strong>Reality:</strong> It gives one bit and erases them.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A qubit’s state is two complex amplitudes, or an arrow on the Bloch sphere.</li>
+                <li>Gates on one qubit are rotations and can be undone.</li>
+                <li>The Hadamard gate exchanges bits and signs.</li>
+                <li>A phase hidden from measurement can decide the result after another gate.</li>
+                <li>H and T can approximate any one-qubit gate.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Benjamin Schumacher</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">The qubit (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Introduced the word and showed how to compress quantum information.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Wolfgang Pauli</td>
+                <td style="padding:0.6rem 0.8rem;">1900–1958<br>Austria</td>
+                <td style="padding:0.6rem 0.8rem;">Pauli matrices (1927)</td>
+                <td style="padding:0.6rem 0.8rem;">His description of spin gives the X, Y and Z gates.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Felix Bloch</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1983<br>Switzerland/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Bloch sphere (1946)</td>
+                <td style="padding:0.6rem 0.8rem;">Pictured spins as turning arrows.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jacques Hadamard</td>
+                <td style="padding:0.6rem 0.8rem;">1865–1963<br>France</td>
+                <td style="padding:0.6rem 0.8rem;">Hadamard matrices (1893)</td>
+                <td style="padding:0.6rem 0.8rem;">Mathematician whose matrices name the most used quantum gate.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alexei Kitaev</td>
+                <td style="padding:0.6rem 0.8rem;">Russia/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Efficient gate sequences</td>
+                <td style="padding:0.6rem 0.8rem;">Co-discoverer of the theorem on building gates, and pioneer of quantum error correction.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on one qubit and its gates.</p>
+            <figure class="fig" data-fig="fig-quiz-qc2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Schumacher, B.</strong> (1995). "Quantum coding." <em>Physical Review A</em>, 51: 2738–2747.</li>
+              <li id="ref-2"><strong>Bloch, F.</strong> (1946). "Nuclear induction." <em>Physical Review</em>, 70: 460–474.</li>
+              <li id="ref-3"><strong>Pauli, W.</strong> (1927). "Zur Quantenmechanik des magnetischen Elektrons." <em>Zeitschrift für Physik</em>, 43: 601–623.</li>
+              <li id="ref-4"><strong>Nakamura, Y., Pashkin, Y. A. &amp; Tsai, J. S.</strong> (1999). "Coherent control of macroscopic quantum states in a single-Cooper-pair box." <em>Nature</em>, 398: 786–788.</li>
+              <li id="ref-5"><strong>Dawson, C. M. &amp; Nielsen, M. A.</strong> (2006). "The Solovay–Kitaev algorithm." <em>Quantum Information and Computation</em>, 6: 81–95.</li>
+              <li id="ref-6"><strong>Nielsen, M. A. &amp; Chuang, I. L.</strong> (2010). <em>Quantum Computation and Quantum Information</em>. 10th anniversary edn. Cambridge University Press.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="what-is-a-quantum-computer.html">← Part 1: What Is a Quantum Computer?</a>
+    <a href="entangling-qubits.html">Part 3: Entangling Qubits →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/one-qubit-and-its-gates.js"></script>
+</body>
+</html>
