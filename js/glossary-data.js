@@ -18849,5 +18849,69 @@ window.RNLEARN_GLOSSARY = [
   "Relativistic geodesy",
   "The measurement of height or gravitational potential by comparing the rates of distant clocks.",
   []
+ ],
+ [
+  "Atom interferometer",
+  "An instrument that splits the wave of each atom along two paths and recombines them, so that the interference reveals acceleration, rotation or other effects.",
+  [
+   "atom interferometers",
+   "atom interferometry"
+  ]
+ ],
+ [
+  "Gravimeter",
+  "An instrument that measures the strength of gravity at a point.",
+  [
+   "gravimeters"
+  ]
+ ],
+ [
+  "Gravity gradiometer",
+  "An instrument that measures the difference in gravity between two nearby points, which cancels vibration common to both.",
+  [
+   "gravity gradiometers",
+   "gradiometer"
+  ]
+ ],
+ [
+  "Microgal",
+  "A unit of acceleration equal to 10⁻⁸ m/s², about a billionth of the acceleration due to gravity.",
+  [
+   "µGal"
+  ]
+ ],
+ [
+  "Magnetometer",
+  "An instrument that measures the strength, and sometimes the direction, of a magnetic field.",
+  [
+   "magnetometers"
+  ]
+ ],
+ [
+  "Flux quantum",
+  "The smallest step in which magnetic flux threads a superconducting loop, about 2.07 × 10⁻¹⁵ webers.",
+  [
+   "flux quanta"
+  ]
+ ],
+ [
+  "Optical pumping",
+  "The use of light to drive atoms into a chosen quantum state, for example to line up their spins.",
+  []
+ ],
+ [
+  "Vapour cell",
+  "A sealed glass container of atomic vapour, often rubidium or caesium, used in atomic sensors.",
+  [
+   "vapour cells",
+   "vapour-cell"
+  ]
+ ],
+ [
+  "Magnetoencephalography",
+  "The recording of the tiny magnetic fields made by currents in the brain.",
+  [
+   "MEG"
+  ]
  ]
 ];
