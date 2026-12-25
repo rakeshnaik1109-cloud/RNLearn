@@ -19640,5 +19640,81 @@ window.RNLEARN_GLOSSARY = [
   [
    "FMCW lidar"
   ]
+ ],
+ [
+  "Solid-state physics",
+  "The study of how the properties of solids arise from their atoms and electrons.",
+  []
+ ],
+ [
+  "Cohesive energy",
+  "The energy needed to separate a solid into single atoms, usually given per atom.",
+  [
+   "cohesive energies"
+  ]
+ ],
+ [
+  "Madelung constant",
+  "The number that sums up all electric attractions and repulsions in an ionic crystal.",
+  [
+   "Madelung’s number"
+  ]
+ ],
+ [
+  "Metallic bond",
+  "Binding by outer electrons that are shared by all atoms of a metal.",
+  [
+   "metallic bonds"
+  ]
+ ],
+ [
+  "Crystal lattice",
+  "The regular grid of points on which a crystal is built.",
+  [
+   "crystal lattices"
+  ]
+ ],
+ [
+  "Unit cell",
+  "The smallest convenient block that makes up a crystal by repetition.",
+  [
+   "unit cells"
+  ]
+ ],
+ [
+  "Quasicrystal",
+  "A solid that is perfectly ordered but whose pattern never repeats.",
+  [
+   "quasicrystals"
+  ]
+ ],
+ [
+  "Close packing",
+  "The densest arrangement of equal balls, which fills 74 per cent of space.",
+  [
+   "close-packed"
+  ]
+ ],
+ [
+  "Grain (metal)",
+  "One of the many small crystals that make up an ordinary piece of metal.",
+  []
+ ],
+ [
+  "Reciprocal lattice",
+  "The grid of spots that belongs to a crystal lattice. Large distances in the one are small in the other.",
+  [
+   "reciprocal lattices"
+  ]
+ ],
+ [
+  "Powder diffraction",
+  "X-ray diffraction from many small grains at once, which gives a fingerprint of a substance.",
+  []
+ ],
+ [
+  "Phase problem",
+  "The difficulty that detectors record the strength of diffracted waves but not their phase.",
+  []
  ]
 ];

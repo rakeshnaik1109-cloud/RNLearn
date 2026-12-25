@@ -296,6 +296,12 @@ SERIES = {
         "label": "Photonics on a Chip Part",
         "lede": "A ten-part series on guiding, splitting, switching and detecting light on a chip, from waveguides, couplers and ring resonators to grating couplers, modulators, on-chip lasers, fabrication, data-centre links, optical computing and sensors, with interactive figures and worked problems in every part.",
     },
+    "the-solid-state-series": {
+        "title": "The Solid State",
+        "parts": 10,
+        "label": "The Solid State Part",
+        "lede": "A ten-part series on why solids are as they are, from the bonds that hold atoms together through crystals, X-rays, vibrations and defects to metals, bands, magnets, superconductors and topological matter, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -811,6 +817,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Quantum Communication: a ten-part series on sending secrets and quantum states with light, from the one-time pad and BB84 to satellites, quantum repeaters and the quantum internet."
             if any((x.get("series") or {}).get("id") == "photonics-on-a-chip-series" for x in posts):
                 lede += " Photonics on a Chip: a ten-part series on circuits that run on light, from waveguides and ring resonators to modulators, lasers, data links, optical computing and sensors."
+            if any((x.get("series") or {}).get("id") == "the-solid-state-series" for x in posts):
+                lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):
