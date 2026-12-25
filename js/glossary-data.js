@@ -19133,5 +19133,69 @@ window.RNLEARN_GLOSSARY = [
   "Period (of a sequence)",
   "The number of steps after which a repeating sequence starts again.",
   []
+ ],
+ [
+  "Hamiltonian",
+  "The rule that gives the energy of a physical system and, in quantum mechanics, determines how its state changes in time.",
+  [
+   "Hamiltonians"
+  ]
+ ],
+ [
+  "Trotter steps",
+  "A way to imitate forces that act together by applying each in turn for many short times.",
+  [
+   "Trotter step",
+   "trotterisation"
+  ]
+ ],
+ [
+  "Quantum simulation",
+  "The use of a controllable quantum system to imitate another quantum system.",
+  []
+ ],
+ [
+  "Variational quantum eigensolver",
+  "A method in which a quantum computer measures the energy of trial states and a classical computer adjusts them to find the lowest.",
+  [
+   "VQE"
+  ]
+ ],
+ [
+  "Variational principle",
+  "The fact that the average energy of any trial state is never below the true lowest energy.",
+  []
+ ],
+ [
+  "Transmon",
+  "A superconducting qubit whose uneven energy levels come from a Josephson junction and which is insensitive to stray charge.",
+  [
+   "transmons"
+  ]
+ ],
+ [
+  "Trapped ion",
+  "A charged atom held in vacuum by electric fields, used as a qubit or a clock.",
+  [
+   "trapped ions"
+  ]
+ ],
+ [
+  "Rydberg state",
+  "A state in which an atom’s outer electron is very far from the nucleus, which makes the atom large and strongly affected by its neighbours.",
+  [
+   "Rydberg states",
+   "Rydberg atom"
+  ]
+ ],
+ [
+  "Randomised benchmarking",
+  "A way to measure the average error of quantum gates from how success decays with the length of random sequences.",
+  []
+ ],
+ [
+  "Gate fidelity",
+  "How closely a real quantum gate matches the ideal one; 99.9 % means an error of about one in a thousand.",
+  []
  ]
 ];

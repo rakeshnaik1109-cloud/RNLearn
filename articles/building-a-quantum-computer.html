@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a Quantum Computer — RNLearn</title>
+  <meta name="description" content="Superconducting circuits, trapped ions, neutral atoms, electron spins and photons: what a good qubit needs, how the machines compare, and how quality is measured.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/building-a-quantum-computer.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building a Quantum Computer — RNLearn">
+  <meta property="og:description" content="Superconducting circuits, trapped ions, neutral atoms, electron spins and photons: what a good qubit needs, how the machines compare, and how quality is measured.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/building-a-quantum-computer.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building a Quantum Computer — RNLearn">
+  <meta name="twitter:description" content="Superconducting circuits, trapped ions, neutral atoms, electron spins and photons: what a good qubit needs, how the machines compare, and how quality is measured.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Building a Quantum Computer",
+    "description": "Superconducting circuits, trapped ions, neutral atoms, electron spins and photons: what a good qubit needs, how the machines compare, and how quality is measured.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/building-a-quantum-computer.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Building a Quantum Computer</h1>
+        <p class="article-standfirst">
+          A qubit must ignore the whole world, except when we want its attention. Five very different kinds of hardware try to meet that impossible demand.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="simulating-nature.html">← Part 8: Simulating Nature</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. What a Qubit Needs</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Speed Against Lifetime</a></li>
+              <li><a class="toc-link" href="#section-4">4. Circuits That Act Like Atoms</a></li>
+              <li><a class="toc-link" href="#section-5">5. Holding On to Atoms</a></li>
+              <li><a class="toc-link" href="#section-6">6. Who Can Talk to Whom?</a></li>
+              <li><a class="toc-link" href="#section-7">7. How Good Is It?</a></li>
+              <li><a class="toc-link" href="#section-8">8. Light, Spins and an Open Race</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the machines themselves. We compare speed and lifetime, bend the energy levels of a circuit until it becomes a qubit, hold atoms in light, route signals between distant qubits, and measure tiny errors reliably.</p>
+            <p><strong>You need:</strong> <a href="one-qubit-and-its-gates.html">Parts 2 and 3</a>. <a href="noise-and-coherence.html">Noise and Coherence</a> explains why qubits forget.</p>
+            <p><strong>Try:</strong> four interactive figures: speed against lifetime, the transmon, connections, and randomised benchmarking, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. What a Qubit Needs</h2>
+            <p>In 2000 David DiVincenzo wrote down what any quantum computer must have. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Many well-defined qubits. A way to reset them. Lifetimes much longer than a gate. A universal set of gates. A way to read each qubit.</p>
+            <p>The list pulls in opposite directions. To live long, a qubit must be cut off from everything. To be controlled and read, it must be connected to us. Every design is a compromise between these two.</p>
+            <figure class="fig" data-fig="fig-qc-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 9. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qc9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Proposals and machines, 1995 to 2025.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Speed Against Lifetime</h2>
+            <p>Qubits differ enormously. A superconducting qubit forgets in well under a thousandth of a second, an ion after many seconds or longer. But the superconducting gates are about a thousand times faster. What counts is how many gates fit into a lifetime, and how accurate they are.</p>
+            <p>Speed counts too in the end. A calculation with a billion steps in sequence takes minutes at a microsecond per step, but more than a week at a millisecond.</p>
+            <figure class="fig" data-fig="fig-qc9-plat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Four kinds of qubit.</strong> Coherence time against gate time. Choose a kind to read about it.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Circuits That Act Like Atoms</h2>
+            <p>A loop of superconducting metal with a capacitor carries current without loss and rings at a fixed frequency. Its energy comes in steps, but equal ones, so no two levels can be singled out. The cure is a <strong>Josephson junction</strong>, a thin insulating gap that behaves like a spring whose stiffness changes as it stretches. Yasunobu Nakamura and colleagues first controlled such a qubit in 1999. It lived for about a billionth of a second. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>The <strong>transmon</strong>, designed at Yale in 2007, gave up some of the uneven spacing in return for protection from stray charge. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> It is now the most common kind. Better materials have brought lifetimes above a millisecond in the best devices. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-qc9-tran">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Bending the ladder.</strong> Energy levels of an ordinary circuit and of a transmon. Change the junction and the charging energy.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Holding On to Atoms</h2>
+            <p>Nature already makes perfect copies: atoms. An <strong>ion</strong>, an atom that has lost an electron, can be held in vacuum by electric fields. In 1995 Ignacio Cirac and Peter Zoller proposed using the shared swaying of a chain of ions to link them. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Quantinuum’s 98-ion machine of 2025 reports an average error of 0.08 % per two-qubit gate, with links between any pair. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <p><strong>Neutral atoms</strong> can be held in tightly focused laser beams, called <strong>optical tweezers</strong>. To link two, both are pushed towards a hugely swollen <strong>Rydberg state</strong>, in which one atom blocks its neighbour. A 2023 experiment reached 99.5 % on up to 60 atoms in parallel. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> An array of 6100 atoms has been held with long-lived qubits, though without two-qubit gates. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Who Can Talk to Whom?</h2>
+            <p>Algorithms call for gates between any two qubits. Hardware often allows only neighbours. Then states must be passed along by swaps, each costing three CNOT gates, and errors grow.</p>
+            <p>On a chip, wires and qubits compete for space, so a flat grid is the usual choice. Ions and atoms can be carried to one another instead. The layout also decides which error-correcting codes are practical, as Part 10 will show.</p>
+            <figure class="fig" data-fig="fig-qc9-conn">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The cost of distance.</strong> Three layouts and the path between a random pair of qubits. Change the layout and the size.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. How Good Is It?</h2>
+            <p>How do you measure an error of one in a thousand when reading the qubit goes wrong one time in a hundred? Let errors pile up. In <strong>randomised benchmarking</strong> long random sequences of gates are run that should return the qubit to its start. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> The rate at which success decays gives the average error per gate.</p>
+            <p>The number of qubits alone says little. A thousand qubits with 1 % errors can do less than fifty with 0.1 %. Good reports give errors measured while all qubits work at once, since neighbours disturb each other.</p>
+            <figure class="fig" data-fig="fig-qc9-rb">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Randomised benchmarking.</strong> Success against the length of the sequence. Change the gate error and the reading error.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Light, Spins and an Open Race</h2>
+            <p><strong>Photons</strong> hardly notice their surroundings, need no deep cold for themselves, and travel through fibre. But they also ignore each other and are easily lost. In 2001 Emanuel Knill, Raymond Laflamme and Gerard Milburn proved that mirrors, detectors and extra photons are nevertheless enough. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> <a href="photonic-quantum-computing-and-quantum-sensing.html">Photonic quantum computing</a> tells that story. <strong>Electron spins</strong> in silicon, proposed by Daniel Loss and David DiVincenzo in 1998, are smaller than a tenth of a micrometre and could be made in chip factories. <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+            <p>No design leads in everything. Superconducting circuits are fast, ions precise, atoms numerous, spins small, photons mobile. The winner, if there is only one, may be decided by which best allows errors to be corrected.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Gates in a lifetime</div>
+              <p>A qubit has a coherence time of 200 µs and gates of 50 ns. How many gates fit?</p>
+              <details><summary>Show solution</summary>
+              <p>4000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Cold enough?</div>
+              <p>A qubit has a frequency of 5 GHz. At 0.24 K thermal energy equals the qubit’s energy. How likely is |1⟩ at 0.02 K?</p>
+              <details><summary>Show solution</summary>
+              <p>About e<sup>−12</sup> ≈ 6 × 10<sup>−6</sup> (in practice stray energy makes it larger).</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Transmon</div>
+              <p>With junction energy 20 GHz and charging energy 0.2 GHz, estimate the frequency.</p>
+              <details><summary>Show solution</summary>
+              <p>√(8 × 20 × 0.2) − 0.2 = 5.66 − 0.2 ≈ 5.5 GHz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Routing</div>
+              <p>On a 10 × 10 grid, how many swaps and extra gates does an average pair need?</p>
+              <details><summary>Show solution</summary>
+              <p>Average distance 2 × 10/3 ≈ 6.7 links, so about 5.7 swaps, or 17 CNOT gates.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Running time</div>
+              <p>A program needs 10<sup>9</sup> steps in sequence. How long does it take at 1 µs and at 100 µs per step?</p>
+              <details><summary>Show solution</summary>
+              <p>About 17 minutes, and about 28 hours.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Benchmark</div>
+              <p>After 100 gates the signal above ½ has fallen to 82 % of its start. What is the error per gate?</p>
+              <details><summary>Show solution</summary>
+              <p>0.82<sup>1/100</sup> = 0.998, and half of the missing 0.002 gives 0.1 %.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Wiring a million.</strong> How to control a million qubits without a million cables.</li>
+                <li><strong>Linking modules.</strong> Whether smaller machines can be joined by light into one large computer.</li>
+                <li><strong>Cosmic rays.</strong> How to protect chips from rare particles that upset many qubits at once.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Compare.</strong> In Figure 3, which kind lies highest above the dashed lines?</li>
+                <li><strong>Straighten the ladder.</strong> In Figure 4, set the charging energy to its lowest. What happens to the two frequencies?</li>
+                <li><strong>Rows and grids.</strong> In Figure 5, compare average distances for 100 qubits.</li>
+                <li><strong>Fool the benchmark.</strong> In Figure 6, raise the reading errors to 15 %. Does the result change?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> More qubits always mean a better computer. <strong>Reality:</strong> Error rates and connections matter as much.</li>
+                <li><strong>Myth:</strong> All quantum computers must be extremely cold. <strong>Reality:</strong> Ions and atoms sit in a room-temperature vacuum chamber, though the atoms themselves are cooled by lasers.</li>
+                <li><strong>Myth:</strong> Bigger refrigerators will solve the problem. <strong>Reality:</strong> Noise comes from many sources besides heat.</li>
+                <li><strong>Myth:</strong> One technology has already won. <strong>Reality:</strong> Each leads in something, and the race is open.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A qubit must be isolated and controllable at the same time.</li>
+                <li>What counts is the number and accuracy of gates within a lifetime.</li>
+                <li>A Josephson junction makes the energy steps of a circuit unequal, so that two can be used as a qubit.</li>
+                <li>Ions and atoms are identical by nature and can be moved to meet one another.</li>
+                <li>Randomised benchmarking measures small gate errors despite larger reading errors.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David DiVincenzo</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">The checklist (2000)</td>
+                <td style="padding:0.6rem 0.8rem;">Set out what any quantum computer needs.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Yasunobu Nakamura</td>
+                <td style="padding:0.6rem 0.8rem;">Japan</td>
+                <td style="padding:0.6rem 0.8rem;">Superconducting qubit (1999)</td>
+                <td style="padding:0.6rem 0.8rem;">First to control the state of a superconducting circuit in time.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ignacio Cirac</td>
+                <td style="padding:0.6rem 0.8rem;">Spain</td>
+                <td style="padding:0.6rem 0.8rem;">Ion-trap computing (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Made the proposal with Peter Zoller.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Zoller</td>
+                <td style="padding:0.6rem 0.8rem;">Austria</td>
+                <td style="padding:0.6rem 0.8rem;">Ion-trap computing (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Also proposed many ideas for simulation with atoms.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Robert Schoelkopf</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Transmon (2007)</td>
+                <td style="padding:0.6rem 0.8rem;">Led work at Yale on long-lived superconducting circuits.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on quantum hardware.</p>
+            <figure class="fig" data-fig="fig-quiz-qc9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>DiVincenzo, D. P.</strong> (2000). "The physical implementation of quantum computation." <em>Fortschritte der Physik</em>, 48: 771–783.</li>
+              <li id="ref-2"><strong>Nakamura, Y., Pashkin, Y. A. &amp; Tsai, J. S.</strong> (1999). "Coherent control of macroscopic quantum states in a single-Cooper-pair box." <em>Nature</em>, 398: 786–788.</li>
+              <li id="ref-3"><strong>Koch, J., Yu, T. M., Gambetta, J., et al.</strong> (2007). "Charge-insensitive qubit design derived from the Cooper pair box." <em>Physical Review A</em>, 76: 042319.</li>
+              <li id="ref-4"><strong>Bland, M. P., Bahrami, F., Martinez, J. G. C., et al.</strong> (2025). "2D transmons with lifetimes and coherence times exceeding 1 millisecond." arXiv:2503.14798.</li>
+              <li id="ref-5"><strong>Cirac, J. I. &amp; Zoller, P.</strong> (1995). "Quantum computations with cold trapped ions." <em>Physical Review Letters</em>, 74: 4091–4094.</li>
+              <li id="ref-6"><strong>Ransford, A., Allman, M. S., Arkinstall, J., et al.</strong> (2025). "Helios: a 98-qubit trapped-ion quantum computer." arXiv:2511.05465.</li>
+              <li id="ref-7"><strong>Evered, S. J., Bluvstein, D., Kalinowski, M., et al.</strong> (2023). "High-fidelity parallel entangling gates on a neutral-atom quantum computer." <em>Nature</em>, 622: 268–272.</li>
+              <li id="ref-8"><strong>Manetsch, H. J., Nomura, G., Bataille, E., et al.</strong> (2024). "A tweezer array with 6100 highly coherent atomic qubits." arXiv:2403.12021.</li>
+              <li id="ref-9"><strong>Knill, E., Leibfried, D., Reichle, R., et al.</strong> (2008). "Randomized benchmarking of quantum gates." <em>Physical Review A</em>, 77: 012307.</li>
+              <li id="ref-10"><strong>Knill, E., Laflamme, R. &amp; Milburn, G. J.</strong> (2001). "A scheme for efficient quantum computation with linear optics." <em>Nature</em>, 409: 46–52.</li>
+              <li id="ref-11"><strong>Loss, D. &amp; DiVincenzo, D. P.</strong> (1998). "Quantum computation with quantum dots." <em>Physical Review A</em>, 57: 120–126.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="simulating-nature.html">← Part 8: Simulating Nature</a>
+    <span>Part 10 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/building-a-quantum-computer.js"></script>
+</body>
+</html>
