@@ -19516,5 +19516,53 @@ window.RNLEARN_GLOSSARY = [
   "Active alignment",
   "Positioning optical parts while light passes through them, until most of it arrives.",
   []
+ ],
+ [
+  "Optical modulator",
+  "A device that changes the brightness or phase of light in step with an electrical signal.",
+  [
+   "optical modulators"
+  ]
+ ],
+ [
+  "Plasma dispersion effect",
+  "The change of refractive index and absorption caused by free electrons and holes in a semiconductor.",
+  []
+ ],
+ [
+  "Half-wave voltage",
+  "The voltage at which a modulator shifts the phase of light by 180°.",
+  []
+ ],
+ [
+  "Eye diagram",
+  "A picture of a signal in which many symbols are laid on top of one another. An open eye means that they can be told apart.",
+  [
+   "eye diagrams"
+  ]
+ ],
+ [
+  "Heterogeneous integration",
+  "Joining different materials on one wafer, for example a laser crystal on silicon.",
+  []
+ ],
+ [
+  "Indirect band gap",
+  "A gap in which electrons and holes have different momentum, so that light is emitted only rarely.",
+  [
+   "indirect gap"
+  ]
+ ],
+ [
+  "Link budget",
+  "The account of all gains and losses of power from transmitter to receiver.",
+  [
+   "link budgets"
+  ]
+ ],
+ [
+  "Vernier effect",
+  "Two scales or combs with slightly different spacing agree at only a few places, which allows fine selection.",
+  []
  ]
 ];

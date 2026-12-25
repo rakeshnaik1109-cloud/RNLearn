@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switching Light — RNLearn</title>
+  <meta name="description" content="How a chip writes data onto light: slow heaters, free charges in silicon, crystals that obey a voltage, ring modulators, and the eye diagram that shows if it works.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/switching-light.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Switching Light — RNLearn">
+  <meta property="og:description" content="How a chip writes data onto light: slow heaters, free charges in silicon, crystals that obey a voltage, ring modulators, and the eye diagram that shows if it works.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/switching-light.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Switching Light — RNLearn">
+  <meta name="twitter:description" content="How a chip writes data onto light: slow heaters, free charges in silicon, crystals that obey a voltage, ring modulators, and the eye diagram that shows if it works.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Switching Light",
+    "description": "How a chip writes data onto light: slow heaters, free charges in silicon, crystals that obey a voltage, ring modulators, and the eye diagram that shows if it works.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/switching-light.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Switching Light</h1>
+        <p class="article-standfirst">
+          A laser that shines steadily says nothing. To carry a message, light must be changed a hundred thousand million times a second, by a voltage no higher than that of a torch battery.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>8 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/photonics-on-a-chip-series.html">Photonics on a Chip</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="getting-light-onto-a-chip.html">← Part 5: Getting Light onto a Chip</a>
+    <a href="lasers-and-detectors-on-a-chip.html">Part 7: Lasers and Detectors on a Chip →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Turning the Tap</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. First Answer: Heat</a></li>
+              <li><a class="toc-link" href="#section-4">4. Second Answer: Charge</a></li>
+              <li><a class="toc-link" href="#section-5">5. Third Answer: A Crystal That Obeys</a></li>
+              <li><a class="toc-link" href="#section-6">6. How Many Volts?</a></li>
+              <li><a class="toc-link" href="#section-7">7. Small and Round, or Long and Calm</a></li>
+              <li><a class="toc-link" href="#section-8">8. Looking the Signal in the Eye</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the active parts of a photonic chip. We warm a wire to steer light, fill silicon with charges, drive an interferometer with a small voltage, and read the result from an eye diagram.</p>
+            <p><strong>You need:</strong> <a href="couplers-and-interferometers.html">Part 3</a> for the interferometer and <a href="ring-resonators.html">Part 4</a> for the ring. <a href="modulation-and-bandwidth.html">Modulation and Bandwidth</a> explains symbols and levels.</p>
+            <p><strong>Try:</strong> four interactive figures: a heater, charges in silicon, a modulator, and an eye diagram, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Turning the Tap</h2>
+            <p>The simplest way to send data with light is to switch the lamp on and off. With lasers this works up to a point. But a laser that is switched quickly wobbles in colour and brightness. For the fastest links one lets the laser shine steadily and puts a tap behind it, the <strong>modulator</strong>.</p>
+            <p>In Part 3 we saw what the tap can be: an interferometer, in which a delay of half a wavelength turns bright into dark. So everything comes down to one question. How can electricity change the speed of light in a wire? There are three answers, and each has its own price.</p>
+            <figure class="fig" data-fig="fig-ph-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 6. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-ph6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From crystals in the laboratory to 100 gigahertz on a chip, 1893 to the 2020s.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. First Answer: Heat</h2>
+            <p>Silicon has a refractive index that rises with temperature, by about 0.00019 per degree. That sounds tiny. But over a fifth of a millimetre, 20 or 25 degrees are enough to delay the light by half a wave. A strip of metal above the wire serves as a heater, or the silicon itself is made to conduct. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>Heating is simple and hardly costs any light. But it is slow, takes milliwatts all the time, and warms the neighbours too. So heaters do not write data. They are the tuning pegs of the chip. They hold each ring and each interferometer at its proper working point.</p>
+            <figure class="fig" data-fig="fig-ph6-heat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Steering with warmth.</strong> Output of a switch against power, and its delay in time. Change power and length.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Second Answer: Charge</h2>
+            <p>In 1987 Richard Soref and Brian Bennett calculated what electrons and holes do to silicon. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> More charges mean a lower index. The effect is called <strong>plasma dispersion</strong>. It is small, but it is fast, for charges can be moved with an electric field. And it needs nothing but silicon, so it can be made in an ordinary chip factory.</p>
+            <p>In 2004 a team at Intel passed one gigahertz for the first time, using a structure like the gate of a transistor. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Today most designs use a <a href="pn-junction-and-diode.html">p–n junction</a> inside the wire. A voltage draws the charges back from the middle, where the light is. Speeds of 50 gigahertz and more are usual. The price is some absorption, and a length of millimetres. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-ph6-plas">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Fast, but not free.</strong> Phase and loss caused by free charges. Change their number and the length.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Third Answer: A Crystal That Obeys</h2>
+            <p>In some crystals a voltage shifts the charges within every atom group, and the index changes at once and in proportion. This is the <strong>Pockels effect</strong>. It needs a crystal without a centre of symmetry. Silicon has such a centre, and so it lacks the effect. <a href="second-order-nonlinear-optics.html">Lithium niobate</a> has it, and has served in long-distance links for decades, in devices as long as a finger.</p>
+            <p>The newer idea is to use films less than a micrometre thin. The light is then squeezed, the electrodes can move closer, and the voltage falls. In 2018 a group at Harvard drove such modulators with voltages that ordinary chips supply. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> Bonded onto silicon photonic circuits, films of this kind have passed 110 gigahertz. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-6">
+            <h2>6. How Many Volts?</h2>
+            <p>A modulator is judged by its <strong>half-wave voltage</strong>, the voltage that takes the light from bright to dark. A longer device needs less, so one quotes the product of voltage and length. For silicon it is of the order of one to two volt-centimetres. For lithium niobate on a chip it is two to four, but with much less loss.</p>
+            <p>Why does the voltage matter so much? The transistors of a modern chip work with less than one volt. Every volt beyond that needs an amplifier, and the energy for charging grows with the square of the voltage. In many links the driver uses more power than the laser.</p>
+            <figure class="fig" data-fig="fig-ph6-drive">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Voltage into light.</strong> The curve of a modulator and the signal that results. Change swing, half-wave voltage and working point.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Small and Round, or Long and Calm</h2>
+            <p>There is a trick to avoid the millimetres: a ring. The light passes the same place many times, so a small change has a large effect. The resonance moves a little, and the light at a fixed colour goes from dark to bright. In 2005 the group at Cornell showed such a modulator 12 micrometres across. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> It needs very little energy per bit.</p>
+            <p>But the ring must be held on its resonance with a heater, against every change of temperature. A Mach–Zehnder modulator is hundreds of times larger, and quite indifferent to temperature and colour. Both are in use today, in competing products. It is a choice between small and sensitive, and large and calm.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Looking the Signal in the Eye</h2>
+            <p>How does one see whether a modulator is good enough? Engineers record the signal and lay all the symbols on top of one another. The result looks like an eye. If it is open, a receiver can tell ones from zeros. If the modulator is too slow or the noise too strong, it closes.</p>
+            <p>To send more, one can raise the speed, or use more than two levels. Links in data centres now commonly use four, which gives two bits per symbol. The eyes are then three, one above the other, and each is only a third as high. We can guide, split, filter and switch light. But where does it come from, and who receives it?</p>
+            <figure class="fig" data-fig="fig-ph6-eye">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Open or closed?</strong> An eye diagram. Change the speed, the bandwidth, the noise and the number of levels.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Half a wave</div>
+              <p>By how much must the index change to delay light of 1.55 µm by half a wave over 200 µm?</p>
+              <details><summary>Show solution</summary>
+              <p>1.55/(2 × 200) = 0.0039.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: How warm?</div>
+              <p>The index of silicon changes by 1.86 × 10<sup>−4</sup> per degree. How much warming is that?</p>
+              <details><summary>Show solution</summary>
+              <p>21 °C.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A thousand heaters</div>
+              <p>Each heater uses 20 mW. What do 1,000 of them need?</p>
+              <details><summary>Show solution</summary>
+              <p>20 W, too much for a small chip.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Voltage and length</div>
+              <p>A modulator has a product of 2.4 V·cm. What is its half-wave voltage at 6 mm?</p>
+              <details><summary>Show solution</summary>
+              <p>4 V.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Energy</div>
+              <p>Swinging a ring of 20 fF by 1.5 V costs about <em>CV</em><sup>2</sup>/4 per bit. How much is that?</p>
+              <details><summary>Show solution</summary>
+              <p>11 fJ.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Bits</div>
+              <p>How many bits per second do 100 billion symbols with eight levels carry?</p>
+              <details><summary>Show solution</summary>
+              <p>300 Gbit/s.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>One volt or less.</strong> Can a modulator be fast, small, clear and driven directly by a processor, all at once?</li>
+                <li><strong>Which crystal?</strong> Lithium niobate, lithium tantalate, barium titanate and special polymers compete. Which can a chip factory live with?</li>
+                <li><strong>Tuning without power.</strong> Is there a way to set a phase once and have it stay, without a heater?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Move the heat.</strong> In Figure 3, find the power for half a turn. Then change the length.</li>
+                <li><strong>Too many charges.</strong> In Figure 4, find a setting with 180° and as little loss as possible.</li>
+                <li><strong>Wrong working point.</strong> In Figure 5, set the working point to 0° and watch the signal fold over.</li>
+                <li><strong>Close the eye.</strong> In Figure 6, find the lowest bandwidth that keeps the eye open at 100 billion symbols, with two levels and with four.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The laser is switched on and off for each bit. <strong>Reality:</strong> In fast links the laser shines steadily and a modulator shapes its light.</li>
+                <li><strong>Myth:</strong> Heaters are useless because they are slow. <strong>Reality:</strong> They are indispensable for tuning.</li>
+                <li><strong>Myth:</strong> Silicon cannot modulate light. <strong>Reality:</strong> It can, through free charges, though with some loss.</li>
+                <li><strong>Myth:</strong> More levels are free capacity. <strong>Reality:</strong> The gaps shrink and the signal must be cleaner.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>To modulate light one changes the refractive index and lets interference do the rest.</li>
+                <li>Heat is simple but takes microseconds. It serves for tuning.</li>
+                <li>Free charges in silicon are fast but weak, and absorb some light.</li>
+                <li>Crystals with a Pockels effect, such as lithium niobate, are fast and clear, but must be added.</li>
+                <li>The eye diagram shows whether levels can still be told apart.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Friedrich Pockels</td>
+                <td style="padding:0.6rem 0.8rem;">1865–1913<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Electro-optic effect (1893)</td>
+                <td style="padding:0.6rem 0.8rem;">Brother of Agnes Pockels, a pioneer of surface science.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Richard Soref</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Free charges in silicon (1987)</td>
+                <td style="padding:0.6rem 0.8rem;">With Brian Bennett. The formula is still used.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Graham Reed</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Silicon modulators</td>
+                <td style="padding:0.6rem 0.8rem;">Leads silicon photonics at Southampton.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Marko Lončar</td>
+                <td style="padding:0.6rem 0.8rem;">Serbia/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Thin-film lithium niobate</td>
+                <td style="padding:0.6rem 0.8rem;">Works at Harvard.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on modulators.</p>
+            <figure class="fig" data-fig="fig-quiz-ph6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Harris, N. C., Ma, Y., Mower, J., et al.</strong> (2014). "Efficient, compact and low loss thermo-optic phase shifter in silicon." <em>Optics Express</em>, 22: 10487–10493.</li>
+              <li id="ref-2"><strong>Soref, R. A. &amp; Bennett, B. R.</strong> (1987). "Electrooptical effects in silicon." <em>IEEE Journal of Quantum Electronics</em>, 23: 123–129.</li>
+              <li id="ref-3"><strong>Liu, A., Jones, R., Liao, L., et al.</strong> (2004). "A high-speed silicon optical modulator based on a metal–oxide–semiconductor capacitor." <em>Nature</em>, 427: 615–618.</li>
+              <li id="ref-4"><strong>Reed, G. T., Mashanovich, G., Gardes, F. Y. &amp; Thomson, D. J.</strong> (2010). "Silicon optical modulators." <em>Nature Photonics</em>, 4: 518–526.</li>
+              <li id="ref-5"><strong>Wang, C., Zhang, M., Chen, X., et al.</strong> (2018). "Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages." <em>Nature</em>, 562: 101–104.</li>
+              <li id="ref-6"><strong>Rahman, A., Valdez, F., et al.</strong> (2025). "High-performance hybrid lithium niobate electro-optic modulators integrated with low-loss silicon nitride waveguides on a wafer-scale silicon photonics platform." Preprint, arXiv:2504.00311.</li>
+              <li id="ref-7"><strong>Xu, Q., Schmidt, B., Pradhan, S. &amp; Lipson, M.</strong> (2005). "Micrometre-scale silicon electro-optic modulator." <em>Nature</em>, 435: 325–327.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/photonics-on-a-chip-series.html">Photonics on a Chip</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="getting-light-onto-a-chip.html">← Part 5: Getting Light onto a Chip</a>
+    <a href="lasers-and-detectors-on-a-chip.html">Part 7: Lasers and Detectors on a Chip →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/switching-light.js"></script>
+</body>
+</html>
