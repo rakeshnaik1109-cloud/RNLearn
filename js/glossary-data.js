@@ -19332,5 +19332,42 @@ window.RNLEARN_GLOSSARY = [
   "Monogamy of entanglement",
   "The rule that two perfectly entangled particles cannot be entangled with a third.",
   []
+ ],
+ [
+  "PLOB bound",
+  "The highest rate at which any direct link of given loss can deliver secret bits, named after its authors Pirandola, Laurenza, Ottaviani and Banchi.",
+  []
+ ],
+ [
+  "Measurement-device-independent quantum key distribution",
+  "Quantum key distribution in which an untrusted station does all the measuring, so that no attack on detectors can succeed.",
+  [
+   "MDI"
+  ]
+ ],
+ [
+  "Twin-field quantum key distribution",
+  "Quantum key distribution in which one photon, sent jointly by two distant users, interferes at a station half-way.",
+  [
+   "twin fields",
+   "twin-field"
+  ]
+ ],
+ [
+  "Side channel",
+  "A way in which a device leaks information that its design did not foresee, such as timing, sound or stray light.",
+  [
+   "side channels"
+  ]
+ ],
+ [
+  "Detector blinding",
+  "An attack that floods a photon detector with bright light so that it responds only to flashes chosen by the attacker.",
+  []
+ ],
+ [
+  "Trojan-horse attack (optical)",
+  "An attack that shines light into a quantum device and reads its settings from the reflection.",
+  []
  ]
 ];

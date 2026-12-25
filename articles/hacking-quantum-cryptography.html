@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacking Quantum Cryptography — RNLearn</title>
+  <meta name="description" content="The physics is sound, but the boxes are not perfect: timing attacks, blinded detectors, light through the back door, and what has been done about them.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/hacking-quantum-cryptography.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hacking Quantum Cryptography — RNLearn">
+  <meta property="og:description" content="The physics is sound, but the boxes are not perfect: timing attacks, blinded detectors, light through the back door, and what has been done about them.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/hacking-quantum-cryptography.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hacking Quantum Cryptography — RNLearn">
+  <meta name="twitter:description" content="The physics is sound, but the boxes are not perfect: timing attacks, blinded detectors, light through the back door, and what has been done about them.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Hacking Quantum Cryptography",
+    "description": "The physics is sound, but the boxes are not perfect: timing attacks, blinded detectors, light through the back door, and what has been done about them.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/hacking-quantum-cryptography.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Hacking Quantum Cryptography</h1>
+        <p class="article-standfirst">
+          No one has ever broken the laws of quantum physics. Breaking into the box that uses them has turned out to be rather easier, and very instructive.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-communication-series.html">Quantum Communication</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="beating-the-distance-limit.html">← Part 7: Beating the Distance Limit</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Proofs and Boxes</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Detectors Out of Step</a></li>
+              <li><a class="toc-link" href="#section-4">4. Blinded by the Light</a></li>
+              <li><a class="toc-link" href="#section-5">5. Through the Back Door</a></li>
+              <li><a class="toc-link" href="#section-6">6. A Growing List</a></li>
+              <li><a class="toc-link" href="#section-7">7. Closing Whole Classes</a></li>
+              <li><a class="toc-link" href="#section-8">8. Is It Broken, Then?</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the gap between proof and product. We exploit two detectors that are not quite equal, take control of a receiver with a bright lamp, read a transmitter through its own fibre, and see which designs rule out which tricks.</p>
+            <p><strong>You need:</strong> <a href="weak-lasers-and-decoy-states.html">Part 5</a> and <a href="beating-the-distance-limit.html">Part 7</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: unequal detectors, blinding, Trojan light, and designs against attacks, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Proofs and Boxes</h2>
+            <p>A security proof has the form “<em>if</em> the devices behave like this, <em>then</em> the key is secret”. Quantum physics takes care of the “then”. The “if” is a matter of glass, metal and electronics.</p>
+            <p>The very first machine already leaked. As we saw in Part 3, its parts hummed differently for different settings. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Any such unplanned leak is called a <strong>side channel</strong>. Since the 2000s a small community has made a profession of finding them. They tell the makers first, and publish afterwards. This part is about what they found, and it should be read as a story of repair as much as of attack.</p>
+            <figure class="fig" data-fig="fig-qk-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 8. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qk8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. Hints, break-ins and repairs, 1989 to 2015.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Detectors Out of Step</h2>
+            <p>Bob needs one detector for 0 and one for 1. To keep dark counts low, they are switched on only for about a nanosecond, when a photon is due. The two never open at precisely the same instant. At the edges of the window, one is more sensitive than the other.</p>
+            <p>So a photon arriving a little early is more likely to produce a 0, a late one a 1. Eve needs only to vary the length of the path. In 2008 a group in Toronto used this <strong>time-shift attack</strong> on a commercial system. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> It was the first successful attack on such a system. The information gained was small, but the principle was shaken.</p>
+            <figure class="fig" data-fig="fig-qk8-time">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A telling instant.</strong> The efficiency of two detectors. Move the arrival time and the mismatch.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Blinded by the Light</h2>
+            <p>In 2010 came a much stronger attack. Lars Lydersen, Vadim Makarov and colleagues shone steady bright light into the receivers of two commercial systems. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> An avalanche detector flooded with light stops working as a photon counter. It becomes an ordinary light meter that clicks only when a flash exceeds a threshold.</p>
+            <p>Eve now measures every photon from Alice and sends Bob a flash of just the right strength. If he happens to use her alphabet, he gets her bit. If not, his detectors stay silent. He loses half of the photons, but he expects losses anyway. In 2011 a complete eavesdropper of this kind copied the whole key of a running link, unnoticed. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <figure class="fig" data-fig="fig-qk8-blind">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Remote control.</strong> A flash arriving at Bob’s blinded detectors. Change its strength and his alphabet.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Through the Back Door</h2>
+            <p>A fibre leads out of Alice’s box, so it also leads in. Eve can send a bright pulse of her own, wait for the faint reflection from inside, and read from it how the modulator is set. This is the <strong>Trojan-horse attack</strong>. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <p>The remedy is old-fashioned: optical one-way valves, called isolators, and filters. The question is how many are enough. In 2015 Marco Lucamarini and colleagues turned the question into a calculation. The most light Eve can send without melting the fibre, less the loss of the valves, gives the most that can leak. The rest is removed by privacy amplification. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span></p>
+            <figure class="fig" data-fig="fig-qk8-troj">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. What the reflection reveals.</strong> The most Eve can learn from returning light. Change her pulse and the isolation.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. A Growing List</h2>
+            <p>There are many more. Some detectors give off a faint flash of light when they click. A beam splitter may divide light differently at another colour, so that Eve can choose Bob’s alphabet for him. Light sent into a laser can disturb the random phase that decoys rely on. A strong beam can damage a filter and open the door for something else. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+            <p>Each discovery has the same shape. Somebody notices an assumption that no one had written down. Then it is written down, tested, and either guaranteed by design or included in the proof. Ordinary cryptography grew strong in just this way.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Closing Whole Classes</h2>
+            <p>Patching holes one by one never ends. It is better to remove whole classes of holes. Most successful attacks were aimed at detectors, which have to accept whatever comes in from outside. The protocols of Part 7, in which an untrusted stranger does the measuring, make all of them useless at once.</p>
+            <p>What remains is the source. It can be shielded far better, since it needs to let nothing in. Beyond that lie the device-independent protocols of Part 6, which trust neither side.</p>
+            <figure class="fig" data-fig="fig-qk8-mat">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Designs against attacks.</strong> Which tricks does a design rule out by principle? Choose a design.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Is It Broken, Then?</h2>
+            <p>No. In a fair comparison one point is often missed. If a mathematical code is broken in 2040, everything recorded today will be readable in 2040. An attack on quantum hardware must be carried out <em>while the photons are on their way</em>. A key that left no trace of itself then cannot be recovered later.</p>
+            <p>But the claim “secured by the laws of physics” needs a footnote. It is secured by the laws of physics <em>and</em> by careful engineering. That is why standards bodies are now writing test procedures for these devices, as they did long ago for bank cards. How they are joined into networks is the subject of the next part.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: A small advantage</div>
+              <p>Eve’s time shift lets her guess 60 % of the bits correctly. How much does she know per bit (<em>h</em>(0.4) = 0.971)?</p>
+              <details><summary>Show solution</summary>
+              <p>0.029 bits.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: A missing half</div>
+              <p>With blinding, Bob clicks only when he uses Eve’s alphabet. What extra loss is this?</p>
+              <details><summary>Show solution</summary>
+              <p>A factor of 2, or 3 dB. Eve can hide it by using better equipment.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: The right flash</div>
+              <p>The threshold is 100 µW. In what range must Eve’s flash lie?</p>
+              <details><summary>Show solution</summary>
+              <p>From 100 to 200 µW.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: One-way valve</div>
+              <p>An isolator blocks 50 dB one way. How many are needed in series for 150 dB?</p>
+              <details><summary>Show solution</summary>
+              <p>Three.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Returning light</div>
+              <p>Eve sends 10<sup>12</sup> photons, and the loss there and back is 170 dB. How many return on average?</p>
+              <details><summary>Show solution</summary>
+              <p>10<sup>−5</sup>.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: A warning sign</div>
+              <p>A blinded detector shows a steady current. How could Bob notice the attack?</p>
+              <details><summary>Show solution</summary>
+              <p>By measuring the light power or the current at the detector and raising an alarm.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Certified devices.</strong> How should a laboratory test a quantum device whose inner workings it cannot fully see?</li>
+                <li><strong>The perfect source.</strong> What must be guaranteed about a laser and its modulators, and how can it be checked in operation?</li>
+                <li><strong>Unknown unknowns.</strong> The next side channel is, by definition, one that nobody has thought of yet.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Learn without a trace.</strong> In Figure 3, find an arrival time that tells Eve the bit with 95 % certainty.</li>
+                <li><strong>The window of control.</strong> In Figure 4, find the strengths that work for both of Bob’s choices.</li>
+                <li><strong>Lock the door.</strong> In Figure 5, give Eve her strongest pulse and add loss until almost nothing leaks.</li>
+                <li><strong>Look for side channels.</strong> Can you tell which key is pressed on a keyboard, or what is in a parcel, from the sound alone?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Hackers have broken quantum physics. <strong>Reality:</strong> They have broken devices that did not match the assumptions.</li>
+                <li><strong>Myth:</strong> A security proof makes a product secure. <strong>Reality:</strong> Only if the product does what the proof assumes.</li>
+                <li><strong>Myth:</strong> Attacks are bad news for the field. <strong>Reality:</strong> Friendly attacks have made it stronger.</li>
+                <li><strong>Myth:</strong> Old quantum keys can be cracked later. <strong>Reality:</strong> An attack must take place during transmission.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Security proofs assume devices that behave in a certain way.</li>
+                <li>Unequal detectors and bright light have been used to break real systems without causing errors.</li>
+                <li>Light can also be sent into a device to read its settings, unless isolators stop it.</li>
+                <li>Measurement-device-independent protocols make every attack on detectors useless.</li>
+                <li>Attacks must happen during transmission. Nothing recorded can be cracked later.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vadim Makarov</td>
+                <td style="padding:0.6rem 0.8rem;">Russia/Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Testing real systems</td>
+                <td style="padding:0.6rem 0.8rem;">Leading “quantum hacker”, who works together with manufacturers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Lars Lydersen</td>
+                <td style="padding:0.6rem 0.8rem;">Norway</td>
+                <td style="padding:0.6rem 0.8rem;">Detector blinding (2010)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed full control of commercial receivers.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Christian Kurtsiefer</td>
+                <td style="padding:0.6rem 0.8rem;">Germany/Singapore</td>
+                <td style="padding:0.6rem 0.8rem;">A complete eavesdropper (2011)</td>
+                <td style="padding:0.6rem 0.8rem;">His group ran the attack on a working link.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Nicolas Gisin</td>
+                <td style="padding:0.6rem 0.8rem;">Switzerland</td>
+                <td style="padding:0.6rem 0.8rem;">Trojan-horse attacks (2006)</td>
+                <td style="padding:0.6rem 0.8rem;">Pioneer of long-distance quantum communication in fibres.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Feihu Xu</td>
+                <td style="padding:0.6rem 0.8rem;">China</td>
+                <td style="padding:0.6rem 0.8rem;">Security with real devices</td>
+                <td style="padding:0.6rem 0.8rem;">Lead author of a standard review of attacks and remedies.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on attacks and defences.</p>
+            <figure class="fig" data-fig="fig-quiz-qk8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bennett, C. H., Bessette, F., Brassard, G., Salvail, L. &amp; Smolin, J.</strong> (1992). "Experimental quantum cryptography." <em>Journal of Cryptology</em>, 5: 3–28.</li>
+              <li id="ref-2"><strong>Zhao, Y., Fung, C.-H. F., Qi, B., Chen, C. &amp; Lo, H.-K.</strong> (2008). "Quantum hacking: experimental demonstration of time-shift attack against practical quantum-key-distribution systems." <em>Physical Review A</em>, 78: 042333.</li>
+              <li id="ref-3"><strong>Lydersen, L., Wiechers, C., Wittmann, C., Elser, D., Skaar, J. &amp; Makarov, V.</strong> (2010). "Hacking commercial quantum cryptography systems by tailored bright illumination." <em>Nature Photonics</em>, 4: 686–689.</li>
+              <li id="ref-4"><strong>Gerhardt, I., Liu, Q., Lamas-Linares, A., Skaar, J., Kurtsiefer, C. &amp; Makarov, V.</strong> (2011). "Full-field implementation of a perfect eavesdropper on a quantum cryptography system." <em>Nature Communications</em>, 2: 349.</li>
+              <li id="ref-5"><strong>Gisin, N., Fasel, S., Kraus, B., Zbinden, H. &amp; Ribordy, G.</strong> (2006). "Trojan-horse attacks on quantum-key-distribution systems." <em>Physical Review A</em>, 73: 022320.</li>
+              <li id="ref-6"><strong>Lucamarini, M., Choi, I., Ward, M. B., Dynes, J. F., Yuan, Z. L. &amp; Shields, A. J.</strong> (2015). "Practical security bounds against the Trojan-horse attack in quantum key distribution." <em>Physical Review X</em>, 5: 031030.</li>
+              <li id="ref-7"><strong>Xu, F., Ma, X., Zhang, Q., Lo, H.-K. &amp; Pan, J.-W.</strong> (2020). "Secure quantum key distribution with realistic devices." <em>Reviews of Modern Physics</em>, 92: 025002.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-communication-series.html">Quantum Communication</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="beating-the-distance-limit.html">← Part 7: Beating the Distance Limit</a>
+    <span>Part 9 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/hacking-quantum-cryptography.js"></script>
+</body>
+</html>
