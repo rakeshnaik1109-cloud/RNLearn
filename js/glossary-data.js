@@ -19771,5 +19771,57 @@ window.RNLEARN_GLOSSARY = [
   [
    "colour centres"
   ]
+ ],
+ [
+  "Hall effect",
+  "The appearance of a voltage across a conductor when a current flows in a magnetic field. It shows the number and sign of the carriers.",
+  [
+   "Hall voltage"
+  ]
+ ],
+ [
+  "Fermi surface",
+  "The boundary between filled and empty electron states in a metal. Its shape determines many properties.",
+  [
+   "Fermi surfaces"
+  ]
+ ],
+ [
+  "Residual resistance",
+  "The resistance that a metal keeps at the lowest temperatures because of its flaws.",
+  []
+ ],
+ [
+  "Wiedemann–Franz law",
+  "The rule that good conductors of electricity are equally good conductors of heat.",
+  []
+ ],
+ [
+  "Brillouin zone",
+  "The range of wave numbers that suffices to describe all waves in a crystal. At its edge gaps open.",
+  [
+   "Brillouin zones"
+  ]
+ ],
+ [
+  "Effective mass",
+  "The mass an electron seems to have when it is pushed inside a crystal.",
+  [
+   "effective masses"
+  ]
+ ],
+ [
+  "Exciton",
+  "An electron and a hole bound together, which wander through a crystal as a pair.",
+  [
+   "excitons"
+  ]
+ ],
+ [
+  "Mott insulator",
+  "A solid that does not conduct because its electrons repel each other strongly, though its band is not full.",
+  [
+   "Mott insulators"
+  ]
  ]
 ];
