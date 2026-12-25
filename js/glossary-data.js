@@ -18913,5 +18913,49 @@ window.RNLEARN_GLOSSARY = [
   [
    "MEG"
   ]
+ ],
+ [
+  "Optically detected magnetic resonance",
+  "A method that finds the resonance of a spin from a change in the light it gives out as the microwave frequency is swept.",
+  [
+   "ODMR"
+  ]
+ ],
+ [
+  "Zero-field splitting",
+  "An energy gap between spin levels that exists even without a magnetic field, such as the 2.87 GHz gap of the nitrogen-vacancy centre.",
+  []
+ ],
+ [
+  "Nanodiamond",
+  "A diamond crystal tens of nanometres across, which can carry defects used as sensors into cells.",
+  [
+   "nanodiamonds"
+  ]
+ ],
+ [
+  "Statistical polarisation",
+  "The random imbalance between up and down spins in a small sample, about the square root of their number.",
+  []
+ ],
+ [
+  "Radiation-pressure noise",
+  "Random motion of a mirror caused by the fluctuating push of the photons that bounce off it.",
+  []
+ ],
+ [
+  "Dark port",
+  "The output of an interferometer where light from the two arms cancels, so that a small change shows up as light.",
+  []
+ ],
+ [
+  "Filter cavity",
+  "A long, narrow-band optical cavity that turns the direction of squeezing by an amount that depends on frequency.",
+  []
+ ],
+ [
+  "Strain (gravitational waves)",
+  "The fractional change in length caused by a passing gravitational wave.",
+  []
  ]
 ];
