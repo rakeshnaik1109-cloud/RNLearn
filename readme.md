@@ -433,7 +433,7 @@ A ten-part series on sending secrets and quantum states with light, from the one
 - **Part 10: [Repeaters and the Quantum Internet](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/repeaters-and-the-quantum-internet.html)**: entanglement swapping, quantum memories, purification and the quantum internet (figures: why dividing helps, will the memory last, damage and repair, sharper eyes)
 
 ### New Series: *Photonics on a Chip* (subject: Science)
-A ten-part series on circuits that run on light, from waveguides, couplers and ring resonators to modulators, on-chip lasers, fabrication, data-centre links, optical computing and sensors, with interactive figures and worked problems in every part (in progress):
+A ten-part series on circuits that run on light, from waveguides, couplers and ring resonators to modulators, on-chip lasers, fabrication, data-centre links, optical computing and sensors, with interactive figures and worked problems in every part:
 - **Part 1: [Why Put Light on a Chip?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-put-light-on-a-chip.html)**: copper loss, energy per bit, index contrast and capacity (figures: copper against fibre, energy against distance, size and bends, capacity)
 - **Part 2: [Waveguides on a Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/waveguides-on-a-chip.html)**: modes, effective index, bends and roughness (figures: slab modes, silicon wire, bend loss, rough walls)
 - **Part 3: [Couplers and Interferometers](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/couplers-and-interferometers.html)**: directional couplers, multimode interference and Mach–Zehnder interferometers (figures: coupler, multimode box, interferometer, colour filter)
@@ -443,6 +443,7 @@ A ten-part series on circuits that run on light, from waveguides, couplers and r
 - **Part 7: [Lasers and Detectors on a Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/lasers-and-detectors-on-a-chip.html)**: indirect band gap, bonded lasers, germanium detectors and link budgets (figures: energy bands, two-ring laser, absorption, link budget)
 - **Part 8: [Making a Photonic Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-a-photonic-chip.html)**: materials, variation, tuning, yield and shared wafers (figures: platforms, wafer scatter, tuning strategies, yield)
 - **Part 9: [Many Colours in One Fibre](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/many-colours-in-one-fibre.html)**: wavelength-division multiplexing, arrayed waveguide gratings and co-packaged optics (figures: channel grid, fan of guides, chip edge, energy)
+- **Part 10: [Computing and Sensing with Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/computing-and-sensing-with-light.html)**: interferometer meshes, photonic processors, phased arrays and coherent ranging (figures: mesh, energy model, phased array, ranging)
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:

@@ -243,7 +243,7 @@
 
   /* Series map */
   var SER_PART = 7;
-  var SER_SLUGS = ['why-put-light-on-a-chip', 'waveguides-on-a-chip', 'couplers-and-interferometers', 'ring-resonators', 'getting-light-onto-a-chip', 'switching-light', 'lasers-and-detectors-on-a-chip', null, null, null];
+  var SER_SLUGS = ['why-put-light-on-a-chip', 'waveguides-on-a-chip', 'couplers-and-interferometers', 'ring-resonators', 'getting-light-onto-a-chip', 'switching-light', 'lasers-and-detectors-on-a-chip', 'making-a-photonic-chip', 'many-colours-in-one-fibre', 'computing-and-sensing-with-light'];
   var SER_PARTS = [
     ['Why Put Light on a Chip?', 'Where copper gives up, and what light can do better.'],
     ['Waveguides on a Chip', 'Wires for light, thinner than a wavelength.'],

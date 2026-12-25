@@ -19612,5 +19612,33 @@ window.RNLEARN_GLOSSARY = [
   "Bandwidth density",
   "The data rate per millimetre of chip edge, or per area.",
   []
+ ],
+ [
+  "Photonic processor",
+  "A chip that carries out part of a calculation, usually matrix multiplication, with light.",
+  [
+   "photonic processors"
+  ]
+ ],
+ [
+  "Interferometer mesh",
+  "A regular network of interferometers that can carry out any linear operation on several beams.",
+  [
+   "interferometer meshes"
+  ]
+ ],
+ [
+  "Optical phased array",
+  "A row or field of small light emitters whose phases steer a beam without moving parts.",
+  [
+   "optical phased arrays"
+  ]
+ ],
+ [
+  "Coherent laser ranging",
+  "Measuring distance and speed from the beat between a laser and its echo, also called FMCW lidar.",
+  [
+   "FMCW lidar"
+  ]
  ]
 ];
