@@ -302,6 +302,12 @@ SERIES = {
         "label": "The Solid State Part",
         "lede": "A ten-part series on why solids are as they are, from the bonds that hold atoms together through crystals, X-rays, vibrations and defects to metals, bands, magnets, superconductors and topological matter, with interactive figures and worked problems in every part.",
     },
+    "seeing-the-very-small-series": {
+        "title": "Seeing the Very Small",
+        "parts": 10,
+        "label": "Seeing the Very Small Part",
+        "lede": "A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part.",
+    },
     "ultrafast-optics": {
         "title": "Ultrafast Optics",
         "parts": 12,
@@ -819,6 +825,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Photonics on a Chip: a ten-part series on circuits that run on light, from waveguides and ring resonators to modulators, lasers, data links, optical computing and sensors."
             if any((x.get("series") or {}).get("id") == "the-solid-state-series" for x in posts):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
+            if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
+                lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
             if any((x.get("series") or {}).get("id") == "lifes-machinery" for x in posts):
                 lede += " Life’s Machinery: a twelve-part series on how living things work, from cells and proteins to DNA, gene control, inheritance, evolution and genome editing."
             if any((x.get("series") or {}).get("id") == "ultrafast-optics" for x in posts):

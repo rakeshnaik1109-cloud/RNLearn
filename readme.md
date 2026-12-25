@@ -458,6 +458,13 @@ A ten-part series on why solids are as they are, from bonds, crystals, X-rays, v
 - **Part 9: [Electricity without Resistance](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/electricity-without-resistance.html)**: pairs of electrons, the gap, threads of field and high temperatures (figures: recipe, gap, field in a superconductor, records)
 - **Part 10: [New States of Matter](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/new-states-of-matter.html)**: quantum Hall effect, topological insulators, graphene and twisted layers (figures: exact steps, chain with two ends, two cones, twisted sheets)
 
+### New Series: *Seeing the Very Small* (subject: Science)
+A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part (in progress):
+- **Part 1: [The First Microscopes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-first-microscopes.html)**: glass beads, two lenses and the end of coloured fringes
+- **Part 2: [How Small Can Light See?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-small-can-light-see.html)**: Abbe's limit, oil and empty magnification
+- **Part 3: [Making the Invisible Visible](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-the-invisible-visible.html)**: stains, dark field, phase contrast and polarised light
+- **Part 4: [Cells That Glow](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/cells-that-glow.html)**: fluorescence, the jellyfish gene, bleaching and a ruler of dyes
+
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:
 - **Part 1: [Inside the Earth](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/inside-the-earth.html)**: Cavendish’s mean density and the moment of inertia, seismic P and S waves, Oldham’s shadow zone, the Moho, Gutenberg’s core and Lehmann’s inner core, the PREM model, and Kelvin’s cooling age with Perry’s objection (figures: a dense core from mass and spin, seismic rays and the shadow zone, a journey to the centre, Kelvin’s cooling Earth)

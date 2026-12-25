@@ -19912,5 +19912,113 @@ window.RNLEARN_GLOSSARY = [
   [
    "moiré patterns"
   ]
+ ],
+ [
+  "Compound microscope",
+  "A microscope with an objective that makes an enlarged image and an eyepiece through which one looks at it.",
+  [
+   "compound microscopes"
+  ]
+ ],
+ [
+  "Objective (microscope)",
+  "The lens system next to the object. It decides how fine the visible details are.",
+  []
+ ],
+ [
+  "Eyepiece",
+  "The lens next to the eye, which works as a magnifying glass for the image in the tube.",
+  [
+   "eyepieces"
+  ]
+ ],
+ [
+  "Achromat",
+  "A lens made of two kinds of glass whose colour errors cancel.",
+  [
+   "achromats",
+   "achromatic lens"
+  ]
+ ],
+ [
+  "Immersion oil",
+  "Oil between cover glass and lens that bends light like glass, so that steeper rays are caught.",
+  [
+   "oil immersion"
+  ]
+ ],
+ [
+  "Empty magnification",
+  "Enlargement beyond the resolution of the lens, which shows no new details.",
+  []
+ ],
+ [
+  "Condenser (microscope)",
+  "The lens system below the object that directs light onto it.",
+  []
+ ],
+ [
+  "Köhler illumination",
+  "A way of lighting a microscope evenly, whatever the shape of the lamp.",
+  []
+ ],
+ [
+  "Staining (microscopy)",
+  "Colouring parts of cells or tissue with dyes to make them visible.",
+  [
+   "histological stain"
+  ]
+ ],
+ [
+  "Differential interference contrast",
+  "A method that shows differences in the delay of light between neighbouring points as light and shadow.",
+  [
+   "Nomarski contrast"
+  ]
+ ],
+ [
+  "Polarised light microscopy",
+  "Microscopy between two polarising filters, which makes crystals and ordered fibres visible.",
+  [
+   "polarising microscope"
+  ]
+ ],
+ [
+  "Contrast (microscopy)",
+  "The difference in brightness or colour between an object and its surroundings.",
+  []
+ ],
+ [
+  "Fluorescence microscopy",
+  "Microscopy in which labelled molecules glow and the light of the lamp is filtered out.",
+  [
+   "fluorescence microscope"
+  ]
+ ],
+ [
+  "Green fluorescent protein",
+  "A protein from a jellyfish that glows green in blue light. Cells can make it themselves as a label.",
+  [
+   "GFP"
+  ]
+ ],
+ [
+  "Photobleaching",
+  "The destruction of a glowing molecule by light.",
+  [
+   "photobleached"
+  ]
+ ],
+ [
+  "Immunofluorescence",
+  "Labelling of one kind of molecule with antibodies that carry a glowing dye.",
+  []
+ ],
+ [
+  "Förster resonance energy transfer",
+  "The passing of energy between two dyes a few nanometres apart, used as a ruler for molecules.",
+  [
+   "FRET"
+  ]
  ]
 ];
