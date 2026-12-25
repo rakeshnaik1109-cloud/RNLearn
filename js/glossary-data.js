@@ -20123,5 +20123,57 @@ window.RNLEARN_GLOSSARY = [
   [
    "electron tomography"
   ]
+ ],
+ [
+  "Atomic force microscope",
+  "A microscope that feels a surface with a fine tip on a soft spring.",
+  [
+   "atomic force microscopy",
+   "force microscope"
+  ]
+ ],
+ [
+  "Tip convolution",
+  "The broadening of small features by the shape of the tip that feels them.",
+  []
+ ],
+ [
+  "Quantum corral",
+  "A ring of single atoms on a metal surface in which electrons form standing waves.",
+  [
+   "quantum corrals"
+  ]
+ ],
+ [
+  "Cantilever",
+  "The tiny spring that carries the tip of a force microscope.",
+  [
+   "cantilevers"
+  ]
+ ],
+ [
+  "Ptychography",
+  "Working out an image without a lens from the scattering patterns of many overlapping spots.",
+  [
+   "ptychographic"
+  ]
+ ],
+ [
+  "Phase retrieval",
+  "Finding by calculation the timing of waves of which only the brightness was measured.",
+  []
+ ],
+ [
+  "Connectome",
+  "The complete map of the connections in a nervous system.",
+  [
+   "connectomes",
+   "connectomics"
+  ]
+ ],
+ [
+  "Image restoration",
+  "Making a clearer picture from a grainy or blurred one by calculation.",
+  []
  ]
 ];

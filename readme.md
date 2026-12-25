@@ -459,7 +459,7 @@ A ten-part series on why solids are as they are, from bonds, crystals, X-rays, v
 - **Part 10: [New States of Matter](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/new-states-of-matter.html)**: quantum Hall effect, topological insulators, graphene and twisted layers (figures: exact steps, chain with two ends, two cones, twisted sheets)
 
 ### New Series: *Seeing the Very Small* (subject: Science)
-A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part (in progress):
+A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part:
 - **Part 1: [The First Microscopes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-first-microscopes.html)**: glass beads, two lenses and the end of coloured fringes
 - **Part 2: [How Small Can Light See?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-small-can-light-see.html)**: Abbe's limit, oil and empty magnification
 - **Part 3: [Making the Invisible Visible](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-the-invisible-visible.html)**: stains, dark field, phase contrast and polarised light
@@ -468,6 +468,8 @@ A ten-part series on microscopes, from the first glass beads through the limit o
 - **Part 6: [Breaking the Light Barrier](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/breaking-the-light-barrier.html)**: rings, twinkling molecules, stripes and swelling gels
 - **Part 7: [Seeing with Electrons](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/seeing-with-electrons.html)**: electron waves, magnetic lenses and corrected faults
 - **Part 8: [Molecules in Ice](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/molecules-in-ice.html)**: glassy ice, averaging, shadows and dose
+- **Part 9: [Feeling Single Atoms](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/feeling-single-atoms.html)**: tunnelling needles, blunt tips, forces and the quantum corral
+- **Part 10: [The Newest Eyes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-newest-eyes.html)**: pictures without lenses, whole brains and programs that guess
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:

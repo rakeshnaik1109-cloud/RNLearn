@@ -233,7 +233,7 @@
 
   /* Series map */
   var SER_PART = 5;
-  var SER_SLUGS = ['the-first-microscopes', 'how-small-can-light-see', 'making-the-invisible-visible', 'cells-that-glow', 'slicing-with-light', null, null, null, null, null];
+  var SER_SLUGS = ['the-first-microscopes', 'how-small-can-light-see', 'making-the-invisible-visible', 'cells-that-glow', 'slicing-with-light', 'breaking-the-light-barrier', 'seeing-with-electrons', 'molecules-in-ice', 'feeling-single-atoms', 'the-newest-eyes'];
   var SER_PARTS = [
     ['The First Microscopes', 'A glass bead opens a new world.'],
     ['How Small Can Light See?', 'Why more magnification does not help.'],
