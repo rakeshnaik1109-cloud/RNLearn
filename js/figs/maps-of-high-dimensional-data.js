@@ -227,7 +227,7 @@
 
   /* Series map */
   var SER_PART = 2;
-  var SER_SLUGS = ['finding-clusters', 'maps-of-high-dimensional-data', null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['finding-clusters', 'maps-of-high-dimensional-data', 'spotting-anomalies', 'recommender-systems', 'learning-by-trial-and-error', 'markov-decision-processes', 'q-learning-and-exploration', 'autoencoders', 'generative-adversarial-networks', 'diffusion-models'];
   var SER_PARTS = [
     ['Finding Clusters', 'Grouping unlabelled data with k-means, mixture models and hierarchical clustering.'],
     ['Maps of High-Dimensional Data', 'From PCA to neighbourhood embeddings such as t-SNE.'],

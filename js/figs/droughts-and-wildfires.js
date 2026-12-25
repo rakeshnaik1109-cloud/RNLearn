@@ -322,7 +322,7 @@
 
   /* Series map */
   var SER_PART = 7;
-  var SER_SLUGS = ['natural-hazards-and-disasters', 'earthquake-hazard-and-risk', 'volcanic-hazards', 'tsunamis', 'tropical-cyclones', 'landslides-and-mass-movement', 'droughts-and-wildfires', null];
+  var SER_SLUGS = ['natural-hazards-and-disasters', 'earthquake-hazard-and-risk', 'volcanic-hazards', 'tsunamis', 'tropical-cyclones', 'landslides-and-mass-movement', 'droughts-and-wildfires', 'reducing-disaster-risk'];
   var SER_PARTS = [
     ['Natural Hazards and Disasters', 'Hazard, exposure and vulnerability, frequency and magnitude, and the rising cost of disasters.'],
     ['Earthquake Hazard and Risk', 'Shaking, aftershocks, building vulnerability and probabilistic seismic hazard.'],

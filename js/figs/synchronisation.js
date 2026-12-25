@@ -257,7 +257,7 @@
 
   /* Series map */
   var SER_PART = 6;
-  var SER_SLUGS = ['what-is-a-network', 'small-worlds', 'scale-free-networks', 'epidemics-on-networks', 'cascades-and-tipping-points', 'synchronisation', null, null];
+  var SER_SLUGS = ['what-is-a-network', 'small-worlds', 'scale-free-networks', 'epidemics-on-networks', 'cascades-and-tipping-points', 'synchronisation', 'self-organisation', 'robust-and-fragile-networks'];
   var SER_PARTS = [
     ['What Is a Network?', 'Nodes and links, degree, paths and clustering.'],
     ['Small Worlds', 'Six degrees of separation and the Watts–Strogatz model.'],

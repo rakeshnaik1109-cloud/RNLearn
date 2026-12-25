@@ -321,7 +321,7 @@
 
   /* Series map */
   var SER_PART = 2;
-  var SER_SLUGS = ['the-drainage-basin', 'infiltration-and-runoff', null, null, null, null, null, null];
+  var SER_SLUGS = ['the-drainage-basin', 'infiltration-and-runoff', 'the-storm-hydrograph', 'groundwater-and-aquifers', 'how-rivers-work', 'river-landforms', 'floods-and-flood-risk', 'water-for-people'];
   var SER_PARTS = [
     ['The Drainage Basin', 'The water balance of a catchment: inputs, stores, flows and outputs.'],
     ['Infiltration and Runoff', 'How rain soaks in or runs off: infiltration capacity, soil moisture and overland flow.'],

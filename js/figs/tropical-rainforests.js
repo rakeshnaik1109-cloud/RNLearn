@@ -315,7 +315,7 @@
 
   /* Series map */
   var SER_PART = 7;
-  var SER_SLUGS = ['sunlight-and-the-seasons', 'the-global-wind-belts', 'monsoons', 'mountains-and-rain-shadows', 'classifying-climates', 'deserts-of-the-world', 'tropical-rainforests', null, null, null];
+  var SER_SLUGS = ['sunlight-and-the-seasons', 'the-global-wind-belts', 'monsoons', 'mountains-and-rain-shadows', 'classifying-climates', 'deserts-of-the-world', 'tropical-rainforests', 'tundra-and-the-polar-world', 'soils-of-the-world', 'biomes-on-the-move'];
   var SER_PARTS = [
     ['Sunlight and the Seasons', 'Axial tilt, insolation by latitude and season, day length and the energy surplus of the tropics.'],
     ['The Global Wind Belts', 'Hadley cells, the Coriolis effect, trade winds, westerlies, the ITCZ and jet streams.'],

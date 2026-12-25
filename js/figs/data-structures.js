@@ -222,7 +222,7 @@
 
   /* Series map */
   var SER_PART = 5;
-  var SER_SLUGS = ['what-is-an-algorithm', 'measuring-speed-big-o', 'searching-and-sorting', 'divide-and-conquer', 'data-structures', null, null, null, null, null];
+  var SER_SLUGS = ['what-is-an-algorithm', 'measuring-speed-big-o', 'searching-and-sorting', 'divide-and-conquer', 'data-structures', 'graphs-and-shortest-paths', 'dynamic-programming', 'greedy-algorithms', 'hard-problems-p-and-np', 'the-limits-of-computation'];
   var SER_PARTS = [
     ['What Is an Algorithm?', 'Step-by-step recipes, Euclid’s algorithm, correctness and counting steps.'],
     ['Measuring Speed: Big O', 'How running time grows with input size, and why growth rates matter more than fast hardware.'],

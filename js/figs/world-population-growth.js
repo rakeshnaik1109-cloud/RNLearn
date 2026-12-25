@@ -318,7 +318,7 @@
 
   /* Series map */
   var SER_PART = 1;
-  var SER_SLUGS = ['world-population-growth', null, null, null, null, null, null, null, null, null];
+  var SER_SLUGS = ['world-population-growth', 'the-demographic-transition', 'population-pyramids', 'where-people-live', 'people-on-the-move', 'the-growth-of-cities', 'inside-the-city', 'feeding-the-world', 'development-and-inequality', 'a-connected-world'];
   var SER_PARTS = [
     ['World Population Growth', 'From a few million to eight billion: exponential growth, doubling times and the logistic curve.'],
     ['The Demographic Transition', 'Falling death rates, then falling birth rates, and the stages in between.'],
