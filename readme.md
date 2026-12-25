@@ -437,6 +437,8 @@ A ten-part series on circuits that run on light, from waveguides, couplers and r
 - **Part 1: [Why Put Light on a Chip?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-put-light-on-a-chip.html)**: copper loss, energy per bit, index contrast and capacity (figures: copper against fibre, energy against distance, size and bends, capacity)
 - **Part 2: [Waveguides on a Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/waveguides-on-a-chip.html)**: modes, effective index, bends and roughness (figures: slab modes, silicon wire, bend loss, rough walls)
 - **Part 3: [Couplers and Interferometers](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/couplers-and-interferometers.html)**: directional couplers, multimode interference and Mach–Zehnder interferometers (figures: coupler, multimode box, interferometer, colour filter)
+- **Part 4: [Ring Resonators](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/ring-resonators.html)**: resonance, critical coupling, quality factor and sensing (figures: ring and dips, coupling against loss, storage time, ring sensor)
+- **Part 5: [Getting Light onto a Chip](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/getting-light-onto-a-chip.html)**: mode overlap, inverse tapers, grating couplers and alignment (figures: overlap, taper, grating, misalignment)
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:

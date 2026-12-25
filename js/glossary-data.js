@@ -19464,5 +19464,57 @@ window.RNLEARN_GLOSSARY = [
   "Extinction ratio",
   "The ratio between the bright and the dark state of an optical switch or signal, usually in decibels.",
   []
+ ],
+ [
+  "Ring resonator",
+  "A waveguide closed into a loop, in which light of certain wavelengths builds up.",
+  [
+   "ring resonators",
+   "microring",
+   "microrings"
+  ]
+ ],
+ [
+  "Critical coupling",
+  "The state in which a resonator takes in as much light per turn as it loses, so that nothing passes at resonance.",
+  []
+ ],
+ [
+  "Add-drop filter",
+  "A resonator between two waveguides that moves one colour from one to the other.",
+  [
+   "add-drop filters"
+  ]
+ ],
+ [
+  "Whispering-gallery mode",
+  "A wave that runs along the inside of a curved surface.",
+  [
+   "whispering-gallery modes"
+  ]
+ ],
+ [
+  "Grating coupler",
+  "Fine grooves in a waveguide that send light out of the chip at an angle, or take it in.",
+  [
+   "grating couplers"
+  ]
+ ],
+ [
+  "Edge coupler",
+  "A structure at the side of a chip that widens guided light to match a fibre.",
+  [
+   "edge couplers"
+  ]
+ ],
+ [
+  "Insertion loss",
+  "The light lost by putting a component into its path, usually in decibels.",
+  []
+ ],
+ [
+  "Active alignment",
+  "Positioning optical parts while light passes through them, until most of it arrives.",
+  []
  ]
 ];
