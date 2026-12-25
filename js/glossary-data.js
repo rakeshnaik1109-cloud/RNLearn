@@ -18957,5 +18957,27 @@ window.RNLEARN_GLOSSARY = [
   "Strain (gravitational waves)",
   "The fractional change in length caused by a passing gravitational wave.",
   []
+ ],
+ [
+  "Fisher information",
+  "A measure of how much a set of data can reveal about an unknown quantity; the more there is, the smaller the possible error.",
+  []
+ ],
+ [
+  "Cramér–Rao bound",
+  "The smallest error an unbiased estimate can have, equal to one over the square root of the total Fisher information.",
+  []
+ ],
+ [
+  "Spin squeezing",
+  "The use of correlations between atoms to reduce projection noise in one direction at the cost of more in another.",
+  [
+   "spin-squeezed"
+  ]
+ ],
+ [
+  "Quantum metrology",
+  "The study of how quantum effects such as entanglement and squeezing can improve measurements.",
+  []
  ]
 ];

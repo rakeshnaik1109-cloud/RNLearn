@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Quantum Limits — RNLearn</title>
+  <meta name="description" content="How precise can any measurement be? Fisher information, the standard quantum limit and Heisenberg limit, spin squeezing, entanglement, and what noise does to them.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-limits.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Quantum Limits — RNLearn">
+  <meta property="og:description" content="How precise can any measurement be? Fisher information, the standard quantum limit and Heisenberg limit, spin squeezing, entanglement, and what noise does to them.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-limits.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Quantum Limits — RNLearn">
+  <meta name="twitter:description" content="How precise can any measurement be? Fisher information, the standard quantum limit and Heisenberg limit, spin squeezing, entanglement, and what noise does to them.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Quantum Limits",
+    "description": "How precise can any measurement be? Fisher information, the standard quantum limit and Heisenberg limit, spin squeezing, entanglement, and what noise does to them.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-limits.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Quantum Limits</h1>
+        <p class="article-standfirst">
+          Quantum mechanics makes sensors possible and then sets the terms: how precise they can ever be, what entanglement adds, and what noise takes away.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>7 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-sensing-series.html">Quantum Sensing</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="squeezed-light-and-gravitational-waves.html">← Part 9: Squeezed Light and Gravitational Waves</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. How Good Can It Get?</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. What Data Can Tell You</a></li>
+              <li><a class="toc-link" href="#section-4">4. Two Scaling Laws</a></li>
+              <li><a class="toc-link" href="#section-5">5. Squeezing Spins</a></li>
+              <li><a class="toc-link" href="#section-6">6. Noise Strikes Back</a></li>
+              <li><a class="toc-link" href="#section-7">7. Where Entanglement Pays</a></li>
+              <li><a class="toc-link" href="#section-8">8. What Comes Next</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the limits themselves. We measure how much data can tell us, compare independent and entangled particles, squeeze the noise of a cloud of atoms, find out why noise is so hard on entanglement, and look at what comes next.</p>
+            <p><strong>You need:</strong> the whole series, above all <a href="ramsey-interferometry.html">Part 3</a>, <a href="noise-and-coherence.html">Part 4</a> and <a href="squeezed-light-and-gravitational-waves.html">Part 9</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: information, scaling with loss, spin squeezing, and entanglement against dephasing, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. How Good Can It Get?</h2>
+            <p>Every part of this series has met the same wall. Clocks, gravimeters and diamond sensors all improve as the square root of the number of particles, because each particle answers at random. Is this a law of nature, or only of the way we ask?</p>
+            <p>The answer is some of each. The square root holds for particles that act independently. Particles that share quantum correlations can do better, up to a second and firmer limit. How much better in practice is one of the liveliest questions in physics. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 10. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qs10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From estimation theory to an entangled clock, 1976 to 2020.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. What Data Can Tell You</h2>
+            <p>Suppose each reading depends on an unknown phase. Some phases explain the data better than others, and with more data the range of good candidates narrows. How fast it narrows is measured by the <strong>Fisher information</strong>, F, and no unbiased method of analysis can get below an error of 1/√(FN) with N readings. This is the Cramér–Rao bound.</p>
+            <p>Quantum mechanics adds a choice: which measurement to make. Carl Helstrom founded the theory of the best one, <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> and Samuel Braunstein and Carlton Caves showed in 1994 that the greatest possible information depends on how quickly the quantum state itself changes. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> A good sensor state is one that a tiny signal turns into a clearly different state.</p>
+            <figure class="fig" data-fig="fig-qs10-info">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Information and certainty.</strong> The likelihood of each phase after some measurements, and the information in each reading. Change the number, the phase and the contrast.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Two Scaling Laws</h2>
+            <p>With N independent particles the error in a phase falls as 1/√N. This is the standard quantum limit. If all N are entangled into a state that is entirely up and entirely down at once, the phases add, and the error falls as 1/N. This is the <strong>Heisenberg limit</strong>, and nothing using N particles once can beat it. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> For a million atoms the difference is a factor of a thousand.</p>
+            <p>Entanglement of this kind has been used for real: in 2004 three entangled beryllium ions measured a frequency more precisely than three separate ones could. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs10-scale">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Two laws and what loss does to them.</strong> The best phase error against the number of particles. Change the number and the fraction lost.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Squeezing Spins</h2>
+            <p>There is a gentler form of entanglement that scales to many atoms. The projection noise of a cloud of atoms can be pictured as a round blob on the Bloch sphere. In the early 1990s David Wineland and colleagues, <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> and Masahiro Kitagawa and Masahito Ueda, <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> showed that interactions between atoms can shear the blob into an ellipse, narrow in the direction that matters.</p>
+            <p>It is squeezed light over again, with spins in place of a light field. Experiments have cut the noise power of atomic ensembles by as much as a factor of about 100. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></p>
+            <figure class="fig" data-fig="fig-qs10-spin">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Shearing the noise.</strong> The noise of a cloud of atoms and the gain in precision. Change the interaction time and the number of atoms.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Noise Strikes Back</h2>
+            <p>In 1997 Susana Huelga and colleagues found a sobering result. If each atom dephases on its own, a fully entangled group loses its coherence N times faster, and the best it can do is exactly as good as independent atoms. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span> Cleverer states do better, but later work showed that with almost any loss or dephasing the improvement for large N is only a constant factor. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> <span class="cite-group">[<a class="cite" href="#ref-11">11</a>]</span></p>
+            <p>The lesson is not that entanglement is useless. It is that its value depends on keeping noise low.</p>
+            <figure class="fig" data-fig="fig-qs10-ghz">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. When entanglement gives no gain.</strong> Error in frequency against time per run, for independent and entangled atoms. Change the size of the group.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Where Entanglement Pays</h2>
+            <p>Even a constant factor can be worth a great deal. Squeezed light already lets gravitational-wave detectors survey more of the Universe, because their laser power cannot simply be raised. In 2020 Edwin Pedrozo-Peñafiel and colleagues ran an optical clock with about 350 entangled ytterbium atoms. It reached a given precision nearly three times sooner than a clock at the standard quantum limit. <span class="cite-group">[<a class="cite" href="#ref-12">12</a>]</span></p>
+            <p>The rule of thumb: first use more particles, longer times and quieter surroundings. Reach for entanglement when those run out.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What Comes Next</h2>
+            <p>Networks of entangled sensors could compare clocks or fields across a continent. Error correction, developed for quantum computers, may protect a sensor from noise while leaving its signal intact. And sensors good enough to feel dark matter, or gravity between tiny objects, would test physics where theory has no sure answers.</p>
+            <p>A quantum sensor, we said in Part 1, turns fragility into a tool. The rest of the story is about choosing what to be fragile to.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Two limits</div>
+              <p>Compare the two limits for N = 400.</p>
+              <details><summary>Show solution</summary>
+              <p>1/√400 = 0.05 rad and 1/400 = 0.0025 rad, a factor of 20.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Counting information</div>
+              <p>Each reading carries Fisher information 0.81. What is the smallest error after 10 000 readings?</p>
+              <details><summary>Show solution</summary>
+              <p>1/√8100 ≈ 0.011 rad.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A ceiling</div>
+              <p>With 4 % loss, what is the greatest gain in error over independent particles at large N?</p>
+              <details><summary>Show solution</summary>
+              <p>About 1/√0.04 = 5 times.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Squeezing as atoms</div>
+              <p>A clock gains 6 dB in variance from squeezing. How many more atoms would do the same?</p>
+              <details><summary>Show solution</summary>
+              <p>10<sup>0.6</sup> ≈ 4 times as many.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Saving time</div>
+              <p>A clock’s variance falls as 1/time. How much sooner does it reach a target with 4.4 dB of squeezing?</p>
+              <details><summary>Show solution</summary>
+              <p>10<sup>0.44</sup> ≈ 2.8 times sooner.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: A fragile group</div>
+              <p>Single atoms dephase in 2 s. How long does a fully entangled group of 50 last?</p>
+              <details><summary>Show solution</summary>
+              <p>2/50 = 0.04 s.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Useful entanglement at scale.</strong> How to entangle thousands of atoms without adding errors that cancel the gain.</li>
+                <li><strong>Error-corrected sensors.</strong> Which kinds of noise can be corrected without erasing the signal.</li>
+                <li><strong>Many unknowns at once.</strong> What the limits are when one sensor must measure several quantities that disturb each other.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Best place on the fringe.</strong> In Figure 3, set the contrast to 0.6 and compare phases of 20° and 90°.</li>
+                <li><strong>The first per cent.</strong> In Figure 4, at N = 10⁶, raise the loss from 0 to 1 %.</li>
+                <li><strong>Stop in time.</strong> In Figure 5, find the best interaction time for 100 atoms and for 500.</li>
+                <li><strong>Short runs.</strong> In Figure 6, find how short a run must be for 10 entangled atoms to win clearly.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The standard quantum limit is unbreakable. <strong>Reality:</strong> It applies to independent particles.</li>
+                <li><strong>Myth:</strong> More entanglement always means more precision. <strong>Reality:</strong> With noise, a fully entangled state can gain nothing.</li>
+                <li><strong>Myth:</strong> Clever analysis can beat any limit. <strong>Reality:</strong> The Fisher information bounds every unbiased analysis.</li>
+                <li><strong>Myth:</strong> Entanglement sends signals between sensors. <strong>Reality:</strong> It only correlates their results.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Fisher information sets the least error any unbiased analysis can reach.</li>
+                <li>Independent particles give 1/√N, and fully entangled ones at best 1/N.</li>
+                <li>Spin squeezing moves noise out of the direction being measured.</li>
+                <li>With loss or dephasing, the gain from entanglement becomes a constant factor.</li>
+                <li>Entanglement pays when particle number or time is limited and noise is low.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Carl Helstrom</td>
+                <td style="padding:0.6rem 0.8rem;">1925–2013<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Quantum estimation (1976)</td>
+                <td style="padding:0.6rem 0.8rem;">Founded the theory of the best quantum measurements.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Wineland</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Spin squeezing (1992)</td>
+                <td style="padding:0.6rem 0.8rem;">Proposed squeezed spins and used entangled ions; Nobel laureate 2012.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Masahito Ueda</td>
+                <td style="padding:0.6rem 0.8rem;">Japan</td>
+                <td style="padding:0.6rem 0.8rem;">Squeezed spin states (1993)</td>
+                <td style="padding:0.6rem 0.8rem;">With Kitagawa, showed how interactions squeeze spins.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Susana Huelga</td>
+                <td style="padding:0.6rem 0.8rem;">Spain/Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Entanglement and noise (1997)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that dephasing can cancel the gain from entanglement.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Vladan Vuletić</td>
+                <td style="padding:0.6rem 0.8rem;">Serbia/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Entangled clock (2020)</td>
+                <td style="padding:0.6rem 0.8rem;">Led work on spin squeezing with light and on entangled clocks.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the limits of quantum sensing.</p>
+            <figure class="fig" data-fig="fig-quiz-qs10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Pezzè, L., Smerzi, A., Oberthaler, M. K., Schmied, R. &amp; Treutlein, P.</strong> (2018). "Quantum metrology with nonclassical states of atomic ensembles." <em>Reviews of Modern Physics</em>, 90: 035005.</li>
+              <li id="ref-2"><strong>Helstrom, C. W.</strong> (1976). <em>Quantum Detection and Estimation Theory</em>. Academic Press, New York.</li>
+              <li id="ref-3"><strong>Braunstein, S. L. &amp; Caves, C. M.</strong> (1994). "Statistical distance and the geometry of quantum states." <em>Physical Review Letters</em>, 72: 3439–3443.</li>
+              <li id="ref-4"><strong>Giovannetti, V., Lloyd, S. &amp; Maccone, L.</strong> (2004). "Quantum-enhanced measurements: beating the standard quantum limit." <em>Science</em>, 306: 1330–1336.</li>
+              <li id="ref-5"><strong>Leibfried, D. et al.</strong> (2004). "Toward Heisenberg-limited spectroscopy with multiparticle entangled states." <em>Science</em>, 304: 1476–1478.</li>
+              <li id="ref-6"><strong>Wineland, D. J., Bollinger, J. J., Itano, W. M., Moore, F. L. &amp; Heinzen, D. J.</strong> (1992). "Spin squeezing and reduced quantum noise in spectroscopy." <em>Physical Review A</em>, 46: R6797–R6800.</li>
+              <li id="ref-7"><strong>Kitagawa, M. &amp; Ueda, M.</strong> (1993). "Squeezed spin states." <em>Physical Review A</em>, 47: 5138–5143.</li>
+              <li id="ref-8"><strong>Hosten, O., Engelsen, N. J., Krishnakumar, R. &amp; Kasevich, M. A.</strong> (2016). "Measurement noise 100 times lower than the quantum-projection limit using entangled atoms." <em>Nature</em>, 529: 505–508.</li>
+              <li id="ref-9"><strong>Huelga, S. F., Macchiavello, C., Pellizzari, T., Ekert, A. K., Plenio, M. B. &amp; Cirac, J. I.</strong> (1997). "Improvement of frequency standards with quantum entanglement." <em>Physical Review Letters</em>, 79: 3865–3868.</li>
+              <li id="ref-10"><strong>Escher, B. M., de Matos Filho, R. L. &amp; Davidovich, L.</strong> (2011). "General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology." <em>Nature Physics</em>, 7: 406–411.</li>
+              <li id="ref-11"><strong>Demkowicz-Dobrzański, R., Kołodyński, J. &amp; Guţă, M.</strong> (2012). "The elusive Heisenberg limit in quantum-enhanced metrology." <em>Nature Communications</em>, 3: 1063.</li>
+              <li id="ref-12"><strong>Pedrozo-Peñafiel, E. et al.</strong> (2020). "Entanglement on an optical atomic-clock transition." <em>Nature</em>, 588: 414–418.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-sensing-series.html">Quantum Sensing</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="squeezed-light-and-gravitational-waves.html">← Part 9: Squeezed Light and Gravitational Waves</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-quantum-limits.js"></script>
+</body>
+</html>

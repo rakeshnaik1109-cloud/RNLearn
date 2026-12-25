@@ -238,7 +238,7 @@
 
   /* Series map */
   var SER_PART = 6;
-  var SER_SLUGS = ['what-is-a-quantum-sensor', 'the-qubit-as-a-probe', 'ramsey-interferometry', 'noise-and-coherence', 'atomic-clocks', 'atom-interferometers', null, null, null, null];
+  var SER_SLUGS = ['what-is-a-quantum-sensor', 'the-qubit-as-a-probe', 'ramsey-interferometry', 'noise-and-coherence', 'atomic-clocks', 'atom-interferometers', 'quantum-magnetometers', 'diamond-nv-centres', 'squeezed-light-and-gravitational-waves', 'the-quantum-limits'];
   var SER_PARTS = [
     ['What Is a Quantum Sensor?', 'Why fragile quantum states make sensitive probes.'],
     ['The Qubit as a Probe', 'The Bloch sphere, pulses, phase and readout.'],
