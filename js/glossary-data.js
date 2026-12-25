@@ -19233,5 +19233,42 @@ window.RNLEARN_GLOSSARY = [
   "Code distance",
   "The smallest number of single-qubit errors that can change the stored information without being noticed.",
   []
+ ],
+ [
+  "One-time pad",
+  "A cipher that combines a message with a random key of the same length that is used only once; it cannot be broken.",
+  [
+   "one-time pads"
+  ]
+ ],
+ [
+  "Cryptographic key",
+  "The secret piece of information that is needed to lock or unlock a message.",
+  [
+   "cryptographic keys"
+  ]
+ ],
+ [
+  "Key distribution problem",
+  "The difficulty of giving two people the same secret key without anyone else learning it.",
+  []
+ ],
+ [
+  "Cipher text",
+  "A message in its encrypted form.",
+  []
+ ],
+ [
+  "Time-bin encoding",
+  "Writing a qubit in the time of arrival of a photon: early, late or both at once with a chosen phase.",
+  [
+   "time bin",
+   "time bins"
+  ]
+ ],
+ [
+  "Conjugate bases",
+  "Two ways of encoding a quantum state for which reading in one gives completely random results for states prepared in the other.",
+  []
  ]
 ];
