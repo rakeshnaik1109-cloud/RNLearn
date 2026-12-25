@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correcting Quantum Errors — RNLearn</title>
+  <meta name="description" content="How many unreliable qubits can act as one reliable one: parity checks, the surface code, the threshold, and what recent experiments mean for large quantum computers.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/correcting-quantum-errors.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Correcting Quantum Errors — RNLearn">
+  <meta property="og:description" content="How many unreliable qubits can act as one reliable one: parity checks, the surface code, the threshold, and what recent experiments mean for large quantum computers.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/correcting-quantum-errors.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Correcting Quantum Errors — RNLearn">
+  <meta name="twitter:description" content="How many unreliable qubits can act as one reliable one: parity checks, the surface code, the threshold, and what recent experiments mean for large quantum computers.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Correcting Quantum Errors",
+    "description": "How many unreliable qubits can act as one reliable one: parity checks, the surface code, the threshold, and what recent experiments mean for large quantum computers.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/correcting-quantum-errors.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Correcting Quantum Errors</h1>
+        <p class="article-standfirst">
+          You cannot copy a qubit, and you cannot look at it. Yet its errors can be found and repaired. On this surprising fact the future of quantum computing depends.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-25">25 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>8 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="building-a-quantum-computer.html">← Part 9: Building a Quantum Computer</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. A Billion Steps Without a Slip</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Strength in Numbers</a></li>
+              <li><a class="toc-link" href="#section-4">4. Asking Without Looking</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Surface Code</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Threshold</a></li>
+              <li><a class="toc-link" href="#section-7">7. Larger Is Better, at Last</a></li>
+              <li><a class="toc-link" href="#section-8">8. What Is Still Missing</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the idea that could make large quantum computers possible. We protect bits by voting, find errors without looking at the data, run a decoder on a real surface code, and work out how many qubits a useful machine needs.</p>
+            <p><strong>You need:</strong> <a href="entangling-qubits.html">Part 3</a> and <a href="building-a-quantum-computer.html">Part 9</a>. <a href="channel-capacity-and-error-correction.html">Channel Capacity and Error Correction</a> covers the classical side.</p>
+            <p><strong>Try:</strong> four interactive figures: majority votes, parity checks, the surface code, and the size of a logical qubit, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. A Billion Steps Without a Slip</h2>
+            <p>The transistors in a phone almost never fail. The best two-qubit gates fail about once in ten thousand times, and typical ones once in a few hundred. Shor’s algorithm on a useful number needs billions of gates. Without help it would not get through the first page of its program.</p>
+            <p>At first the case looked hopeless. Classical computers protect data by keeping copies, but an unknown qubit cannot be copied. Checking a qubit means measuring it, which destroys the superposition. And quantum errors are not just flips: a qubit can turn by any small angle. In 1995 it turned out that all three objections can be answered.</p>
+            <figure class="fig" data-fig="fig-qc-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 10. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-qc10-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a nine-qubit code to working patches, 1995 to 2026.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Strength in Numbers</h2>
+            <p>Begin with ordinary bits. Send each bit several times and let the receiver take a majority vote. This <strong>repetition code</strong> fails only if more than half of the copies are flipped, which is rare when flips are rare.</p>
+            <p>Notice two features that will return. The protection improves very quickly as copies are added. And it works only if the error rate is below a certain value, here 50 %.</p>
+            <figure class="fig" data-fig="fig-qc10-rep">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A majority vote.</strong> Blocks of repeated bits, and the error left after voting. Change the copies and the chance of a flip.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Asking Without Looking</h2>
+            <p>Now for qubits. Do not copy the state; <em>spread</em> it. The state <em>a</em>|0⟩ + <em>b</em>|1⟩ becomes <em>a</em>|000⟩ + <em>b</em>|111⟩, using two CNOT gates. Then never ask “what is qubit 1?” but only “are qubits 1 and 2 equal?” The answer points to the error and says nothing about <em>a</em> and <em>b</em>. Such a question is a <strong>parity check</strong>, and the pattern of answers is the <strong>syndrome</strong>.</p>
+            <p>The three-qubit code catches flips but not phase errors. Peter Shor combined two layers into a nine-qubit code that catches both, <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> and Andrew Steane found one with seven. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Every error of a single qubit is a mixture of flips and phase flips, so these two are enough.</p>
+            <figure class="fig" data-fig="fig-qc10-syn">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Parity checks at work.</strong> An encoded qubit, an error of any strength, and the chances of each syndrome.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Surface Code</h2>
+            <p>The most studied code for flat chips is the <strong>surface code</strong>, which grew from ideas of Alexei Kitaev. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> Data qubits sit on a square grid. Each tile between them is a check on its two or four corners. Half the tiles look for flips, the other half for phase flips, and each needs only links to neighbours.</p>
+            <p>A chain of errors raises an alarm only at its two ends. An ordinary computer, the <strong>decoder</strong>, looks at the alarms and works out the likeliest chains. It fails only if errors and correction together stretch from one side of the patch to the other. The length of the shortest such chain is the <strong>distance</strong> of the code.</p>
+            <figure class="fig" data-fig="fig-qc10-surf">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A patch of surface code.</strong> Hidden errors, visible alarms and the decoder’s guess. Tap qubits to flip them.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Threshold</h2>
+            <p>Correction itself uses gates and measurements that fail. Does it introduce more errors than it removes? In the late 1990s several groups, among them Dorit Aharonov and Michael Ben-Or, proved the <strong>threshold theorem</strong>. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> If every part of the machine fails less often than some fixed value, the error of the whole calculation can be made as small as you like, at a modest cost in extra qubits.</p>
+            <p>The threshold depends on the code and on the kind of error. In the simple model of the figure above it is about 10 %. When gates and checks fail as well, it is about 1 % for the surface code, <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span> which is one reason for its popularity.</p>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Larger Is Better, at Last</h2>
+            <p>For many years added qubits made things worse. In 2025 Google Quantum AI published the first surface codes well below the threshold. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> A distance-7 patch of 101 qubits had an error of 0.143 % per cycle, and each step in distance cut the error by a factor Λ of 2.14. The logical qubit lived more than twice as long as the best physical qubit in it.</p>
+            <p>That factor decides everything. If Λ is only just above 1, no realistic size is enough. At 10 a few hundred physical qubits would protect one logical qubit very well.</p>
+            <figure class="fig" data-fig="fig-qc10-scale">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. How large must it be?</strong> Logical error against the distance of the code. Change Λ and the length of the calculation.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What Is Still Missing</h2>
+            <p>A memory is not a computer. Logical qubits must also run gates. Some can be done directly on a patch, but a theorem says that no code allows a universal set in this simple protected way. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span> The missing T gate is supplied by specially prepared <strong>magic states</strong>, purified from many poor copies. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span> This takes a good part of a large machine. In 2026 a Harvard-led team reported all these elements working together, on a small scale, with up to 448 atoms. <span class="cite-group">[<a class="cite" href="#ref-9">9</a>]</span></p>
+            <p>New codes with longer-range links promise the same protection with about a tenth of the qubits. <span class="cite-group">[<a class="cite" href="#ref-10">10</a>]</span> Decoders must keep pace with a new syndrome every microsecond. Nobody knows when a large machine will exist. But the question has changed since 1995. It is no longer whether nature allows it, but whether we can build it well enough.</p>
+            <p>That completes our journey from a single qubit to a protected one. For a close relative, in which the sensitivity of qubits is a virtue and not a fault, turn to the series on <a href="the-qubit-as-a-probe.html">quantum sensing</a>.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Three copies</div>
+              <p>Each copy flips with a chance of 1 %. How often is a majority of three wrong?</p>
+              <details><summary>Show solution</summary>
+              <p>3 × 0.01² × 0.99 + 0.01³ ≈ 0.03 %.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Reading a syndrome</div>
+              <p>In the three-qubit code check A (1–2) says “equal” and check B (2–3) “different”. Where is the flip?</p>
+              <details><summary>Show solution</summary>
+              <p>On qubit 3.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Two errors</div>
+              <p>What does the three-qubit code do if qubits 1 and 2 both flip?</p>
+              <details><summary>Show solution</summary>
+              <p>A says equal, B different, so it corrects qubit 3. Now all three are flipped: a logical error.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Distance</div>
+              <p>How many errors can codes of distance 3, 5 and 25 always correct?</p>
+              <details><summary>Show solution</summary>
+              <p>1, 2 and 12.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Scaling</div>
+              <p>The logical error is 0.1 % at distance 7 and Λ = 4. What is it at distance 17?</p>
+              <details><summary>Show solution</summary>
+              <p>Five steps: 0.001/4<sup>5</sup> ≈ 10<sup>−6</sup>.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Counting qubits</div>
+              <p>How many physical qubits do 1400 logical qubits of distance 25 need, for storage alone?</p>
+              <details><summary>Show solution</summary>
+              <p>1400 × 1249 ≈ 1.75 million.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Better codes in practice.</strong> Whether codes with long-range links can be built and decoded fast enough.</li>
+                <li><strong>Correlated errors.</strong> Bursts of errors, for example from cosmic rays, are not covered by the simplest theory.</li>
+                <li><strong>Built-in protection.</strong> Whether some physical systems could guard their qubits by themselves.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Past the threshold.</strong> In Figure 3, set the chance to 0.55 and add copies.</li>
+                <li><strong>Half an error.</strong> In Figure 4, set 90° and read the chances.</li>
+                <li><strong>Beat the decoder.</strong> In Figure 5, clear the patch and place as few flips as you can so that the correction fails.</li>
+                <li><strong>Small gains.</strong> In Figure 6, compare the qubits needed for Λ = 2 and Λ = 4.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Error correction copies the qubit. <strong>Reality:</strong> It spreads one state over many entangled qubits.</li>
+                <li><strong>Myth:</strong> Checking for errors destroys the state. <strong>Reality:</strong> The checks reveal only the errors.</li>
+                <li><strong>Myth:</strong> More qubits always reduce the error. <strong>Reality:</strong> Only below the threshold.</li>
+                <li><strong>Myth:</strong> Quantum error correction has solved the problem. <strong>Reality:</strong> It works on a small scale. Long calculations on many logical qubits are still ahead.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Quantum codes spread one logical qubit over many physical ones without copying it.</li>
+                <li>Parity checks locate errors and reveal nothing about the stored state.</li>
+                <li>Any single-qubit error can be treated as a flip, a phase flip or both.</li>
+                <li>Below the threshold, larger codes are better, and this has now been seen in experiments.</li>
+                <li>Useful machines will probably need hundreds or more physical qubits per logical one with the surface code, and fewer if new codes succeed.</li>
+              </ul>
+            </div>
+          </section>
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Peter Shor</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">First quantum code (1995)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed that errors can be corrected without copying or looking.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Andrew Steane</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom</td>
+                <td style="padding:0.6rem 0.8rem;">Seven-qubit code (1996)</td>
+                <td style="padding:0.6rem 0.8rem;">Built quantum codes from classical ones.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alexei Kitaev</td>
+                <td style="padding:0.6rem 0.8rem;">Russia/United States</td>
+                <td style="padding:0.6rem 0.8rem;">Codes on surfaces (1997)</td>
+                <td style="padding:0.6rem 0.8rem;">Linked error correction with the mathematics of shapes.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Dorit Aharonov</td>
+                <td style="padding:0.6rem 0.8rem;">Israel</td>
+                <td style="padding:0.6rem 0.8rem;">Threshold theorem</td>
+                <td style="padding:0.6rem 0.8rem;">Proved, with Michael Ben-Or, that long calculations are possible.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Sergey Bravyi</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Magic states (2005)</td>
+                <td style="padding:0.6rem 0.8rem;">Also led work on more compact quantum codes.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on quantum error correction.</p>
+            <figure class="fig" data-fig="fig-quiz-qc10">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Shor, P. W.</strong> (1995). "Scheme for reducing decoherence in quantum computer memory." <em>Physical Review A</em>, 52: R2493–R2496.</li>
+              <li id="ref-2"><strong>Steane, A. M.</strong> (1996). "Error correcting codes in quantum theory." <em>Physical Review Letters</em>, 77: 793–797.</li>
+              <li id="ref-3"><strong>Kitaev, A. Y.</strong> (2003). "Fault-tolerant quantum computation by anyons." <em>Annals of Physics</em>, 303: 2–30.</li>
+              <li id="ref-4"><strong>Aharonov, D. &amp; Ben-Or, M.</strong> (2008). "Fault-tolerant quantum computation with constant error rate." <em>SIAM Journal on Computing</em>, 38: 1207–1282.</li>
+              <li id="ref-5"><strong>Fowler, A. G., Mariantoni, M., Martinis, J. M. &amp; Cleland, A. N.</strong> (2012). "Surface codes: towards practical large-scale quantum computation." <em>Physical Review A</em>, 86: 032324.</li>
+              <li id="ref-6"><strong>Google Quantum AI and Collaborators</strong> (2025). "Quantum error correction below the surface code threshold." <em>Nature</em>, 638: 920–926.</li>
+              <li id="ref-7"><strong>Eastin, B. &amp; Knill, E.</strong> (2009). "Restrictions on transversal encoded quantum gate sets." <em>Physical Review Letters</em>, 102: 110502.</li>
+              <li id="ref-8"><strong>Bravyi, S. &amp; Kitaev, A.</strong> (2005). "Universal quantum computation with ideal Clifford gates and noisy ancillas." <em>Physical Review A</em>, 71: 022316.</li>
+              <li id="ref-9"><strong>Bluvstein, D., et al.</strong> (2026). "A fault-tolerant neutral-atom architecture for universal quantum computation." <em>Nature</em>, 649: 39–46.</li>
+              <li id="ref-10"><strong>Bravyi, S., Cross, A. W., Gambetta, J. M., Maslov, D., Rall, P. &amp; Yoder, T. J.</strong> (2024). "High-threshold and low-overhead fault-tolerant quantum memory." <em>Nature</em>, 627: 778–782.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/quantum-computing-series.html">Quantum Computing from Scratch</a> (Part 10 of 10)</div>
+  <div class="series-banner-links">
+    <a href="building-a-quantum-computer.html">← Part 9: Building a Quantum Computer</a>
+    <span>Final part</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/correcting-quantum-errors.js"></script>
+</body>
+</html>

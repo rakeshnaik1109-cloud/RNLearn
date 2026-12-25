@@ -269,7 +269,7 @@
 
   /* Series map */
   var SER_PART = 8;
-  var SER_SLUGS = ['what-is-a-quantum-computer', 'one-qubit-and-its-gates', 'entangling-qubits', 'the-first-quantum-algorithms', 'grovers-search', 'the-quantum-fourier-transform', 'shors-algorithm', 'simulating-nature', null, null];
+  var SER_SLUGS = ['what-is-a-quantum-computer', 'one-qubit-and-its-gates', 'entangling-qubits', 'the-first-quantum-algorithms', 'grovers-search', 'the-quantum-fourier-transform', 'shors-algorithm', 'simulating-nature', 'building-a-quantum-computer', 'correcting-quantum-errors'];
   var SER_PARTS = [
     ['What Is a Quantum Computer?', 'Amplitudes, interference and what the machines are for.'],
     ['One Qubit and Its Gates', 'The Bloch sphere, the Hadamard gate and phase.'],

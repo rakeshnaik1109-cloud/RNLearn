@@ -19197,5 +19197,41 @@ window.RNLEARN_GLOSSARY = [
   "Gate fidelity",
   "How closely a real quantum gate matches the ideal one; 99.9 % means an error of about one in a thousand.",
   []
+ ],
+ [
+  "Surface code",
+  "A quantum error-correcting code on a square grid in which every check involves only neighbouring qubits.",
+  [
+   "surface codes"
+  ]
+ ],
+ [
+  "Error threshold",
+  "The error rate of the parts below which a larger error-correcting code gives fewer errors.",
+  [
+   "threshold theorem"
+  ]
+ ],
+ [
+  "Repetition code",
+  "The simplest error-correcting code: each bit is stored several times and read by majority vote.",
+  []
+ ],
+ [
+  "Decoder (error correction)",
+  "The classical program that works out the most likely errors from the results of the checks.",
+  []
+ ],
+ [
+  "Magic state",
+  "A specially prepared quantum state that is used up to carry out a gate an error-correcting code cannot do directly.",
+  [
+   "magic states"
+  ]
+ ],
+ [
+  "Code distance",
+  "The smallest number of single-qubit errors that can change the stored information without being noticed.",
+  []
  ]
 ];
