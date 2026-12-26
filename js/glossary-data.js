@@ -20283,5 +20283,60 @@ window.RNLEARN_GLOSSARY = [
   [
    "time quasicrystals"
   ]
+ ],
+ [
+  "Temporal boundary",
+  "A moment at which the properties of a medium change everywhere at once.",
+  [
+   "temporal boundaries",
+   "time interface",
+   "time interfaces"
+  ]
+ ],
+ [
+  "Momentum gap",
+  "A range of wavelengths for which waves in a periodically changed medium have no steady frequency and grow or decay instead.",
+  [
+   "momentum gaps",
+   "momentum bandgap",
+   "k-gap"
+  ]
+ ],
+ [
+  "Modulation depth",
+  "The fraction of its mean by which a property is moved up and down.",
+  [
+   "modulation depths"
+  ]
+ ],
+ [
+  "Quality factor",
+  "A measure of how many oscillations a resonator makes before it loses its energy.",
+  [
+   "quality factors",
+   "Q factor"
+  ]
+ ],
+ [
+  "Terahertz wave",
+  "An electromagnetic wave between microwaves and infrared light, with about a trillion oscillations a second.",
+  [
+   "terahertz waves",
+   "terahertz pulses"
+  ]
+ ],
+ [
+  "Double slit in time",
+  "Two very short openings of a mirror that make light form stripes in its spectrum.",
+  [
+   "temporal double slit"
+  ]
+ ],
+ [
+  "Indium tin oxide",
+  "A transparent conductor whose optical properties can be changed strongly and quickly with laser pulses.",
+  [
+   "ITO"
+  ]
  ]
 ];

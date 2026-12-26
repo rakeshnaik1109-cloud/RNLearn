@@ -241,7 +241,7 @@
 
   /* Series map */
   var SER_PART = 2;
-  var SER_SLUGS = ['patterns-in-time', 'the-clock-that-cannot-be', 'every-second-beat', 'why-it-does-not-heat-up', 'time-crystals-in-the-laboratory', 'clocks-that-start-themselves', null, null, null, null];
+  var SER_SLUGS = ['patterns-in-time', 'the-clock-that-cannot-be', 'every-second-beat', 'why-it-does-not-heat-up', 'time-crystals-in-the-laboratory', 'clocks-that-start-themselves', 'a-mirror-in-time', 'photonic-time-crystals', 'light-that-grows', 'the-future-of-time-crystals'];
   var SER_PARTS = [
     ['Patterns in Time', 'What a crystal is, and what it would mean in time.'],
     ['The Clock That Cannot Be', 'A bold idea and the proof against it.'],
