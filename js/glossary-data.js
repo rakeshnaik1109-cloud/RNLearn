@@ -20175,5 +20175,113 @@ window.RNLEARN_GLOSSARY = [
   "Image restoration",
   "Making a clearer picture from a grainy or blurred one by calculation.",
   []
+ ],
+ [
+  "Time crystal",
+  "A state of matter whose many parts settle on a rhythm of their own and hold it against disturbance, so that it breaks the symmetry between moments.",
+  [
+   "time crystals"
+  ]
+ ],
+ [
+  "Translation symmetry",
+  "The property of looking the same after a shift in space or in time.",
+  [
+   "translational symmetry"
+  ]
+ ],
+ [
+  "Ground state",
+  "The state of a system with the lowest possible energy.",
+  [
+   "ground states"
+  ]
+ ],
+ [
+  "No-go theorem",
+  "A proof that something is impossible under stated assumptions.",
+  [
+   "no-go theorems"
+  ]
+ ],
+ [
+  "Persistent current",
+  "A current in a ring that flows without a battery and without fading.",
+  [
+   "persistent currents"
+  ]
+ ],
+ [
+  "Discrete time crystal",
+  "A periodically driven system of many parts that answers with a whole multiple of the drive period and holds this beat against imperfections.",
+  [
+   "discrete time crystals",
+   "Floquet time crystal"
+  ]
+ ],
+ [
+  "Parametric resonance",
+  "The growth of an oscillation when a property of the oscillator is changed rhythmically, most strongly at twice its own frequency.",
+  [
+   "parametric resonances"
+  ]
+ ],
+ [
+  "Floquet system",
+  "A system whose laws repeat periodically in time because it is driven with a steady beat.",
+  [
+   "Floquet systems"
+  ]
+ ],
+ [
+  "Many-body localisation",
+  "The trapping of energy by strong disorder in a system of many interacting particles, so that it never warms evenly.",
+  [
+   "many-body localization",
+   "many-body localised"
+  ]
+ ],
+ [
+  "Prethermal plateau",
+  "The long time during which a fast-driven system keeps its order before it finally heats up.",
+  [
+   "prethermal plateaus",
+   "prethermal"
+  ]
+ ],
+ [
+  "Kicked rotor",
+  "A wheel struck periodically, the standard example of how chaos sets in and energy grows.",
+  [
+   "kicked rotors"
+  ]
+ ],
+ [
+  "Echo test",
+  "A run forwards and then backwards that shows how much of a fading signal is the fault of the machine.",
+  [
+   "echo tests"
+  ]
+ ],
+ [
+  "Continuous time crystal",
+  "A system of many parts that turns a steady supply of energy into a rhythm of its own with a random starting moment.",
+  [
+   "continuous time crystals"
+  ]
+ ],
+ [
+  "Space-time crystal",
+  "A pattern that repeats both in space and in time.",
+  [
+   "space-time crystals"
+  ]
+ ],
+ [
+  "Time quasicrystal",
+  "An ordered rhythm that never repeats exactly because its beats are in no simple ratio.",
+  [
+   "time quasicrystals"
+  ]
  ]
 ];

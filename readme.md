@@ -471,6 +471,15 @@ A ten-part series on microscopes, from the first glass beads through the limit o
 - **Part 9: [Feeling Single Atoms](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/feeling-single-atoms.html)**: tunnelling needles, blunt tips, forces and the quantum corral
 - **Part 10: [The Newest Eyes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-newest-eyes.html)**: pictures without lenses, whole brains and programs that guess
 
+### New Series: *Time Crystals and Photonic Time Crystals* (subject: Science)
+A ten-part series on patterns that repeat in time: first the time crystal as a strange phase of matter, then the photonic time crystal, a material whose changes in time can echo and amplify light, with interactive figures and worked problems in every part (in progress):
+- **Part 1: [Patterns in Time](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/patterns-in-time.html)**: crystals in space, broken symmetry and what would count as a time crystal
+- **Part 2: [The Clock That Cannot Be](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-clock-that-cannot-be.html)**: motion at lowest energy, the rotating lump and the no-go proof
+- **Part 3: [Every Second Beat](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/every-second-beat.html)**: swings, kicked spins, the line that does not move and the phase map
+- **Part 4: [Why It Does Not Heat Up](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-it-does-not-heat-up.html)**: heating, trapped waves, long plateaus and cooling
+- **Part 5: [Time Crystals in the Laboratory](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/time-crystals-in-the-laboratory.html)**: ions, diamond, superfluid helium and quantum processors
+- **Part 6: [Clocks That Start Themselves](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/clocks-that-start-themselves.html)**: self-made rhythms, visible stripes, synchronised crystals and rondeau order
+
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:
 - **Part 1: [Inside the Earth](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/inside-the-earth.html)**: Cavendish’s mean density and the moment of inertia, seismic P and S waves, Oldham’s shadow zone, the Moho, Gutenberg’s core and Lehmann’s inner core, the PREM model, and Kelvin’s cooling age with Perry’s objection (figures: a dense core from mass and spin, seismic rays and the shadow zone, a journey to the centre, Kelvin’s cooling Earth)
