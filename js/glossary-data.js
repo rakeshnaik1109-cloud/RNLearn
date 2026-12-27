@@ -20444,5 +20444,84 @@ window.RNLEARN_GLOSSARY = [
   "Butterfly effect",
   "The popular name for the great effect of small differences at the start on the later course of a chaotic system.",
   []
+ ],
+ [
+  "Poincaré section",
+  "A picture of a motion taken only once per cycle, always at the same moment or place. It turns a tangled path into a pattern of points.",
+  [
+   "Poincaré sections"
+  ]
+ ],
+ [
+  "Double pendulum",
+  "A pendulum with a second one hung on its end. One of the simplest mechanical systems with chaos.",
+  [
+   "double pendulums"
+  ]
+ ],
+ [
+  "Transient chaos",
+  "Chaotic motion that lasts only for a while before the system comes to rest or into a rhythm.",
+  []
+ ],
+ [
+  "Fractal",
+  "A shape that shows ever new detail however much it is enlarged, often with parts that resemble the whole.",
+  [
+   "fractals"
+  ]
+ ],
+ [
+  "Self-similarity",
+  "The property of a shape that its parts look like the whole.",
+  [
+   "self-similar"
+  ]
+ ],
+ [
+  "Mandelbrot set",
+  "The set of numbers c for which repeated squaring and adding of c, starting from zero, does not run away to infinity.",
+  []
+ ],
+ [
+  "Julia set",
+  "The border between starting points that run away and those that stay when a simple rule is repeated in the plane.",
+  [
+   "Julia sets"
+  ]
+ ],
+ [
+  "Three-body problem",
+  "The question of how three bodies move that attract one another. In general the motion is chaotic, and there is no simple formula for it.",
+  [
+   "three-body problems"
+  ]
+ ],
+ [
+  "KAM theorem",
+  "The statement by Kolmogorov, Arnold and Moser that most regular motions of a frictionless system survive a small disturbance.",
+  []
+ ],
+ [
+  "Standard map",
+  "A simple rule for a rotor that is kicked at regular intervals. It shows islands of order in a chaotic sea.",
+  []
+ ],
+ [
+  "Control of chaos",
+  "Keeping a chaotic system on a regular but unstable path by tiny, well-timed corrections.",
+  [
+   "controlling chaos"
+  ]
+ ],
+ [
+  "Data assimilation",
+  "The continual correction of a running model by measurements, so that it stays close to reality.",
+  []
+ ],
+ [
+  "Reservoir computing",
+  "A way of learning in which only the last, simple layer of a large fixed network is trained.",
+  []
  ]
 ];

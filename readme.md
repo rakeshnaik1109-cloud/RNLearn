@@ -492,6 +492,10 @@ A ten-part series on exact laws with unpredictable consequences, from resting po
 - **Part 4: [Rhythms That Keep Themselves](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rhythms-that-keep-themselves.html)**: limit cycles, the Hopf bifurcation, predators and prey, and resetting clocks
 - **Part 5: [The Road to Chaos](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-road-to-chaos.html)**: the logistic map, period doubling and Feigenbaum’s constant
 - **Part 6: [The Butterfly](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-butterfly.html)**: the Lorenz attractor, Lyapunov exponents and ensemble forecasts
+- **Part 7: [The Undecided Pendulum](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-undecided-pendulum.html)**: double, driven and magnetic pendulums, and Poincaré sections
+- **Part 8: [Infinite Detail](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/infinite-detail.html)**: coastlines, fractal dimension, the Hénon attractor and the Mandelbrot set
+- **Part 9: [Chaos in the Heavens](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/chaos-in-the-heavens.html)**: three bodies, the standard map, Hyperion and the stability of the Solar System
+- **Part 10: [Living with Chaos](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/living-with-chaos.html)**: controlling, synchronising, forecasting and learning chaos
 
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:

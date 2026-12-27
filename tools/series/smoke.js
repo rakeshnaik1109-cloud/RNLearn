@@ -28,7 +28,7 @@ const server = http.createServer((q, r) => {
     const look = () => page.evaluate(() => {
       const F = [...document.querySelectorAll('figure.fig')];
       return { n: F.length, empty: F.filter(f => f.querySelector('.fig-container').children.length === 0).map(f => f.dataset.fig),
-        nan: F.filter(f => /NaN|undefined|Infinity/.test(f.innerHTML)).map(f => f.dataset.fig), wide: document.documentElement.scrollWidth > innerWidth + 1 };
+        nan: F.filter(f => /NaN|undefined|Infinity/.test(f.innerHTML.replace(/data:image[^"]*/g, ''))).map(f => f.dataset.fig), wide: document.documentElement.scrollWidth > innerWidth + 1 };
     });
     const start = await look();
     if (opt['--shots']) {
@@ -42,7 +42,7 @@ const server = http.createServer((q, r) => {
       let worst = 0, name = '';
       for (const f of document.querySelectorAll('figure.fig:not([data-fig*=quiz])')) {
         const go = fn => { const t = performance.now(); fn(); const d = performance.now() - t; if (d > worst) { worst = d; name = f.dataset.fig; } };
-        for (const s of f.querySelectorAll('input[type=range]')) { const v0 = s.value; for (const v of [s.min, s.max, v0]) go(() => { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }); if (/NaN|undefined|Infinity/.test(f.innerHTML)) name += ' NaN'; }
+        for (const s of f.querySelectorAll('input[type=range]')) { const v0 = s.value; for (const v of [s.min, s.max, v0]) go(() => { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }); if (/NaN|undefined|Infinity/.test(f.innerHTML.replace(/data:image[^"]*/g, ''))) name += ' NaN'; }
         for (const b of f.querySelectorAll('button')) { go(() => b.click()); for (const s of f.querySelectorAll('input[type=range]')) for (const v of [s.min, s.max]) go(() => { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }); }
       }
       return [Math.round(worst), name];
