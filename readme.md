@@ -484,6 +484,15 @@ A ten-part series on patterns that repeat in time: first the time crystal as a s
 - **Part 9: [Light That Grows](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-that-grows.html)**: amplification, losses and temporal seams
 - **Part 10: [The Future of Time Crystals](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-future-of-time-crystals.html)**: ultrafast switching, costs and uses
 
+### New Series: *Nonlinear Dynamics and Chaos* (subject: Science)
+A ten-part series on exact laws with unpredictable consequences, from resting points and tipping points to the Lorenz butterfly, fractals, wandering planets and the control of chaos, with interactive figures and worked problems in every part:
+- **Part 1: [The Clockwork Cracks](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-clockwork-cracks.html)**: determinism, nonlinearity, growing errors and how to tell chaos from chance
+- **Part 2: [Where Things Settle](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/where-things-settle.html)**: fixed points, stability, landscapes and the phase plane
+- **Part 3: [When Everything Changes at Once](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-everything-changes-at-once.html)**: bifurcations, buckling, hysteresis and early warnings
+- **Part 4: [Rhythms That Keep Themselves](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rhythms-that-keep-themselves.html)**: limit cycles, the Hopf bifurcation, predators and prey, and resetting clocks
+- **Part 5: [The Road to Chaos](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-road-to-chaos.html)**: the logistic map, period doubling and Feigenbaum’s constant
+- **Part 6: [The Butterfly](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-butterfly.html)**: the Lorenz attractor, Lyapunov exponents and ensemble forecasts
+
 ### New Series: *The Living Planet* (subject: Science)
 A ten-part series on how the Earth works, from its layered interior, rocks and deep time to plate tectonics, earthquakes, volcanoes, mountains and erosion, ocean currents, the carbon cycle, ice ages and the long partnership between the planet and life, with interactive figures and worked problems in every part:
 - **Part 1: [Inside the Earth](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/inside-the-earth.html)**: Cavendish’s mean density and the moment of inertia, seismic P and S waves, Oldham’s shadow zone, the Moho, Gutenberg’s core and Lehmann’s inner core, the PREM model, and Kelvin’s cooling age with Perry’s objection (figures: a dense core from mass and spin, seismic rays and the shadow zone, a journey to the centre, Kelvin’s cooling Earth)

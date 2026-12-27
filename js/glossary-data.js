@@ -18640,7 +18640,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Critical slowing down",
-  "The increasingly slow recovery of a system from small disturbances as it approaches a tipping point.",
+  "The ever slower recovery from disturbances as a system approaches a tipping point.",
   []
  ],
  [
@@ -20338,5 +20338,111 @@ window.RNLEARN_GLOSSARY = [
   [
    "ITO"
   ]
+ ],
+ [
+  "Sensitive dependence on initial conditions",
+  "The property of chaotic systems that a tiny difference at the start grows until the two motions have nothing in common.",
+  [
+   "sensitive dependence"
+  ]
+ ],
+ [
+  "Prediction horizon",
+  "The time beyond which the growth of errors makes a forecast of a chaotic system useless.",
+  [
+   "prediction horizons"
+  ]
+ ],
+ [
+  "Lyapunov time",
+  "The time in which a small error in a chaotic system grows by the factor e, about 2.7.",
+  [
+   "Lyapunov times"
+  ]
+ ],
+ [
+  "Phase space",
+  "The space of all possible states of a system. Each point is one state, and the motion of the system is a path through it.",
+  [
+   "phase spaces"
+  ]
+ ],
+ [
+  "Saddle point",
+  "A resting point that draws paths in from some directions and pushes them away in others, like a mountain pass.",
+  [
+   "saddle points"
+  ]
+ ],
+ [
+  "Bifurcation",
+  "A change in the number or kind of the resting states or rhythms of a system when a parameter passes a certain value.",
+  [
+   "bifurcations"
+  ]
+ ],
+ [
+  "Fold bifurcation",
+  "A bifurcation at which a stable and an unstable resting point merge and vanish, so that the system leaps to another state.",
+  [
+   "saddle-node bifurcation",
+   "fold bifurcations"
+  ]
+ ],
+ [
+  "Hopf bifurcation",
+  "The point at which a state of rest becomes unstable and a rhythm is born around it.",
+  [
+   "Hopf bifurcations"
+  ]
+ ],
+ [
+  "Relaxation oscillation",
+  "An oscillation in which the system creeps slowly for a while and then leaps, again and again.",
+  []
+ ],
+ [
+  "Phase resetting",
+  "The lasting shift of a rhythm by a single push.",
+  []
+ ],
+ [
+  "Logistic map",
+  "The rule x → r·x(1 − x), applied again and again. The simplest example of a road from rest to chaos.",
+  []
+ ],
+ [
+  "Period doubling",
+  "A change in which a rhythm takes twice as long to repeat. Repeated endlessly, it leads to chaos.",
+  [
+   "period-doubling",
+   "period doublings"
+  ]
+ ],
+ [
+  "Feigenbaum constant",
+  "The number 4.669…, by which the distances between successive period doublings shrink in the limit.",
+  [
+   "Feigenbaum constants"
+  ]
+ ],
+ [
+  "Bifurcation diagram",
+  "A picture that shows, for each value of a parameter, which states occur in the long run.",
+  [
+   "bifurcation diagrams"
+  ]
+ ],
+ [
+  "Strange attractor",
+  "A shape in phase space that attracts all paths nearby, although neighbouring paths on it move apart.",
+  [
+   "strange attractors"
+  ]
+ ],
+ [
+  "Butterfly effect",
+  "The popular name for the great effect of small differences at the start on the later course of a chaotic system.",
+  []
  ]
 ];

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Butterfly — RNLearn</title>
+  <meta name="description" content="Three equations for warm air, a rounded number and a coffee break. How Edward Lorenz found the first strange attractor, and what the butterfly really has to do with the weather.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-butterfly.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Butterfly — RNLearn">
+  <meta property="og:description" content="Three equations for warm air, a rounded number and a coffee break. How Edward Lorenz found the first strange attractor, and what the butterfly really has to do with the weather.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-butterfly.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Butterfly — RNLearn">
+  <meta name="twitter:description" content="Three equations for warm air, a rounded number and a coffee break. How Edward Lorenz found the first strange attractor, and what the butterfly really has to do with the weather.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Butterfly",
+    "description": "Three equations for warm air, a rounded number and a coffee break. How Edward Lorenz found the first strange attractor, and what the butterfly really has to do with the weather.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-27",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-butterfly.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Butterfly</h1>
+        <p class="article-standfirst">
+          In the winter of 1961 a meteorologist types three decimals instead of six and goes for a coffee. When he comes back, the weather in his computer is a different one.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-27">27 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>11 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chaos-series.html">Nonlinear Dynamics and Chaos</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-road-to-chaos.html">← Part 5: The Road to Chaos</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Three Decimals</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Three Equations for Warm Air</a></li>
+              <li><a class="toc-link" href="#section-4">4. A Strange Attractor</a></li>
+              <li><a class="toc-link" href="#section-5">5. Two Twins</a></li>
+              <li><a class="toc-link" href="#section-6">6. Not All Days Are Equal</a></li>
+              <li><a class="toc-link" href="#section-7">7. The Rule in the Whirl</a></li>
+              <li><a class="toc-link" href="#section-8">8. What About the Butterfly?</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> where Lorenz’s three equations come from, what a strange attractor is, how fast errors grow on it, why some weather can be foretold better than other weather, and what the famous butterfly means.</p>
+            <p><strong>You need:</strong> Parts 1, 2 and 5. For the weather itself see <a href="heat-weather-and-climate.html">Heat, Weather and Climate</a>.</p>
+            <p><strong>Try:</strong> four interactive figures: the attractor from all sides, two almost equal starts, a cloud of forecasts, and a hidden rule, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Three Decimals</h2>
+            <p>Edward Lorenz had a computer in his office at the Massachusetts Institute of Technology, as large as a desk and very noisy. On it he had built a toy weather with twelve quantities. In 1961 he wanted to look at one stretch again. To save time he did not start at the beginning but typed in the numbers from a printout in the middle.</p>
+            <p>When he came back, the new weather agreed with the old one at first. Then it deviated, and before long the two had nothing in common. He first thought of a broken valve. Then he understood. The machine calculated with <strong>six</strong> decimals but printed only <strong>three</strong>. He had typed in the rounded numbers. A difference of less than one part in a thousand had changed everything.</p>
+            <p>He at once drew the conclusion that mattered to him as a meteorologist. If the real atmosphere behaved like this, then long-range forecasts were impossible, for nobody will ever measure the wind to a thousandth. It is a rare thing for someone to find the proof of the limits of one’s own trade, and to be pleased about it.</p>
+            <figure class="fig" data-fig="fig-cx-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 6. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-cx6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From weather by hand to a proof, 1922 to 1999.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Three Equations for Warm Air</h2>
+            <p>Lorenz now searched for the smallest system that does such a thing. A colleague, Barry Saltzman, was calculating how a layer of air heated from below begins to <strong>turn over</strong> in rolls. Lorenz cut it down to three quantities. One says how fast the air circulates, one how different the rising and sinking air are in temperature, and one how far the layering deviates from the simple state. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The equations are short enough for a T-shirt, and they contain just two products. Without those there would be no chaos.</p>
+            <p>The knob r says how strongly one heats. If one heats little, the air is at rest. A little more, and it turns steadily, either clockwise or counterclockwise. At r = 28, the value that Lorenz chose, it turns a few times one way, hesitates, turns a few times the other way, and <strong>never</strong> in the same sequence.</p>
+            <p>Draw the three numbers as a point in space and follow it. A shape emerges with two wings, like a mask or a butterfly. The point circles on one wing, then on the other. It never crosses its own path, never returns to an earlier place, and yet never leaves the shape. The numerical work and the first drawings were done by Ellen Fetter, whom Lorenz thanks at the end of his paper.</p>
+            <figure class="fig" data-fig="fig-cx6-wings">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The attractor.</strong> Turn it round, and change the heating. Below 24.7 the air can settle to steady rolls.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. A Strange Attractor</h2>
+            <p>In Part 2 we got to know attractors: points where everything comes to rest. In Part 4 we met loops. This here is a <strong>third</strong> kind. It attracts: start anywhere, and after a short while you are on it. But on it two neighbours move <strong>apart</strong>. In 1971 David Ruelle and Floris Takens gave such shapes the fine name <strong>strange attractor</strong>. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> They had never seen Lorenz’s picture. They were thinking of turbulence.</p>
+            <p>How can something attract and drive apart at once? It is like kneading dough. One <strong>stretches</strong> it, and neighbouring raisins move apart. One <strong>folds</strong> it, and everything stays on the table. Stretch and fold, again and again. The stretching brings chaos, the folding keeps it within bounds.</p>
+            <p>Lorenz’s equations also shrink every volume, by a factor of about a million in each unit of time. So the shape has no volume at all. But it is more than a surface, for it consists of infinitely many layers, as fine as puff pastry. How to measure something like that is the subject of Part 8. That the shape is really what the computer shows, and not an effect of rounding, was not proved until 1999, by Warwick Tucker. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Two Twins</h2>
+            <p>Let us repeat Lorenz’s mishap. Two starts, differing by one part in a thousand, or in a million. For a while the two curves lie exactly on top of each other. Then they part. Now plot the <strong>distance</strong> not normally but in powers of ten. Out of the confusion comes a straight line, a little ragged. That is exponential growth.</p>
+            <p>Its slope is the <strong>Lyapunov exponent</strong>, for this system 0.906. So the distance doubles in about 0.77 units of time, while one turn round a wing takes about 0.65. At the top the line bends and stays level. The error is now as large as the attractor. The twins have become strangers. More they cannot do, for both remain on the same shape.</p>
+            <p>Two things are worth remembering. First: whoever improves the start by a factor of a thousand gains the <strong>same</strong> few units of time every time. Second: the <strong>shape</strong> does not depend on the start. Both twins draw the same butterfly, only in another order. The path is unpredictable, the picture is not. In exactly this sense the weather in May ten years hence is unknown, but the climate can be calculated.</p>
+            <figure class="fig" data-fig="fig-cx6-twins">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. The twins part.</strong> Choose how small the first difference is. Above: one of the three numbers. Below: the distance in powers of ten.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Not All Days Are Equal</h2>
+            <p>The slope of 0.906 is an <strong>average</strong>. On some parts of the attractor neighbours stay together for a long time, on others they are torn apart at once. At the place where the two wings meet, a hair’s breadth decides whether one goes left or right.</p>
+            <p>One can see this by letting a whole <strong>cloud</strong> of points start instead of one. The cloud stands for our ignorance: we know the state only roughly. If it starts in a good place, it still holds together after several turns. If it starts in a bad one, it is torn in two almost at once, and soon the points are spread over both wings.</p>
+            <p>For the weather forecast this is of great practical value. Tim Palmer and others drew the conclusion from it: do not calculate one forecast but <strong>fifty</strong>, with slightly different starts. If all go the same way, one may be confident. If they scatter, one should say so. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> The European centre has worked in this way since 1992. The “70 per cent chance of rain” in your telephone comes from such a cloud.</p>
+            <figure class="fig" data-fig="fig-cx6-cloud">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A cloud of forecasts.</strong> Three hundred starts, close together. Choose where they begin and let time run.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. The Rule in the Whirl</h2>
+            <p>Is there still any order in the sequence of turns? Lorenz had a brilliant idea. He noted only the <strong>highest</strong> value of the third number in every turn, one after another, a list of apparently random numbers. Then he did what we did in Part 1 with the dice. He plotted each peak against the last one.</p>
+            <p>The result was no cloud but a <strong>sharp tent</strong>. If one knows one peak, one knows the next. The whole whirl in space can be boiled down, almost exactly, to a rule like the one in Part 5. A flowing motion thus conceals a leaping one.</p>
+            <p>And one sees at a glance why nothing here ever settles. The tent is steeper than 45 degrees everywhere, both going up and coming down. So every error grows with each turn, and no cycle can be stable. Lorenz himself was cautious with the word proof. But with this drawing he had understood why his weather could not repeat itself.</p>
+            <figure class="fig" data-fig="fig-cx6-tent">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Order among the peaks.</strong> First the peaks in turn, then each peak against the one before. The red step shows how the next one follows.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-8">
+            <h2>8. What About the Butterfly?</h2>
+            <p>In 1972 Lorenz was to give a talk and had not sent in a title. The convener, Philip Merilees, made one up: “Does the flap of a butterfly’s wings in Brazil set off a tornado in Texas?” <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> The butterfly has never got rid of it since. But what is the answer?</p>
+            <p>Lorenz did <strong>not</strong> claim that butterflies cause storms. If one flap can cause a tornado, he said, another can just as well prevent it. And there are countless butterflies, not to mention people. Over the years they make tornadoes neither more frequent nor rarer. They only shuffle <strong>when</strong> and <strong>where</strong>. The point is not that small things are powerful. It is that we shall never know all the small things.</p>
+            <p>There is even a sharper version of the thought. In 1969 Lorenz argued that in the real atmosphere the smallest whirls disturb the slightly larger ones faster and faster, the smaller they are. Then better measurements would not simply buy a few more days each time. The gains would add up to a <strong>finite</strong> limit, about two weeks, whatever one measures. <span class="cite-group">[<a class="cite" href="#ref-6">6</a>]</span> Computations with fine modern models point in the same direction, although the exact figure is debated. <span class="cite-group">[<a class="cite" href="#ref-7">7</a>]</span></p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Doubling time</div>
+              <p>The Lyapunov exponent is 0.906. In what time does a distance double?</p>
+              <details><summary>Show solution</summary>
+              <p>ln 2/0.906 = 0.765 units of time.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Lorenz’s mishap</div>
+              <p>How long until an error of 0.0005 grows to 10, about the size of the wings?</p>
+              <details><summary>Show solution</summary>
+              <p>ln(10/0.0005)/0.906 = 9.90/0.906 = 11 units of time, or about 17 turns.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Better</div>
+              <p>What if it is only 0.0000005?</p>
+              <details><summary>Show solution</summary>
+              <p>A factor of 1000 more: ln 1000/0.906 = 7.6 units longer, about 18.5.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Shrinking</div>
+              <p>Volumes shrink at the rate 10 + 1 + 8/3. By what factor in one unit of time?</p>
+              <details><summary>Show solution</summary>
+              <p>The rate is 13.67, and e^13.67 is about 860,000.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Steady rolls</div>
+              <p>For r > 1 there are resting points at x = y = ±√(8/3·(r − 1)), z = r − 1. Where for r = 28?</p>
+              <details><summary>Show solution</summary>
+              <p>x = y = ±√72 = ±8.49 and z = 27. These are the centres of the two wings.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Fifty forecasts</div>
+              <p>35 of 50 calculations bring rain. What does the forecast say, and what does it not say?</p>
+              <details><summary>Show solution</summary>
+              <p>A chance of 70 %. It does not say that it will rain for 70 % of the day or in 70 % of the region.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>A hard limit?</strong> Is there really a finite horizon for the weather, however exactly one measures? For the full equations of flow this is not proved.</li>
+                <li><strong>Good days.</strong> How can one tell in advance on which days the forecast will hold?</li>
+                <li><strong>Machines that learn.</strong> New forecasts by neural networks rival the best models. Do they know the butterfly? In a first test one of them did not. <span class="cite-group">[<a class="cite" href="#ref-8">8</a>]</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>From the side.</strong> In Figure 3, turn the attractor until it looks as thin as a leaf.</li>
+                <li><strong>Buy time.</strong> In Figure 4, make the first difference a thousand times smaller. How much longer do the twins stay together?</li>
+                <li><strong>Good and bad days.</strong> In Figure 5, compare the three starts at time 1.</li>
+                <li><strong>Knead.</strong> Draw two dots close together on dough. Roll it out and fold it ten times. Where are the dots now?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A butterfly can cause a tornado. <strong>Reality:</strong> It can change when and where. It creates no energy.</li>
+                <li><strong>Myth:</strong> Because of chaos one cannot say anything about the climate. <strong>Reality:</strong> The path is unpredictable, but the shape of the attractor is not.</li>
+                <li><strong>Myth:</strong> A forecast is either right or wrong. <strong>Reality:</strong> A good forecast also says how sure it is.</li>
+                <li><strong>Myth:</strong> Lorenz’s equations describe the weather. <strong>Reality:</strong> They are a caricature of one roll of air. Their value lies in what they reveal.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Lorenz found in 1961 that a rounded number changed his whole computer weather.</li>
+                <li>A strange attractor draws paths in, and yet neighbouring paths on it move apart.</li>
+                <li>Stretching makes chaos, folding keeps it within bounds.</li>
+                <li>How long a forecast holds depends on where one starts. That is why one calculates many.</li>
+                <li>The butterfly changes the order of events, not their frequency.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Edward Lorenz</td>
+                <td style="padding:0.6rem 0.8rem;">1917–2008<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Deterministic nonperiodic flow (1963)</td>
+                <td style="padding:0.6rem 0.8rem;">Published his discovery in a meteorological journal, where mathematicians overlooked it for years.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Barry Saltzman</td>
+                <td style="padding:0.6rem 0.8rem;">1931–2001<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">Equations of convection (1962)</td>
+                <td style="padding:0.6rem 0.8rem;">Showed Lorenz a solution that refused to settle down.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Floris Takens</td>
+                <td style="padding:0.6rem 0.8rem;">1940–2010<br>Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Strange attractors (1971)</td>
+                <td style="padding:0.6rem 0.8rem;">Later showed how to reconstruct an attractor from a single series of measurements.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">David Ruelle</td>
+                <td style="padding:0.6rem 0.8rem;">Belgium and France</td>
+                <td style="padding:0.6rem 0.8rem;">Strange attractors and turbulence (1971)</td>
+                <td style="padding:0.6rem 0.8rem;">Suspected that a few rhythms are enough for turbulence to begin.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on wings and weather.</p>
+            <figure class="fig" data-fig="fig-quiz-cx6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Lorenz, E. N.</strong> (1963). "Deterministic nonperiodic flow." <em>Journal of the Atmospheric Sciences</em>, 20: 130–141.</li>
+              <li id="ref-2"><strong>Lorenz, E. N.</strong> (1972). "Predictability: does the flap of a butterfly’s wings in Brazil set off a tornado in Texas?." Talk at the meeting of the American Association for the Advancement of Science, Washington.</li>
+              <li id="ref-3"><strong>Ruelle, D. &amp; Takens, F.</strong> (1971). "On the nature of turbulence." <em>Communications in Mathematical Physics</em>, 20: 167–192.</li>
+              <li id="ref-4"><strong>Palmer, T. N.</strong> (1993). "Extended-range atmospheric prediction and the Lorenz model." <em>Bulletin of the American Meteorological Society</em>, 74: 49–65.</li>
+              <li id="ref-5"><strong>Tucker, W.</strong> (1999). "The Lorenz attractor exists." <em>Comptes Rendus de l’Académie des Sciences</em>, 328: 1197–1202.</li>
+              <li id="ref-6"><strong>Palmer, T. N., Döring, A. &amp; Seregin, G.</strong> (2014). "The real butterfly effect." <em>Nonlinearity</em>, 27: R123–R141.</li>
+              <li id="ref-7"><strong>Zhang, F., Sun, Y. Q., Magnusson, L. <em>et al.</em></strong> (2019). "What is the predictability limit of midlatitude weather?." <em>Journal of the Atmospheric Sciences</em>, 76: 1077–1091.</li>
+              <li id="ref-8"><strong>Selz, T. &amp; Craig, G. C.</strong> (2023). "Can artificial intelligence-based weather prediction models simulate the butterfly effect?." <em>Geophysical Research Letters</em>, 50: e2023GL105747.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/chaos-series.html">Nonlinear Dynamics and Chaos</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-road-to-chaos.html">← Part 5: The Road to Chaos</a>
+    <span>Part 7 coming soon</span>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-butterfly.js"></script>
+</body>
+</html>
