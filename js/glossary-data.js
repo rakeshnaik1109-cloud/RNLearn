@@ -1682,7 +1682,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Inertial frame",
-  "A viewpoint that is not accelerating, in which objects with no force on them move in straight lines.",
+  "A point of view from which things that nobody pushes move in a straight line at steady speed. All such frames are equal.",
   [
    "inertial frames"
   ]
@@ -1694,7 +1694,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Length contraction",
-  "The shortening of moving objects along their direction of motion.",
+  "The shortening of a moving object in its direction of motion, by the Lorentz factor.",
   []
  ],
  [
@@ -6312,7 +6312,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Michelson–Morley experiment",
-  "The 1887 interferometer experiment that found no sign of the Earth’s motion through the supposed luminiferous ether.",
+  "The search for the ether wind with two crossed beams of light in 1887. It found nothing.",
   []
  ],
  [
@@ -14971,7 +14971,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Neutron star",
-  "The collapsed core of a massive star, made mostly of neutrons and about 12 km in radius.",
+  "The remains of a heavy star: more mass than the Sun in a ball some twenty kilometres across.",
   [
    "neutron stars"
   ]
@@ -20723,6 +20723,142 @@ window.RNLEARN_GLOSSARY = [
  [
   "Chaotic advection",
   "Mixing by an orderly flow whose changing pattern stretches and folds the fluid so that the paths of particles become chaotic.",
+  []
+ ],
+ [
+  "Event (relativity)",
+  "Something that happens at one place and at one moment, such as a flash. Events are the points of spacetime.",
+  []
+ ],
+ [
+  "Clock synchronisation",
+  "Setting distant clocks to the same time, for example with a flash of light from halfway between them.",
+  [
+   "synchronised clocks"
+  ]
+ ],
+ [
+  "Block universe",
+  "The view that past, present and future exist equally, like places in a landscape.",
+  []
+ ],
+ [
+  "Proper time",
+  "The time shown by a clock that is carried along. Everyone agrees on it.",
+  []
+ ],
+ [
+  "Muon",
+  "A particle like the electron but about 200 times heavier. It lives for only 2.2 millionths of a second.",
+  [
+   "muons"
+  ]
+ ],
+ [
+  "World line",
+  "The path of a thing through spacetime. It joins all the events of its life.",
+  [
+   "world lines"
+  ]
+ ],
+ [
+  "Light cone",
+  "All the paths light can take to and from an event. It separates what the event can influence, and what can have influenced it, from everything else.",
+  [
+   "light cones"
+  ]
+ ],
+ [
+  "Spacetime interval",
+  "The quantity time² − distance² (in matching units) between two events. All observers find the same value.",
+  []
+ ],
+ [
+  "Relativistic addition of velocities",
+  "The rule w = (u + v)/(1 + uv/c²). Its result never exceeds the speed of light.",
+  []
+ ],
+ [
+  "Tachyon",
+  "An imagined particle that would always be faster than light. None has ever been found.",
+  [
+   "tachyons"
+  ]
+ ],
+ [
+  "Rest energy",
+  "The energy a thing has simply because of its mass, even when it does not move: mass times c².",
+  []
+ ],
+ [
+  "Mass defect",
+  "The amount by which a nucleus is lighter than its separate parts. Times c², it is the energy that binds it.",
+  []
+ ],
+ [
+  "Pair production",
+  "The creation of a particle together with its antiparticle out of energy.",
+  []
+ ],
+ [
+  "Gravitational time dilation",
+  "The slower running of clocks deeper down in a gravitational field, compared with clocks higher up.",
+  []
+ ],
+ [
+  "Gravitational redshift",
+  "The stretching of light waves that climb out of a gravitational field.",
+  []
+ ],
+ [
+  "Weightlessness",
+  "The state of a body in free fall. Gravity still acts, but it cannot be felt.",
+  []
+ ],
+ [
+  "Geodesic",
+  "The straightest possible path in a curved surface, space or spacetime. Things in free fall follow one.",
+  [
+   "geodesics"
+  ]
+ ],
+ [
+  "Curvature of spacetime",
+  "The deviation of spacetime from flat geometry, caused by energy and momentum. We feel it as gravity.",
+  []
+ ],
+ [
+  "Perihelion precession",
+  "The slow turning of an elliptical orbit, so that the point nearest the Sun moves on.",
+  []
+ ],
+ [
+  "Event horizon",
+  "The boundary of a black hole. Whatever crosses it, light included, can never come back.",
+  [
+   "event horizons"
+  ]
+ ],
+ [
+  "Schwarzschild radius",
+  "The radius 2GM/c² to which a mass must be squeezed to become a black hole. For the Sun it is about 3 kilometres.",
+  []
+ ],
+ [
+  "Hawking radiation",
+  "The very weak glow that black holes should give off according to quantum physics. It has not been observed yet.",
+  []
+ ],
+ [
+  "Pulsar timing array",
+  "Many pulsars all over the Milky Way whose ticks are compared in order to notice very slow gravitational waves.",
+  [
+   "pulsar timing arrays"
+  ]
+ ],
+ [
+  "Chirp (gravitational waves)",
+  "A signal that becomes higher and louder as two bodies spiral together.",
   []
  ]
 ];

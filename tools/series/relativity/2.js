@@ -1,0 +1,65 @@
+  var ERAS = [{ name: 'Measuring time', color: '#2563eb' }, { name: 'Simultaneity', color: '#7c3aed' }, { name: 'Consequences', color: '#0d9488' }];
+  var EVENTS = [
+    { year: '1675', icon: '🔭', era: 0, sec: 3, title: 'Time for sailors', text: 'The observatory at Greenwich is founded to help find longitude, which is a comparison of distant clocks.' },
+    { year: '1895', icon: '🧮', era: 1, sec: 5, title: 'Local time', text: 'Hendrik Lorentz introduces a different time for moving bodies, as an aid to calculation.' },
+    { year: '1898', icon: '📡', era: 1, sec: 3, title: 'What is simultaneous?', text: 'Henri Poincaré says that we have no direct sense of it, only rules.' },
+    { year: '1905', icon: '🚂', era: 1, sec: 1, title: 'The train arrives at seven', text: 'Albert Einstein begins his theory with the question of what time means.' },
+    { year: '1917', icon: '⚡', era: 1, sec: 4, title: 'Lightning and a train', text: 'In a little book for everyone, Einstein explains simultaneity with two bolts of lightning.' },
+    { year: '1967', icon: '🏛️', era: 2, sec: 7, title: 'Is the future already there?', text: 'Hilary Putnam turns relativity into an argument about time itself.' },
+    { year: 'today', icon: '🛰️', era: 2, sec: 5, title: 'Built into navigation', text: 'Networks of clocks on satellites and in fibres take these offsets into account all the time.' }
+  ];
+/* figures */
+  /* Figure: Einstein's train */
+  mk('fig-rl2-flashes', function (q) {
+    var k = 0, b = 0.5, t = 40, w = div('', q), ctr = div('fig-controls', q), set = buttons(ctr, ['Seen from the platform', 'Seen from the train'], function (i) { k = i; draw(); }); sld(ctr, 'rl2-b', 'Speed of the train (share of c)', 0.1, 0.8, 0.05, b, '', function (x) { b = x; draw(); }); sld(ctr, 'rl2-t', 'Time', 0, 100, 1, t, ' %', function (x) { t = x; draw(); }); var out = readout(q);
+    function draw() {
+      set(k); var g = gam(b), c = C(), S = newSVG(w, q, 300, 'Lightning striking both ends of a train, with spreading light'), svg = S.svg, fs = S.fs, W = S.W, tF = k ? -g * b : 0, tR = k ? g * b : 0, xF = k ? g : 1, xR = -xF, t0 = Math.min(tF, tR) - 0.25, t1 = k ? tR + g + 0.2 : 1 / (1 - b) + 0.2, s = t0 + (t1 - t0) * t / 100, z = (W - 40) / (k ? 2 * (g + 0.45) : 2 * 1.55), X = function (x) { return W / 2 + x * z; }, half = k ? g : 1, M = k ? 0 : b * s, O = k ? -b * s : 0, G = clipG(svg, 0, 0, W, 300), yT = 150, yP = 226; box(svg, 0, yP + 24, W, 14, c.muted, 0.35); box(G, X(M - half), yT - 18, 2 * half * z, 40, k ? c.faint : BLUE, 0.35, BLUE); line(svg, 0, yT + 28, W, yT + 28, c.muted, 1.5); [-0.8, -0.4, 0.4, 0.8].forEach(function (f) { dot(G, X(M + f * half), yT + 25, 5, c.ink2); });
+      // the scorch marks stay on the platform
+      [[xR, tR, 'rear'], [xF, tF, 'front']].forEach(function (e) { if (s < e[1]) return; var r = s - e[1], px = k ? e[0] - b * r : e[0]; line(G, X(px), yP + 14, X(px), yP + 24, RED, 5); if (r < 0.2) polyline(G, [[X(e[0]) + 14, 6], [X(e[0]) - 6, 60], [X(e[0]) + 8, 60], [X(e[0]), yT - 18]], { stroke: AMBER, 'stroke-width': 4 }); el('circle', { cx: X(e[0]), cy: yT, r: r * z, fill: 'none', stroke: AMBER, 'stroke-width': 2, 'stroke-opacity': 0.8 }, G); }); function person(x, y, col, n) { dot(G, X(x), y - 9, 6, col); line(G, X(x), y - 3, X(x), y + 12, col, 5); txt(G, X(x), y + 30, n, { size: fs(10), fill: col, weight: 700 }); } person(M, yT, BLUE, ''); person(O, yP, GREEN, ''); arrow(svg, W / 2 - (k ? -30 : 30), 284, W / 2 + (k ? -30 : 30), 284, k ? GREEN : BLUE, 2.4);
+      var aF = k ? tF + g : 1 / (1 + b), aR = k ? tR + g : 1 / (1 - b), gotF = s >= aF, gotR = s >= aR; out.innerHTML = (k ? 'In the train’s time the <strong>front</strong> bolt strikes first, and the rear one ' + num(tR - tF, 2) + ' units later. ' : 'In the platform’s time both bolts strike <strong>at once</strong>. ') + (gotR ? 'The person in the middle of the train (blue) has seen the front flash first and then the rear one.' : gotF ? 'The front flash has reached the person in the train (blue), the rear one has <strong>not yet</strong>.' : s < Math.min(tF, tR) ? 'Nothing has happened yet.' : 'The light is on its way.') + ' The person on the platform (green) receives both at the same moment. On this, both views agree.' + NOTE + 'One unit is the time light takes for half the distance between the scorch marks on the platform. Red: the marks. The train is ' + (k ? 'longer here than seen from the platform. Part 3 explains why.' : 'just as long as the distance between the marks.') + '</span>';
+    }
+    live(draw);
+  });
+
+  /* Figure: a train of clocks */
+  mk('fig-rl2-clocks', function (q) {
+    var b = 0.6, L = 300, w = div('', q), ctr = div('fig-controls', q); sld(ctr, 'rl2-v', 'Speed (share of c)', 0, 0.95, 0.05, b, '', function (x) { b = x; draw(); }); sld(ctr, 'rl2-L', 'Length on board', 50, 600, 10, L, ' m', function (x) { L = x; draw(); }); var out = readout(q);
+    function draw() {
+      var c = C(), S = newSVG(w, q, 230, 'Clocks along a moving train at one platform moment'), svg = S.svg, fs = S.fs, W = S.W, n = W < 560 ? 5 : 7, z = (W - 60) / 600, l = L * z / gam(b), cx = W / 2, i, off = b * L / 299.8, r = Math.min(24, Math.max(9, l / n / 2 - 2)); box(svg, cx - l / 2 - 14, 66, l + 28, 70, BLUE, 0.2, BLUE); line(svg, 10, 146, W - 10, 146, c.muted, 1.5); for (i = 0; i < n; i++) { var f = i / (n - 1) - 0.5, dt = -b * L * f / 299.8; clock(svg, cx + f * l, 101, r, dt / 2, BLUE, c); if (i === 0 || i === n - 1 || (i === (n - 1) / 2 && l > 190)) txt(svg, cx + f * l + (l < 110 ? f * 50 : 0), 52, (dt > 0.0005 ? '+' : '') + num(dt, 2) + ' µs', { size: fs(11), fill: c.ink, weight: 600, anchor: 'middle' }); } if (b) arrow(svg, cx - 30, 172, cx + 30, 172, BLUE, 2.6); txt(svg, cx - l / 2, 172, 'rear', { size: fs(10), fill: c.muted }); txt(svg, cx + l / 2, 172, 'front', { size: fs(10), fill: c.muted }); line(svg, cx - 50 * z, 206, cx + 50 * z, 206, c.ink2, 2.5); txt(svg, cx + 50 * z + 6, 210, '100 m', { size: fs(10), fill: c.ink2, anchor: 'start' });
+      out.innerHTML = (b === 0 ? 'At rest all clocks show the same.' : 'Seen from the platform the rear clock is ahead of the front one by <strong>' + num(off, 2) + ' µs</strong>. The passengers would object: all our clocks show the same, but <strong>your</strong> photograph did not catch front and rear at the same moment.') + ' The train itself is ' + Math.round(L / gam(b)) + ' m long for the platform.' + NOTE + 'One turn of the hand is 2 µs. Offset = speed × length on board / c².</span>';
+    }
+    live(draw);
+  });
+
+  /* Figure: tilting now */
+  mk('fig-rl2-order', function (q) {
+    var b = 0.3, w = div('', q), ctr = div('fig-controls', q); sld(ctr, 'rl2-o', 'Speed of the person passing by (share of c)', -0.95, 0.95, 0.05, b, '', function (x) { b = x; draw(); }); var out = readout(q), E = [['A', 0, 0, RED], ['B', 3, 1.2, BLUE], ['C', 1, 2.6, GREEN]];
+    function draw() {
+      var c = C(), S = newSVG(w, q, Math.min(340, 60 + 4.6 * Math.min(62, ((w.clientWidth || 700) - 70) / 9)), 'Three events and the lines of now of a moving observer'), svg = S.svg, fs = S.fs, W = S.W, z = Math.min(62, (W - 70) / 9), H = 296, o = { L: W / 2 - 4.5 * z, R: W / 2 + 4.5 * z, T: 14, B: 14 + 4.6 * z, x0: -4, x1: 5, y0: -1, y1: 3.6, xl: 'place (light years)', yl: 'time (years)' }; o.L = Math.max(46, o.L); var ax = axes(svg, c, fs, ext(o, { xt: niceTicks(-4, 5, 6), yt: niceTicks(-1, 3, 4) })), g = clipG(svg, o.L, o.T, o.R - o.L, o.B - o.T); shape(g, [[ax.X(0), ax.Y(0)], [ax.X(6), ax.Y(6)], [ax.X(-6), ax.Y(6)]], { fill: AMBER, 'fill-opacity': 0.14 }); poly(g, [[-6, 6], [0, 0], [6, 6]], ax.X, ax.Y, { stroke: AMBER, 'stroke-width': 1.6 }); E.forEach(function (e) { poly(g, [[-6, e[2] + b * (-6 - e[1])], [7, e[2] + b * (7 - e[1])]], ax.X, ax.Y, { stroke: e[3], 'stroke-width': e[0] === 'A' ? 3 : 1.6, 'stroke-dasharray': e[0] === 'A' ? 'none' : '6 5' }); }); E.forEach(function (e) { dot(svg, ax.X(e[1]), ax.Y(e[2]), 9, e[3], c.surface); txt(svg, ax.X(e[1]), ax.Y(e[2]) + 4, e[0], { size: 11, fill: '#fff', weight: 700 }); }); txt(svg, ax.X(-1.1), ax.Y(2.6), W < 560 ? '' : 'can be reached from A', { size: fs(9.5), fill: AMBER });
+      var T = E.map(function (e) { return [e[0], gam(b) * (e[2] - b * e[1])]; }).sort(function (a, b) { return a[1] - b[1]; }), dB = gam(b) * (1.2 - 3 * b), dC = gam(b) * (2.6 - b); out.innerHTML = 'For someone passing at ' + num(b, 2) + ' c the order is <strong>' + (Math.abs(dB) < 0.03 ? 'A and B together, then C' : T.map(function (x) { return x[0]; }).join(', ')) + '</strong>. B happens ' + (Math.abs(dB) < 0.03 ? 'at the same time as' : num(Math.abs(dB), 1) + ' years ' + (dB > 0 ? 'after' : '<strong>before</strong>')) + ' A, and C ' + num(dC, 1) + ' years after A. ' + (dB < 0 ? 'A and B have changed places. Light could not have got from one to the other.' : '') + ' C <strong>always</strong> comes after A.' + NOTE + 'Lines: everything that is simultaneous with the event for this person. Amber: the region that light or anything slower can reach from A.</span>';
+    }
+    live(draw);
+  });
+
+  /* Figure: Andromeda */
+  mk('fig-rl2-andromeda', function (q) {
+    var Q = [['Moon', 1.28 / 3.156e7], ['Mars', 780 / 3.156e7], ['Nearest star', 4.25], ['Centre of the Milky Way', 26700], ['Andromeda', 2.5e6]], k = 4, lv = 0.15, w = div('', q), ctr = div('fig-controls', q), set = buttons(ctr, Q.map(function (a) { return a[0]; }), function (i) { k = i; draw(); }); sld(ctr, 'rl2-V', 'Your speed: 10 to the … m/s', -1, 4, 0.05, lv, '', function (x) { lv = x; draw(); }); var out = readout(q);
+    function draw() {
+      set(k); var c = C(), S = newSVG(w, q, 300, 'Shift of now against distance'), svg = S.svg, fs = S.fs, W = S.W, v = Math.pow(10, lv), f = v / 2.998e8, o = wide({ L: 76, R: W - 16, T: 14, B: 254, x0: -8, x1: 7, y0: -15, y1: 9.5, xl: 'distance (light years)', yl: '' }, W, 680, 68), ax = axes(svg, c, fs, ext(o, { xt: [[-8, '10⁻⁸'], [-4, '0.0001'], [0, '1'], [4, '10⁴'], [7, '10⁷']], yt: [[-15, '10⁻¹⁵ s'], [-9, '1 ns'], [0, '1 s'], [4.94, '1 day'], [7.5, '1 year']] })); fplot(svg, ax, o, function (x) { return Math.log10(f * 3.156e7) + x; }, { stroke: PURPLE, 'stroke-width': 3 }); Q.forEach(function (a, i) { var x = Math.log10(a[1]), y = Math.log10(f * a[1] * 3.156e7); if (y > 9.5 || y < -15) return; dot(svg, ax.X(x), ax.Y(y), i === k ? 7 : 4, i === k ? RED : c.ink2, c.surface); if (W > 560 || i === k) txt(svg, ax.X(x) - 9, ax.Y(y) - 7, a[0], { anchor: 'end', size: fs(10), fill: i === k ? RED : c.ink2 }); }); var s = f * Q[k][1] * 3.156e7;
+      out.innerHTML = 'You move at <strong>' + speed(v) + '</strong> (' + (v < 0.5 ? 'very slowly' : v < 2.5 ? 'a stroll' : v < 8 ? 'running' : v < 50 ? 'by car' : v < 400 ? 'by aircraft' : 'in a spacecraft') + ') towards: ' + Q[k][0] + '. What is “now” there is shifted by <strong>' + duration(s) + '</strong> into the future compared with someone at rest. ' + (s < 1e-3 ? 'Nobody will ever notice.' : k > 2 ? 'And yet neither of you can know anything about it yet: the light from there will still be on its way for a very long time.' : '') + NOTE + 'Shift = speed × distance / c². If you walk away, it goes just as far into the past.</span>';
+    }
+    live(draw);
+  });
+
+  quiz([
+    ['How does one set two distant clocks alike?', 'With a flash from halfway between them', 'By looking at the Sun', 'By guessing', 'With a pendulum', 'Light runs equally fast in both directions.'],
+    ['Who sees the front flash first in Einstein’s example?', 'The person in the middle of the train', 'The person on the platform', 'Both at once', 'The driver of another train', 'They move towards it.'],
+    ['What does this person conclude?', 'That the front bolt struck earlier', 'That their watch is wrong', 'That light is slow', 'That they are moving', 'They sit in the middle, and light is equally fast from both sides.'],
+    ['Who is right?', 'Both, each in their own frame', 'Only the platform', 'Only the train', 'Neither', 'There is no judge outside.'],
+    ['Which clock of a moving train is ahead, seen from the platform?', 'The one at the rear', 'The one at the front', 'The middle one', 'None', 'By speed × length / c².'],
+    ['When is the order of two events the same for all?', 'When light could get from one to the other', 'Always', 'Never', 'When they are far apart', 'Then one can have caused the other.'],
+    ['When can the order be reversed?', 'When neither can have influenced the other', 'When one runs backwards', 'When one of them is loud', 'At night', 'So it has no consequences.'],
+    ['Why do we not notice any of this in everyday life?', 'The offsets are tiny at everyday speeds', 'Our clocks are too good', 'Because of the air', 'It only applies in space', 'The speed of light is so large.'],
+    ['What happens to your “now” in Andromeda when you stroll towards it?', 'It shifts by days', 'It stands still', 'It shifts by a second', 'It disappears', 'The distance is enormous.'],
+    ['What does relativity say about a universal now?', 'It does not occur in the laws', 'It is at Greenwich', 'It is measured by the Sun', 'It begins in 1905', 'Each frame has its own.']
+  ]);

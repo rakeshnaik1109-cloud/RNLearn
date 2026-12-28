@@ -308,6 +308,12 @@ SERIES = {
         "label": "Seeing the Very Small Part",
         "lede": "A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part.",
     },
+    "relativity-series": {
+        "title": "Relativity from Scratch",
+        "parts": 10,
+        "label": "Relativity Part",
+        "lede": "A ten-part series on space, time and gravity: why motion cannot be felt, whose now is now, twins, the map of spacetime, E = mc², falling clocks, curved spacetime, black holes and gravitational waves, with interactive figures and worked problems in every part.",
+    },
     "flow-series": {
         "title": "Flow: The Physics of Fluids",
         "parts": 10,
@@ -845,6 +851,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
+            if any((x.get("series") or {}).get("id") == "relativity-series" for x in posts):
+                lede += " Relativity from Scratch: a ten-part series from ships and light clocks to curved spacetime, black holes and gravitational waves."
             if any((x.get("series") or {}).get("id") == "flow-series" for x in posts):
                 lede += " Flow: a ten-part series on the physics of fluids, from honey and blood to vortices, wings, waves and turbulence."
             if any((x.get("series") or {}).get("id") == "chaos-series" for x in posts):
