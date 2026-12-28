@@ -20523,5 +20523,206 @@ window.RNLEARN_GLOSSARY = [
   "Reservoir computing",
   "A way of learning in which only the last, simple layer of a large fixed network is trained.",
   []
+ ],
+ [
+  "Fluid",
+  "A substance that keeps flowing for as long as it is pushed sideways. Liquids and gases are fluids.",
+  [
+   "fluids"
+  ]
+ ],
+ [
+  "Continuum (fluids)",
+  "The picture of a fluid as a smooth substance with a density and a velocity at every point, ignoring its molecules.",
+  []
+ ],
+ [
+  "Hagen–Poiseuille law",
+  "In calm flow the amount that passes through a pipe grows with the pressure difference and with the fourth power of the radius.",
+  [
+   "Poiseuille’s law"
+  ]
+ ],
+ [
+  "Yield stress",
+  "The push that a material such as toothpaste withstands before it begins to flow.",
+  [
+   "yield stresses"
+  ]
+ ],
+ [
+  "Non-Newtonian fluid",
+  "A fluid whose viscosity changes with the force acting on it, such as ketchup, paint or starch in water.",
+  [
+   "non-Newtonian fluids",
+   "non-Newtonian"
+  ]
+ ],
+ [
+  "Bernoulli’s principle",
+  "Along a path without friction, the sum of pressure, energy of motion and energy of height per volume stays the same.",
+  [
+   "Bernoulli’s law"
+  ]
+ ],
+ [
+  "Pitot tube",
+  "A tube that points into a flow and measures its speed from the pressure of the fluid brought to a stop.",
+  [
+   "Pitot tubes"
+  ]
+ ],
+ [
+  "Cavitation",
+  "The formation of vapour bubbles in a liquid where the pressure falls very low. Their collapse can damage metal.",
+  []
+ ],
+ [
+  "Hydrostatic pressure",
+  "The pressure in a fluid at rest. It depends only on the density and the depth, not on the shape of the vessel.",
+  []
+ ],
+ [
+  "Reynolds number",
+  "Speed × size × density / viscosity. It compares inertia with friction and decides what a flow looks like.",
+  [
+   "Reynolds numbers"
+  ]
+ ],
+ [
+  "Boundary layer",
+  "The thin layer at a surface in which a fluid rises from rest to its full speed, and in which friction matters.",
+  [
+   "boundary layers"
+  ]
+ ],
+ [
+  "Drag",
+  "The force with which a fluid holds back a body that moves through it.",
+  []
+ ],
+ [
+  "Scallop theorem",
+  "Where friction rules completely, a swimmer that only repeats a motion back and forth does not get anywhere.",
+  []
+ ],
+ [
+  "Vortex",
+  "A region of fluid that turns around an axis, such as a whirlpool or a tornado.",
+  [
+   "vortices"
+  ]
+ ],
+ [
+  "Vortex street",
+  "Two staggered rows of eddies that come loose alternately behind an obstacle in a flow.",
+  [
+   "vortex streets",
+   "Kármán vortex street"
+  ]
+ ],
+ [
+  "Strouhal number",
+  "The beat of a flow times size divided by speed. For eddies behind a wire it is about 0.2.",
+  []
+ ],
+ [
+  "Stall",
+  "The collapse of a wing’s lift when the flow separates from its upper side because the angle is too steep.",
+  [
+   "stalls"
+  ]
+ ],
+ [
+  "Circulation (fluids)",
+  "A measure of how strongly a fluid runs around a body or a vortex. For a wing it determines the lift.",
+  []
+ ],
+ [
+  "Induced drag",
+  "The part of the drag that is the price of lift. It feeds the whirls at the wing tips.",
+  []
+ ],
+ [
+  "Magnus effect",
+  "The sideways force on a spinning body in a flow, which makes a struck ball curve.",
+  []
+ ],
+ [
+  "Surface tension",
+  "The pull of a liquid’s surface, which tries to become as small as possible.",
+  []
+ ],
+ [
+  "Contact angle",
+  "The angle at which the edge of a drop meets a surface. Small angles mean that the liquid wets.",
+  [
+   "contact angles"
+  ]
+ ],
+ [
+  "Capillary action",
+  "The climbing of a liquid in narrow tubes or pores that it wets.",
+  [
+   "capillary rise"
+  ]
+ ],
+ [
+  "Marangoni effect",
+  "Flow along a surface towards the place where the surface tension is higher.",
+  []
+ ],
+ [
+  "Dispersion of water waves",
+  "The fact that water waves of different lengths run at different speeds, so that they separate on their way.",
+  []
+ ],
+ [
+  "Swell",
+  "Long, regular waves that have left the storm that made them.",
+  []
+ ],
+ [
+  "Kelvin wake",
+  "The wedge of waves behind a boat on deep water. Its edge lies at 19.5 degrees on each side.",
+  [
+   "Kelvin wakes"
+  ]
+ ],
+ [
+  "Turbulence",
+  "Irregular flow with whirls of very many sizes that mixes strongly and cannot be predicted in detail.",
+  [
+   "turbulent flow"
+  ]
+ ],
+ [
+  "Energy cascade",
+  "The passing on of energy from large whirls to smaller and smaller ones, until friction turns it into heat.",
+  []
+ ],
+ [
+  "Navier–Stokes equations",
+  "The equations of motion for a fluid with friction. They have been known since the nineteenth century.",
+  []
+ ],
+ [
+  "Shock wave",
+  "A very thin layer in which a gas is suddenly compressed and heated because something is faster than sound.",
+  [
+   "shock waves"
+  ]
+ ],
+ [
+  "Microfluidics",
+  "The handling of tiny amounts of liquid in channels as thin as a hair.",
+  [
+   "microfluidic"
+  ]
+ ],
+ [
+  "Chaotic advection",
+  "Mixing by an orderly flow whose changing pattern stretches and folds the fluid so that the paths of particles become chaotic.",
+  []
  ]
 ];

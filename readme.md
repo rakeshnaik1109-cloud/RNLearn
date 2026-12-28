@@ -484,6 +484,19 @@ A ten-part series on patterns that repeat in time: first the time crystal as a s
 - **Part 9: [Light That Grows](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-that-grows.html)**: amplification, losses and temporal seams
 - **Part 10: [The Future of Time Crystals](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-future-of-time-crystals.html)**: ultrafast switching, costs and uses
 
+### New Series: *Flow: The Physics of Fluids* (subject: Science)
+A ten-part series on everything that flows, from honey and blood to vortices, wings, waves and turbulence, with interactive figures and worked problems in every part:
+- **Part 1: [What Makes a Fluid](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-makes-a-fluid.html)**: pressure, buoyancy and why some solids flow if one waits
+- **Part 2: [Thick and Thin](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/thick-and-thin.html)**: viscosity, pipes, blood, and fluids that change their minds
+- **Part 3: [The Price of Speed](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-price-of-speed.html)**: continuity, Bernoulli, siphons and speed sensors
+- **Part 4: [The Number That Decides](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-number-that-decides.html)**: the Reynolds number, swimming bacteria, wind tunnels and golf balls
+- **Part 5: [Whirls and Vortices](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/whirls-and-vortices.html)**: bathtubs, smoke rings, vortex streets and singing wires
+- **Part 6: [How Wings Work](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-wings-work.html)**: lift without fairy tales, stall, gliding birds and curved balls
+- **Part 7: [Drops, Bubbles and Skins](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/drops-bubbles-and-skins.html)**: surface tension, bubbles, capillaries and jets that break up
+- **Part 8: [Waves on Water](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/waves-on-water.html)**: orbits, dispersion, tsunamis and the wake of a duck
+- **Part 9: [The Riddle of Turbulence](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-riddle-of-turbulence.html)**: puffs in pipes, the energy cascade, mixing and a million-dollar question
+- **Part 10: [Flow at Every Scale](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/flow-at-every-scale.html)**: blood vessels, the pulse, chaotic stirring, shock waves and turning worlds
+
 ### New Series: *Nonlinear Dynamics and Chaos* (subject: Science)
 A ten-part series on exact laws with unpredictable consequences, from resting points and tipping points to the Lorenz butterfly, fractals, wandering planets and the control of chaos, with interactive figures and worked problems in every part:
 - **Part 1: [The Clockwork Cracks](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-clockwork-cracks.html)**: determinism, nonlinearity, growing errors and how to tell chaos from chance

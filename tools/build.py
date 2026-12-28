@@ -308,6 +308,12 @@ SERIES = {
         "label": "Seeing the Very Small Part",
         "lede": "A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part.",
     },
+    "flow-series": {
+        "title": "Flow: The Physics of Fluids",
+        "parts": 10,
+        "label": "Flow Part",
+        "lede": "A ten-part series on everything that flows: pressure and honey, the number that decides between calm and disorder, vortices, wings, drops, waves, turbulence, and flow from the finest blood vessel to the mantle of the Earth, with interactive figures and worked problems in every part.",
+    },
     "chaos-series": {
         "title": "Nonlinear Dynamics and Chaos",
         "parts": 10,
@@ -839,6 +845,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
+            if any((x.get("series") or {}).get("id") == "flow-series" for x in posts):
+                lede += " Flow: a ten-part series on the physics of fluids, from honey and blood to vortices, wings, waves and turbulence."
             if any((x.get("series") or {}).get("id") == "chaos-series" for x in posts):
                 lede += " Nonlinear Dynamics and Chaos: a ten-part series on tipping points, rhythms, butterflies and fractals, and on forecasting what cannot be foretold for long."
             if any((x.get("series") or {}).get("id") == "time-crystals-series" for x in posts):
