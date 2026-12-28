@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Useful Triangle — RNLearn</title>
+  <meta name="description" content="It amplifies a million times and is never used like that. With two resistors it measures, with a capacitor it calculates, with neither it decides. The story of the op-amp.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-useful-triangle.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Useful Triangle — RNLearn">
+  <meta property="og:description" content="It amplifies a million times and is never used like that. With two resistors it measures, with a capacitor it calculates, with neither it decides. The story of the op-amp.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-useful-triangle.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Useful Triangle — RNLearn">
+  <meta name="twitter:description" content="It amplifies a million times and is never used like that. With two resistors it measures, with a capacitor it calculates, with neither it decides. The story of the op-amp.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Useful Triangle",
+    "description": "It amplifies a million times and is never used like that. With two resistors it measures, with a capacitor it calculates, with neither it decides. The story of the op-amp.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-28",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-useful-triangle.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">The Useful Triangle</h1>
+        <p class="article-standfirst">
+          Before there were programs, one wired up an equation. For a rocket, the engineers plugged together some dozens of amplifiers, turned knobs and watched on a screen how it would fly. The amplifiers were called operational, because they carried out mathematical operations.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-28">28 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>9 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/semiconductors-and-electronics-series.html">Semiconductors and Electronics</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-art-of-amplifying.html">← Part 5: The Art of Amplifying</a>
+    <a href="making-a-rhythm.html">Part 7: Making a Rhythm →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Calculating with Voltages</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Two Golden Rules</a></li>
+              <li><a class="toc-link" href="#section-4">4. Adding, Summing Up, Differentiating</a></li>
+              <li><a class="toc-link" href="#section-5">5. Sorting Out Tones</a></li>
+              <li><a class="toc-link" href="#section-6">6. Yes or No</a></li>
+              <li><a class="toc-link" href="#section-7">7. What Real Triangles Cannot Do</a></li>
+              <li><a class="toc-link" href="#section-8">8. With Memory and without Rest</a></li>
+              <li><a class="toc-link" href="#section-9">9. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-10">10. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-11">11. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-12">12. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-13">13. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-14">14. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-15">15. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-16">16. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> the two rules by which nearly all op-amp circuits can be understood, how amplifiers add and integrate, how filters separate tones, and how a machine decides without dithering.</p>
+            <p><strong>You need:</strong> Part 5.</p>
+            <p><strong>Try:</strong> four interactive figures: gain from two resistors, a calculator, a filter and a decision with memory, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Calculating with Voltages</h2>
+            <p>In the Second World War an anti-aircraft gun had to be aimed at the place where the plane would be when the shell arrived. That is an equation, and it had to be solved again and again within a second. At Bell Laboratories they built a machine for it that calculated with <strong>voltages</strong>. One volt stood for so many metres. Amplifiers added them, multiplied them and summed them up over time.</p>
+            <p>In 1947 John Ragazzini and colleagues gave this kind of amplifier its name: <strong>operational amplifier</strong>. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> In 1952 George Philbrick sold the first one ready-made in a plug-in case with two tubes, for around twenty dollars.</p>
+            <p>Then came the integrated circuit. In 1965 Bob Widlar designed one that everyone wanted, and in 1968 Dave Fullagar followed with the <strong>741</strong>. It is still being made today. The digital computer has taken over the calculating. The op-amp has stayed, for the world outside the computer is made of voltages.</p>
+            <figure class="fig" data-fig="fig-el-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 6. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-el6-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From gun directors to chips, 1934 to 1968.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Two Golden Rules</h2>
+            <p>An op-amp has two inputs, plus and minus, and one output. It amplifies the <strong>difference</strong> between the inputs, by a hundred thousand to a million times. Used alone it is useless: the slightest difference drives the output against the stop.</p>
+            <p>But with feedback to the minus input, as Black taught us, two simple rules emerge. <strong>One:</strong> the output does whatever is needed to make both inputs equal. <strong>Two:</strong> no current flows into the inputs.</p>
+            <p>That is enough to work out nearly every circuit in your head. Take the inverting amplifier. The plus input lies at zero, so the op-amp holds the minus input at zero too. The input drives a current through R₁. It cannot go into the op-amp, so it must go on through R₂. So the output is the input times <strong>−R₂/R₁</strong>. The amplifier itself does not occur in the formula.</p>
+            <figure class="fig" data-fig="fig-el6-gain">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Gain from two resistors.</strong> Choose the circuit and the resistors. When does the output hit the stop?
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Adding, Summing Up, Differentiating</h2>
+            <p>If you connect several resistors to the minus input, the currents <strong>add up</strong> there. That is a mixing desk: every microphone has its resistor, and the slider changes it.</p>
+            <p>Replace R₂ by a <strong>capacitor</strong>, and it collects the current. Its voltage is the sum of everything that has flowed so far. That is an <strong>integral</strong>. Swap the two, and only changes get through: a derivative.</p>
+            <p>So one can really solve equations. Two integrators and an inverter in a ring make a pendulum: the voltage swings back and forth of its own accord, and with knobs you can set the gravity. Analogue computers flew with the Apollo training simulators and predicted tides. For some tasks, such as neural networks, people are building them again, because they need so little energy.</p>
+            <figure class="fig" data-fig="fig-el6-math">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. A calculator.</strong> Choose the operation and the shape of the input. Compare with what you know from mathematics.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Sorting Out Tones</h2>
+            <p>A capacitor lets fast swings through and blocks slow ones. In this way one builds <strong>filters</strong>. In 1955 R. P. Sallen and E. L. Key at MIT showed how to do it with one amplifier, two resistors and two capacitors, without heavy coils. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span></p>
+            <p>Two numbers describe such a filter: the <strong>corner</strong> at which it begins to cut, and the <strong>quality</strong> Q, which says how sharply it turns. With low Q the edge is gentle. With high Q the filter exaggerates tones close to the corner and rings after every blow, like a glass. In 1930 Stephen Butterworth had found the point in between at which the passband is as flat as possible. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>A synthesiser sings by moving the corner of a filter with high Q. And every converter in Part 8 needs one in front of it, so that no tone sneaks in that is too high.</p>
+            <figure class="fig" data-fig="fig-el6-filter">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Sharp and gentle.</strong> The input consists of a low and a high tone. Which gets through?
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Yes or No</h2>
+            <p>Leave out the feedback, and the amplifier <strong>decides</strong>: is the plus input higher, or the minus input? That is a comparator. It turns on the street lamp when it gets dark.</p>
+            <p>But real signals tremble. In the twilight the brightness hovers around the threshold, and the lamp would flicker on and off a hundred times. In 1938 Otto Schmitt, who was studying the nerves of squid, built a circuit with <strong>two</strong> thresholds. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> It switches on at one, but off only at another that lies lower. In between it keeps to its last decision.</p>
+            <p>For this one leads a little of the output back to the <strong>plus</strong> input. This is positive feedback: it does not correct but encourages. The circuit gains a memory. Every thermostat works in this way, and every button on every device is cleaned up like this, because contacts bounce.</p>
+            <figure class="fig" data-fig="fig-el6-schmitt">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. A decision with memory.</strong> A noisy signal crosses the threshold. How often does the lamp switch? Set the gap between the two thresholds.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. What Real Triangles Cannot Do</h2>
+            <p>The golden rules are nearly true. A real op-amp has a small error at the input, some microvolts to millivolts: the <strong>offset</strong>. Its gain falls with frequency, as we saw in Part 5. The 741 manages a product of one megahertz, so with a gain of a hundred it gets no further than ten kilohertz. And it can move its output only so fast, by half a volt per microsecond. This is called the <strong>slew rate</strong>.</p>
+            <p>A bigger challenge is measuring something tiny on top of something big. The heart makes a voltage of about one <strong>millivolt</strong> on the skin. At the same time the mains cables in the wall lift the whole body by volts, but both arms <strong>equally</strong>. An instrumentation amplifier made from three op-amps takes the difference and ignores what the two have in common, up to a hundred thousand times better. Without it there would be no ECG and no brain waves on paper.</p>
+            <p>How such chips are designed, with all their tricks, was described by Widlar and Solomon in two papers that are still read. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>, <a class="cite" href="#ref-6">6</a>]</span></p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. With Memory and without Rest</h2>
+            <p>Negative feedback makes a circuit calm. Positive feedback makes it decisive. What if one combines the two and sets them <strong>against each other</strong>: a Schmitt trigger that charges a capacitor until it switches over, whereupon it discharges it until it switches back?</p>
+            <p>Then it never comes to rest. It has begun to <strong>tick</strong>.</p>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Two resistors</div>
+              <p>R₁ = 2 kΩ, R₂ = 100 kΩ, inverting. What is the gain? What comes out at 0.1 V?</p>
+              <details><summary>Show solution</summary>
+              <p>−50. −5 V.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: At the stop</div>
+              <p>The supply is ±12 V. How large may the input of Problem 1 be at most?</p>
+              <details><summary>Show solution</summary>
+              <p>12/50 = 0.24 V.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Not inverting</div>
+              <p>In the other circuit the gain is 1 + R₂/R₁. What resistor R₂ belongs to a gain of 11 with R₁ = 1 kΩ?</p>
+              <details><summary>Show solution</summary>
+              <p>10 kΩ.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Integrating</div>
+              <p>An integrator with R = 100 kΩ and C = 1 µF receives a constant 0.5 V. How fast does the output fall?</p>
+              <details><summary>Show solution</summary>
+              <p>V/(RC) = 0.5/0.1 s = 5 volts per second. After about 2.4 seconds it hits the stop at −12 V.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: A corner</div>
+              <p>What is the corner frequency 1/(2πRC) for 16 kΩ and 10 nF?</p>
+              <details><summary>Show solution</summary>
+              <p>1/(6.28 × 16,000 × 10⁻⁸) = 995 Hz.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: How fast?</div>
+              <p>A sine wave of 10 V peak and 20 kHz has the steepest slope 2πfV. Can the 741 (0.5 V/µs) follow?</p>
+              <details><summary>Show solution</summary>
+              <p>6.28 × 20,000 × 10 = 1.26 V/µs. No. It would turn the wave into a triangle.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Is analogue computing coming back?</strong> For neural networks accuracy is less important than energy. Several companies calculate with currents in memory cells.</li>
+                <li><strong>How small can the supply be?</strong> Sensors on the skin should live on body heat. Op-amps now work with half a volt and a few billionths of an ampere.</li>
+                <li><strong>Can computers design analogue circuits?</strong> Digital chips are laid out by programs. Analogue ones are still largely made by hand and with experience.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Drive it against the stop.</strong> In Figure 3, raise the gain until the peaks are missing.</li>
+                <li><strong>Integrate a square.</strong> In Figure 4, choose the square wave and summing up. What shape comes out?</li>
+                <li><strong>Let it ring.</strong> In Figure 5, set Q to the maximum and the corner close to the low tone.</li>
+                <li><strong>Stop the flicker.</strong> In Figure 6, find the smallest gap at which the lamp switches only twice.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> An op-amp amplifies a million times. <strong>Reality:</strong> By itself, yes. In a circuit two resistors decide.</li>
+                <li><strong>Myth:</strong> Both inputs are always equal. <strong>Reality:</strong> Only with negative feedback and as long as the output has not hit the stop.</li>
+                <li><strong>Myth:</strong> Positive feedback is always bad. <strong>Reality:</strong> It gives circuits memory and firm decisions.</li>
+                <li><strong>Myth:</strong> Analogue electronics is obsolete. <strong>Reality:</strong> Every microphone, sensor and antenna begins with it.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>An op-amp amplifies the difference of its inputs enormously. The parts around it decide what comes of it.</li>
+                <li>With feedback it keeps both inputs equal, and no current flows into them.</li>
+                <li>With capacitors it integrates, differentiates and filters.</li>
+                <li>Without feedback it decides. With a little positive feedback it decides without flickering.</li>
+                <li>Offset, speed and slew rate are the limits of real op-amps.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">George Philbrick</td>
+                <td style="padding:0.6rem 0.8rem;">1913–1974<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The first op-amp for sale (1952)</td>
+                <td style="padding:0.6rem 0.8rem;">Also built analogue simulators for industry before the war.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Bob Widlar</td>
+                <td style="padding:0.6rem 0.8rem;">1937–1991<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The first widely used op-amp chips (1960s)</td>
+                <td style="padding:0.6rem 0.8rem;">Once brought a sheep to work to cut the lawn, because the company was saving on gardeners.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Otto Schmitt</td>
+                <td style="padding:0.6rem 0.8rem;">1913–1998<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The trigger with two thresholds (1938)</td>
+                <td style="padding:0.6rem 0.8rem;">Coined the word biomimetics.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Stephen Butterworth</td>
+                <td style="padding:0.6rem 0.8rem;">1885–1958<br>Great Britain</td>
+                <td style="padding:0.6rem 0.8rem;">The flattest filter (1930)</td>
+                <td style="padding:0.6rem 0.8rem;">Worked for the Admiralty, much of it in secret.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-15">
+            <h2>15. Test Yourself</h2>
+            <p>Ten quick questions on the triangle.</p>
+            <figure class="fig" data-fig="fig-quiz-el6">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-16">
+            <h2>16. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Butterworth, S.</strong> (1930). "On the theory of filter amplifiers." <em>Experimental Wireless and the Wireless Engineer</em>, 7: 536–541.</li>
+              <li id="ref-2"><strong>Schmitt, O. H.</strong> (1938). "A thermionic trigger." <em>Journal of Scientific Instruments</em>, 15: 24–26.</li>
+              <li id="ref-3"><strong>Ragazzini, J. R., Randall, R. H. &amp; Russell, F. A.</strong> (1947). "Analysis of problems in dynamics by electronic circuits." <em>Proceedings of the IRE</em>, 35: 444–452.</li>
+              <li id="ref-4"><strong>Sallen, R. P. &amp; Key, E. L.</strong> (1955). "A practical method of designing RC active filters." <em>IRE Transactions on Circuit Theory</em>, 2: 74–85.</li>
+              <li id="ref-5"><strong>Widlar, R. J.</strong> (1969). "Design techniques for monolithic operational amplifiers." <em>IEEE Journal of Solid-State Circuits</em>, 4: 184–191.</li>
+              <li id="ref-6"><strong>Solomon, J. E.</strong> (1974). "The monolithic op amp: a tutorial study." <em>IEEE Journal of Solid-State Circuits</em>, 9: 314–332.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/semiconductors-and-electronics-series.html">Semiconductors and Electronics</a> (Part 6 of 10)</div>
+  <div class="series-banner-links">
+    <a href="the-art-of-amplifying.html">← Part 5: The Art of Amplifying</a>
+    <a href="making-a-rhythm.html">Part 7: Making a Rhythm →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-useful-triangle.js"></script>
+</body>
+</html>

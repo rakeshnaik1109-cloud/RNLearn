@@ -484,6 +484,19 @@ A ten-part series on patterns that repeat in time: first the time crystal as a s
 - **Part 9: [Light That Grows](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-that-grows.html)**: amplification, losses and temporal seams
 - **Part 10: [The Future of Time Crystals](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-future-of-time-crystals.html)**: ultrafast switching, costs and uses
 
+### New Series: *Semiconductors and Electronics* (subject: Science)
+A ten-part series on electronics from the crystal up, with interactive figures and worked problems in every part:
+- **Part 1: [A Material You Can Tune](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-material-you-can-tune.html)**: doping, warmth and why silicon conducts just as much as one likes
+- **Part 2: [How Charge Moves](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-charge-moves.html)**: drift, diffusion, holes, the speed limit and a sideways voltage
+- **Part 3: [The One-Way Street](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-one-way-street.html)**: the diode, from mains to direct current, steady voltages and crystal radio
+- **Part 4: [Light In, Light Out](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-in-light-out.html)**: LEDs, white light, solar cells and their limit
+- **Part 5: [The Art of Amplifying](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-art-of-amplifying.html)**: one transistor, chains of stages, negative feedback and loudspeakers
+- **Part 6: [The Useful Triangle](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-useful-triangle.html)**: op-amps that measure, calculate, filter and decide
+- **Part 7: [Making a Rhythm](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/making-a-rhythm.html)**: bamboo tubes, loops that sing, quartz watches and phase-locked loops
+- **Part 8: [From Smooth to Steps](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-smooth-to-steps.html)**: bits, weighing a voltage, delta-sigma and staircases with faults
+- **Part 9: [Power in Slices](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/power-in-slices.html)**: pulse-width modulation, converters, silicon carbide, gallium nitride and electric cars
+- **Part 10: [The Faintest Signal](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-faintest-signal.html)**: noise, pictures from a few photons, the CCD and lock-in measurement
+
 ### New Series: *Relativity from Scratch* (subject: Science)
 A ten-part series on space, time and gravity, from Galileo’s ship to colliding black holes, with interactive figures and worked problems in every part:
 - **Part 1: [Nothing Stands Still](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/nothing-stands-still.html)**: ships, the ether that was never there and Einstein’s two sentences

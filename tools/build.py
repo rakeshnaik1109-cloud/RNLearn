@@ -308,6 +308,12 @@ SERIES = {
         "label": "Seeing the Very Small Part",
         "lede": "A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part.",
     },
+    "semiconductors-and-electronics-series": {
+        "title": "Semiconductors and Electronics",
+        "parts": 10,
+        "label": "Electronics Part",
+        "lede": "A ten-part series on electronics from the crystal up: doping, moving charge, diodes, LEDs and solar cells, amplifiers, op-amps, oscillators, converters, power electronics, noise and camera chips, with interactive figures and worked problems in every part.",
+    },
     "relativity-series": {
         "title": "Relativity from Scratch",
         "parts": 10,
@@ -851,6 +857,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
+            if any((x.get("series") or {}).get("id") == "semiconductors-and-electronics-series" for x in posts):
+                lede += " Semiconductors and Electronics: a ten-part series from a tunable crystal to amplifiers, clocks, chargers and cameras that count electrons."
             if any((x.get("series") or {}).get("id") == "relativity-series" for x in posts):
                 lede += " Relativity from Scratch: a ten-part series from ships and light clocks to curved spacetime, black holes and gravitational waves."
             if any((x.get("series") or {}).get("id") == "flow-series" for x in posts):

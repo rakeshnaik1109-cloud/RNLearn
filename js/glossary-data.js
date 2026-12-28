@@ -5820,7 +5820,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Velocity saturation",
-  "The levelling-off of carrier drift speed (about 10⁷ cm/s in silicon) in strong electric fields.",
+  "The effect that carriers in a strong field drift no faster, because every further push goes into heat.",
   []
  ],
  [
@@ -16237,7 +16237,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Dither",
-  "Small random noise added before quantisation to decorrelate the error from the signal.",
+  "A little noise added before rounding, so that the rounding error becomes an even hiss.",
   []
  ],
  [
@@ -20859,6 +20859,179 @@ window.RNLEARN_GLOSSARY = [
  [
   "Chirp (gravitational waves)",
   "A signal that becomes higher and louder as two bodies spiral together.",
+  []
+ ],
+ [
+  "Dopant",
+  "A foreign atom added to a semiconductor on purpose, to give it extra electrons or holes.",
+  [
+   "dopants"
+  ]
+ ],
+ [
+  "p-type semiconductor",
+  "A semiconductor doped with atoms that lack an electron, such as boron in silicon, so that holes carry the current.",
+  []
+ ],
+ [
+  "Photoconductivity",
+  "The effect that light makes a material conduct better, because it tears electrons loose.",
+  []
+ ],
+ [
+  "Diffusion current",
+  "A current that flows because charges spread from where there are many to where there are few, without any voltage.",
+  []
+ ],
+ [
+  "Carrier lifetime",
+  "The average time an extra electron or hole survives in a semiconductor before it recombines.",
+  []
+ ],
+ [
+  "Bridge rectifier",
+  "Four diodes arranged so that both halves of an alternating current flow through the load in the same direction.",
+  [
+   "bridge rectifiers"
+  ]
+ ],
+ [
+  "Ripple (electronics)",
+  "The trembling that remains on a direct voltage made from alternating current.",
+  []
+ ],
+ [
+  "Schottky diode",
+  "A diode made of a metal and a semiconductor. It opens at a low voltage and switches fast.",
+  [
+   "Schottky diodes"
+  ]
+ ],
+ [
+  "Phosphor",
+  "A material that absorbs light of one colour and gives out light of another. In white LEDs it turns part of the blue into yellow.",
+  [
+   "phosphors"
+  ]
+ ],
+ [
+  "Shockley–Queisser limit",
+  "The highest efficiency a solar cell with one junction can reach, about a third of the sunlight.",
+  []
+ ],
+ [
+  "Maximum power point",
+  "The combination of voltage and current at which a solar cell delivers the most power.",
+  []
+ ],
+ [
+  "Negative feedback",
+  "Subtracting a part of the output from the input, so that a system corrects its own errors.",
+  []
+ ],
+ [
+  "Bias point",
+  "The resting voltage and current of a transistor, around which the signal swings.",
+  []
+ ],
+ [
+  "Clipping",
+  "The cutting off of peaks when an amplifier reaches the limits of its supply voltage.",
+  []
+ ],
+ [
+  "Operational amplifier",
+  "An amplifier with two inputs and enormous gain, whose behaviour is set by the parts connected around it.",
+  [
+   "operational amplifiers",
+   "op-amp",
+   "op-amps"
+  ]
+ ],
+ [
+  "Comparator",
+  "A circuit that says which of two voltages is higher.",
+  [
+   "comparators"
+  ]
+ ],
+ [
+  "Schmitt trigger",
+  "A comparator with two thresholds, so that a trembling signal does not make it flicker.",
+  [
+   "Schmitt triggers"
+  ]
+ ],
+ [
+  "Phase-locked loop",
+  "A circuit that makes a fast, unsteady oscillator follow a slow, precise one.",
+  [
+   "phase-locked loops"
+  ]
+ ],
+ [
+  "Quartz oscillator",
+  "An oscillator led by a crystal of quartz that vibrates at a very constant frequency.",
+  [
+   "quartz oscillators"
+  ]
+ ],
+ [
+  "Jitter",
+  "The small random deviations of a clock signal from the exact moment.",
+  []
+ ],
+ [
+  "Analogue-to-digital converter",
+  "A circuit that turns a voltage into a number.",
+  [
+   "analogue-to-digital converters"
+  ]
+ ],
+ [
+  "Delta-sigma modulation",
+  "Representing a signal by a fast stream of ones and zeros whose average follows it.",
+  []
+ ],
+ [
+  "Pulse-width modulation",
+  "Controlling an average by switching fully on and off quickly and changing the share of time switched on.",
+  []
+ ],
+ [
+  "Buck converter",
+  "A circuit with a switch, a diode and a coil that turns a voltage down with little loss.",
+  [
+   "buck converters"
+  ]
+ ],
+ [
+  "Insulated-gate bipolar transistor",
+  "A power switch that combines the easy control of a MOSFET with the high current of a bipolar transistor.",
+  [
+   "IGBT",
+   "IGBTs"
+  ]
+ ],
+ [
+  "Charge-coupled device",
+  "A chip that passes packets of charge from one electrode to the next, used to read out pictures.",
+  [
+   "charge-coupled devices",
+   "CCD",
+   "CCDs"
+  ]
+ ],
+ [
+  "Lock-in amplifier",
+  "An instrument that finds a weak signal by averaging only what changes in step with a known beat.",
+  [
+   "lock-in amplifiers"
+  ]
+ ],
+ [
+  "Read noise",
+  "The error in electrons that a camera makes each time it reads a pixel.",
   []
  ]
 ];
