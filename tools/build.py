@@ -308,6 +308,12 @@ SERIES = {
         "label": "Seeing the Very Small Part",
         "lede": "A ten-part series on microscopes, from the first glass beads through the limit of light, glowing cells and super-resolution to electrons, frozen molecules and needles that feel single atoms, with interactive figures and worked problems in every part.",
     },
+    "plasmonics-series": {
+        "title": "Plasmonics: Light at the Nanoscale",
+        "parts": 10,
+        "label": "Plasmonics Part",
+        "lede": "A ten-part series on light and metal at the nanoscale: ruby glass, swinging electrons, tuned particles, waves on surfaces, hot spots, single molecules, test strips, antennas and heat, metamaterials and flat lenses, with interactive figures and worked problems in every part.",
+    },
     "semiconductors-and-electronics-series": {
         "title": "Semiconductors and Electronics",
         "parts": 10,
@@ -857,6 +863,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
+            if any((x.get("series") or {}).get("id") == "plasmonics-series" for x in posts):
+                lede += " Plasmonics: a ten-part series on light and metal at the nanoscale, from ruby glass and hot spots to test strips, metamaterials and flat lenses."
             if any((x.get("series") or {}).get("id") == "semiconductors-and-electronics-series" for x in posts):
                 lede += " Semiconductors and Electronics: a ten-part series from a tunable crystal to amplifiers, clocks, chargers and cameras that count electrons."
             if any((x.get("series") or {}).get("id") == "relativity-series" for x in posts):

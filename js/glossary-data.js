@@ -9374,7 +9374,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Aspect ratio",
-  "The ratio of an object's longer dimension to its shorter one, such as a rod's length to its width (1 for a sphere) or a chart's width to its height.",
+  "The ratio of length to width.",
   [
    "aspect ratios"
   ]
@@ -10400,7 +10400,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Heat-assisted magnetic recording",
-  "Hard-disk recording in which a laser briefly heats each spot so that a very stable magnetic material can be written. Abbreviated HAMR.",
+  "Writing data on a hard drive while a tiny spot is heated for less than a billionth of a second.",
   [
    "HAMR"
   ]
@@ -21033,5 +21033,157 @@ window.RNLEARN_GLOSSARY = [
   "Read noise",
   "The error in electrons that a camera makes each time it reads a pixel.",
   []
+ ],
+ [
+  "Ruby glass",
+  "Glass coloured red by gold particles a few tens of nanometres across.",
+  [
+   "gold ruby glass"
+  ]
+ ],
+ [
+  "Colloid",
+  "A liquid, gas or solid in which very small particles of another substance are finely spread without settling.",
+  [
+   "colloids",
+   "colloidal"
+  ]
+ ],
+ [
+  "Plasmonics",
+  "The study and use of light bound to the moving electrons of a metal.",
+  []
+ ],
+ [
+  "Skin depth",
+  "The depth at which a field entering a metal has fallen to about a third (1/e) of its strength.",
+  [
+   "skin depths"
+  ]
+ ],
+ [
+  "Nanoshell",
+  "A particle with a core of glass or another insulator and a thin metal skin, whose colour depends on the ratio of the two.",
+  [
+   "nanoshells"
+  ]
+ ],
+ [
+  "Plasmon hybridisation",
+  "The mixing of plasmons on nearby surfaces or particles into a slower and a faster one, like orbitals in a molecule.",
+  [
+   "plasmon hybridization"
+  ]
+ ],
+ [
+  "Surface plasmon polariton",
+  "A wave of light and moving charge bound to the border between a metal and an insulator.",
+  [
+   "surface plasmon polaritons",
+   "SPP"
+  ]
+ ],
+ [
+  "Extraordinary optical transmission",
+  "The passing of more light through an array of tiny holes in a metal than falls on the holes.",
+  []
+ ],
+ [
+  "Plasmon ruler",
+  "A pair of metal particles whose colour reveals their distance, used to follow single molecules.",
+  [
+   "plasmon rulers"
+  ]
+ ],
+ [
+  "Colorimetric test",
+  "A test whose result can be read as a change of colour, often with the naked eye.",
+  [
+   "colorimetric tests",
+   "colorimetric detection"
+  ]
+ ],
+ [
+  "Tip-enhanced Raman spectroscopy",
+  "Raman scattering amplified under a sharp metal tip, which is moved over a sample to take pictures far below the wavelength.",
+  [
+   "TERS",
+   "tip-enhanced Raman scattering"
+  ]
+ ],
+ [
+  "Lateral flow test",
+  "A test on a paper strip through which a sample creeps. Coloured particles gather in a line if the molecule sought is present.",
+  [
+   "lateral flow tests",
+   "test strip",
+   "test strips"
+  ]
+ ],
+ [
+  "Hook effect",
+  "The fading of a test line when far too much of the molecule sought is present.",
+  []
+ ],
+ [
+  "Quenching",
+  "The loss of a molecule’s light because its energy goes elsewhere, for example into nearby metal.",
+  [
+   "fluorescence quenching",
+   "quenches",
+   "quenched"
+  ]
+ ],
+ [
+  "Spaser",
+  "A source like a laser that builds up plasmons instead of a beam of light.",
+  [
+   "spasers"
+  ]
+ ],
+ [
+  "Negative refraction",
+  "The bending of a wave to the same side of the perpendicular from which it came.",
+  [
+   "negative index",
+   "negative refractive index"
+  ]
+ ],
+ [
+  "Split-ring resonator",
+  "A small metal ring with a gap in which a changing magnetic field drives a current. It gives metamaterials a magnetic answer.",
+  [
+   "split ring",
+   "split rings",
+   "split-ring resonators"
+  ]
+ ],
+ [
+  "Superlens",
+  "A thin film that strengthens the fading fields close to an object and so shows details finer than the wavelength allows.",
+  [
+   "superlenses"
+  ]
+ ],
+ [
+  "Transformation optics",
+  "The design of materials that lead light as if space itself were stretched or bent.",
+  []
+ ],
+ [
+  "Metalens",
+  "A flat lens made of many tiny pillars or antennas, each of which delays light by the right part of a wave.",
+  [
+   "metalenses",
+   "flat lens",
+   "flat lenses"
+  ]
+ ],
+ [
+  "Phase gradient",
+  "The growth of a wave’s delay along a surface. It turns light aside.",
+  [
+   "phase gradients"
+  ]
  ]
 ];

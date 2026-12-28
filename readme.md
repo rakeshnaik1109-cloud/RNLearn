@@ -484,6 +484,19 @@ A ten-part series on patterns that repeat in time: first the time crystal as a s
 - **Part 9: [Light That Grows](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-that-grows.html)**: amplification, losses and temporal seams
 - **Part 10: [The Future of Time Crystals](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-future-of-time-crystals.html)**: ultrafast switching, costs and uses
 
+### New Series: *Plasmonics: Light at the Nanoscale* (subject: Science)
+A ten-part series on light and metal at the nanoscale, from ruby glass to flat lenses, with interactive figures and worked problems in every part:
+- **Part 1: [The Red of Gold](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-red-of-gold.html)**: gold glass, the Lycurgus cup and why small spheres are red
+- **Part 2: [A Sea of Electrons](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-sea-of-electrons.html)**: why metals shine, the plasma frequency and when metals turn transparent
+- **Part 3: [Shape Is Colour](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/shape-is-colour.html)**: rods, shells, growing spheres and colours under the microscope
+- **Part 4: [Light Along a Surface](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-along-a-surface.html)**: surface plasmons, prisms, gratings and how far they run
+- **Part 5: [The Narrowest Gap](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-narrowest-gap.html)**: hot spots, plasmon rulers, a colour test for DNA and the limit set by quantum physics
+- **Part 6: [A Molecule’s Whisper](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-molecules-whisper.html)**: Raman scattering, the fourth power, single molecules and a tip that feels its way
+- **Part 7: [Weighing with Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/weighing-with-light.html)**: moving dips, binding curves, test strips and single proteins
+- **Part 8: [Catch, Shine or Burn](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/catch-shine-or-burn.html)**: molecules near metal, optical antennas, heat against tumours and in hard drives
+- **Part 9: [Materials That Do Not Exist](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/materials-that-do-not-exist.html)**: negative refraction, split rings, silver superlenses and cloaks
+- **Part 10: [The Flat Lens](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-flat-lens.html)**: phase gradients, pillars, metalenses and holograms
+
 ### New Series: *Semiconductors and Electronics* (subject: Science)
 A ten-part series on electronics from the crystal up, with interactive figures and worked problems in every part:
 - **Part 1: [A Material You Can Tune](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-material-you-can-tune.html)**: doping, warmth and why silicon conducts just as much as one likes
