@@ -20,6 +20,8 @@ const server = http.createServer((q, r) => {
   const one = async (slug, width) => {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } }), page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    // the site catches errors of single figures and only logs them
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_/.test(m.text())) errors.push(m.text().slice(0, 200)); });
     page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) errors.push(r.status() + ' ' + r.url()); });
     await page.route(u => !u.href.startsWith(base), r => r.abort());
     await page.goto(base + '/articles/' + slug + '.html', { waitUntil: 'load' });
@@ -27,7 +29,7 @@ const server = http.createServer((q, r) => {
     await page.waitForTimeout(250);
     const look = () => page.evaluate(() => {
       const F = [...document.querySelectorAll('figure.fig')];
-      return { n: F.length, empty: F.filter(f => f.querySelector('.fig-container').children.length === 0).map(f => f.dataset.fig),
+      return { n: F.length, empty: F.filter(f => !f.querySelector('.fig-container svg, .fig-container canvas, .fig-container button, .fig-container table')).map(f => f.dataset.fig),
         nan: F.filter(f => /NaN|undefined|Infinity/.test(f.innerHTML.replace(/data:image[^"]*/g, ''))).map(f => f.dataset.fig), wide: document.documentElement.scrollWidth > innerWidth + 1 };
     });
     const start = await look();
@@ -50,7 +52,7 @@ const server = http.createServer((q, r) => {
     const end = await look();
     const nan = [...new Set([...start.nan, ...end.nan])], ok = !start.empty.length && !end.empty.length && !nan.length && !start.wide && !end.wide && !errors.length;
     if (!ok) failed = true;
-    console.log(ok ? 'ok  ' : 'FAIL', width, slug, 'figs', start.n, 'empty', JSON.stringify(start.empty), 'nan', JSON.stringify(nan), 'wide', start.wide || end.wide, 'errors', JSON.stringify(errors), 'slowest', slow.join('ms '));
+    console.log(ok ? 'ok  ' : 'FAIL', width, slug, 'figs', start.n, 'empty', JSON.stringify(start.empty), 'nan', JSON.stringify(nan), 'wide', start.wide || end.wide, 'errors', JSON.stringify([...new Set(errors)].slice(0, 5)), 'slowest', slow.join('ms '));
     await ctx.close();
   };
   const jobs = argv.flatMap(s => [[s, 1280], [s, 390]]);

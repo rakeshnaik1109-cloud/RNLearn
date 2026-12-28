@@ -21185,5 +21185,210 @@ window.RNLEARN_GLOSSARY = [
   [
    "phase gradients"
   ]
+ ],
+ [
+  "Spectroscopy",
+  "The splitting of light or other signals into their parts in order to learn about the matter they come from.",
+  [
+   "spectroscopic"
+  ]
+ ],
+ [
+  "Emission line",
+  "A bright line in a spectrum, given off by atoms or molecules that lose a certain amount of energy.",
+  [
+   "emission lines"
+  ]
+ ],
+ [
+  "Flame test",
+  "Recognising an element by the colour it gives to a flame.",
+  [
+   "flame tests"
+  ]
+ ],
+ [
+  "Spectrometer",
+  "An instrument that measures how much light, or how many particles, there is at each colour, energy or mass.",
+  [
+   "spectrometers",
+   "spectrograph",
+   "spectrographs"
+  ]
+ ],
+ [
+  "Echelle grating",
+  "A coarse grating with steep steps, used in very high orders. A second element spreads the overlapping orders into rows.",
+  [
+   "echelle",
+   "echelle gratings"
+  ]
+ ],
+ [
+  "Absorbance",
+  "The number of powers of ten by which light is weakened in a sample. At absorbance 1 a tenth is left, at 2 a hundredth.",
+  [
+   "absorbances"
+  ]
+ ],
+ [
+  "Pulse oximetry",
+  "Measuring the oxygen saturation of blood through the skin from the pulsing part of the light at two colours.",
+  [
+   "pulse oximeter",
+   "pulse oximeters",
+   "oximeter"
+  ]
+ ],
+ [
+  "Stray light",
+  "Light of the wrong colour or from the wrong path that reaches a detector and falsifies the measurement.",
+  []
+ ],
+ [
+  "Molecular vibration",
+  "The regular swinging of the atoms in a molecule about their positions, at frequencies in the infrared.",
+  [
+   "molecular vibrations"
+  ]
+ ],
+ [
+  "Infrared spectroscopy",
+  "Recognising substances by the infrared light that their vibrating bonds swallow.",
+  [
+   "infrared spectrum",
+   "infrared spectra"
+  ]
+ ],
+ [
+  "Fingerprint region",
+  "The part of the infrared spectrum below about 1,500 per centimetre, whose pattern is different for every molecule.",
+  []
+ ],
+ [
+  "Interferogram",
+  "The signal behind an interferometer as a function of the path difference. Its Fourier transform is the spectrum.",
+  [
+   "interferograms"
+  ]
+ ],
+ [
+  "Apodisation",
+  "Letting a signal fade out gently towards its end, so that no false ripples appear beside the lines of its spectrum.",
+  []
+ ],
+ [
+  "Multiplex advantage",
+  "The gain in signal over noise when all colours are measured at the same time instead of one after another. It holds if the noise comes from the detector.",
+  [
+   "Fellgett advantage"
+  ]
+ ],
+ [
+  "Stokes shift",
+  "The distance between the colour a molecule swallows and the redder colour it gives off.",
+  [
+   "Stokes shifts"
+  ]
+ ],
+ [
+  "Fluorescence lifetime",
+  "The time after which the glow of excited molecules has fallen to 37 per cent. Usually a few nanoseconds.",
+  [
+   "fluorescence lifetimes"
+  ]
+ ],
+ [
+  "Fluorescence quenching",
+  "The weakening of a glow by other molecules, either by bumping into the excited molecule or by sticking to it beforehand.",
+  []
+ ],
+ [
+  "Phosphorescence",
+  "A long afterglow from a state in which an electron spin must turn over before light can be given off.",
+  [
+   "phosphorescent"
+  ]
+ ],
+ [
+  "Chemical shift",
+  "The small change in the resonance of a nucleus caused by the electrons around it. It is given in millionths and tells the chemical group.",
+  [
+   "chemical shifts"
+  ]
+ ],
+ [
+  "Free induction decay",
+  "The fading signal of nuclei after a radio pulse. Its Fourier transform is the spectrum.",
+  []
+ ],
+ [
+  "Magnetic resonance imaging",
+  "Pictures of the inside of the body from the radio signals of hydrogen nuclei in a magnetic field that differs from place to place.",
+  [
+   "MRI"
+  ]
+ ],
+ [
+  "Time-of-flight mass spectrometer",
+  "An instrument that lets ions of equal energy race and finds their mass from the time of arrival.",
+  [
+   "time-of-flight mass spectrometers"
+  ]
+ ],
+ [
+  "Electrospray",
+  "Spraying a solution under high voltage so that large molecules reach the vacuum undamaged and with many charges.",
+  [
+   "electrospray ionisation"
+  ]
+ ],
+ [
+  "Tandem mass spectrometry",
+  "Weighing twice: first one mass is chosen, then its fragments are weighed.",
+  []
+ ],
+ [
+  "X-ray photoelectron spectroscopy",
+  "Measuring the energy of electrons that X-rays knock out of a surface. It shows the elements in the top few nanometres and how they are bound.",
+  [
+   "XPS"
+  ]
+ ],
+ [
+  "X-ray fluorescence",
+  "X-ray light that atoms give off when an inner electron has been knocked out. Its energy tells the element.",
+  []
+ ],
+ [
+  "Auger electron",
+  "An electron thrown out when another one falls into a hole deep inside the atom. Its energy depends only on the atom.",
+  [
+   "Auger electrons"
+  ]
+ ],
+ [
+  "Moseley’s law",
+  "The square root of the frequency of X-ray lines grows evenly with the charge of the nucleus.",
+  []
+ ],
+ [
+  "Radial velocity method",
+  "Finding planets by the regular shift of the lines of their star, which moves towards us and away again.",
+  []
+ ],
+ [
+  "Transmission spectrum",
+  "The spectrum of a planet’s atmosphere, seen in the light of its star that passes through it.",
+  [
+   "transmission spectra"
+  ]
+ ],
+ [
+  "Cavity ring-down spectroscopy",
+  "Finding traces of gas from how quickly light fades between two very good mirrors.",
+  [
+   "cavity ring-down"
+  ]
  ]
 ];

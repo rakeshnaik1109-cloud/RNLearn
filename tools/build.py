@@ -314,6 +314,12 @@ SERIES = {
         "label": "Plasmonics Part",
         "lede": "A ten-part series on light and metal at the nanoscale: ruby glass, swinging electrons, tuned particles, waves on surfaces, hot spots, single molecules, test strips, antennas and heat, metamaterials and flat lenses, with interactive figures and worked problems in every part.",
     },
+    "spectroscopy-series": {
+        "title": "Spectroscopy: Reading Light",
+        "parts": 10,
+        "label": "Spectroscopy Part",
+        "lede": "A ten-part series on how light, ions and nuclei tell what the world is made of: dark lines in sunlight, prisms and gratings, colour and concentration, infrared, Fourier transforms, fluorescence, magnetic resonance, mass spectrometry, X-rays and the air of distant planets. Every part has interactive figures, worked problems and checked references.",
+    },
     "semiconductors-and-electronics-series": {
         "title": "Semiconductors and Electronics",
         "parts": 10,
@@ -865,6 +871,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
             if any((x.get("series") or {}).get("id") == "plasmonics-series" for x in posts):
                 lede += " Plasmonics: a ten-part series on light and metal at the nanoscale, from ruby glass and hot spots to test strips, metamaterials and flat lenses."
+            if any((x.get("series") or {}).get("id") == "spectroscopy-series" for x in posts):
+                lede += " Spectroscopy: a ten-part series on reading light, from coloured flames and the lines of the Sun to MRI, the weight of proteins, hidden paintings and distant planets."
             if any((x.get("series") or {}).get("id") == "semiconductors-and-electronics-series" for x in posts):
                 lede += " Semiconductors and Electronics: a ten-part series from a tunable crystal to amplifiers, clocks, chargers and cameras that count electrons."
             if any((x.get("series") or {}).get("id") == "relativity-series" for x in posts):

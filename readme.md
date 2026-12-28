@@ -497,6 +497,19 @@ A ten-part series on light and metal at the nanoscale, from ruby glass to flat l
 - **Part 9: [Materials That Do Not Exist](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/materials-that-do-not-exist.html)**: negative refraction, split rings, silver superlenses and cloaks
 - **Part 10: [The Flat Lens](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-flat-lens.html)**: phase gradients, pillars, metalenses and holograms
 
+### New Series: *Spectroscopy: Reading Light* (subject: Science)
+Ten parts on how light, ions and nuclei tell what things are made of, with four interactive figures each:
+- **Part 1: [A Rainbow with Gaps](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-rainbow-with-gaps.html)**: Coloured flames, a gas cloud before a lamp, the lines of the Sun and a sample to identify.
+- **Part 2: [How to Split Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-to-split-light.html)**: Prism against grating, resolving two close lines, the slit and its price, and a rainbow folded into rows.
+- **Part 3: [How Much Is in It?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-much-is-in-it.html)**: Light in a coloured liquid, a dye as a box for electrons, the pulse oximeter and the limits of the law.
+- **Part 4: [Bonds That Swing](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/bonds-that-swing.html)**: A molecule on a spring, carbon dioxide and the Earth's warmth, an unknown liquid and the comb of a gas.
+- **Part 5: [Every Colour at Once](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/every-colour-at-once.html)**: The moving mirror, path length and false ripples, a race between two instruments and a sample in ordinary air.
+- **Part 6: [Glow and Afterglow](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/glow-and-afterglow.html)**: Why light comes back redder, counting photons to time a glow, a map of colours and what puts a glow out.
+- **Part 7: [Nuclei That Answer](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/nuclei-that-answer.html)**: Nuclei in a magnet, a ringing sample, the spectrum of alcohol and a slice through a head.
+- **Part 8: [The Weight of a Molecule](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-weight-of-a-molecule.html)**: A race of ions, the pattern of isotopes, a protein with many charges and a puzzle of fragments.
+- **Part 9: [Electrons Knocked Loose](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/electrons-knocked-loose.html)**: A survey of a surface, the bonds of carbon, a thin skin of oxide and a portrait under a painting.
+- **Part 10: [Reading Distant Worlds](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/reading-distant-worlds.html)**: A trembling star, the air of a planet, light fading between mirrors and a gas plume seen from space.
+
 ### New Series: *Semiconductors and Electronics* (subject: Science)
 A ten-part series on electronics from the crystal up, with interactive figures and worked problems in every part:
 - **Part 1: [A Material You Can Tune](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-material-you-can-tune.html)**: doping, warmth and why silicon conducts just as much as one likes
