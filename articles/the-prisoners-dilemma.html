@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Prisoner’s Dilemma — RNLearn</title>
+  <meta name="description" content="Each does what is best, and all are worse off. A little table from 1950 explains price wars, empty seas and dirty kitchens, and what helps against them.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-prisoners-dilemma.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Prisoner’s Dilemma — RNLearn">
+  <meta property="og:description" content="Each does what is best, and all are worse off. A little table from 1950 explains price wars, empty seas and dirty kitchens, and what helps against them.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-prisoners-dilemma.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Prisoner’s Dilemma — RNLearn">
+  <meta name="twitter:description" content="Each does what is best, and all are worse off. A little table from 1950 explains price wars, empty seas and dirty kitchens, and what helps against them.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Prisoner’s Dilemma",
+    "description": "Each does what is best, and all are worse off. A little table from 1950 explains price wars, empty seas and dirty kitchens, and what helps against them.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-31",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-prisoners-dilemma.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/finance-economics.html" class="post-subject-tag" data-subject="finance-economics">Finance & Economics</a>
+        </div>
+        <h1 class="article-title">The Prisoner’s Dilemma</h1>
+        <p class="article-standfirst">
+          In January 1950 two mathematicians played a simple game a hundred times and wrote down what they were thinking. One of them noted: “He’s a shady character.”
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-31">31 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>8 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/finance-economics.html">Finance & Economics</a> › Series: <a href="../series/games-and-strategy-series.html">Games and Strategy: The Mathematics of Dealing with Others</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="thinking-one-step-ahead.html">← Part 1: Thinking One Step Ahead</a>
+    <a href="nashs-balance-point.html">Part 3: Nash’s Balance Point →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Two Cells</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Reading the Table</a></li>
+              <li><a class="toc-link" href="#section-4">4. A Price War</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Meadow of All</a></li>
+              <li><a class="toc-link" href="#section-6">6. The Price of Being Fair</a></li>
+              <li><a class="toc-link" href="#section-7">7. Out of the Trap</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how to read a payoff table, why it can be sensible to be selfish and silly at the same time, what this has to do with fishing and petrol prices, and what gets people out of the trap.</p>
+            <p><strong>You need:</strong> Part 1 helps, but is not needed.</p>
+            <p><strong>Try:</strong> four interactive figures: a table of payoffs you can change, two petrol stations, a shared meadow and a group that may punish, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Two Cells</h2>
+            <p>Two suspects sit in separate cells. The prosecutor makes each the same offer. “If you confess and your partner keeps silent, you go free and your partner gets <strong>ten years</strong>. If both confess, both get <strong>six</strong>. If both keep silent, I can only prove a small matter: <strong>one year</strong> each.”</p>
+            <p>What would you do? Suppose the other keeps silent. Then confessing is better: free instead of one year. Suppose the other confesses. Then confessing is better too: six instead of ten. <strong>Whatever</strong> the other does, you should confess. The other thinks the same. So both get six years, and it could have been one.</p>
+            <p>The numbers were invented in 1950 by Merrill Flood and Melvin Dresher at the RAND Corporation in California. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> The story with the cells was told a little later by the mathematician Albert Tucker, who had to explain the thing to psychologists. It became the most famous game in science.</p>
+            <p>Nobody here is stupid or evil. That is exactly what is disturbing.</p>
+            <figure class="fig" data-fig="fig-gs-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 2. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-gs2-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. A trap and the ways out.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Reading the Table</h2>
+            <p>Write it as a table. You choose the row, the other the column. In every field stand two numbers: what you get and what the other gets.</p>
+            <p>If one choice is better <strong>whatever the other does</strong>, it is called a <strong>dominant strategy</strong>. Then there is nothing to think about. In the prisoner’s dilemma “defect” is dominant for both, and yet both would prefer the field where they cooperate.</p>
+            <p>It all depends on the order of four numbers: the <strong>temptation</strong> to cheat alone, the <strong>reward</strong> for both, the <strong>punishment</strong> for both and the pay of the <strong>sucker</strong> who was cheated. In exactly this order, it is a prisoner’s dilemma.</p>
+            <p>Shift the numbers a little and a different game appears. If cheating pays less than working together, it is a <strong>stag hunt</strong>: everyone would like to cooperate, if only they could be sure of the others. If the worst is that both are stubborn, it is <strong>chicken</strong>: two cars race towards each other, and whoever swerves loses.</p>
+            <figure class="fig" data-fig="fig-gs2-matrix">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Four numbers, many games.</strong> Change the payoffs and see where the arrows lead.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. A Price War</h2>
+            <p>Two petrol stations stand on opposite sides of a road. Drivers go to the cheaper one. If both ask a high price, both earn well. But a cent less brings <strong>all</strong> the customers. So one goes down. The other follows. In the end both hardly earn anything.</p>
+            <p>For drivers that is wonderful. What is a trap for the players can be good for <strong>third parties</strong>. That is why agreements on prices are forbidden, and why competition authorities offer the first member of a cartel that confesses a way out without punishment. It is the prosecutor’s offer, used on purpose.</p>
+            <p>Often, though, there is no happy third party. Athletes who dope, countries that arm, firms that shout louder and louder in advertising: in the end everyone has paid, and nobody is ahead.</p>
+            <figure class="fig" data-fig="fig-gs2-shops">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Two petrol stations.</strong> Set your price, then let both react in turn.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Meadow of All</h2>
+            <p>A village shares a meadow. Each farmer thinks: one more cow brings me its whole milk. The grass it eats is missing from <strong>all</strong> the cows, and mine are only a few. So everyone adds a cow, and another. In the end the cows are thin and the meadow is bare.</p>
+            <p>Garrett Hardin called this the <strong>tragedy of the commons</strong> in 1968. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> It is a prisoner’s dilemma with many players, and it explains overfishing, traffic jams and why carbon dioxide is so hard to stop.</p>
+            <p>Hardin saw only two ways out: the state or private property. Elinor Ostrom went and looked. Swiss alpine pastures, Japanese forests, irrigation canals in Spain: many commons have worked for <strong>centuries</strong>, without either. The villagers knew each other, made their own rules, watched each other and had small penalties that grew with repetition. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> In 2009 Ostrom was the first woman to receive the Nobel Prize in economics.</p>
+            <figure class="fig" data-fig="fig-gs2-meadow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. A shared pasture.</strong> How many cows does each farmer send, and how many would be wise?
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. The Price of Being Fair</h2>
+            <p>What do people really do? Flood and Dresher’s two mathematicians, John Williams and Armen Alchian, cooperated about <strong>two times out of three</strong>, against the theory. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> In thousands of experiments since, about half of those who play once cooperate, more or less depending on the stakes and the wording.</p>
+            <p>But in groups that meet again and again, cooperation <strong>crumbles</strong>. Not because people turn wicked. Most cooperate if the others do. They see that somebody is taking a free ride, and they do not want to be the fool.</p>
+            <p>Ernst Fehr and Simon Gächter gave people the chance to <strong>punish</strong> free riders, though it cost the punishers money themselves and brought them nothing back. They did it. And at once cooperation rose instead of falling. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> Anger, it seems, is a tool that holds groups together.</p>
+            <figure class="fig" data-fig="fig-gs2-public">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. The common pot.</strong> Watch the contributions with and without punishment.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Out of the Trap</h2>
+            <p>So the dilemma is not a law that condemns us. It is a warning about <strong>rules</strong>. If good people keep getting bad results, look at the table before you look at the people. One can change the numbers: with penalties, contracts, deposits, praise, and by letting people see each other.</p>
+            <p>And there is another way out, which changes no number at all: <strong>meeting again</strong>. But this takes some preparation, and it is waiting in <a href="why-cooperation-survives.html">Part 5</a>.</p>
+            <p>First a different question. In the prisoner’s dilemma each had one answer that was always best. What if there is none? If the best choice depends on what the other chooses, and that depends on mine? A 21-year-old student found an answer that fits on one page. On to <a href="nashs-balance-point.html">Part 3</a>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Dominant?</div>
+              <p>You get 3 or 0 for A (depending on the other), and 5 or 1 for B. Is there a dominant strategy?</p>
+              <details><summary>Show solution</summary>
+              <p>Yes, B: 5 > 3 and 1 > 0.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: The dilemma</div>
+              <p>Temptation 5, reward 3, punishment 1, sucker 0. How much do both lose together compared with cooperation?</p>
+              <details><summary>Show solution</summary>
+              <p>6 − 2 = 4 points.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: A penalty</div>
+              <p>How large must a fine for cheating be so that it is no longer worthwhile in this game?</p>
+              <details><summary>Show solution</summary>
+              <p>More than 2 against a cooperator (5 − 3) and more than 1 against a cheat. So more than 2.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: The meadow</div>
+              <p>A cow yields 1 − X/100, where X is the number of all cows. Which X gives the most in total?</p>
+              <details><summary>Show solution</summary>
+              <p>X(1 − X/100) is greatest at X = 50, and yields 25.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Ten farmers</div>
+              <p>In balance n farmers together send 100n/(n + 1) cows. What is the total yield with ten?</p>
+              <details><summary>Show solution</summary>
+              <p>X = 90.9; 90.9 × 0.091 = 8.3, a third of what is possible.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: The common pot</div>
+              <p>Five people each have €10. What is put in is doubled and shared equally. What does one euro bring back to the giver?</p>
+              <details><summary>Show solution</summary>
+              <p>2/5 = 40 cents. For the group it brings €2.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Why do so many cooperate in one-off games?</strong> Habit from daily life, real kindness or a mistake? All three probably play a part.</li>
+                <li><strong>Can the climate be treated like a commons?</strong> Ostrom’s villages knew each other. It is unclear which of their rules work among 200 countries.</li>
+                <li><strong>Is costly punishment innate?</strong> It is found in many cultures, but to very different degrees, and sometimes it hits those who cooperate.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Find a dilemma at home.</strong> Washing-up in a shared kitchen, noise in a restaurant, standing up at a concert. Write down the table.</li>
+                <li><strong>Play it with coins.</strong> Two people each secretly put down heads (cooperate) or tails. Pay 5, 3, 1, 0 in sweets. First once, then ten times.</li>
+                <li><strong>Change the rules.</strong> What small rule would solve your kitchen dilemma?</li>
+                <li><strong>Ask differently.</strong> Call the same game once “the community game” and once “the stock market game” and see what people do.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The dilemma shows that people are selfish. <strong>Reality:</strong> It shows where selfish behaviour leads. Real people often cooperate.</li>
+                <li><strong>Myth:</strong> You only need to talk to each other. <strong>Reality:</strong> Talking helps in experiments. But a promise alone does not change the table.</li>
+                <li><strong>Myth:</strong> Commons always end in tragedy. <strong>Reality:</strong> Many have worked for centuries, with rules of their own.</li>
+                <li><strong>Myth:</strong> Every conflict is a prisoner’s dilemma. <strong>Reality:</strong> Often it is a stag hunt or chicken, and then other remedies help.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A dominant strategy is best whatever the others do.</li>
+                <li>In the prisoner’s dilemma both have one, and it leads both into a worse result.</li>
+                <li>Price wars and overfishing follow the same pattern.</li>
+                <li>What is bad for the players can be good for others.</li>
+                <li>Rules, reputation and penalties can change the table.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Merrill Flood</td>
+                <td style="padding:0.6rem 0.8rem;">1908–1991<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The first experiment (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">With Melvin Dresher at the RAND Corporation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Albert Tucker</td>
+                <td style="padding:0.6rem 0.8rem;">1905–1995<br>Canada, United States</td>
+                <td style="padding:0.6rem 0.8rem;">The story of the prisoners (1950)</td>
+                <td style="padding:0.6rem 0.8rem;">Teacher of John Nash at Princeton.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Garrett Hardin</td>
+                <td style="padding:0.6rem 0.8rem;">1915–2003<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;">The tragedy of the commons (1968)</td>
+                <td style="padding:0.6rem 0.8rem;">Ecologist whose essay is still quoted and disputed.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Elinor Ostrom</td>
+                <td style="padding:0.6rem 0.8rem;">1933–2012<br>United States</td>
+                <td style="padding:0.6rem 0.8rem;"><em>Governing the Commons</em> (1990)</td>
+                <td style="padding:0.6rem 0.8rem;">Studied how villages manage what belongs to all.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on the dilemma.</p>
+            <figure class="fig" data-fig="fig-quiz-gs2">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Flood, M. M.</strong> (1958). "Some experimental games." <em>Management Science</em>, 5: 5–26.</li>
+              <li id="ref-2"><strong>Hardin, G.</strong> (1968). "The tragedy of the commons." <em>Science</em>, 162: 1243–1248.</li>
+              <li id="ref-3"><strong>Ostrom, E.</strong> (1990). "Governing the Commons: The Evolution of Institutions for Collective Action." Cambridge University Press.</li>
+              <li id="ref-4"><strong>Fehr, E. &amp; Gächter, S.</strong> (2002). "Altruistic punishment in humans." <em>Nature</em>, 415: 137–140.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/finance-economics.html">Finance & Economics</a> › Series: <a href="../series/games-and-strategy-series.html">Games and Strategy: The Mathematics of Dealing with Others</a> (Part 2 of 10)</div>
+  <div class="series-banner-links">
+    <a href="thinking-one-step-ahead.html">← Part 1: Thinking One Step Ahead</a>
+    <a href="nashs-balance-point.html">Part 3: Nash’s Balance Point →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/the-prisoners-dilemma.js"></script>
+</body>
+</html>

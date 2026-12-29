@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Games and Strategy: The Mathematics of Dealing with Others* (subject: Finance & Economics)
+Ten parts on game theory, from matches on a table to kidney exchange. The figures are games to play:
+- **Part 1: [Thinking One Step Ahead](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/thinking-one-step-ahead.html)**: matches, Nim, clever pirates and reasoning from the end. A machine to beat.
+- **Part 2: [The Prisoner’s Dilemma](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-prisoners-dilemma.html)**: why two reasonable people can harm each other: price wars, overgrazed meadows and public goods. A payoff table to change.
+- **Part 3: [Nash’s Balance Point](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/nashs-balance-point.html)**: sellers on a beach, a new road that slows everyone down, and habits that tip.
+- **Part 4: [Bluffing and Penalty Kicks](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/bluffing-and-penalty-kicks.html)**: mixed strategies. A shoot-out against a keeper who learns your habits.
+- **Part 5: [Why Cooperation Survives](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-cooperation-survives.html)**: repeated games, tit for tat and the shadow of the future. A tournament for your own strategy.
+- **Part 6: [Games That Evolution Plays](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/games-that-evolution-plays.html)**: hawks and doves, lizards that play rock, paper, scissors, and why there are as many sons as daughters.
+- **Part 7: [The Art of the Auction](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-art-of-the-auction.html)**: the second price, the winner’s curse and advertisements beside a search. An auction against other bidders.
+- **Part 8: [Cutting the Cake](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/cutting-the-cake.html)**: fair division, the ultimatum game, rooms and rent, and a riddle from the Talmud.
+- **Part 9: [No Perfect Vote](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/no-perfect-vote.html)**: one election with five different winners, majorities in a circle, Arrow’s theorem and tactical voting.
+- **Part 10: [Matching Pupils and Kidneys](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/matching-pupils-and-kidneys.html)**: stable pairs, school places, kidney exchange and what the series comes down to.
+
 ### New Series: *Sound and Music: The Physics of What We Hear* (subject: Science)
 Ten parts on sound, from a vibrating string to a concert hall. Many figures can be heard; sound starts only when the reader presses a button:
 - **Part 1: [What Sound Is](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-sound-is.html)**: pressure waves, the speed of sound, decibels and the limits of hearing. A box of air and a pitch you can play.

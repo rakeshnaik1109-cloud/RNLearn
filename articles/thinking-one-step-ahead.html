@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinking One Step Ahead — RNLearn</title>
+  <meta name="description" content="Some games are decided before the first move. How to find the best plan by starting at the end, why it even works for pirates, and why people often ignore it.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/thinking-one-step-ahead.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Thinking One Step Ahead — RNLearn">
+  <meta property="og:description" content="Some games are decided before the first move. How to find the best plan by starting at the end, why it even works for pirates, and why people often ignore it.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/thinking-one-step-ahead.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thinking One Step Ahead — RNLearn">
+  <meta name="twitter:description" content="Some games are decided before the first move. How to find the best plan by starting at the end, why it even works for pirates, and why people often ignore it.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Thinking One Step Ahead",
+    "description": "Some games are decided before the first move. How to find the best plan by starting at the end, why it even works for pirates, and why people often ignore it.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2026-12-31",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/thinking-one-step-ahead.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/finance-economics.html" class="post-subject-tag" data-subject="finance-economics">Finance & Economics</a>
+        </div>
+        <h1 class="article-title">Thinking One Step Ahead</h1>
+        <p class="article-standfirst">
+          Five pirates have to share a hundred gold coins. The oldest proposes, all vote, and if at least half agree, it is done. If not, the oldest goes overboard. The oldest keeps 98.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2026-12-31">31 December 2026</time>
+          <span class="article-meta-sep">•</span>
+          <span>8 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/finance-economics.html">Finance & Economics</a> › Series: <a href="../series/games-and-strategy-series.html">Games and Strategy: The Mathematics of Dealing with Others</a> (Part 1 of 10)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <a href="the-prisoners-dilemma.html">Part 2: The Prisoner’s Dilemma →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Ninety-Eight Coins</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. A Game You Cannot Win</a></li>
+              <li><a class="toc-link" href="#section-4">4. Three Heaps</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Same with People</a></li>
+              <li><a class="toc-link" href="#section-6">6. When Reason Goes Too Far</a></li>
+              <li><a class="toc-link" href="#section-7">7. Moving at the Same Time</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> what a game is for mathematicians, how to solve one from the end, why chess is in principle boring, and what happens when the others do not think as far as you do.</p>
+            <p><strong>You need:</strong> Nothing but counting.</p>
+            <p><strong>Try:</strong> four interactive figures: a game of matches against a perfect opponent, three heaps in the binary system, a crew of pirates and a pot that grows until somebody takes it, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Ninety-Eight Coins</h2>
+            <p>How can the oldest pirate get away with that? Think of the <strong>end</strong>.</p>
+            <p>If only two pirates are left, the older one votes yes, which is half. So that one keeps everything, and the youngest gets nothing. Now take three. The oldest needs one more vote. The youngest knows: if this fails, I get nothing. So <em>one coin</em> is enough to win that vote. With four, one coin goes to the pirate who would leave empty-handed with three. With five, one coin each to the two who would go empty-handed with four. That leaves 98.</p>
+            <p>It sounds mad, and yet every step is sound. This way of thinking is called <strong>backward induction</strong>: go to the end, ask what the last player will do, treat it as settled and take one step back.</p>
+            <p>This series is about situations in which your result depends on what <strong>others</strong> do, who are thinking about you. For mathematicians all that is a <strong>game</strong>: a market, a traffic jam, an election, a fight between lizards. John von Neumann and Oskar Morgenstern made a science of it in 1944. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-gs-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 1. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-gs1-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From heaps of matches to a solved board game.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. A Game You Cannot Win</h2>
+            <p>On the table lie some matches. You and your opponent take turns, each taking one, two or three. Whoever takes the last match wins.</p>
+            <p>Start at the end. If 1, 2 or 3 are left and it is your turn, you win. With <strong>4</strong> you lose: whatever you take, the rest goes to the other. With 5, 6 or 7 you can put your opponent in front of 4. So 4, 8, 12, 16 and so on are <strong>losing positions</strong>, and everything else wins. There is nothing more to know.</p>
+            <p>So the game is over before it begins. If there are 21 matches, whoever starts wins by taking one. The only thing left is the hope that the other makes a mistake.</p>
+            <p>Try it. The machine does not make mistakes, but it is polite and lets you start.</p>
+            <figure class="fig" data-fig="fig-gs1-sticks">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. The last match wins.</strong> Take 1, 2 or 3 matches. Can you beat the machine?
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Three Heaps</h2>
+            <p>Now three heaps. In each turn you may take as many as you like, but only from <strong>one</strong> heap. This is Nim, and here simple counting does not help.</p>
+            <p>In 1901 Charles Bouton of Harvard found the solution, and it is beautiful. Write the sizes of the heaps in the <strong>binary system</strong>, one below the other. Count the ones in every column. If the number is <strong>even everywhere</strong>, whoever is to move loses. If it is odd anywhere, there is a move that makes everything even, and one should make it. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>Why? A move changes one row, and so at least one column becomes odd. The opponent makes it even again. And zero heaps, the end, is even everywhere.</p>
+            <p>Strangely, this game contains all others of its kind. Every game in which both have the same moves and the last one wins is a Nim heap in disguise. That was shown in the 1930s by Roland Sprague and Patrick Grundy.</p>
+            <figure class="fig" data-fig="fig-gs1-heaps">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Bouton’s trick.</strong> Change the heaps and look for the winning move.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Same with People</h2>
+            <p>Ernst Zermelo showed in 1913 that the idea works for <strong>chess</strong> too. Either White can force a win, or Black can, or both can force a draw. Which of the three holds nobody knows. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> There are too many positions, more than atoms on Earth.</p>
+            <p>For <strong>draughts</strong> on 64 squares the question is settled. Jonathan Schaeffer’s group had computers calculate for 18 years, until 2007. With perfect play it is a <strong>draw</strong>. <span class="cite-group">[<a class="cite" href="#ref-5">5</a>]</span></p>
+            <p>Backward induction also tells you what a threat is worth. “If you open a shop here, I will ruin us both with low prices.” Would the other really do that once the shop is open? If not, the threat is empty. Reinhard Selten made this into a rule: only believe in plans that would still be sensible <strong>when the time comes</strong>.</p>
+            <p>The pirates show how far this goes. Change their number, and the shares jump in a way nobody would guess.</p>
+            <figure class="fig" data-fig="fig-gs1-pirates">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Sharing among pirates.</strong> Choose the size of the crew.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. When Reason Goes Too Far</h2>
+            <p>Two people sit before a pot. They take turns. Whoever has the turn may take most of it and end the game. Or pass, and the pot <strong>doubles</strong>.</p>
+            <p>In the last round one would certainly take. So the other should take in the round before. And so on, back to the start: the first takes the tiny pot at once. Backward induction says so. Common sense says: what a pity.</p>
+            <p>In 1992 Richard McKelvey and Thomas Palfrey tried it with real money. In the version with four moves only about <strong>7 percent</strong> took the pot at the first chance. Most passed for a while. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> And they did better than the “rational” players would have.</p>
+            <p>Are people stupid? No. It is enough to suspect that <em>some</em> others might pass. Then it pays to wait as well, for a while. The right answer depends on <strong>what you believe about the others</strong>, and not only on logic.</p>
+            <figure class="fig" data-fig="fig-gs1-pot">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Take it or leave it.</strong> How trusting is your opponent? Find the best moment.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. Moving at the Same Time</h2>
+            <p>In all these games one moves after the other, and everything lies open. Then thinking from the end is enough, at least if everyone does it.</p>
+            <p>Most of life is different. Two shops set their prices overnight. Two drivers reach a crossing. Two suspects sit in separate rooms. Nobody knows what the other is doing right now. There is no end to start from.</p>
+            <p>What is sensible then? The most famous answer is a disappointment. On to <a href="the-prisoners-dilemma.html">Part 2</a>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Twenty-one</div>
+              <p>You start with 21 matches and may take 1 to 3. What is your first move, and what next?</p>
+              <details><summary>Show solution</summary>
+              <p>Take 1, leaving 20. Then always complete the opponent’s move to 4.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Up to five</div>
+              <p>One may take 1 to 5 matches. Which positions lose?</p>
+              <details><summary>Show solution</summary>
+              <p>Multiples of 6.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Whoever takes the last loses</div>
+              <p>The same game with 1 to 3, but the last match loses. Which positions are bad?</p>
+              <details><summary>Show solution</summary>
+              <p>1, 5, 9, 13 and so on: always one more than a multiple of 4.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Nim</div>
+              <p>The heaps are 3, 5 and 7. Is it a win for the player to move?</p>
+              <details><summary>Show solution</summary>
+              <p>011, 101, 111: the columns contain 2, 2 and 3 ones. The last is odd, so yes. For example 3 → 2: 010, 101, 111 is even everywhere.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Four pirates</div>
+              <p>How does the oldest of four share the coins?</p>
+              <details><summary>Show solution</summary>
+              <p>99, 0, 1, 0. One coin goes to the one who would get nothing with three pirates.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: The pot</div>
+              <p>The pot holds €1 and doubles whenever someone passes. Whoever takes it gets 80%. What does the taker get in round 6?</p>
+              <details><summary>Show solution</summary>
+              <p>The pot is 2⁵ = €32, so €25.60.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Is chess a draw?</strong> Nearly every expert believes so. A proof is out of reach.</li>
+                <li><strong>How many steps ahead do people think?</strong> Mostly one or two, but it depends on experience and on who the opponent is.</li>
+                <li><strong>Why do people pass?</strong> Trust, kindness, mistakes, or the suspicion that others are kind? Experiments cannot separate them fully.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Win every evening.</strong> Play the matches game with friends. Let them choose the number of matches and then choose generously who starts.</li>
+                <li><strong>Think back from the end.</strong> You must be at the station at 10. Plan your morning backwards.</li>
+                <li><strong>Test a threat.</strong> Next time someone threatens, ask: would they really do it when it comes to that?</li>
+                <li><strong>Play the pot.</strong> Play Figure 6 with coins and a friend. How far do you get?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> Game theory is about board games. <strong>Reality:</strong> It is about all decisions that depend on one another.</li>
+                <li><strong>Myth:</strong> Whoever starts has the advantage. <strong>Reality:</strong> It depends on the position. With 20 matches the first player loses.</li>
+                <li><strong>Myth:</strong> Computers have solved chess. <strong>Reality:</strong> They play better than any person. Solving would mean a proof for all positions.</li>
+                <li><strong>Myth:</strong> Rational players always do better. <strong>Reality:</strong> Two who pass earn more than two who calculate to the end.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A game is any situation in which results depend on the decisions of several.</li>
+                <li>If moves follow each other openly, start at the end.</li>
+                <li>Positions are either won or lost, before anyone moves.</li>
+                <li>Only believe threats that would be sensible when the time comes.</li>
+                <li>What is best also depends on how far the others think.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ernst Zermelo</td>
+                <td style="padding:0.6rem 0.8rem;">1871–1953<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Chess is determined (1913)</td>
+                <td style="padding:0.6rem 0.8rem;">Better known for the foundations of set theory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">John von Neumann</td>
+                <td style="padding:0.6rem 0.8rem;">1903–1957<br>Hungary, United States</td>
+                <td style="padding:0.6rem 0.8rem;">Founder of game theory (1928, 1944)</td>
+                <td style="padding:0.6rem 0.8rem;">Also helped to shape computers and quantum mechanics.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Reinhard Selten</td>
+                <td style="padding:0.6rem 0.8rem;">1930–2016<br>Germany</td>
+                <td style="padding:0.6rem 0.8rem;">Believable plans (1965)</td>
+                <td style="padding:0.6rem 0.8rem;">Shared the Nobel Prize of 1994. Also tested his theories in the laboratory.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jonathan Schaeffer</td>
+                <td style="padding:0.6rem 0.8rem;">Canada</td>
+                <td style="padding:0.6rem 0.8rem;">Draughts solved (2007)</td>
+                <td style="padding:0.6rem 0.8rem;">Had computers calculate for 18 years.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on thinking ahead.</p>
+            <figure class="fig" data-fig="fig-quiz-gs1">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Bouton, C. L.</strong> (1901). "Nim, a game with a complete mathematical theory." <em>Annals of Mathematics</em>, 3: 35–39.</li>
+              <li id="ref-2"><strong>Zermelo, E.</strong> (1913). "Über eine Anwendung der Mengenlehre auf die Theorie des Schachspiels." <em>Proceedings of the Fifth International Congress of Mathematicians</em>, vol. 2: 501–504.</li>
+              <li id="ref-3"><strong>von Neumann, J. &amp; Morgenstern, O.</strong> (1944). "Theory of Games and Economic Behavior." Princeton University Press.</li>
+              <li id="ref-4"><strong>McKelvey, R. D. &amp; Palfrey, T. R.</strong> (1992). "An experimental study of the centipede game." <em>Econometrica</em>, 60: 803–836.</li>
+              <li id="ref-5"><strong>Schaeffer, J. et al.</strong> (2007). "Checkers is solved." <em>Science</em>, 317: 1518–1522.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/finance-economics.html">Finance & Economics</a> › Series: <a href="../series/games-and-strategy-series.html">Games and Strategy: The Mathematics of Dealing with Others</a> (Part 1 of 10)</div>
+  <div class="series-banner-links">
+    <span>First part</span>
+    <a href="the-prisoners-dilemma.html">Part 2: The Prisoner’s Dilemma →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/thinking-one-step-ahead.js"></script>
+</body>
+</html>

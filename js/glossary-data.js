@@ -21875,5 +21875,140 @@ window.RNLEARN_GLOSSARY = [
   "Ultrasound",
   "Sound above the range of human hearing, that is above about 20,000 hertz.",
   []
+ ],
+ [
+  "Game theory",
+  "The mathematics of situations in which the result for each depends on the decisions of all.",
+  [
+   "game-theoretic"
+  ]
+ ],
+ [
+  "Backward induction",
+  "Solving a game by starting with the last decision and working back to the first.",
+  []
+ ],
+ [
+  "Prisoner’s dilemma",
+  "A game in which each player does best by not cooperating, although both would gain if both cooperated.",
+  []
+ ],
+ [
+  "Dominant strategy",
+  "A choice that is best whatever the others do.",
+  [
+   "dominant strategies"
+  ]
+ ],
+ [
+  "Tragedy of the commons",
+  "The overuse of something that belongs to all, because each user bears only a small part of the damage.",
+  []
+ ],
+ [
+  "Braess’s paradox",
+  "The finding that an additional road can make everyone’s journey longer.",
+  []
+ ],
+ [
+  "Mixed strategy",
+  "A plan that chooses between several moves by chance with fixed proportions.",
+  [
+   "mixed strategies"
+  ]
+ ],
+ [
+  "Zero-sum game",
+  "A game in which one side wins exactly what the other loses.",
+  [
+   "zero-sum games"
+  ]
+ ],
+ [
+  "Minimax theorem",
+  "The theorem that in every finite zero-sum game of two both have a best mixture and the value of the game is settled.",
+  []
+ ],
+ [
+  "Tit for tat",
+  "A strategy for repeated games: begin by cooperating, then do what the other did last.",
+  []
+ ],
+ [
+  "Shadow of the future",
+  "The influence that the chance of meeting again has on decisions made today.",
+  []
+ ],
+ [
+  "Evolutionarily stable strategy",
+  "A strategy that, once it is common, cannot be displaced by any rare newcomer.",
+  [
+   "evolutionarily stable"
+  ]
+ ],
+ [
+  "Hawk–dove game",
+  "A model of conflict in which one kind fights to the end and the other gives way.",
+  []
+ ],
+ [
+  "Winner’s curse",
+  "The effect that the winner of an auction for something of uncertain value has usually overestimated it.",
+  []
+ ],
+ [
+  "Second-price auction",
+  "An auction in which the highest bid wins but only the second-highest is paid.",
+  [
+   "second-price auctions"
+  ]
+ ],
+ [
+  "Mechanism design",
+  "The art of choosing rules so that people who follow their own interest bring about the desired result.",
+  []
+ ],
+ [
+  "Envy-free division",
+  "A division in which nobody would rather have somebody else’s share.",
+  [
+   "envy-free"
+  ]
+ ],
+ [
+  "Ultimatum game",
+  "An experiment in which one proposes how to share a sum and the other can accept or let both go empty-handed.",
+  []
+ ],
+ [
+  "Condorcet winner",
+  "A candidate who would beat each of the others in a vote of one against one.",
+  [
+   "Condorcet winners"
+  ]
+ ],
+ [
+  "Borda count",
+  "A voting rule that gives points for each place on the ballot.",
+  []
+ ],
+ [
+  "Arrow’s theorem",
+  "The proof that no voting rule based on rankings of three or more candidates can satisfy a short list of reasonable conditions.",
+  [
+   "Arrow’s impossibility theorem"
+  ]
+ ],
+ [
+  "Stable matching",
+  "A set of pairs in which no two who are not together would both rather have each other.",
+  [
+   "stable matchings"
+  ]
+ ],
+ [
+  "Deferred acceptance",
+  "A method in which one side asks in order of preference and the other keeps the best request only provisionally.",
+  []
  ]
 ];

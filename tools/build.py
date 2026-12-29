@@ -326,6 +326,12 @@ SERIES = {
         "label": "Solving Physics Part",
         "lede": "A ten-part series on how a computer solves physics: rounding, small steps, orbits, stiff equations, grids, a million unknowns, finite elements, dice, atoms in a box, and how to tell whether a simulation can be trusted. Every part has interactive figures, worked problems and checked references.",
     },
+    "games-and-strategy-series": {
+        "title": "Games and Strategy: The Mathematics of Dealing with Others",
+        "parts": 10,
+        "label": "Games Part",
+        "lede": "A ten-part series on game theory: thinking ahead, the prisoner’s dilemma, balance points, bluffing, why cooperation survives, games that evolution plays, auctions, fair division, voting, and matching pupils to schools and kidneys to patients. Every part has figures to play with, worked problems and checked references.",
+    },
     "sound-and-music-series": {
         "title": "Sound and Music: The Physics of What We Hear",
         "parts": 10,
@@ -931,6 +937,8 @@ def build_site(root_dir, check_mode=False):
         elif subj == "Finance & Economics" and any((x.get("series") or {}).get("id") == "money-risk-and-time-series" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "Money, Risk and Time: a ten-part series on the mathematics of finance, from interest and loans to random prices, options, bank runs and the question whether anyone can beat the market."
+            if any((x.get("series") or {}).get("id") == "games-and-strategy-series" for x in posts):
+                lede += " Games and Strategy: a ten-part series on game theory, from the prisoner’s dilemma and penalty kicks to auctions, voting and kidney exchange."
         posts.sort(key=reading_order)
         shelves, summary = render_subject_shelves(subj, posts, series_map_all)
         if shelves is None:
