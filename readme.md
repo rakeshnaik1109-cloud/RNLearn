@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Sound and Music: The Physics of What We Hear* (subject: Science)
+Ten parts on sound, from a vibrating string to a concert hall. Many figures can be heard; sound starts only when the reader presses a button:
+- **Part 1: [What Sound Is](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-sound-is.html)**: pressure waves, the speed of sound, decibels and the limits of hearing. A box of air and a pitch you can play.
+- **Part 2: [The Plucked String](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-plucked-string.html)**: standing waves, overtones and the place where you pluck. A string you pluck at any point.
+- **Part 3: [Flutes, Organs and Clarinets](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/flutes-organs-and-clarinets.html)**: open and closed pipes, finger holes and the note of a bottle. A tin whistle to finger and play.
+- **Part 4: [Drums, Bells and Plates](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/drums-bells-and-plates.html)**: patterns of skins and plates, and how drum makers and bell founders bring order into them. Sand on a plate and a bell that fades.
+- **Part 5: [Why a Violin Is Not a Trumpet](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-a-violin-is-not-a-trumpet.html)**: harmonics as the colour of a sound, what the ear ignores and why the beginning of a note matters. A mixing desk for harmonics.
+- **Part 6: [The Scale That Does Not Close](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-scale-that-does-not-close.html)**: roughness, twelve fifths that miss seven octaves, and four ways to share out the error. Tunings to compare in every key.
+- **Part 7: [The Ear](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-ear.html)**: the wave in the inner ear, the threshold of hearing, masking and directions. A sound that moves round your head.
+- **Part 8: [The Voice](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-voice.html)**: vocal folds as a source, throat and mouth as a filter, singers and syllables. A vowel you shape and hear.
+- **Part 9: [Rooms and Echoes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rooms-and-echoes.html)**: reverberation, whispering galleries and the notes of a bathroom. A hall you furnish and listen to.
+- **Part 10: [Fighting Sound with Sound](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fighting-sound-with-sound.html)**: anti-noise, the sonar of bats and medical ultrasound. A beam steered only by time.
+
 ### New Series: *Money, Risk and Time: The Mathematics of Finance* (subject: Finance & Economics)
 Ten parts on the mathematics behind money. The series explains how things work and gives no investment advice; all prices in the figures are invented:
 - **Part 1: [Money Now or Money Later](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/money-now-or-later.html)**: interest on interest, the value today of money in the future, and rising prices. A figure of savings over the years.

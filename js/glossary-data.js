@@ -6883,7 +6883,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Spectrogram",
-  "A plot of how the frequency content of a signal changes over time, with colour showing intensity.",
+  "A picture of sound with time to the right, frequency upwards and strength as brightness or darkness.",
   [
    "spectrograms"
   ]
@@ -21748,5 +21748,132 @@ window.RNLEARN_GLOSSARY = [
   [
    "backtests"
   ]
+ ],
+ [
+  "Speed of sound",
+  "How fast a sound travels: about 340 metres a second in air, 1,480 in water, 5,000 in steel.",
+  []
+ ],
+ [
+  "Longitudinal wave",
+  "A wave in which the material moves to and fro along the direction of travel, as in sound.",
+  [
+   "longitudinal waves"
+  ]
+ ],
+ [
+  "Fundamental frequency",
+  "The lowest frequency at which something swings by itself. It usually sets the pitch we hear.",
+  [
+   "fundamental frequencies"
+  ]
+ ],
+ [
+  "Overtone",
+  "Any tone in a sound above the lowest one.",
+  [
+   "overtones"
+  ]
+ ],
+ [
+  "Helmholtz resonator",
+  "A hollow body with a neck, such as a bottle. The air in the neck swings on the springy air inside and has a single tone.",
+  [
+   "Helmholtz resonators"
+  ]
+ ],
+ [
+  "Chladni figure",
+  "A pattern of sand on a swinging plate. The sand gathers along the lines where the plate is at rest.",
+  [
+   "Chladni figures",
+   "Chladni’s figures"
+  ]
+ ],
+ [
+  "Timbre",
+  "The colour of a sound: what makes two sounds of the same pitch and loudness different.",
+  [
+   "timbres",
+   "tone colour"
+  ]
+ ],
+ [
+  "Missing fundamental",
+  "A pitch that is heard although the lowest frequency of the tone is absent.",
+  []
+ ],
+ [
+  "Equal temperament",
+  "A tuning in which all twelve semitones of the octave have the same ratio, the twelfth root of two.",
+  []
+ ],
+ [
+  "Pythagorean comma",
+  "The small difference between twelve pure fifths and seven octaves, about a quarter of a semitone.",
+  []
+ ],
+ [
+  "Cochlea",
+  "The snail-shaped tube of the inner ear, in which a travelling wave sorts sounds by frequency.",
+  [
+   "cochleas"
+  ]
+ ],
+ [
+  "Hair cell",
+  "A cell of the inner ear with a tuft of fine hairs that turns movement into nerve signals.",
+  [
+   "hair cells"
+  ]
+ ],
+ [
+  "Otoacoustic emission",
+  "A faint sound that the inner ear itself sends out.",
+  [
+   "otoacoustic emissions"
+  ]
+ ],
+ [
+  "Formant",
+  "A resonance of the throat and mouth. The two lowest nearly settle which vowel is heard.",
+  [
+   "formants"
+  ]
+ ],
+ [
+  "Vocal folds",
+  "Two folds of muscle and skin in the larynx that chop the stream of air into puffs and so set the pitch of the voice.",
+  []
+ ],
+ [
+  "Reverberation time",
+  "The time in which the sound in a room falls by 60 decibels after the source has stopped.",
+  [
+   "reverberation times"
+  ]
+ ],
+ [
+  "Sound absorption",
+  "The loss of sound at a surface, often counted as an equal area of open window.",
+  []
+ ],
+ [
+  "Active noise control",
+  "The weakening of noise by adding an inverted copy of it.",
+  [
+   "noise cancelling",
+   "noise-cancelling"
+  ]
+ ],
+ [
+  "Echolocation",
+  "Finding objects by sending out sound and listening for the echo, as bats and dolphins do.",
+  []
+ ],
+ [
+  "Ultrasound",
+  "Sound above the range of human hearing, that is above about 20,000 hertz.",
+  []
  ]
 ];

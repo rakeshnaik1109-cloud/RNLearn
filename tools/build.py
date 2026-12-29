@@ -326,6 +326,12 @@ SERIES = {
         "label": "Solving Physics Part",
         "lede": "A ten-part series on how a computer solves physics: rounding, small steps, orbits, stiff equations, grids, a million unknowns, finite elements, dice, atoms in a box, and how to tell whether a simulation can be trusted. Every part has interactive figures, worked problems and checked references.",
     },
+    "sound-and-music-series": {
+        "title": "Sound and Music: The Physics of What We Hear",
+        "parts": 10,
+        "label": "Sound Part",
+        "lede": "A ten-part series on sound: strings, pipes, drums and bells, why instruments differ, why no piano is perfectly in tune, how the ear and the voice work, what rooms do to music, and how sound is used for silence, by bats and in medicine. Most parts have figures you can listen to. Every part has worked problems and checked references.",
+    },
     "money-risk-and-time-series": {
         "title": "Money, Risk and Time: The Mathematics of Finance",
         "parts": 10,
@@ -881,6 +887,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
+            if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):
+                lede += " Sound and Music: a ten-part series on strings, pipes, bells, scales, the ear, the voice, concert halls and echoes, with figures you can listen to."
             if any((x.get("series") or {}).get("id") == "plasmonics-series" for x in posts):
                 lede += " Plasmonics: a ten-part series on light and metal at the nanoscale, from ruby glass and hot spots to test strips, metamaterials and flat lenses."
             if any((x.get("series") or {}).get("id") == "spectroscopy-series" for x in posts):

@@ -1,0 +1,80 @@
+  var ERAS = [{ name: 'Theories', color: '#2563eb' }, { name: 'Measuring', color: '#d97706' }, { name: 'The active ear', color: '#dc2626' }];
+  var EVENTS = [
+    { year: '1863', icon: '🎹', era: 0, sec: 3, title: 'A piano in the ear', text: 'Helmholtz suspects that each tone has its own small string in the inner ear.' },
+    { year: '1907', icon: '👂', era: 0, sec: 6, title: 'Two ears', text: 'Lord Rayleigh explains how we hear directions.' },
+    { year: '1928', icon: '🔬', era: 1, sec: 3, title: 'A wave appears', text: 'Georg von Békésy publishes his first observations of the travelling wave.' },
+    { year: '1933', icon: '📈', era: 1, sec: 4, title: 'Equal loudness', text: 'Fletcher and Munson measure how sensitive we are at each pitch.' },
+    { year: '1948', icon: '🔭', era: 2, sec: 1, title: 'Gold’s prediction', text: 'Thomas Gold claims that there must be an amplifier in the ear. Hardly anyone listens.' },
+    { year: '1978', icon: '📢', era: 2, sec: 1, title: 'The ear answers', text: 'David Kemp records sounds that come out of the ear.' },
+    { year: '1990s', icon: '💽', era: 1, sec: 5, title: 'MP3', text: 'Music files shrink to a tenth because the ear does not hear everything.' }
+  ];
+  EVENTS[2].text = 'The first observations of the travelling wave by Georg von Békésy are published.';
+/* figures */
+  function quiet(f) { var k = f / 1000; return 3.64 * Math.pow(k, -0.8) - 6.5 * Math.exp(-0.6 * (k - 3.3) * (k - 3.3)) + 0.001 * Math.pow(k, 4); }
+  function fT() { return [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].map(function (v) { return [Math.log10(v), v < 1000 ? String(v) : v / 1000 + 'k']; }); }
+
+  /* Figure: cochlea */
+  mk('fig-sm7-cochlea', function (q) {
+    var a = 50, b = 80, on = [1], t = 0.1, w = div('', q), ctr = div('fig-controls', q); function F(s) { return 30 * Math.pow(2, s / 11); } sld(ctr, 'sm7-a', 'First tone', 0, 100, 1, a, '', function (v) { a = v; draw(); }); sld(ctr, 'sm7-b', 'Second tone', 0, 100, 1, b, '', function (v) { b = v; draw(); }); toggles(ctr, ['Second tone on'], on, function () { draw(); }); acts(ctr, ['Let it run', '▶ Play', 'Stop'], function (i) { if (i === 0) motion(8, function (s) { t = 0.1 + s * 0.7; draw(); }); else if (i === 1) play(mix([[F(a), 1]].concat(on[0] ? [[F(b), 1]] : [])), 1.8); else hush(); }); var out = readout(q);
+    // place from the entrance, 0…1, by Greenwood’s formula
+    function pl(f) { return 1 - Math.log10(f / 165.4 + 0.88) / 2.1; }
+    function env(p, p0) { return p < p0 ? Math.exp(-Math.pow((p0 - p) / 0.2, 1.1)) : Math.exp(-Math.pow((p - p0) / 0.035, 2)); }
+    function ph(p, p0) { var u = Math.min(p / p0, 1.03); return -0.75 * Math.log(1.06 - u) * (0.6 + p0); }
+    function draw() {
+      setVal(ctr, 'sm7-a', hz(F(a))); setVal(ctr, 'sm7-b', hz(F(b))); var c = C(), S = newSVG(w, q, 270, 'The travelling wave on the membrane'), svg = S.svg, fs = S.fs, o = wide({ L: 16, R: S.W - 16 }, S.W, 840, 16), m = 120, X = function (p) { return o.L + (o.R - o.L) * p; }, T = [[F(a), RED, 1]].concat(on[0] ? [[F(b), BLUE, 1.6]] : []), i, P = [], EU = [], ED = [];
+      shape(svg, [[X(0), m - 9], [X(1), m - 34], [X(1), m + 34], [X(0), m + 9]].map(function (p) { return p; }), { fill: AMBER, 'fill-opacity': 0.12 }); for (i = 0; i <= 700; i++) { var p = i / 700, y = 0, e = 0; T.forEach(function (z) { var p0 = Math.max(0.01, pl(z[0])), v = env(p, p0); e += v; y += v * Math.sin(2 * Math.PI * (t * z[2] - ph(p, p0))); }); P.push([X(p), m - 52 * y]); EU.push([X(p), m - 52 * e]); ED.push([X(p), m + 52 * e]); } shape(svg, EU.concat(ED.reverse()), { fill: TEAL, 'fill-opacity': 0.13 }); polyline(svg, P, { stroke: TEAL, 'stroke-width': 2.4 });
+      T.forEach(function (z) { var x = X(Math.max(0.01, pl(z[0]))); line(svg, x, 24, x, 214, z[1], 1.5, '4 3'); txt(svg, Math.max(o.L + 24, Math.min(o.R - 24, x)), 16, hz(z[0]), { size: fs(10), fill: z[1], weight: 700 }); }); line(svg, X(0), 216, X(1), 216, c.muted); (S.W < 560 ? [16000, 4000, 1000, 250, 60] : [16000, 8000, 4000, 2000, 1000, 500, 250, 125, 60]).forEach(function (f) { line(svg, X(pl(f)), 213, X(pl(f)), 220, c.muted); txt(svg, X(pl(f)), 234, f < 1000 ? String(f) : f / 1000 + 'k', { size: fs(9.5), fill: c.muted }); }); txt(svg, X(0), 256, 'entrance, stiff', { size: fs(9.5), fill: c.ink2, anchor: 'start' }); txt(svg, X(1), 256, 'far end, soft', { size: fs(9.5), fill: c.ink2, anchor: 'end' });
+      var d = Math.abs(pl(F(a)) - pl(F(b))) * 35; out.innerHTML = 'The tone of ' + hz(F(a)) + ' peaks <strong>' + (35 * Math.max(0, pl(F(a)))).toFixed(1) + ' mm</strong> from the entrance.<br>' + (on[0] ? 'The two peaks are ' + d.toFixed(1) + ' mm apart. ' + (d < 1.3 ? '<strong>They overlap</strong>: you hear roughness or beats instead of two tones.' : 'The ear hears two separate tones.') : 'Switch the second tone on and bring it closer.') + NOTE + 'Unrolled length 35 mm. The place follows Greenwood’s formula, the shape of the wave is only sketched. Its height is less than a millionth of a millimetre for quiet tones.</span>';
+    }
+    live(draw);
+  });
+
+  /* Figure: thresh */
+  mk('fig-sm7-thresh', function (q) {
+    var s = 60, l = 40, age = 20, w = div('', q), ctr = div('fig-controls', q); function F() { return 20 * Math.pow(2, s / 10); } sld(ctr, 'sm7-s', 'Pitch', 0, 98, 1, s, '', function (v) { s = v; draw(); }); sld(ctr, 'sm7-l', 'Level', 0, 100, 1, l, 'dB', function (v) { l = v; draw(); }); sld(ctr, 'sm7-age', 'Age', 18, 85, 1, age, 'years', function (v) { age = v; draw(); }); var out = readout(q), AL = [[1.3, 0.003], [2.7, 0.0035], [3, 0.004], [3.301, 0.007], [3.477, 0.0115], [3.602, 0.016], [3.778, 0.018], [3.903, 0.022], [4.3, 0.04]];
+    function loss(x) { var i, a = AL[AL.length - 1][1]; for (i = 1; i < AL.length; i++) if (x <= AL[i][0]) { a = AL[i - 1][1] + (AL[i][1] - AL[i - 1][1]) * Math.max(0, (x - AL[i - 1][0]) / (AL[i][0] - AL[i - 1][0])); break; } return a * (age - 18) * (age - 18); }
+    function draw() {
+      setVal(ctr, 'sm7-s', hz(F())); var c = C(), S = newSVG(w, q, 280, 'Threshold of hearing'), svg = S.svg, fs = S.fs, o = wide({ L: 46, R: S.W - 14, T: 14, B: 230, x0: 1.3, x1: 4.3, y0: -10, y1: 110, xl: 'hertz', yl: 'level, dB' }, S.W, 820, 46), T = fT(), ax = axes(svg, c, fs, ext(o, { xt: S.W < 560 ? T.filter(function (z, i) { return i % 2 === 0 || i === 9; }) : T, yt: niceTicks(0, 100, 5) })), g = clipO(svg, o), P = [], P0 = [], i; for (i = 0; i <= 200; i++) { var x = 1.3 + 3 * i / 200, v = Math.min(130, quiet(Math.pow(10, x))); P0.push([x, v]); P.push([x, Math.min(130, v + loss(x))]); }
+      shape(g, P.map(function (p) { return [ax.X(p[0]), ax.Y(p[1])]; }).concat([[o.R, o.B], [o.L, o.B]]), { fill: c.muted, 'fill-opacity': 0.2 }); el('ellipse', { cx: ax.X(3.15), cy: ax.Y(50), rx: ax.X(3.7) - ax.X(3.15), ry: ax.Y(50) - ax.Y(66), fill: AMBER, 'fill-opacity': 0.25 }, g); txt(svg, ax.X(3.15), ax.Y(62), 'speech', { size: fs(10), fill: AMBER, weight: 700 }); poly(g, P0, ax.X, ax.Y, { stroke: c.muted, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }); poly(g, P, ax.X, ax.Y, { stroke: BLUE, 'stroke-width': 2.6 }); txt(svg, ax.X(2.1), ax.Y(4), 'not heard', { size: fs(10), fill: c.ink2 }); var th = quiet(F()) + loss(Math.log10(F())), y = l > th; dot(svg, ax.X(Math.log10(F())), ax.Y(l), 8, y ? GREEN : RED, c.surface);
+      out.innerHTML = hz(F()) + ' at ' + l + ' dB: ' + (y ? '<strong>audible</strong>, ' + Math.round(l - th) + ' dB above the threshold.' : '<strong>not audible</strong>, ' + Math.max(1, Math.round(th - l)) + ' dB too quiet.') + '<br>' + (age > 60 ? 'At ' + age + ' the high consonants s, f and t slip away. One hears that somebody is speaking but does not understand.' : age > 35 ? 'The loss begins at the high tones.' : 'A young, healthy ear.') + NOTE + 'Dashed: young people. The loss with age follows median values of an international standard for men, extended to the highest tones. Individual ears differ widely.</span>';
+    }
+    live(draw);
+  });
+
+  /* Figure: mask */
+  mk('fig-sm7-mask', function (q) {
+    var L = 75, s = 53, l = 35, w = div('', q), ctr = div('fig-controls', q); function F() { return 125 * Math.pow(2, s / 12 - 1 / 12 + 0); } sld(ctr, 'sm7-L', 'Loud tone', 40, 90, 1, L, 'dB', function (v) { L = v; draw(); }); sld(ctr, 'sm7-ms', 'Pitch of the quiet tone', 0, 72, 1, s - 12, '', function (v) { s = v + 12; draw(); }); sld(ctr, 'sm7-ml', 'Quiet tone', 0, 90, 1, l, 'dB', function (v) { l = v; draw(); }); acts(ctr, ['▶ Both', '▶ Loud alone', '▶ Quiet alone', 'Stop'], function (i) { if (i === 3) return hush(); var m = Math.max(L, l), A = 0.8 * Math.pow(10, (L - m) / 20), B = 0.8 * Math.pow(10, (l - m) / 20); play(function (t) { var on = Math.floor(t / 0.35) % 2; return (i !== 2 ? A * Math.sin(2 * Math.PI * 1000 * t) : 0) + (i !== 1 && on ? B * Math.sin(2 * Math.PI * F() * t) * Math.sin(Math.PI * (t % 0.35) / 0.35) : 0); }, 2.8); }); var out = readout(q);
+    function bark(f) { return 13 * Math.atan(0.00076 * f) + 3.5 * Math.atan(Math.pow(f / 7500, 2)); }
+    function thr(f) { var z = bark(f) - bark(1000) + 0.474, sp = 15.81 + 7.5 * z - 17.5 * Math.sqrt(1 + z * z); return Math.max(quiet(f), L - 14 + sp + (z > 0 ? Math.max(0, L - 60) * 0.12 * Math.min(4, z) : 0)); }
+    function draw() {
+      setVal(ctr, 'sm7-ms', hz(F())); var c = C(), S = newSVG(w, q, 280, 'Masking by a loud tone'), svg = S.svg, fs = S.fs, o = wide({ L: 46, R: S.W - 14, T: 14, B: 230, x0: 2, x1: 4.1, y0: -10, y1: 95, xl: 'hertz', yl: 'level, dB' }, S.W, 820, 46), ax = axes(svg, c, fs, ext(o, { xt: fT().filter(function (t) { return t[0] >= 2 && t[0] <= 4.1; }), yt: niceTicks(0, 90, 5) })), g = clipO(svg, o), P = [], Q = [], i; for (i = 0; i <= 300; i++) { var x = 2 + 2.1 * i / 300; P.push([x, thr(Math.pow(10, x))]); Q.push([x, quiet(Math.pow(10, x))]); } shape(g, P.map(function (p) { return [ax.X(p[0]), ax.Y(p[1])]; }).concat([[o.R, o.B], [o.L, o.B]]), { fill: RED, 'fill-opacity': 0.15 }); poly(g, P, ax.X, ax.Y, { stroke: RED, 'stroke-width': 2.2 }); poly(g, Q, ax.X, ax.Y, { stroke: c.muted, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }); line(svg, ax.X(3), o.B, ax.X(3), ax.Y(L), AMBER, 5); var f = F(), th = thr(f), y = l > th; line(svg, ax.X(Math.log10(f)), o.B, ax.X(Math.log10(f)), ax.Y(l), y ? GREEN : c.muted, 5); dot(svg, ax.X(Math.log10(f)), ax.Y(l), 6, y ? GREEN : c.muted, c.surface);
+      out.innerHTML = 'The quiet tone of ' + hz(f) + ' is <strong>' + (y ? 'audible' : 'hidden') + '</strong>. ' + (l <= quiet(f) ? 'It would be too quiet even alone.' : y ? '' : 'Alone one would hear it.') + '<br>To be heard it needs ' + Math.round(th) + ' dB here. An MP3 file would ' + (y ? 'keep it.' : 'leave it out.') + NOTE + 'Orange: loud tone of 1,000 Hz. Red area: what it hides. Dashed: the threshold in silence. A simplified model of the kind used in music files. In the sound, the quiet tone comes and goes.</span>';
+    }
+    live(draw);
+  });
+
+  /* Figure: where */
+  mk('fig-sm7-where', function (q) {
+    var a = 40, w = div('', q), ctr = div('fig-controls', q); sld(ctr, 'sm7-an', 'Direction', -90, 90, 5, a, '° (right is positive)', function (v) { a = v; draw(); }); acts(ctr, ['▶ Rattle', '▶ Walk past', 'Stop'], function (i) { if (i === 2) { hush(); cancelAnimationFrame(RAF); return; } if (i === 0) return snd(function () { return a; }, 1.6); snd(function (t) { return -90 + 180 * t / 5; }, 5); motion(5, function (t) { a = Math.round(-90 + 180 * t / 5); setR(ctr, 'sm7-an', a); setVal(ctr, 'sm7-an', a + ' ° (right is positive)'); draw(); }); }); var out = readout(q);
+    function itd(g) { var r = Math.abs(g) * Math.PI / 180; return (g < 0 ? -1 : 1) * 0.0875 / 343 * (r + Math.sin(r)); }
+    function snd(g, sec) { var r = warm(9), Z = [], y = 0, i; for (i = 0; i < 4800; i++) { y += 0.6 * ((2 * r() - 1) - y); Z.push(y); } function src(t) { if (t < 0) return 0; var u = t % 0.13; if (u > 0.05) return 0; var x = u * 48000, k = Math.floor(x); return (Z[k] + (x - k) * (Z[k + 1] - Z[k])) * Math.exp(-u / 0.012) * 1.3; } var ear = function (sg) { return function (t) { var b = g(t), d = itd(b) * sg, far = Math.max(0, -Math.sin(b * Math.PI / 180) * sg); return src(t - Math.max(0, -d) - 0.002) * (1 - 0.6 * far); }; }; play(ear(-1), sec, ear(1)); }
+    function draw() {
+      var c = C(), S = newSVG(w, q, 270, 'A head seen from above and a source of sound'), svg = S.svg, fs = S.fs, cx = S.W / 2, cy = 196, R = 34, th = a * Math.PI / 180, sx = cx + 150 * Math.sin(th), sy = cy - 150 * Math.cos(th), i; for (i = 1; i <= 7; i++) el('circle', { cx: sx, cy: sy, r: i * 24, fill: 'none', stroke: TEAL, 'stroke-opacity': 0.5 - i * 0.055, 'stroke-width': 1.4 }, svg); el('circle', { cx: cx, cy: cy, r: R, fill: '#e7c9a9', stroke: c.ink2, 'stroke-width': 2 }, svg); shape(svg, [[cx - 7, cy - R + 1], [cx + 7, cy - R + 1], [cx, cy - R - 11]], { fill: '#e7c9a9', stroke: c.ink2 }); dot(svg, cx - R, cy, 6, a < 0 ? RED : BLUE, c.surface); dot(svg, cx + R, cy, 6, a > 0 ? RED : BLUE, c.surface); dot(svg, sx, sy, 10, AMBER, c.surface); line(svg, sx, sy, cx + (a >= 0 ? R : -R), cy, RED, 1.8);
+      var s2 = a >= 0 ? -1 : 1, g0 = Math.PI / 2 - Math.PI / 2, P = [[sx, sy]], k, e0 = th, e1 = s2 * Math.PI / 2; for (k = 0; k <= 20; k++) { var u = e0 + (0 - e0) * 0 + (e1 - e0) * k / 20; if (Math.abs(u - e0) < Math.PI / 2 - 0.22) continue; P.push([cx + R * Math.sin(u), cy - R * Math.cos(u)]); } polyline(svg, P, { stroke: BLUE, 'stroke-width': 1.8 }); var t = itd(a) * 1e6; txt(svg, cx - 62, cy + 40, 'left', { size: fs(10), fill: c.ink2 }); txt(svg, cx + 62, cy + 40, 'right', { size: fs(10), fill: c.ink2 });
+      out.innerHTML = a === 0 ? 'Straight ahead: both ears hear it at the <strong>same time</strong>. From behind it would be exactly the same.' : 'The ' + (a > 0 ? 'left' : 'right') + ' ear hears it <strong>' + Math.abs(t).toFixed(0) + ' millionths of a second</strong> later, a detour of ' + (Math.abs(t) * 0.0343).toFixed(1) + ' cm.<br>Sound arriving at ' + (180 - Math.abs(a)) + '° behind the ' + (a > 0 ? 'right' : 'left') + ' shoulder would give the same difference.'; out.innerHTML += NOTE + 'Works only with headphones, worn the right way round. The head is taken as a ball.</span>';
+    }
+    live(draw);
+  });
+
+  quiz([
+    ['What are eardrum and small bones good for?', 'They raise the pressure so that sound enters the liquid', 'They protect against dust', 'They make sound slower', 'They store sound', 'Otherwise nearly everything would bounce off.'],
+    ['Where in the cochlea do high tones peak?', 'Near the entrance', 'At the far end', 'Everywhere at once', 'In the middle only', 'There the membrane is narrow and stiff.'],
+    ['What do the outer hair cells do?', 'They amplify quiet sounds', 'They keep dust out', 'They report everything to the brain', 'Nothing', 'They stretch and shrink in time with the sound.'],
+    ['How are newborns’ ears tested?', 'By listening for the echo from the inner ear', 'By asking the parents', 'With an X-ray', 'Not at all', 'A healthy ear answers a click with a sound.'],
+    ['At which frequencies do we hear best?', 'Between 2,000 and 5,000 Hz', 'Below 100 Hz', 'Above 15,000 Hz', 'All alike', 'Babies’ cries and consonants lie there.'],
+    ['Which tones does a loud tone hide most?', 'Higher ones close to it', 'Much lower ones', 'All alike', 'None', 'Its wave has to pass their places.'],
+    ['What does an MP3 file leave out?', 'Tones that are masked', 'Every second note', 'The voice', 'All bass', 'So a tenth of the data is enough.'],
+    ['How do we notice that a deep sound comes from the right?', 'It arrives earlier at the right ear', 'It is higher', 'The right ear is larger', 'By smell', 'Differences of 10 to 20 millionths of a second are enough.'],
+    ['Why are front and back easily confused?', 'The difference between the ears is the same', 'We do not hear anything from behind', 'The ears are too small', 'They are never confused', 'The folds of the outer ear and turning the head help.'],
+    ['What happens to dead hair cells in people?', 'They are not replaced', 'They grow back in a week', 'They move', 'They become nerve cells', 'That is why noise damage is permanent.']
+  ]);
