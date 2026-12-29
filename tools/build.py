@@ -326,6 +326,12 @@ SERIES = {
         "label": "Solving Physics Part",
         "lede": "A ten-part series on how a computer solves physics: rounding, small steps, orbits, stiff equations, grids, a million unknowns, finite elements, dice, atoms in a box, and how to tell whether a simulation can be trusted. Every part has interactive figures, worked problems and checked references.",
     },
+    "money-risk-and-time-series": {
+        "title": "Money, Risk and Time: The Mathematics of Finance",
+        "parts": 10,
+        "label": "Finance Part",
+        "lede": "A ten-part series on the mathematics behind money: interest, loans, bonds, shares, random prices, spreading risk, the size of a bet, options, crises and the question whether anyone can beat the market. It explains how things work and gives no investment advice. Every part has interactive figures, worked problems and checked references.",
+    },
     "semiconductors-and-electronics-series": {
         "title": "Semiconductors and Electronics",
         "parts": 10,
@@ -914,6 +920,9 @@ def build_site(root_dir, check_mode=False):
         elif subj == "Electronics & Computing" and any((x.get("series") or {}).get("id") == "from-switch-to-supercomputer" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "From Switch to Supercomputer: a fourteen-part series on electronics, from logic gates and Boolean algebra through semiconductor physics, diodes and transistors to CMOS chips, processors and GPUs, with interactive figures and worked problems."
+        elif subj == "Finance & Economics" and any((x.get("series") or {}).get("id") == "money-risk-and-time-series" for x in posts):
+            eyebrow = "Subject Archive • Series"
+            lede = "Money, Risk and Time: a ten-part series on the mathematics of finance, from interest and loans to random prices, options, bank runs and the question whether anyone can beat the market."
         posts.sort(key=reading_order)
         shelves, summary = render_subject_shelves(subj, posts, series_map_all)
         if shelves is None:

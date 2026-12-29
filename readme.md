@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Money, Risk and Time: The Mathematics of Finance* (subject: Finance & Economics)
+Ten parts on the mathematics behind money. The series explains how things work and gives no investment advice; all prices in the figures are invented:
+- **Part 1: [Money Now or Money Later](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/money-now-or-later.html)**: interest on interest, the value today of money in the future, and rising prices. A figure of savings over the years.
+- **Part 2: [The True Cost of a Loan](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-true-cost-of-a-loan.html)**: how an instalment is split, what early repayment saves and how a rate can hide its true size. A loan you repay early.
+- **Part 3: [Lending to a Government](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/lending-to-a-government.html)**: why bond prices fall when interest rates rise, duration as a point of balance, and the price of default. A seesaw of payments.
+- **Part 4: [What Is a Company Worth?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-is-a-company-worth.html)**: the list of orders, all future dividends in one number, and what a high price assumes. A market with moods.
+- **Part 5: [The Drunkard’s Walk of Prices](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-drunkards-walk-of-prices.html)**: Bachelier, the square root of time, and the wild days that the bell curve forgets. Random walks beside fat tails.
+- **Part 6: [Don’t Put All Your Eggs in One Basket](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/eggs-in-many-baskets.html)**: correlation, the risk that remains, and why it all falls together in a crisis. A portfolio you mix yourself.
+- **Part 7: [How Much to Bet](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-much-to-bet.html)**: the coin that is on your side and still ruins you, and the Kelly rule. A betting game with real temptation.
+- **Part 8: [The Right to Buy](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-right-to-buy.html)**: calls and puts, a price without probabilities, and the equation of heat. An option you hedge step by step.
+- **Part 9: [When Everyone Runs](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-everyone-runs.html)**: bank runs, borrowed money, forced sales and bubbles. A bank run you try to stop.
+- **Part 10: [Can You Beat the Market?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/can-you-beat-the-market.html)**: fees, luck and skill, forgotten losers, and rules that only worked in the past. A thousand coin-tossing star managers.
+
 ### New Series: *Semiconductors and Electronics* (subject: Science)
 A ten-part series on electronics from the crystal up, with interactive figures and worked problems in every part:
 - **Part 1: [A Material You Can Tune](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-material-you-can-tune.html)**: doping, warmth and why silicon conducts just as much as one likes

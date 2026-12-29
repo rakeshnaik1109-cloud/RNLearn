@@ -21549,5 +21549,204 @@ window.RNLEARN_GLOSSARY = [
   [
    "ensemble forecasts"
   ]
+ ],
+ [
+  "Compound interest",
+  "Interest that is paid on earlier interest as well. The money is multiplied by the same factor each year.",
+  []
+ ],
+ [
+  "Present value",
+  "What a later payment is worth today: the amount one would have to invest now to have it then.",
+  [
+   "present values"
+  ]
+ ],
+ [
+  "Internal rate of return",
+  "The interest rate at which a series of payments is worth exactly what it costs.",
+  []
+ ],
+ [
+  "Annual percentage rate",
+  "The true yearly cost of a loan, with fees, worked out from the dates of all payments.",
+  [
+   "annual percentage rates"
+  ]
+ ],
+ [
+  "Flat rate",
+  "A rate charged on the whole original loan although part of it has been paid back. The true rate is almost twice as high.",
+  [
+   "flat rates"
+  ]
+ ],
+ [
+  "Government bond",
+  "A loan to a state in the form of a paper that can be sold. It pays interest and, at the end, the amount printed on it.",
+  [
+   "government bonds"
+  ]
+ ],
+ [
+  "Bond duration",
+  "The average waiting time for the payments of a bond, weighted by their present values. It also tells how strongly the price reacts to the interest rate.",
+  []
+ ],
+ [
+  "Credit spread",
+  "The extra interest a doubtful borrower has to pay over a safe one.",
+  [
+   "credit spreads"
+  ]
+ ],
+ [
+  "Dividend",
+  "The part of a company’s profit that is paid out to the owners of its shares.",
+  [
+   "dividends"
+  ]
+ ],
+ [
+  "Order book",
+  "The list of all bids to buy and offers to sell that are waiting on a market.",
+  [
+   "order books"
+  ]
+ ],
+ [
+  "Dividend discount model",
+  "The rule that a share is worth the sum of its future dividends, each discounted to today.",
+  []
+ ],
+ [
+  "Volatility",
+  "The usual size of the ups and downs of a price, given for one year.",
+  []
+ ],
+ [
+  "Fat tails",
+  "A distribution in which extreme values are far more frequent than the bell curve allows.",
+  [
+   "fat tail",
+   "fat-tailed"
+  ]
+ ],
+ [
+  "Efficient market",
+  "A market in which prices already contain everything that is known, so that nobody can count on beating it.",
+  [
+   "efficient markets"
+  ]
+ ],
+ [
+  "Diversification",
+  "Spreading money over things that do not all fall at the same time, so that part of the risk cancels out.",
+  []
+ ],
+ [
+  "Efficient portfolio",
+  "A mixture of investments that offers the highest expected gain for its amount of swing.",
+  [
+   "efficient portfolios"
+  ]
+ ],
+ [
+  "Market risk",
+  "The part of the ups and downs that all shares have in common and that cannot be spread away.",
+  []
+ ],
+ [
+  "Kelly criterion",
+  "The rule for the stake with which money grows fastest in the long run: advantage divided by odds.",
+  [
+   "Kelly’s rule",
+   "Kelly stake"
+  ]
+ ],
+ [
+  "Drawdown",
+  "The fall of a fortune from its highest point so far.",
+  [
+   "drawdowns"
+  ]
+ ],
+ [
+  "Call option",
+  "The right, but not the duty, to buy something at a price agreed today.",
+  [
+   "call options"
+  ]
+ ],
+ [
+  "Put option",
+  "The right, but not the duty, to sell something at a price agreed today.",
+  [
+   "put options"
+  ]
+ ],
+ [
+  "Strike price",
+  "The price agreed in an option at which one may buy or sell.",
+  [
+   "strike prices"
+  ]
+ ],
+ [
+  "Delta hedging",
+  "Holding a changing number of shares so that their gains and losses cancel those of an option.",
+  []
+ ],
+ [
+  "Black–Scholes formula",
+  "The price of an option from the price of the share, the strike price, the time left, the interest rate and the volatility.",
+  [
+   "Black–Scholes"
+  ]
+ ],
+ [
+  "Bank run",
+  "A rush of customers to withdraw their money because they fear that others will do so first.",
+  [
+   "bank runs"
+  ]
+ ],
+ [
+  "Deposit insurance",
+  "A guarantee, usually by the state, that savers get their money back if a bank fails.",
+  []
+ ],
+ [
+  "Fire sale",
+  "A sale in a hurry, at a price far below the value.",
+  [
+   "fire sales"
+  ]
+ ],
+ [
+  "Speculative bubble",
+  "A rise of prices far above the value, fed by the expectation of further rises.",
+  [
+   "speculative bubbles"
+  ]
+ ],
+ [
+  "Index fund",
+  "A fund that simply buys all the shares of a list in proportion, without choosing.",
+  [
+   "index funds"
+  ]
+ ],
+ [
+  "Survivorship bias",
+  "The error of looking only at what is left over and forgetting what has disappeared.",
+  []
+ ],
+ [
+  "Backtest",
+  "A test of how a rule would have done in the past.",
+  [
+   "backtests"
+  ]
  ]
 ];
