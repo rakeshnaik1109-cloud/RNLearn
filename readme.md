@@ -510,6 +510,19 @@ Ten parts on how light, ions and nuclei tell what things are made of, with four 
 - **Part 9: [Electrons Knocked Loose](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/electrons-knocked-loose.html)**: A survey of a surface, the bonds of carbon, a thin skin of oxide and a portrait under a painting.
 - **Part 10: [Reading Distant Worlds](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/reading-distant-worlds.html)**: A trembling star, the air of a planet, light fading between mirrors and a gas plume seen from space.
 
+### New Series: *Solving Physics on a Computer* (subject: Science)
+A ten-part series on how physics is solved on a computer, and when to believe the result:
+- **Part 1: [Numbers That Almost Fit](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/numbers-that-almost-fit.html)**: floating-point numbers, rounding and cancellation
+- **Part 2: [One Step at a Time](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/one-step-at-a-time.html)**: Euler, Runge–Kutta and steps that steer themselves
+- **Part 3: [Orbits That Last](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/orbits-that-last.html)**: the leapfrog and other symplectic methods
+- **Part 4: [The Impatient Equation](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-impatient-equation.html)**: stiffness and implicit methods
+- **Part 5: [The World on a Grid](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-world-on-a-grid.html)**: heat, waves, weather and the speed limit of grids
+- **Part 6: [A Million Unknowns](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-million-unknowns.html)**: relaxation, conjugate gradients and multigrid
+- **Part 7: [Pieces That Fit](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pieces-that-fit.html)**: finite elements, stress at a hole and beams that lock
+- **Part 8: [Answers from Dice](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/answers-from-dice.html)**: Monte Carlo, many dimensions and rare events
+- **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
+- **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
+
 ### New Series: *Semiconductors and Electronics* (subject: Science)
 A ten-part series on electronics from the crystal up, with interactive figures and worked problems in every part:
 - **Part 1: [A Material You Can Tune](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-material-you-can-tune.html)**: doping, warmth and why silicon conducts just as much as one likes

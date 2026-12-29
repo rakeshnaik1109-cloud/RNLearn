@@ -4536,7 +4536,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Curse of dimensionality",
-  "The problems that arise as the number of features grows: data become sparse and distances lose meaning.",
+  "The number of points of a grid grows so fast with the number of dimensions that it soon becomes useless.",
   []
  ],
  [
@@ -12188,7 +12188,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Iterative method",
-  "A method that improves an approximate solution step by step, such as Jacobi or Gauss–Seidel iteration, instead of solving exactly in one pass.",
+  "A way of solving equations by improving a guess again and again.",
   [
    "iterative methods"
   ]
@@ -14889,7 +14889,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Richardson extrapolation",
-  "Combining results at two resolutions, using the known order of the method, to estimate the answer at zero cell size.",
+  "Estimating from results with coarse and fine steps what would come out with infinitely fine ones.",
   []
  ],
  [
@@ -21389,6 +21389,165 @@ window.RNLEARN_GLOSSARY = [
   "Finding traces of gas from how quickly light fades between two very good mirrors.",
   [
    "cavity ring-down"
+  ]
+ ],
+ [
+  "Floating-point number",
+  "A number stored as a fixed count of digits and a power, so that both tiny and huge values fit. Most are slightly rounded.",
+  [
+   "floating-point numbers"
+  ]
+ ],
+ [
+  "Rounding error",
+  "The small difference between a number and the nearest one that the computer can store.",
+  [
+   "rounding errors"
+  ]
+ ],
+ [
+  "Cancellation",
+  "The loss of good digits when two nearly equal numbers are subtracted.",
+  []
+ ],
+ [
+  "Order of a method",
+  "How quickly the error falls when the step is shortened. At order four, half the step gives a sixteenth of the error.",
+  []
+ ],
+ [
+  "Adaptive step size",
+  "A step length that the program chooses itself, by estimating its error at each step.",
+  [
+   "adaptive steps"
+  ]
+ ],
+ [
+  "Shooting method",
+  "Finding the right start for a desired end by trying, comparing and correcting.",
+  []
+ ],
+ [
+  "Symplectic integrator",
+  "A step method for motion that preserves areas in the space of places and speeds. Its energy trembles but does not drift.",
+  [
+   "symplectic integrators",
+   "symplectic"
+  ]
+ ],
+ [
+  "Leapfrog method",
+  "A simple method for motion: half a push, a move, half a push. Also called the Verlet method.",
+  [
+   "leapfrog",
+   "Verlet method"
+  ]
+ ],
+ [
+  "Stiff equation",
+  "An equation in which something very fast is linked with something slow. Ordinary methods must then take tiny steps although the solution is smooth.",
+  [
+   "stiff equations"
+  ]
+ ],
+ [
+  "Implicit method",
+  "A step method that asks for the arrow at the end of the step. An equation has to be solved, but long steps stay stable.",
+  [
+   "implicit methods"
+  ]
+ ],
+ [
+  "Numerical stability",
+  "The property of a method that small errors do not grow from step to step.",
+  []
+ ],
+ [
+  "Finite difference method",
+  "Solving equations of physics on a grid by replacing slopes with differences between neighbouring points.",
+  [
+   "finite differences"
+  ]
+ ],
+ [
+  "Numerical diffusion",
+  "Blurring that comes from the grid and the method, not from nature.",
+  []
+ ],
+ [
+  "Parametrisation",
+  "A rule of thumb for things that are smaller than the cells of a model, such as single clouds.",
+  [
+   "parametrisations"
+  ]
+ ],
+ [
+  "Conjugate gradient method",
+  "A way down to the lowest point of a landscape in which no step spoils what earlier ones achieved. Used for very large sets of equations.",
+  [
+   "conjugate gradients"
+  ]
+ ],
+ [
+  "Multigrid method",
+  "Solving equations on a staircase of finer and coarser grids, so that every error is short on one of them.",
+  [
+   "multigrid"
+  ]
+ ],
+ [
+  "Mesh",
+  "The division of a body into small pieces for a calculation.",
+  [
+   "meshes"
+  ]
+ ],
+ [
+  "Stress concentration",
+  "The crowding of forces at a hole, notch or corner. At a small round hole the stress is three times as high.",
+  [
+   "stress concentrations"
+  ]
+ ],
+ [
+  "Pseudorandom numbers",
+  "Numbers calculated by a fixed rule that look as if they came from dice.",
+  [
+   "pseudorandom number"
+  ]
+ ],
+ [
+  "Molecular dynamics",
+  "Simulating matter by moving all atoms in tiny steps with Newton’s law.",
+  []
+ ],
+ [
+  "Lennard-Jones potential",
+  "A simple formula for the energy of two atoms: strong repulsion up close, weak attraction further out.",
+  []
+ ],
+ [
+  "Periodic boundary",
+  "A trick to avoid walls: whatever leaves the box on one side comes in on the other.",
+  [
+   "periodic boundaries"
+  ]
+ ],
+ [
+  "Verification",
+  "Testing whether a program solves its equations correctly.",
+  []
+ ],
+ [
+  "Validation",
+  "Testing against measurements whether the equations describe reality.",
+  []
+ ],
+ [
+  "Ensemble forecast",
+  "Many forecasts with slightly different beginnings. Their spread shows how certain the forecast is.",
+  [
+   "ensemble forecasts"
   ]
  ]
 ];

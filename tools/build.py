@@ -320,6 +320,12 @@ SERIES = {
         "label": "Spectroscopy Part",
         "lede": "A ten-part series on how light, ions and nuclei tell what the world is made of: dark lines in sunlight, prisms and gratings, colour and concentration, infrared, Fourier transforms, fluorescence, magnetic resonance, mass spectrometry, X-rays and the air of distant planets. Every part has interactive figures, worked problems and checked references.",
     },
+    "solving-physics-series": {
+        "title": "Solving Physics on a Computer",
+        "parts": 10,
+        "label": "Solving Physics Part",
+        "lede": "A ten-part series on how a computer solves physics: rounding, small steps, orbits, stiff equations, grids, a million unknowns, finite elements, dice, atoms in a box, and how to tell whether a simulation can be trusted. Every part has interactive figures, worked problems and checked references.",
+    },
     "semiconductors-and-electronics-series": {
         "title": "Semiconductors and Electronics",
         "parts": 10,
@@ -873,6 +879,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Plasmonics: a ten-part series on light and metal at the nanoscale, from ruby glass and hot spots to test strips, metamaterials and flat lenses."
             if any((x.get("series") or {}).get("id") == "spectroscopy-series" for x in posts):
                 lede += " Spectroscopy: a ten-part series on reading light, from coloured flames and the lines of the Sun to MRI, the weight of proteins, hidden paintings and distant planets."
+            if any((x.get("series") or {}).get("id") == "solving-physics-series" for x in posts):
+                lede += " Solving Physics on a Computer: a ten-part series, from rounding errors and time steps to finite elements, Monte Carlo and molecular dynamics."
             if any((x.get("series") or {}).get("id") == "semiconductors-and-electronics-series" for x in posts):
                 lede += " Semiconductors and Electronics: a ten-part series from a tunable crystal to amplifiers, clocks, chargers and cameras that count electrons."
             if any((x.get("series") or {}).get("id") == "relativity-series" for x in posts):
