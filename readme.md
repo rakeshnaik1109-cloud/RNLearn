@@ -549,6 +549,20 @@ Ten parts on sound, from a vibrating string to a concert hall. Many figures can 
 - **Part 9: [Rooms and Echoes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/rooms-and-echoes.html)**: reverberation, whispering galleries and the notes of a bathroom. A hall you furnish and listen to.
 - **Part 10: [Fighting Sound with Sound](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fighting-sound-with-sound.html)**: anti-noise, the sonar of bats and medical ultrasound. A beam steered only by time.
 
+### New Series: *How Screens Make Pictures: The Science of Displays* (subject: Electronics & Computing)
+Eleven parts on how TV and phone screens make pictures and how they evolved, from the cathode-ray tube to OLED and microLED, with interactive figures and worked problems in every part:
+- **Part 1: [Fooling the Eye](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fooling-the-eye.html)**: light, three kinds of cone, metamers, the chromaticity diagram and subpixels. A light the eye cannot tell from a screen’s mix.
+- **Part 2: [The Cathode-Ray Tube](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-cathode-ray-tube.html)**: electron guns, magnetic steering, the raster, the shadow mask and the Trinitron. A beam you can steer.
+- **Part 3: [Pictures Through the Air](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pictures-through-the-air.html)**: lines and bandwidth, interlace, compatible colour, gamma and compression. Colour you can blur while the brightness stays sharp.
+- **Part 4: [Plasma: A Million Tiny Neon Lamps](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/plasma-tiny-neon-lamps.html)**: Paschen’s law, wall-charge memory, xenon and phosphors, subfields and false contours. A cell that remembers.
+- **Part 5: [Crystals That Flow](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/crystals-that-flow.html)**: Reinitzer’s two melting points, polarisers, birefringence, the twisted nematic cell and its threshold. Colours from a delay.
+- **Part 6: [The Active Matrix](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-active-matrix.html)**: the Alt–Pleshko limit, thin-film transistors, mother glass, IPS and VA, and the light budget. Panels cut from one sheet.
+- **Part 7: [Backlights and Quantum Dots](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/backlights-and-quantum-dots.html)**: white LEDs, backlight spectra and gamut, quantum dots and local dimming. A quantum dot you can resize.
+- **Part 8: [Pixels That Make Their Own Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pixels-that-make-their-own-light.html)**: spin statistics, phosphorescence, pixel circuits, subpixel layouts and burn-in. Where the excitons go.
+- **Part 9: [The Screen in Your Pocket](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-screen-in-your-pocket.html)**: capacitive touch, pixels per degree, sunlight and contrast, low-power panels and bending glass. A finger on the touch grid.
+- **Part 10: [Motion, Brightness and HDR](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/motion-brightness-and-hdr.html)**: hold blur, 3:2 pulldown, PWM flicker, nits and the PQ curve of HDR. Blur from holding still.
+- **Part 11: [MicroLED, E-Paper and Beyond](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/microled-paper-and-beyond.html)**: e-paper, microLEDs and their edges, mass transfer and the vergence–accommodation conflict. Ink that moves in a capsule.
+
 ### New Series: *Money, Risk and Time: The Mathematics of Finance* (subject: Finance & Economics)
 Ten parts on the mathematics behind money. The series explains how things work and gives no investment advice; all prices in the figures are invented:
 - **Part 1: [Money Now or Money Later](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/money-now-or-later.html)**: interest on interest, the value today of money in the future, and rising prices. A figure of savings over the years.

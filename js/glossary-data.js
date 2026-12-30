@@ -22010,5 +22010,353 @@ window.RNLEARN_GLOSSARY = [
   "Deferred acceptance",
   "A method in which one side asks in order of preference and the other keeps the best request only provisionally.",
   []
+ ],
+ [
+  "Trichromacy",
+  "Seeing colour with three kinds of cone, so that every colour can be matched by a mix of three primaries.",
+  [
+   "trichromatic"
+  ]
+ ],
+ [
+  "Metamer",
+  "One of two lights that look exactly alike although their spectra differ, because they excite the three kinds of cone equally.",
+  [
+   "metamers",
+   "metamerism"
+  ]
+ ],
+ [
+  "Chromaticity diagram",
+  "The CIE map of colour without brightness, a horseshoe with the pure spectral colours on its curved edge and white in the middle.",
+  [
+   "chromaticity diagrams"
+  ]
+ ],
+ [
+  "Colour gamut",
+  "The range of colours a screen or standard can show, drawn as the triangle between its primaries on the chromaticity diagram.",
+  [
+   "gamut",
+   "gamuts"
+  ]
+ ],
+ [
+  "Subpixel",
+  "One of the red, green or blue light spots that together make a pixel of a screen.",
+  [
+   "subpixels"
+  ]
+ ],
+ [
+  "Cathode-ray tube",
+  "A vacuum tube in which a beam of electrons, steered by magnetic or electric fields, draws a picture on a phosphor screen.",
+  [
+   "CRT",
+   "CRTs",
+   "cathode-ray tubes"
+  ]
+ ],
+ [
+  "Raster scan",
+  "Drawing a picture line by line, from top to bottom, with a moving spot, as a CRT does.",
+  [
+   "raster"
+  ]
+ ],
+ [
+  "Shadow mask",
+  "A metal sheet with small holes just behind a colour CRT screen, which lets each of three electron beams hit only its own colour of phosphor.",
+  [
+   "shadow masks"
+  ]
+ ],
+ [
+  "Thermionic emission",
+  "The escape of electrons from a hot metal surface.",
+  []
+ ],
+ [
+  "Degaussing",
+  "Removing the stray magnetism of a CRT mask with a coil that is switched on briefly and dies away.",
+  []
+ ],
+ [
+  "Interlacing",
+  "Drawing a video picture in two passes, first the odd lines and then the even ones, so that the screen is refreshed twice as often for the same signal.",
+  [
+   "interlace",
+   "interlaced"
+  ]
+ ],
+ [
+  "Luma",
+  "The brightness part of a video signal, a weighted sum of red, green and blue: Y = 0.299 R + 0.587 G + 0.114 B in standard TV.",
+  []
+ ],
+ [
+  "Chroma subsampling",
+  "Storing the colour parts of a video at fewer points than the brightness, as in 4:2:0, because the eye sees fine detail mainly in brightness.",
+  [
+   "4:2:0"
+  ]
+ ],
+ [
+  "Gamma correction",
+  "Bending a video signal with a power curve so that code values are spent evenly for the eye; the screen applies the inverse curve.",
+  [
+   "gamma"
+  ]
+ ],
+ [
+  "Plasma display",
+  "A flat screen made of many tiny gas-discharge cells, each of which makes ultraviolet light that a phosphor turns into red, green or blue.",
+  [
+   "plasma displays",
+   "plasma display panel",
+   "PDP"
+  ]
+ ],
+ [
+  "Paschen’s law",
+  "The rule that the voltage at which a gas breaks down depends on the product of its pressure and the gap between the electrodes, with a minimum in between.",
+  [
+   "Paschen's law"
+  ]
+ ],
+ [
+  "Wall charge",
+  "Charge collected on the glass over the electrodes of a plasma cell, which helps the next discharge and gives the cell a memory.",
+  [
+   "wall charges"
+  ]
+ ],
+ [
+  "Subfield",
+  "One of several short periods into which a frame is divided, in which an on–off pixel flashes a set number of times so that shades of grey can be built up.",
+  [
+   "subfields"
+  ]
+ ],
+ [
+  "False contour",
+  "A bright or dark line that appears at a moving edge on a display that builds shades from subfields.",
+  [
+   "false contours"
+  ]
+ ],
+ [
+  "Nematic phase",
+  "A liquid-crystal phase in which the molecules move freely like a liquid but tend to point in the same direction.",
+  [
+   "nematic"
+  ]
+ ],
+ [
+  "Twisted nematic cell",
+  "A liquid-crystal cell in which the molecules turn through 90 degrees from one plate to the other, guiding the polarisation of light until a voltage untwists them.",
+  [
+   "twisted nematic",
+   "TN cell",
+   "TN"
+  ]
+ ],
+ [
+  "Fréedericksz transition",
+  "The sudden start of reorientation of liquid-crystal molecules when the voltage across a cell exceeds a threshold.",
+  [
+   "threshold voltage"
+  ]
+ ],
+ [
+  "Active matrix",
+  "A way of driving a display in which every pixel has its own transistor switch and capacitor, so it holds its signal for a whole frame.",
+  [
+   "active-matrix"
+  ]
+ ],
+ [
+  "Passive matrix",
+  "A display driven only by a grid of row and column wires, without a switch at each pixel.",
+  [
+   "passive-matrix"
+  ]
+ ],
+ [
+  "Thin-film transistor",
+  "A transistor made from a semiconductor film less than a micrometre thick deposited on glass or plastic, used at every pixel of an active-matrix display.",
+  [
+   "thin-film transistors",
+   "TFT",
+   "TFTs"
+  ]
+ ],
+ [
+  "In-plane switching",
+  "An LCD mode in which the liquid-crystal molecules turn within the plane of the screen, giving wide viewing angles.",
+  [
+   "IPS"
+  ]
+ ],
+ [
+  "Mother glass",
+  "The large glass sheet on which the transistors and filters of many display panels are made at once before it is cut up.",
+  []
+ ],
+ [
+  "Quantum confinement",
+  "The rise in the energy of electrons and holes squeezed into a crystal only a few nanometres across, which makes small quantum dots glow bluer than large ones.",
+  []
+ ],
+ [
+  "Local dimming",
+  "Dimming the parts of an LCD backlight that lie behind dark areas of the picture, to make black darker.",
+  [
+   "local-dimming"
+  ]
+ ],
+ [
+  "Mini-LED",
+  "An LED a few hundred micrometres across, used in large numbers in LCD backlights with many dimming zones.",
+  [
+   "mini-LEDs",
+   "mini-LED backlight"
+  ]
+ ],
+ [
+  "White LED",
+  "A blue LED covered with a phosphor that turns part of the blue into yellow, red or green, so that the mix looks white.",
+  [
+   "white LEDs"
+  ]
+ ],
+ [
+  "Organic light-emitting diode",
+  "A light source made of thin films of carbon-based molecules that glow when electrons and holes meet in them; each subpixel of an OLED screen is one.",
+  [
+   "OLED",
+   "OLEDs",
+   "organic light-emitting diodes"
+  ]
+ ],
+ [
+  "Spin statistics",
+  "The rule that three of the four possible spin combinations of an electron–hole pair are triplets, which in ordinary organic molecules give no light.",
+  []
+ ],
+ [
+  "Thermally activated delayed fluorescence",
+  "A way of making OLED molecules emit from triplet states by letting heat turn them back into light-emitting singlets.",
+  [
+   "TADF"
+  ]
+ ],
+ [
+  "Mura",
+  "Blotchy unevenness in the brightness of a display, often caused by variations between the transistors of different pixels.",
+  []
+ ],
+ [
+  "Burn-in",
+  "A lasting ghost image on a display caused by parts of the screen ageing faster than others.",
+  []
+ ],
+ [
+  "Projected capacitive touch",
+  "A touchscreen that senses a finger as a drop in capacitance at the crossings of two grids of transparent electrodes; it can follow several fingers at once.",
+  [
+   "projected capacitance",
+   "capacitive touchscreen"
+  ]
+ ],
+ [
+  "Pixels per degree",
+  "The number of pixels that fit into one degree of the field of view; about 60 matches normal vision.",
+  []
+ ],
+ [
+  "Ambient contrast ratio",
+  "The contrast of a screen in surrounding light, (white + reflection)/(black + reflection).",
+  []
+ ],
+ [
+  "Chemically strengthened glass",
+  "Glass whose surface has been put under compression by swapping small ions for larger ones in a hot salt bath.",
+  [
+   "ion exchange"
+  ]
+ ],
+ [
+  "LTPO",
+  "Low-temperature polycrystalline oxide: a display backplane that combines polysilicon and oxide transistors, so that a still picture can be refreshed very rarely.",
+  []
+ ],
+ [
+  "Sample-and-hold blur",
+  "The smearing of moving objects on a screen that holds each frame still while the eye keeps moving.",
+  [
+   "hold blur",
+   "motion blur"
+  ]
+ ],
+ [
+  "3:2 pulldown",
+  "Showing 24-frame-a-second film on 60 Hz television by alternately repeating frames three and two times.",
+  [
+   "pulldown"
+  ]
+ ],
+ [
+  "High dynamic range",
+  "Pictures and screens with a much larger range from dark to bright than the 100-nit television of the 20th century.",
+  [
+   "HDR"
+  ]
+ ],
+ [
+  "Perceptual quantizer",
+  "The PQ curve of SMPTE ST 2084, which codes absolute brightness from 0 to 10,000 cd/m² in steps matched to the eye.",
+  [
+   "PQ",
+   "PQ curve"
+  ]
+ ],
+ [
+  "Nit",
+  "An everyday name for the unit of luminance, one candela per square metre.",
+  [
+   "nits"
+  ]
+ ],
+ [
+  "Electronic paper",
+  "A reflective display that looks like ink on paper and keeps its picture without power, usually by moving charged particles in capsules.",
+  [
+   "e-paper",
+   "e-ink",
+   "electrophoretic display"
+  ]
+ ],
+ [
+  "Bistable display",
+  "A display whose pixels stay in either state without power, so that energy is needed only to change the picture.",
+  [
+   "bistable"
+  ]
+ ],
+ [
+  "Sidewall recombination",
+  "The loss of light at the etched edges of a small LED, where defects let electrons and holes meet without giving a photon.",
+  []
+ ],
+ [
+  "Mass transfer",
+  "Moving millions of tiny LED chips from the wafer on which they grew to a display backplane.",
+  []
+ ],
+ [
+  "Vergence–accommodation conflict",
+  "The mismatch in a headset between where the two eyes point and where their lenses must focus, which can cause discomfort.",
+  []
  ]
 ];

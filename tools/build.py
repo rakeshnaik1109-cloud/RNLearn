@@ -380,6 +380,12 @@ SERIES = {
         "label": "Ultrafast Part",
         "lede": "A twelve-part series on light pulses lasting femtoseconds and attoseconds: what an ultrashort pulse is, dispersion and chirp, mode-locking, compression and measurement, nonlinear optics, amplification, frequency combs, pump-probe spectroscopy, attosecond science and applications, with interactive figures and Python simulations in every part.",
     },
+    "display-science-series": {
+        "title": "How Screens Make Pictures: The Science of Displays",
+        "parts": 11,
+        "label": "Display Part",
+        "lede": "An eleven-part series on how TV and phone screens make pictures, and how they evolved: light, colour and the eye, the cathode-ray tube, broadcast standards, plasma, liquid crystals and the active matrix, LED backlights and quantum dots, OLED, phone screens, motion and HDR, and microLED, e-paper and headsets, with interactive figures and worked problems in every part.",
+    },
 }
 
 def series_meta(s_id, n_posts=0):
@@ -893,6 +899,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " The Solid State: a ten-part series on why solids are hard, shiny, magnetic or superconducting, from atoms and crystals to topological matter."
             if any((x.get("series") or {}).get("id") == "seeing-the-very-small-series" for x in posts):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
+            if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
+                lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):
                 lede += " Sound and Music: a ten-part series on strings, pipes, bells, scales, the ear, the voice, concert halls and echoes, with figures you can listen to."
             if any((x.get("series") or {}).get("id") == "plasmonics-series" for x in posts):
