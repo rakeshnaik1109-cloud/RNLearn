@@ -362,6 +362,12 @@ SERIES = {
         "label": "Energy Part",
         "lede": "How we get light, heat and motion from fire, sun, wind, water, rock and batteries, how the grid stays in step, and where it is all going, with figures in which you plan a wind farm, steady the grid and keep a country’s lights on for a week.",
     },
+    "secrets-and-codes-series": {
+        "title": "Secrets and Codes",
+        "parts": 10,
+        "label": "Codes Part",
+        "lede": "How people have hidden, broken and proved things with letters and numbers, from Caesar’s disc to the lock in your browser and the quantum computer, with figures in which you crack a cipher, run a working Enigma and forge a blockchain.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -947,6 +953,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Seeing inside the body: from X-rays to MRI."
             if any((x.get("series") or {}).get("id") == "energy-series" for x in posts):
                 lede += " Energy: how we power the world, from one kilowatt-hour to a whole country."
+            if any((x.get("series") or {}).get("id") == "secrets-and-codes-series" for x in posts):
+                lede += " Crack a cipher yourself in Secrets and Codes."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):

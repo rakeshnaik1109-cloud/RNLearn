@@ -2218,7 +2218,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "XOR",
-  "'Exclusive or': a rule that outputs 1 when exactly one of two inputs is on. A single perceptron cannot learn it.",
+  "Combining two bits: the result is 1 if exactly one of them is 1.",
   []
  ],
  [
@@ -23308,6 +23308,200 @@ window.RNLEARN_GLOSSARY = [
  [
   "S-curve (technology)",
   "The typical course of a change: slow at first, then steep, and finally saturated.",
+  []
+ ],
+ [
+  "Caesar cipher",
+  "A cipher that shifts every letter by the same number of places in the alphabet.",
+  []
+ ],
+ [
+  "Steganography",
+  "The art of hiding that there is a message at all.",
+  []
+ ],
+ [
+  "Substitution cipher",
+  "A cipher that replaces each letter by another one.",
+  [
+   "substitution ciphers"
+  ]
+ ],
+ [
+  "Brute-force attack",
+  "Trying out all possible keys one after another.",
+  [
+   "brute-force attacks"
+  ]
+ ],
+ [
+  "Kerckhoffs’s principle",
+  "A cipher must be safe even if everything except the key is known.",
+  []
+ ],
+ [
+  "Frequency analysis",
+  "Breaking a cipher by counting how often each sign occurs.",
+  []
+ ],
+ [
+  "Unicity distance",
+  "The length of text from which on a cipher has in principle only one meaningful solution.",
+  []
+ ],
+ [
+  "Vigenère cipher",
+  "A cipher in which the letters of a repeated keyword tell how far each letter is shifted.",
+  []
+ ],
+ [
+  "Index of coincidence",
+  "The probability that two letters picked at random from a text are the same. In language it is higher than in random text.",
+  []
+ ],
+ [
+  "Enigma machine",
+  "A German cipher machine with rotors that used a different alphabet for every letter.",
+  [
+   "Enigma"
+  ]
+ ],
+ [
+  "Crib (codebreaking)",
+  "A word that the attacker supposes to be in the message.",
+  []
+ ],
+ [
+  "Plugboard",
+  "The front panel of Enigma on which cables swapped pairs of letters.",
+  []
+ ],
+ [
+  "Advanced Encryption Standard",
+  "The most widely used cipher of today, with keys of 128 to 256 bits.",
+  [
+   "AES"
+  ]
+ ],
+ [
+  "Block cipher",
+  "A cipher that encrypts data in pieces of fixed length, such as 128 bits.",
+  [
+   "block ciphers"
+  ]
+ ],
+ [
+  "Avalanche effect",
+  "The property of good ciphers that a tiny change of the input changes about half of the output.",
+  []
+ ],
+ [
+  "One-way function",
+  "A calculation that is easy in one direction and practically impossible to reverse.",
+  [
+   "one-way functions"
+  ]
+ ],
+ [
+  "Diffie–Hellman key exchange",
+  "A method by which two parties agree on a secret key over a line that everybody can listen to.",
+  []
+ ],
+ [
+  "Modular arithmetic",
+  "Calculating with remainders, as on a clock.",
+  []
+ ],
+ [
+  "Cryptographic hash function",
+  "A function that turns any data into a short fingerprint that cannot be reversed or matched by other data.",
+  [
+   "hash function",
+   "hash functions"
+  ]
+ ],
+ [
+  "Collision (hashing)",
+  "Two different inputs with the same hash value.",
+  []
+ ],
+ [
+  "Digital signature",
+  "A number that only the owner of a private key can make for a given document and that everybody can check.",
+  [
+   "digital signatures"
+  ]
+ ],
+ [
+  "Certificate (internet)",
+  "A signed statement that a public key belongs to a certain website or person.",
+  []
+ ],
+ [
+  "Blockchain",
+  "A list of blocks in which each one contains the fingerprint of the one before.",
+  []
+ ],
+ [
+  "Salt (cryptography)",
+  "A random addition to each password before its fingerprint is calculated, so that equal passwords look different.",
+  []
+ ],
+ [
+  "Two-factor authentication",
+  "Logging in with two different proofs, such as a password and a code from a telephone.",
+  []
+ ],
+ [
+  "Passkey",
+  "A login with a private key stored on a device instead of a password.",
+  [
+   "passkeys"
+  ]
+ ],
+ [
+  "Phishing",
+  "Luring people to forged pages or messages in order to get their access data.",
+  []
+ ],
+ [
+  "Side-channel attack",
+  "An attack that uses time, power consumption, sound or similar traces of a device instead of breaking the cipher.",
+  [
+   "side channel",
+   "side channels"
+  ]
+ ],
+ [
+  "Man-in-the-middle attack",
+  "An attack in which somebody sits unnoticed between two parties and passes on altered messages.",
+  []
+ ],
+ [
+  "Social engineering",
+  "Deceiving people in order to get at information or access.",
+  []
+ ],
+ [
+  "Lattice cryptography",
+  "Ciphers that rest on the difficulty of finding the nearest point in a lattice with very many dimensions.",
+  []
+ ],
+ [
+  "Learning with errors",
+  "The problem of finding the unknowns of equations whose results contain small random errors.",
+  []
+ ],
+ [
+  "Zero-knowledge proof",
+  "A proof that one knows a secret without revealing anything about it.",
+  [
+   "zero-knowledge proofs"
+  ]
+ ],
+ [
+  "Homomorphic encryption",
+  "Encryption that lets others calculate with the data without decrypting them.",
   []
  ]
 ];

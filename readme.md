@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Secrets and Codes* (subject: Science)
+Ten parts on secret writing: how ciphers work, how they are broken, and what protects us today. The figures calculate with real methods, among them a working Enigma, real AES and real SHA-256.
+- **Part 1: [Letters in Disguise](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/letters-in-disguise.html)**: Caesar, a strip of leather and the number of keys.
+- **Part 2: [Crack a Cipher Yourself](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/crack-a-cipher-yourself.html)**: How letters give themselves away.
+- **Part 3: [The Cipher Nobody Could Read](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-cipher-nobody-could-read.html)**: Keywords, their downfall, and the one perfect method.
+- **Part 4: [The Machine with Rotors](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-machine-with-rotors.html)**: Enigma and the people who broke it.
+- **Part 5: [Scrambled by Computer](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/scrambled-by-computer.html)**: Bits, rounds and the cipher in your telephone.
+- **Part 6: [A Lock That Anyone Can Close](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-lock-that-anyone-can-close.html)**: Public keys: a secret between strangers.
+- **Part 7: [The Fingerprint of a File](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-fingerprint-of-a-file.html)**: Hash functions, digital signatures and chains of blocks.
+- **Part 8: [Passwords and People](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/passwords-and-people.html)**: How they are stolen, guessed and protected.
+- **Part 9: [Through the Side Door](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/through-the-side-door.html)**: Why good codes fail all the same.
+- **Part 10: [After the Quantum Computer](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/after-the-quantum-computer.html)**: New riddles, and proofs that give nothing away.
+
 ### New Series: *Energy: How We Power the World* (subject: Science)
 A ten-part series from the kilowatt-hour to a whole country: power stations, solar cells, wind, water and geothermal energy, batteries, the grid, heating, transport, and a dark week in January that you have to get through.
 - **Part 1: [What a Kilowatt-Hour Can Do](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-a-kilowatt-hour-can-do.html)**: The coin in which energy is counted.
