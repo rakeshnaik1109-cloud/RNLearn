@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *How Structures Stand* (subject: Science)
+Ten parts on the art of staying up: loads and materials, beams, arches, trusses, cables, towers, earthquakes, cracks and building with less. The figures calculate real forces, among them a bridge builder that loads your design until it breaks.
+- **Part 1: [What Holds a House Up](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-holds-a-house-up.html)**: Pushing, pulling and the way down to the ground.
+- **Part 2: [How Materials Give Way](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-materials-give-way.html)**: Stretch, yield, crack: what steel, stone and wood can do.
+- **Part 3: [The Trouble with Beams](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-trouble-with-beams.html)**: Why an I-beam looks like an I.
+- **Part 4: [The Magic of the Arch](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-magic-of-the-arch.html)**: A hanging chain, turned upside down.
+- **Part 5: [Triangles Build Bridges](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/triangles-build-bridges.html)**: Build a bridge and load it until it fails.
+- **Part 6: [Hanging by a Thread](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/hanging-by-a-thread.html)**: Cables, towers and two kilometres without a pillar.
+- **Part 7: [Reaching for the Sky](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/reaching-for-the-sky.html)**: Towers, wind and a 660-tonne pendulum.
+- **Part 8: [When the Ground Shakes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-the-ground-shakes.html)**: How houses survive earthquakes.
+- **Part 9: [Why Things Break](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-things-break.html)**: Cracks, tiredness and the luck one shouldn’t need.
+- **Part 10: [More with Less](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/more-with-less.html)**: Bones, shells and building for a hot planet.
+
 ### New Series: *Secrets and Codes* (subject: Science)
 Ten parts on secret writing: how ciphers work, how they are broken, and what protects us today. The figures calculate with real methods, among them a working Enigma, real AES and real SHA-256.
 - **Part 1: [Letters in Disguise](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/letters-in-disguise.html)**: Caesar, a strip of leather and the number of keys.

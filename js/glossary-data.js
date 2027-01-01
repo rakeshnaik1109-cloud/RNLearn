@@ -20146,7 +20146,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Cantilever",
-  "The tiny spring that carries the tip of a force microscope.",
+  "A beam that is held at only one end, such as a balcony.",
   [
    "cantilevers"
   ]
@@ -23502,6 +23502,222 @@ window.RNLEARN_GLOSSARY = [
  [
   "Homomorphic encryption",
   "Encryption that lets others calculate with the data without decrypting them.",
+  []
+ ],
+ [
+  "Load path",
+  "The route by which a load reaches the ground through the parts of a building.",
+  [
+   "load paths"
+  ]
+ ],
+ [
+  "Centre of gravity",
+  "The point at which one may imagine the whole weight of a body to act.",
+  []
+ ],
+ [
+  "Redundancy (engineering)",
+  "A reserve that takes over when a part fails, such as a second route for a load.",
+  []
+ ],
+ [
+  "Tension and compression",
+  "The two basic kinds of force in a structure: being pulled apart and being pushed together.",
+  []
+ ],
+ [
+  "Stress (mechanics)",
+  "Force per area inside a material.",
+  []
+ ],
+ [
+  "Strain (mechanics)",
+  "Extension divided by the original length.",
+  []
+ ],
+ [
+  "Young’s modulus",
+  "The stiffness of a material: stress divided by strain in the elastic range.",
+  []
+ ],
+ [
+  "Ductility",
+  "The ability of a material to deform considerably before it tears.",
+  [
+   "ductile"
+  ]
+ ],
+ [
+  "Reinforced concrete",
+  "Concrete with steel bars in the places where it is pulled.",
+  []
+ ],
+ [
+  "Prestressed concrete",
+  "Concrete that is squeezed together beforehand by stretched steel, so that loads do not open cracks.",
+  []
+ ],
+ [
+  "Bending moment",
+  "The turning effect of the forces at a place in a beam: force times distance.",
+  [
+   "bending moments"
+  ]
+ ],
+ [
+  "Neutral axis",
+  "The layer inside a bent beam that is neither stretched nor shortened.",
+  []
+ ],
+ [
+  "I-beam",
+  "A girder with two thick strips and a thin web in between.",
+  [
+   "I-beams"
+  ]
+ ],
+ [
+  "Square–cube law",
+  "When something is enlarged, areas grow with the square and volumes with the cube of the size.",
+  []
+ ],
+ [
+  "Catenary",
+  "The curve of a chain that hangs under its own weight.",
+  []
+ ],
+ [
+  "Line of thrust",
+  "The path of the force through an arch. If it stays inside the stone, the arch stands.",
+  []
+ ],
+ [
+  "Flying buttress",
+  "A stone arm that leads the thrust of a vault to a pier outside.",
+  [
+   "flying buttresses"
+  ]
+ ],
+ [
+  "Hoop stress",
+  "The force that runs round a ring, for example in a dome, a barrel or a pipe.",
+  []
+ ],
+ [
+  "Keystone",
+  "The topmost stone of an arch, which is put in last.",
+  []
+ ],
+ [
+  "Truss",
+  "A frame of straight bars that form triangles, so that each bar is only pushed or only pulled.",
+  [
+   "trusses"
+  ]
+ ],
+ [
+  "Chord (truss)",
+  "The upper or lower strip of a truss.",
+  []
+ ],
+ [
+  "Diagonal bracing",
+  "A slanting bar that divides a rectangle into triangles and so makes it rigid.",
+  []
+ ],
+ [
+  "Suspension bridge",
+  "A bridge whose road hangs on cables that run over towers and are anchored at the ends.",
+  [
+   "suspension bridges"
+  ]
+ ],
+ [
+  "Cable-stayed bridge",
+  "A bridge whose road is held by straight cables running directly to the towers.",
+  []
+ ],
+ [
+  "Flutter",
+  "A movement that grows by itself in a steady wind, because it constantly takes energy from it.",
+  []
+ ],
+ [
+  "Buckling",
+  "The sudden sideways bending of a slender part that is pushed.",
+  [
+   "buckle",
+   "buckles"
+  ]
+ ],
+ [
+  "Tuned mass damper",
+  "A weight that swings in the rhythm of a building and so calms its movement.",
+  []
+ ],
+ [
+  "Tubular structure",
+  "A tower whose columns stand close together on the outside, so that it acts as a hollow tube.",
+  []
+ ],
+ [
+  "Vortex shedding",
+  "The regular breaking away of vortices, now left, now right, behind a body in a flow.",
+  []
+ ],
+ [
+  "Natural period",
+  "The time a building or pendulum needs for one swing to and fro by itself.",
+  []
+ ],
+ [
+  "Soft storey",
+  "A floor, mostly the ground floor, that is much softer than those above and so takes all the movement.",
+  []
+ ],
+ [
+  "Base isolation",
+  "Separating a building from the ground by soft bearings so that it hardly feels the shaking.",
+  []
+ ],
+ [
+  "Fracture toughness",
+  "A measure of how well a material resists the spreading of a crack.",
+  []
+ ],
+ [
+  "Critical crack length",
+  "The length from which a crack at a given stress runs on by itself.",
+  []
+ ],
+ [
+  "Fatigue (materials)",
+  "The growth of cracks through many repeated loads, each of which would be harmless.",
+  [
+   "metal fatigue"
+  ]
+ ],
+ [
+  "Swiss cheese model",
+  "The idea that an accident happens only if the gaps in several protective layers line up.",
+  []
+ ],
+ [
+  "Shell structure",
+  "A thin curved surface that carries loads mainly by pushing and pulling within the surface.",
+  [
+   "shell structures"
+  ]
+ ],
+ [
+  "Sandwich panel",
+  "Two thin strong skins with a light core between them.",
+  []
+ ],
+ [
+  "Embodied carbon",
+  "The greenhouse gases released in making, transporting and assembling the materials of a building.",
   []
  ]
 ];
