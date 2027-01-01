@@ -13407,7 +13407,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "U-value",
-  "The rate of heat loss through a building element per square metre per kelvin of temperature difference.",
+  "How many watts flow through one square metre of a wall or window per degree of temperature difference.",
   [
    "U-values"
   ]
@@ -13542,7 +13542,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Primary energy",
-  "Energy in its original form, such as fuel, before any conversion.",
+  "Energy as it is found in nature, before any conversion: coal, oil, gas, sun, wind.",
   []
  ],
  [
@@ -20916,7 +20916,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Shockley–Queisser limit",
-  "The highest efficiency a solar cell with one junction can reach, about a third of the sunlight.",
+  "The highest possible efficiency of a solar cell with one junction: about 33 per cent.",
   []
  ],
  [
@@ -23174,6 +23174,140 @@ window.RNLEARN_GLOSSARY = [
  [
   "Photoacoustic imaging",
   "A method in which tissue warmed by a flash of light sends out sound.",
+  []
+ ],
+ [
+  "Fossil fuels",
+  "Coal, oil and gas, formed from living things over millions of years.",
+  []
+ ],
+ [
+  "Combined-cycle power station",
+  "A power station in which the waste heat of a gas turbine drives a steam turbine.",
+  [
+   "combined-cycle power stations"
+  ]
+ ],
+ [
+  "Carbon budget",
+  "The amount of carbon dioxide that may still be emitted if a given warming is not to be exceeded.",
+  []
+ ],
+ [
+  "Tandem solar cell",
+  "Two or more solar cells on top of one another, each for a part of the colours.",
+  [
+   "tandem cells"
+  ]
+ ],
+ [
+  "Perovskite (solar cell)",
+  "A class of crystals from which cheap, efficient solar cells can be made.",
+  []
+ ],
+ [
+  "Betz limit",
+  "The largest share of wind energy that a turbine can take: 16/27, or 59 per cent.",
+  []
+ ],
+ [
+  "Capacity factor",
+  "The energy actually delivered compared with full power all year round.",
+  [
+   "capacity factors"
+  ]
+ ],
+ [
+  "Wake effect",
+  "The loss of power because a turbine stands in the slowed air of another.",
+  []
+ ],
+ [
+  "Hydropower",
+  "Electricity from falling or flowing water.",
+  []
+ ],
+ [
+  "Pumped storage",
+  "Storing electricity by pumping water uphill and letting it down again later.",
+  []
+ ],
+ [
+  "Tidal range",
+  "The difference in height between high and low tide.",
+  []
+ ],
+ [
+  "Geothermal energy",
+  "Heat from inside the Earth used for heating or for electricity.",
+  []
+ ],
+ [
+  "Lithium-ion battery",
+  "A rechargeable battery in which lithium ions swing between two solids.",
+  [
+   "lithium-ion batteries"
+  ]
+ ],
+ [
+  "Charging cycle",
+  "One full charge and discharge of a battery.",
+  [
+   "charging cycles"
+  ]
+ ],
+ [
+  "Transformer (electricity)",
+  "Two coils round an iron core that raise or lower an alternating voltage.",
+  []
+ ],
+ [
+  "Blackout",
+  "The failure of the electricity supply over a large area.",
+  [
+   "blackouts"
+  ]
+ ],
+ [
+  "Merit order",
+  "The order in which power stations are used: the cheapest first.",
+  []
+ ],
+ [
+  "High-voltage direct current",
+  "A way of transmitting electricity over very long distances or under the sea with low losses.",
+  []
+ ],
+ [
+  "Rolling resistance",
+  "The force that holds back a rolling wheel because tyre and road are deformed.",
+  []
+ ],
+ [
+  "Regenerative braking",
+  "Braking with the motor as a generator, so that energy flows back into the battery.",
+  []
+ ],
+ [
+  "E-fuels",
+  "Artificial fuels made from electricity, water and carbon dioxide.",
+  []
+ ],
+ [
+  "Dunkelflaute",
+  "A spell of some days to two weeks in winter with hardly any sun and wind.",
+  []
+ ],
+ [
+  "Energy transition",
+  "The replacement of the main sources of energy of a society by others.",
+  [
+   "energy transitions"
+  ]
+ ],
+ [
+  "S-curve (technology)",
+  "The typical course of a change: slow at first, then steep, and finally saturated.",
   []
  ]
 ];

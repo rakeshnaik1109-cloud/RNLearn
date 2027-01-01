@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Energy: How We Power the World* (subject: Science)
+A ten-part series from the kilowatt-hour to a whole country: power stations, solar cells, wind, water and geothermal energy, batteries, the grid, heating, transport, and a dark week in January that you have to get through.
+- **Part 1: [What a Kilowatt-Hour Can Do](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-a-kilowatt-hour-can-do.html)**: The coin in which energy is counted.
+- **Part 2: [The Power of Fire](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-power-of-fire.html)**: Two hundred years of steam, and the bill.
+- **Part 3: [Sunlight in the Socket](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sunlight-in-the-socket.html)**: How a solar cell works and why it got so cheap.
+- **Part 4: [Harvesting the Wind](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/harvesting-the-wind.html)**: Why a wind turbine has three blades and has to be big.
+- **Part 5: [Falling Water and Hot Rock](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/falling-water-and-hot-rock.html)**: Dams, tides and the heat under our feet.
+- **Part 6: [A Box Full of Electricity](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-box-full-of-electricity.html)**: How batteries work, age and get better.
+- **Part 7: [Fifty Times a Second](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fifty-times-a-second.html)**: The largest machine in the world.
+- **Part 8: [Keeping Warm Wisely](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/keeping-warm-wisely.html)**: Insulation, heat pumps and the biggest item on the bill.
+- **Part 9: [Getting from A to B](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/getting-from-a-to-b.html)**: Cars, trains, ships and planes.
+- **Part 10: [A Week with the Lights On](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-week-with-the-lights-on.html)**: Run a country without coal.
+
 ### New Series: *Seeing Inside the Body: From X-Rays to MRI* (subject: Science)
 Ten parts on medical imaging, from the hand with the ring to operations without a knife.
 - **Part 1: [The Hand with the Ring](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-hand-with-the-ring.html)**: X-rays, shadows and contrast.
