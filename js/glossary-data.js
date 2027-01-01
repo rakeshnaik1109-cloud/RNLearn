@@ -19889,7 +19889,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Landau level",
-  "One of the few energies that electrons in a flat layer may have in a magnetic field.",
+  "One of the allowed energies of electrons in a magnetic field. Each has room for one electron per flux quantum.",
   [
    "Landau levels"
   ]
@@ -22357,6 +22357,179 @@ window.RNLEARN_GLOSSARY = [
  [
   "Vergence–accommodation conflict",
   "The mismatch in a headset between where the two eyes point and where their lenses must focus, which can cause discomfort.",
+  []
+ ],
+ [
+  "Winding number",
+  "How many times a closed curve goes round a point, counted with sign.",
+  [
+   "winding numbers"
+  ]
+ ],
+ [
+  "Euler characteristic",
+  "Corners minus edges plus faces of a surface. It is 2 for a ball and falls by 2 with each hole.",
+  []
+ ],
+ [
+  "Antivortex",
+  "A whirl with the opposite sense of rotation to a vortex, so that the two can cancel each other.",
+  [
+   "antivortices"
+  ]
+ ],
+ [
+  "Geometric phase",
+  "A change of phase or direction that depends only on the route taken, not on time or speed.",
+  [
+   "Berry phase",
+   "geometric phases"
+  ]
+ ],
+ [
+  "Berry curvature",
+  "A quantity that says how much geometric phase a state collects on a tiny loop. It acts like a magnetic field in the space of settings.",
+  []
+ ],
+ [
+  "Parallel transport",
+  "Moving an arrow along a surface without ever turning it on the way.",
+  []
+ ],
+ [
+  "Edge state",
+  "A state that lives only at the boundary of a material and can carry current there.",
+  [
+   "edge states"
+  ]
+ ],
+ [
+  "Bulk–boundary correspondence",
+  "The law that a whole number of the interior fixes how many states there must be at the boundary.",
+  []
+ ],
+ [
+  "SSH model",
+  "A chain with alternating weak and strong links, the simplest model of a topological material. Named after Su, Schrieffer and Heeger.",
+  [
+   "Su–Schrieffer–Heeger model"
+  ]
+ ],
+ [
+  "Thouless pump",
+  "A slow cycle that moves a whole number of particles through a system each time.",
+  []
+ ],
+ [
+  "Zero mode",
+  "A state exactly in the middle of an energy gap, often bound to an end or a defect.",
+  [
+   "zero modes"
+  ]
+ ],
+ [
+  "Chern number",
+  "A whole number that says how strongly the waves of a band are twisted. It counts the one-way lanes at the edge.",
+  [
+   "Chern numbers"
+  ]
+ ],
+ [
+  "Hofstadter’s butterfly",
+  "The fractal picture of the energies of electrons in a lattice with a magnetic field.",
+  [
+   "Hofstadter butterfly"
+  ]
+ ],
+ [
+  "Quantum anomalous Hall effect",
+  "A quantum Hall effect without an external magnetic field, caused by magnetism in the material.",
+  []
+ ],
+ [
+  "Spin–orbit coupling",
+  "The influence of an electron’s motion on its spin. It is strong in heavy atoms.",
+  []
+ ],
+ [
+  "Band inversion",
+  "An exchange of the usual order of two energy bands, often the sign of a topological material.",
+  [
+   "inverted bands"
+  ]
+ ],
+ [
+  "Helical edge state",
+  "A pair of lanes at an edge in which electrons with opposite spin run in opposite directions.",
+  [
+   "helical edge states"
+  ]
+ ],
+ [
+  "Topological photonics",
+  "The study of light in structures whose bands carry topological numbers.",
+  []
+ ],
+ [
+  "Synthetic gauge field",
+  "An artificial magnetic field for neutral particles or light, made by a phase gained on the way.",
+  [
+   "artificial magnetic field"
+  ]
+ ],
+ [
+  "Floquet topological insulator",
+  "A system that becomes topological only through a periodic change in time.",
+  [
+   "Floquet topological insulators"
+  ]
+ ],
+ [
+  "Topological laser",
+  "A laser whose light runs in a topological edge state.",
+  [
+   "topological lasers",
+   "topological insulator laser"
+  ]
+ ],
+ [
+  "Supermode",
+  "A common pattern of oscillation of several coupled resonators or lasers.",
+  [
+   "supermodes"
+  ]
+ ],
+ [
+  "Optical vortex",
+  "A point of complete darkness in a light field round which the phase winds by a whole number of cycles.",
+  [
+   "optical vortices"
+  ]
+ ],
+ [
+  "Skyrmion",
+  "A small whirl of arrows, for example in a magnet, in which every direction of space occurs once.",
+  [
+   "skyrmions"
+  ]
+ ],
+ [
+  "Kelvin wave",
+  "A long wave in sea or air that runs along a coast or the equator in one direction only.",
+  [
+   "Kelvin waves"
+  ]
+ ],
+ [
+  "Majorana state",
+  "A predicted state at the end of certain superconducting wires that would be, so to speak, half an electron.",
+  [
+   "Majorana states"
+  ]
+ ],
+ [
+  "Toric code",
+  "A way of storing quantum information in many qubits on a closed lattice so that only loops round it can destroy it.",
   []
  ]
 ];

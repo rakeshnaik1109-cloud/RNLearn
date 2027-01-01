@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Knots in Nature: Topological Physics and Photonics* (subject: Science)
+A ten-part series on things that bending cannot change: knots, winding numbers and the whole numbers hidden in electrons, light, magnets and the sea. Each part has four interactive figures, six worked problems and a quiz.
+- **Part 1: [Coffee Cups and Doughnuts](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/coffee-cups-and-doughnuts.html)**: Counting what bending cannot change.
+- **Part 2: [The Turn That Stays](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-turn-that-stays.html)**: Go round a loop and come back turned.
+- **Part 3: [The Quantum Hall Staircase](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-quantum-hall-staircase.html)**: Steps so exact that they define the ohm.
+- **Part 4: [A Chain with Two Ends](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-chain-with-two-ends.html)**: The simplest topological material.
+- **Part 5: [The Number That Cannot Change](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-number-that-cannot-change.html)**: Chern numbers and why edges conduct.
+- **Part 6: [Insulators with Metal Edges](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/insulators-with-metal-edges.html)**: Topology without a magnet.
+- **Part 7: [Light That Cannot Turn Back](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-that-cannot-turn-back.html)**: One-way roads for microwaves and light.
+- **Part 8: [Topological Lasers](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/topological-lasers.html)**: Lasing along an edge.
+- **Part 9: [Vortices and Skyrmions](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/vortices-and-skyrmions.html)**: Knots and whirls in light and magnets.
+- **Part 10: [From Ocean Waves to Qubits](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/from-ocean-waves-to-qubits.html)**: The same idea in sea, sound and computers.
+
 ### New Series: *Games and Strategy: The Mathematics of Dealing with Others* (subject: Finance & Economics)
 Ten parts on game theory, from matches on a table to kidney exchange. The figures are games to play:
 - **Part 1: [Thinking One Step Ahead](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/thinking-one-step-ahead.html)**: matches, Nim, clever pirates and reasoning from the end. A machine to beat.
