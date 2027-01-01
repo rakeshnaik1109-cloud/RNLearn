@@ -1418,7 +1418,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Molecular clock",
-  "Using the roughly steady build-up of mutations to estimate when species diverged.",
+  "Estimating the age of a common ancestor from the number of copying errors.",
   []
  ],
  [
@@ -18584,7 +18584,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "SIR model",
-  "A model of an epidemic that divides a population into susceptible, infected and recovered people and follows how they move between the groups.",
+  "A simple model of an epidemic with susceptible, infected and recovered people.",
   []
  ],
  [
@@ -22812,6 +22812,203 @@ window.RNLEARN_GLOSSARY = [
  [
   "Island of stability",
   "A predicted region of superheavy nuclei with longer lifetimes.",
+  []
+ ],
+ [
+  "Epidemiology",
+  "The study of who falls ill, where, when and why, in whole populations.",
+  []
+ ],
+ [
+  "Miasma",
+  "The foul air that was long thought to cause disease.",
+  []
+ ],
+ [
+  "Generation time",
+  "The average time from one person’s infection to that of the people they infect.",
+  []
+ ],
+ [
+  "Aerosol",
+  "Tiny particles or droplets that float in the air for a long time.",
+  [
+   "aerosols"
+  ]
+ ],
+ [
+  "Super-spreading",
+  "The fact that a few people or events cause most infections.",
+  []
+ ],
+ [
+  "Contact tracing",
+  "Finding and warning people who were near an infected person.",
+  []
+ ],
+ [
+  "Neutrophil",
+  "The most common white blood cell, which swallows bacteria and dies soon after.",
+  [
+   "neutrophils"
+  ]
+ ],
+ [
+  "Innate immunity",
+  "The defence one is born with, which recognises general patterns of germs.",
+  []
+ ],
+ [
+  "Adaptive immunity",
+  "The defence that learns particular germs and remembers them.",
+  []
+ ],
+ [
+  "T cell",
+  "A white blood cell that kills infected cells or directs the defence.",
+  [
+   "T cells"
+  ]
+ ],
+ [
+  "Thymus",
+  "The organ in which T cells are tested.",
+  []
+ ],
+ [
+  "Autoimmune disease",
+  "A disease in which the defence attacks the body’s own tissue.",
+  [
+   "autoimmune diseases"
+  ]
+ ],
+ [
+  "Antibody",
+  "A Y-shaped protein that binds to one particular foreign shape.",
+  [
+   "antibodies"
+  ]
+ ],
+ [
+  "Antigen",
+  "Anything that an antibody or a T cell can recognise.",
+  [
+   "antigens"
+  ]
+ ],
+ [
+  "B cell",
+  "A white blood cell that makes antibodies.",
+  [
+   "B cells"
+  ]
+ ],
+ [
+  "Affinity maturation",
+  "The improvement of antibodies through mutation and selection during an immune response.",
+  []
+ ],
+ [
+  "Monoclonal antibody",
+  "An antibody of one single kind made in the laboratory.",
+  [
+   "monoclonal antibodies"
+  ]
+ ],
+ [
+  "Vaccine",
+  "A preparation that trains the immune system without causing the disease.",
+  [
+   "vaccines"
+  ]
+ ],
+ [
+  "Vaccine efficacy",
+  "The share of cases that a vaccine prevents compared with an unvaccinated group.",
+  []
+ ],
+ [
+  "Messenger RNA vaccine",
+  "A vaccine containing instructions from which body cells make a protein of the germ for a short time.",
+  []
+ ],
+ [
+  "Ring vaccination",
+  "Vaccinating the people round each case instead of everybody.",
+  []
+ ],
+ [
+  "Acquaintance vaccination",
+  "Vaccinating people named by others, which reaches those with many contacts.",
+  []
+ ],
+ [
+  "Dose sparing",
+  "Stretching scarce vaccine by smaller or fewer doses per person.",
+  []
+ ],
+ [
+  "Antibiotic",
+  "A substance that kills bacteria or stops their growth.",
+  [
+   "antibiotics"
+  ]
+ ],
+ [
+  "Antibiotic resistance",
+  "The ability of bacteria to survive an antibiotic.",
+  []
+ ],
+ [
+  "Combination therapy",
+  "Treatment with several medicines at once so that no germ is resistant to all.",
+  []
+ ],
+ [
+  "Antigenic drift",
+  "The gradual change of a virus surface that lets it escape immunity.",
+  []
+ ],
+ [
+  "Antigenic shift",
+  "A sudden change of a flu virus by swapping gene pieces with another.",
+  []
+ ],
+ [
+  "Spillover",
+  "The leap of a germ from animals to people.",
+  []
+ ],
+ [
+  "Pandemic",
+  "An epidemic that spreads over several continents.",
+  [
+   "pandemics"
+  ]
+ ],
+ [
+  "Sensitivity (test)",
+  "The share of sick people whom a test recognises as sick.",
+  []
+ ],
+ [
+  "Specificity (test)",
+  "The share of healthy people whom a test recognises as healthy.",
+  []
+ ],
+ [
+  "Nowcasting",
+  "Estimating the present state from data that are not yet complete.",
+  []
+ ],
+ [
+  "Wastewater surveillance",
+  "Measuring germs in sewage to follow the spread of a disease.",
+  []
+ ],
+ [
+  "Prevention paradox",
+  "The fact that successful prevention looks unnecessary afterwards.",
   []
  ]
 ];

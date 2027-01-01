@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Epidemics and Immunity: How Diseases Spread and How We Stop Them* (subject: Science)
+Ten parts on epidemics and immunity. They go from a water pump in London and the number R through white blood cells, antibodies and vaccines to resistance, changing viruses and the art of deciding in time. In one figure you have eight doses of vaccine to stop an outbreak in a small town. Each part has interactive figures, worked problems and a quiz.
+- **Part 1: [The Smallest Enemies](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-smallest-enemies.html)**: A pump, a wash basin and the discovery of germs.
+- **Part 2: [One Makes Three](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/one-makes-three.html)**: The number R and the shape of an epidemic.
+- **Part 3: [How Germs Travel](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/how-germs-travel.html)**: Air, water, hands and mosquitoes.
+- **Part 4: [The Army Within](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-army-within.html)**: How the body notices and fights an intruder.
+- **Part 5: [A Key for Every Lock](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-key-for-every-lock.html)**: Antibodies, and how they get better.
+- **Part 6: [The Cow and the Vaccine](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-cow-and-the-vaccine.html)**: Learning without falling ill.
+- **Part 7: [Stop the Outbreak](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/stop-the-outbreak.html)**: Who should get the few doses there are?
+- **Part 8: [When Medicines Stop Working](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-medicines-stop-working.html)**: Resistance, or evolution in a dish.
+- **Part 9: [Viruses That Change](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/viruses-that-change.html)**: Mutation, flu and jumps from animals.
+- **Part 10: [Watching and Deciding](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/watching-and-deciding.html)**: Tests, warnings and the right moment.
+
 ### New Series: *Nuclear Physics: The Heart of the Atom* (subject: Science)
 Ten parts on the atomic nucleus, without formulas that need explaining twice. They go from Rutherford’s gold foil through radioactivity, binding energy and dating to fission, reactors, accidents and fusion, and end with dose, medicine and new elements. Each part has interactive figures, worked problems and a quiz.
 - **Part 1: [A Fly in a Cathedral](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-fly-in-a-cathedral.html)**: How the nucleus was found, and what it is made of.

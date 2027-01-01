@@ -344,6 +344,12 @@ SERIES = {
         "label": "Nuclear Physics Part",
         "lede": "What sits in the middle of the atom, why it decays, how it gives energy in reactors and stars, and what radiation does to us.",
     },
+    "epidemics-and-immunity-series": {
+        "title": "Epidemics and Immunity: How Diseases Spread and How We Stop Them",
+        "parts": 10,
+        "label": "Epidemics Part",
+        "lede": "How diseases spread, how the body fights them, and how vaccines, tests and clear thinking stop them.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -923,6 +929,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Metamaterials and flat optics: how structure finer than a wave bends, hides and focuses it."
             if any((x.get("series") or {}).get("id") == "nuclear-physics-series" for x in posts):
                 lede += " Nuclear physics: the heart of the atom, from radioactivity to reactors and stars."
+            if any((x.get("series") or {}).get("id") == "epidemics-and-immunity-series" for x in posts):
+                lede += " Epidemics and immunity: how diseases spread and how we stop them."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):
