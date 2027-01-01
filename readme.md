@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Nuclear Physics: The Heart of the Atom* (subject: Science)
+Ten parts on the atomic nucleus, without formulas that need explaining twice. They go from Rutherford’s gold foil through radioactivity, binding energy and dating to fission, reactors, accidents and fusion, and end with dose, medicine and new elements. Each part has interactive figures, worked problems and a quiz.
+- **Part 1: [A Fly in a Cathedral](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-fly-in-a-cathedral.html)**: How the nucleus was found, and what it is made of.
+- **Part 2: [When Atoms Fall Apart](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-atoms-fall-apart.html)**: Radioactivity, half-life and three kinds of rays.
+- **Part 3: [The Price of Holding Together](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-price-of-holding-together.html)**: Binding energy and where nuclear power comes from.
+- **Part 4: [Clocks in Bone and Stone](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/clocks-in-bone-and-stone.html)**: How decay tells the age of things.
+- **Part 5: [Splitting the Atom](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/splitting-the-atom.html)**: Fission and the chain reaction.
+- **Part 6: [Run a Reactor](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/run-a-reactor.html)**: Control rods, delayed neutrons and xenon.
+- **Part 7: [When Reactors Fail](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-reactors-fail.html)**: Accidents, safety and waste.
+- **Part 8: [The Fire of the Stars](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-fire-of-the-stars.html)**: Fusion in the Sun and on Earth.
+- **Part 9: [Radiation and Life](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/radiation-and-life.html)**: Dose, risk and healing.
+- **Part 10: [Atoms at Work](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-at-work.html)**: Tracers, space probes and new elements.
+
 ### New Series: *Metamaterials and Flat Optics: Designing How Waves Behave* (subject: Science)
 Ten parts on materials whose properties come from their structure. They start with the idea of a designed atom, go through negative refraction, the perfect lens and cloaking to metasurfaces, flat lenses, colour, holograms and inverse design, and end with sound, heat and earthquakes. Each part has interactive figures, worked problems and a quiz.
 - **Part 1: [Atoms You Can Design](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-you-can-design.html)**: When structure becomes a material.

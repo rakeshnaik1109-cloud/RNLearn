@@ -338,6 +338,12 @@ SERIES = {
         "label": "Metamaterials Part",
         "lede": "How tiny building blocks give light, sound and heat properties that no natural substance has: negative refraction, cloaks, flat lenses and materials drawn by computers.",
     },
+    "nuclear-physics-series": {
+        "title": "Nuclear Physics: The Heart of the Atom",
+        "parts": 10,
+        "label": "Nuclear Physics Part",
+        "lede": "What sits in the middle of the atom, why it decays, how it gives energy in reactors and stars, and what radiation does to us.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -915,6 +921,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Knots in Nature: a ten-part series on topological physics and photonics, from winding numbers and the quantum Hall effect to one-way light, skyrmions and protected qubits."
             if any((x.get("series") or {}).get("id") == "metamaterials-series" for x in posts):
                 lede += " Metamaterials and flat optics: how structure finer than a wave bends, hides and focuses it."
+            if any((x.get("series") or {}).get("id") == "nuclear-physics-series" for x in posts):
+                lede += " Nuclear physics: the heart of the atom, from radioactivity to reactors and stars."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):

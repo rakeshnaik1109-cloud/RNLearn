@@ -15093,7 +15093,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Deuterium",
-  "Heavy hydrogen: a nucleus of one proton and one neutron.",
+  "Hydrogen with one neutron in its nucleus.",
   []
  ],
  [
@@ -20792,7 +20792,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Mass defect",
-  "The amount by which a nucleus is lighter than its separate parts. Times c², it is the energy that binds it.",
+  "The difference between the mass of the parts and the mass of the nucleus.",
   []
  ],
  [
@@ -22607,5 +22607,211 @@ window.RNLEARN_GLOSSARY = [
    "auxetic",
    "auxetic materials"
   ]
+ ],
+ [
+  "Nucleon",
+  "A proton or neutron, a building block of the atomic nucleus.",
+  [
+   "nucleons"
+  ]
+ ],
+ [
+  "Strong nuclear force",
+  "The short-range force that binds protons and neutrons in the nucleus.",
+  []
+ ],
+ [
+  "Rutherford scattering",
+  "The deflection of charged particles by the electric field of atomic nuclei.",
+  []
+ ],
+ [
+  "Beta decay",
+  "The change of a neutron into a proton in a nucleus (or the reverse), with emission of an electron or positron and a neutrino.",
+  []
+ ],
+ [
+  "Gamma ray",
+  "Light of very high energy from an atomic nucleus.",
+  [
+   "gamma rays"
+  ]
+ ],
+ [
+  "Becquerel (unit)",
+  "The unit of radioactivity: one decay per second.",
+  [
+   "becquerels"
+  ]
+ ],
+ [
+  "Decay chain",
+  "A series of radioactive decays that leads from one nucleus to a stable one.",
+  [
+   "decay chains"
+  ]
+ ],
+ [
+  "Neutrino",
+  "A very light neutral particle that hardly reacts with anything.",
+  [
+   "neutrinos"
+  ]
+ ],
+ [
+  "Nuclear binding energy",
+  "The energy that would be needed to take a nucleus apart into single nucleons.",
+  []
+ ],
+ [
+  "Liquid-drop model",
+  "A model that treats the nucleus as a drop with surface tension and electric charge.",
+  []
+ ],
+ [
+  "Magic number (nuclei)",
+  "A number of protons or neutrons at which nuclei are especially firmly bound.",
+  [
+   "magic numbers",
+   "doubly magic"
+  ]
+ ],
+ [
+  "Isochron",
+  "A straight line in an isotope diagram on which minerals of the same age lie; its slope gives the age.",
+  [
+   "isochrons"
+  ]
+ ],
+ [
+  "Bomb pulse",
+  "The jump in atmospheric carbon-14 caused by nuclear tests, used for dating recent material.",
+  []
+ ],
+ [
+  "Nuclear fission",
+  "The splitting of a heavy nucleus into two lighter ones, with release of energy and neutrons.",
+  []
+ ],
+ [
+  "Nuclear chain reaction",
+  "A series of fissions in which the neutrons of one cause the next.",
+  []
+ ],
+ [
+  "Multiplication factor",
+  "The number of new fissions that each fission causes on average (k).",
+  []
+ ],
+ [
+  "Moderator (reactor)",
+  "A material of light atoms that slows neutrons down by collisions.",
+  []
+ ],
+ [
+  "Control rod",
+  "A rod of neutron-absorbing material with which the chain reaction in a reactor is controlled.",
+  [
+   "control rods"
+  ]
+ ],
+ [
+  "Delayed neutron",
+  "A neutron that comes from the decay of a fission fragment, seconds after the fission.",
+  [
+   "delayed neutrons"
+  ]
+ ],
+ [
+  "Xenon poisoning",
+  "The slowing of a reactor by xenon-135, which swallows neutrons.",
+  []
+ ],
+ [
+  "Decay heat",
+  "The heat that spent fuel goes on giving off after the chain reaction has stopped.",
+  []
+ ],
+ [
+  "Meltdown",
+  "The melting of reactor fuel when cooling fails.",
+  [
+   "meltdowns"
+  ]
+ ],
+ [
+  "Defence in depth",
+  "The principle of protecting a plant by several independent barriers.",
+  []
+ ],
+ [
+  "Nuclear fusion",
+  "The merging of light nuclei into a heavier one, with release of energy.",
+  []
+ ],
+ [
+  "Tokamak",
+  "A ring-shaped device that confines a hot plasma with magnetic fields.",
+  [
+   "tokamaks"
+  ]
+ ],
+ [
+  "Lawson criterion",
+  "The condition on density, temperature and confinement time for a fusion plasma to burn by itself.",
+  []
+ ],
+ [
+  "Tritium",
+  "Radioactive hydrogen with two neutrons in its nucleus, half-life 12.3 years.",
+  []
+ ],
+ [
+  "Ionising radiation",
+  "Radiation with enough energy to knock electrons out of atoms.",
+  []
+ ],
+ [
+  "Sievert",
+  "The unit of radiation dose weighted by its effect on the body.",
+  [
+   "sieverts",
+   "millisievert",
+   "millisieverts"
+  ]
+ ],
+ [
+  "Linear no-threshold model",
+  "The cautious assumption that the risk of radiation is proportional to the dose, down to zero.",
+  []
+ ],
+ [
+  "Bragg peak",
+  "The maximum of energy given off by a charged particle just before it stops.",
+  []
+ ],
+ [
+  "Radioactive tracer",
+  "A small amount of a radioactive substance whose path through a body or process is followed.",
+  [
+   "radioactive tracers"
+  ]
+ ],
+ [
+  "Technetium-99m",
+  "The most widely used isotope in medical imaging, half-life six hours.",
+  []
+ ],
+ [
+  "Radioisotope generator",
+  "A power source that turns the heat of radioactive decay into electricity.",
+  [
+   "radioisotope generators"
+  ]
+ ],
+ [
+  "Island of stability",
+  "A predicted region of superheavy nuclei with longer lifetimes.",
+  []
  ]
 ];
