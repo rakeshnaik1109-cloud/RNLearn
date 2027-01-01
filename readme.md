@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Seeing Inside the Body: From X-Rays to MRI* (subject: Science)
+Ten parts on medical imaging, from the hand with the ring to operations without a knife.
+- **Part 1: [The Hand with the Ring](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-hand-with-the-ring.html)**: X-rays, shadows and contrast.
+- **Part 2: [A Puzzle of Shadows](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-puzzle-of-shadows.html)**: How CT calculates a slice.
+- **Part 3: [Listening to Echoes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/listening-to-echoes.html)**: Ultrasound, from bats to babies.
+- **Part 4: [Spins in a Scanner](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spins-in-a-scanner.html)**: How MRI makes water speak.
+- **Part 5: [Following the Sugar](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/following-the-sugar.html)**: PET and matter that vanishes.
+- **Part 6: [Light Through Tissue](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-through-tissue.html)**: Red fingers, pulse oximeters and the eye.
+- **Part 7: [Watching the Brain at Work](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/watching-the-brain-at-work.html)**: What the coloured spots really mean.
+- **Part 8: [Noise, Dose and Clever Computers](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/noise-dose-and-clever-computers.html)**: How little is enough?
+- **Part 9: [Is That a Tumour?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/is-that-a-tumour.html)**: Screening, chance and false alarms.
+- **Part 10: [Pictures That Heal](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/pictures-that-heal.html)**: Navigation and operations without a knife.
+
 ### New Series: *Epidemics and Immunity: How Diseases Spread and How We Stop Them* (subject: Science)
 Ten parts on epidemics and immunity. They go from a water pump in London and the number R through white blood cells, antibodies and vaccines to resistance, changing viruses and the art of deciding in time. In one figure you have eight doses of vaccine to stop an outbreak in a small town. Each part has interactive figures, worked problems and a quiz.
 - **Part 1: [The Smallest Enemies](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-smallest-enemies.html)**: A pump, a wash basin and the discovery of germs.

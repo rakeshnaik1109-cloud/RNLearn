@@ -23010,5 +23010,170 @@ window.RNLEARN_GLOSSARY = [
   "Prevention paradox",
   "The fact that successful prevention looks unnecessary afterwards.",
   []
+ ],
+ [
+  "X-rays",
+  "Very short-wave light that penetrates soft tissue and is held back by dense and heavy matter.",
+  []
+ ],
+ [
+  "Contrast agent",
+  "A substance that makes vessels or organs visible in a medical picture.",
+  [
+   "contrast agents"
+  ]
+ ],
+ [
+  "Absorption edge",
+  "An energy above which an element suddenly absorbs X-rays much better.",
+  []
+ ],
+ [
+  "Sinogram",
+  "The raw data of a CT scan: shadow profiles of all directions, one below the other.",
+  []
+ ],
+ [
+  "Filtered backprojection",
+  "Calculating a slice by sharpening the shadows and smearing them back.",
+  []
+ ],
+ [
+  "Hounsfield units",
+  "A scale for CT pictures on which air is −1,000 and water 0.",
+  []
+ ],
+ [
+  "Piezoelectric effect",
+  "The property of some crystals of giving a voltage when squeezed and vibrating when a voltage is applied.",
+  []
+ ],
+ [
+  "Phased array",
+  "Many small transmitters whose time delays steer and focus a beam.",
+  []
+ ],
+ [
+  "Doppler ultrasound",
+  "Measuring the speed of blood from the change in pitch of its echo.",
+  []
+ ],
+ [
+  "T1 relaxation",
+  "The return of tipped nuclei to the direction of the magnetic field.",
+  []
+ ],
+ [
+  "T2 relaxation",
+  "The loss of step among circling nuclei, which makes the MRI signal fade.",
+  []
+ ],
+ [
+  "Gradient (MRI)",
+  "An additional field that changes with place, so that place can be read from the frequency.",
+  []
+ ],
+ [
+  "k-space",
+  "The collection of wave patterns from which an MRI picture is calculated.",
+  []
+ ],
+ [
+  "Positron",
+  "The antiparticle of the electron, with a positive charge.",
+  [
+   "positrons"
+  ]
+ ],
+ [
+  "Positron emission tomography",
+  "A method that shows where a radioactively marked substance gathers in the body.",
+  []
+ ],
+ [
+  "FDG",
+  "Sugar marked with fluorine-18, which gathers in cells that use much sugar.",
+  []
+ ],
+ [
+  "Cyclotron",
+  "A round accelerator that brings protons to high speed.",
+  []
+ ],
+ [
+  "Pulse oximeter",
+  "A clip that measures the oxygen in the blood with red and infrared light.",
+  [
+   "pulse oximeters"
+  ]
+ ],
+ [
+  "Endoscope",
+  "A thin tube with light and camera for looking into the body.",
+  [
+   "endoscopes"
+  ]
+ ],
+ [
+  "Functional MRI",
+  "A method that shows from the oxygen in the blood where the brain is working.",
+  []
+ ],
+ [
+  "Voxel",
+  "A small cube of a three-dimensional picture.",
+  [
+   "voxels"
+  ]
+ ],
+ [
+  "Electroencephalography",
+  "Recording the electrical waves of the brain with electrodes on the scalp.",
+  []
+ ],
+ [
+  "Rose criterion",
+  "The rule that a spot is recognised when it stands out about fivefold from the noise.",
+  []
+ ],
+ [
+  "Compressed sensing",
+  "Calculating a simple picture from far fewer measurements than it has pixels.",
+  []
+ ],
+ [
+  "Iterative reconstruction",
+  "Calculating a picture by repeated guessing, comparing and correcting.",
+  []
+ ],
+ [
+  "Screening",
+  "Examining people without complaints in order to find a disease early.",
+  []
+ ],
+ [
+  "Overdiagnosis",
+  "Finding a disease that would never have caused complaints.",
+  []
+ ],
+ [
+  "Lead-time bias",
+  "The seemingly longer survival that arises only because a disease was found earlier.",
+  []
+ ],
+ [
+  "Image registration",
+  "Bringing two pictures, or a picture and a body, into line.",
+  []
+ ],
+ [
+  "Focused ultrasound",
+  "Ultrasound that is bundled at one point so that it heats tissue there.",
+  []
+ ],
+ [
+  "Photoacoustic imaging",
+  "A method in which tissue warmed by a flash of light sends out sound.",
+  []
  ]
 ];

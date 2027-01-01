@@ -350,6 +350,12 @@ SERIES = {
         "label": "Epidemics Part",
         "lede": "How diseases spread, how the body fights them, and how vaccines, tests and clear thinking stop them.",
     },
+    "seeing-inside-the-body-series": {
+        "title": "Seeing Inside the Body: From X-Rays to MRI",
+        "parts": 10,
+        "label": "Body Part",
+        "lede": "How we look into living people without cutting them open: X-rays, CT, ultrasound, MRI, PET and light, with figures in which you reconstruct a hidden object, steer a beam of sound and test a dead salmon.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -931,6 +937,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Nuclear physics: the heart of the atom, from radioactivity to reactors and stars."
             if any((x.get("series") or {}).get("id") == "epidemics-and-immunity-series" for x in posts):
                 lede += " Epidemics and immunity: how diseases spread and how we stop them."
+            if any((x.get("series") or {}).get("id") == "seeing-inside-the-body-series" for x in posts):
+                lede += " Seeing inside the body: from X-rays to MRI."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):
