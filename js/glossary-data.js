@@ -9367,7 +9367,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Nanopillar",
-  "A pillar tens to hundreds of nanometres wide, usually one of a regular array carved by lithography and etching.",
+  "An upright post some hundreds of nanometres high that delays light like a short waveguide.",
   [
    "nanopillars"
   ]
@@ -9849,7 +9849,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Form birefringence",
-  "Birefringence that comes from the shape and arrangement of sub-wavelength structures rather than from the material itself.",
+  "Double refraction that arises from a fine layered or grooved structure and not from the substances themselves.",
   []
  ],
  [
@@ -19476,7 +19476,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Critical coupling",
-  "The state in which a resonator takes in as much light per turn as it loses, so that nothing passes at resonance.",
+  "The balance of inner loss and radiation at which a resonator swallows a wave completely.",
   []
  ],
  [
@@ -21167,7 +21167,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Transformation optics",
-  "The design of materials that lead light as if space itself were stretched or bent.",
+  "A method that turns a distortion of space into the recipe for a material.",
   []
  ],
  [
@@ -22531,5 +22531,81 @@ window.RNLEARN_GLOSSARY = [
   "Toric code",
   "A way of storing quantum information in many qubits on a closed lattice so that only loops round it can destroy it.",
   []
+ ],
+ [
+  "Meta-atom",
+  "A small designed building block of a metamaterial that plays the part of an atom.",
+  [
+   "meta-atoms"
+  ]
+ ],
+ [
+  "Figure of merit (metamaterials)",
+  "The refractive index of a metamaterial divided by its absorption. The larger it is, the further light gets.",
+  []
+ ],
+ [
+  "Backward wave",
+  "A wave whose crests move against the direction of the energy.",
+  [
+   "backward waves"
+  ]
+ ],
+ [
+  "Hyperlens",
+  "A curved stack of metal and glass layers that enlarges details finer than the wavelength until a microscope can see them.",
+  [
+   "hyperlenses"
+  ]
+ ],
+ [
+  "Carpet cloak",
+  "A cover that makes a mirror with a bump look flat.",
+  []
+ ],
+ [
+  "Generalised law of refraction",
+  "Snell’s law with an extra term for a surface whose phase changes from place to place.",
+  []
+ ],
+ [
+  "Hybrid lens",
+  "A combination of a glass lens with a weak flat or diffractive lens that corrects its colour error.",
+  [
+   "hybrid lenses"
+  ]
+ ],
+ [
+  "Gerchberg–Saxton algorithm",
+  "A method that finds the phase pattern for a wanted picture by calculating back and forth.",
+  []
+ ],
+ [
+  "Inverse design",
+  "A method in which one states the wanted function and a computer looks for the shape.",
+  []
+ ],
+ [
+  "Adjoint method",
+  "A calculation trick that gives the influence of all points of a design from two simulations.",
+  []
+ ],
+ [
+  "Topology optimisation",
+  "A search for the best distribution of material in a given space.",
+  []
+ ],
+ [
+  "Mass law",
+  "The rule that a wall stops sound better the heavier it is and the higher the note.",
+  []
+ ],
+ [
+  "Auxetic material",
+  "A material that becomes thicker when it is pulled.",
+  [
+   "auxetic",
+   "auxetic materials"
+  ]
  ]
 ];

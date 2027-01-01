@@ -1,0 +1,56 @@
+  var ERAS = [{ name: 'Forerunners', color: '#64748b' }, { name: 'New realms', color: '#2563eb' }, { name: 'Field tests', color: '#d97706' }];
+  var EVENTS = [
+    { year: '1850s', icon: '🍾', era: 0, sec: 5, title: 'Helmholtz’s bottles', text: 'Hollow spheres that answer to a single note.' },
+    { year: '1987', icon: '🧽', era: 1, sec: 4, title: 'Foam turned inwards', text: 'Roderic Lakes makes a foam that gets thicker when pulled.' },
+    { year: '2000', icon: '🔇', era: 1, sec: 3, title: 'Lead and rubber', text: 'A thin block stops deep sound.' },
+    { year: '2008', icon: '🕳️', era: 1, sec: 5, title: 'Perfect absorber', text: 'A thin layer swallows microwaves almost completely.' },
+    { year: '2012', icon: '🌍', era: 2, sec: 7, title: 'Holes near Grenoble', text: 'Rows of boreholes damp ground vibrations.' },
+    { year: '2013', icon: '🌡️', era: 2, sec: 6, title: 'Cloak for heat', text: 'A plate of copper and plastic hides a hole from the flow of heat.' },
+    { year: '2016', icon: '🌲', era: 2, sec: 7, title: 'Forests', text: 'Measurements show that trees can hold up certain surface waves.' }
+  ];
+/* figures */
+  /* Figure: panel */
+  mk('fig-mm10-panel', function (q) {
+    fig(q, 'mm10-panel', { m: 10, M: 30, f: 120, on: 1 }, [['s', 'm', 'Wall', 2, 60, 1, 'kg/m²'], ['p', 'on', ['Plain', 'With weights']], ['s', 'M', 'Mass of the weights', 5, 100, 5, '%'], ['s', 'f', 'Their resonance', 40, 400, 5, 'Hz']], function (s, out) {
+      var TL = function (f, on, m) { var w = 2 * Math.PI * f, r = f / s.f, M = m * s.M / 100, re = m, im = 0; if (on) { var d = 1 - r * r, e = 0.05 * r, n = d * d + e * e; re += M * (d + e * e) / n; im = -M * e * r * r / n; } var z = w / (2 * 1.2 * 343), a = 1 - z * im, b = z * re; return 10 * Math.log10(a * a + b * b); }, lg = Math.log10, h = chart(s, 290, 'Sound insulation against pitch', { x0: lg(30), x1: lg(1000), y0: 0, y1: 50, xt: [31, 63, 125, 250, 500, 1000].map(function (v) { return [lg(v), v]; }), yt: [0, 10, 20, 30, 40, 50].map(function (v) { return [v, v]; }), xl: 'pitch, Hz', yl: 'insulation, dB' }), g = function (on, m) { return function (x) { return Math.min(50, TL(Math.pow(10, x), on, m)); }; }; crv(h, g(0, s.m), h.c.muted, 2, '5 4'); if (s.on) { crv(h, g(0, s.m * (1 + s.M / 100)), BLUE, 1.8, '2 3'); crv(h, g(1, s.m), RED, 3, null, 600); } else crv(h, g(0, s.m), RED, 3); key(h, s.on ? [[h.c.muted, 'wall alone', '5 4'], [BLUE, 'same extra mass, fixed', '2 3'], [RED, 'weights on springs']] : [[RED, 'plain wall']], (h.o.R - h.o.L) * 0.03); var pk = 0, pf = 0, a = 0, b = 0; for (var f = 30; f < 1000; f++) { var v = TL(f, 1, s.m); if (v > pk && f < 1.5 * s.f) { pk = v; pf = f; } if (v > TL(f, 0, s.m * (1 + s.M / 100)) + 3) { if (!a) a = f; b = f; } }
+      say(out, s.on ? 'Best at <strong>' + pf + ' Hz: ' + Math.round(pk) + ' dB</strong>. The same mass fixed rigidly would give ' + Math.round(TL(pf, 0, s.m * (1 + s.M / 100))) + ' dB there.<br>' + (a ? 'More than 3 dB better from ' + a + ' to ' + b + ' Hz. Just above that, often worse.' : 'In this setting the weights bring little.') : 'At 125 Hz <strong>' + Math.round(TL(125, 0, s.m)) + ' dB</strong>, at 500 Hz ' + Math.round(TL(500, 0, s.m)) + ' dB.<br>Each doubling of mass or pitch brings up to 6 dB.', 'Sound coming straight on, infinitely large wall without stiffness. 10 dB less sounds about half as loud.');
+    });
+  });
+
+  /* Figure: pull */
+  mk('fig-mm10-pull', function (q) {
+    fig(q, 'mm10-pull', { a: -25, e: 0 }, [['s', 'a', 'Angle of the walls', -35, 35, 1, '°'], ['s', 'e', 'Stretch sideways', 0, 20, 1, '%']], function (s, out) {
+      var h = canvas(s, 270, 'Honeycomb'), hl = 1.7, ny = 3, nx = Math.max(5, Math.min(14, Math.floor((h.W - 90) / 34))), t0 = rad(s.a), ct = Math.min(1, Math.cos(t0) * (1 + s.e / 100)), t = Math.acos(ct) * (s.a < 0 ? -1 : 1), sz = function (t) { return [2 * Math.cos(t) * nx, (2 * hl + 2 * Math.sin(t)) * ny]; }, S0 = sz(t0), S = sz(t), k = Math.min(200 / ((2 * hl + 1.2) * ny) , (h.W - 30) / (2 * 1.2 * nx)), cx = h.W / 2, cy = 135; var ox = cx - S[0] * k / 2, oy = cy - S[1] * k / 2, c1 = Math.cos(t) * k, s1 = Math.sin(t) * k, H = hl * k, col = PURPLE, i, j, P = H + s1;
+      el('rect', { x: cx - S0[0] * k / 2, y: cy - S0[1] * k / 2, width: S0[0] * k, height: S0[1] * k, fill: 'none', stroke: h.c.muted, 'stroke-dasharray': '5 4' }, h.svg); for (j = 0; j < 2 * ny; j++) { var y = oy + j * P, odd = j % 2; for (i = 0; i <= nx; i++) { var x = ox + 2 * c1 * i + (odd ? c1 : 0); if (x > ox + 2 * c1 * nx + 1) continue; line(h.svg, x, y + s1, x, y + s1 + H, col, 2.6); if (x - c1 > ox - 1) line(h.svg, x, y + s1, x - c1, y, col, 2.6); if (x + c1 < ox + 2 * c1 * nx + 1) line(h.svg, x, y + s1, x + c1, y, col, 2.6); } } if (s.e) { var xe = ox + S[0] * k + 6; arrow(h.svg, xe, cy, xe + 26, cy, RED, 4, 13); arrow(h.svg, ox - 6, cy, ox - 32, cy, RED, 4, 13); }
+      var dx = S[0] / S0[0] - 1, dy = S[1] / S0[1] - 1, nu = Math.pow(Math.cos(t0), 2) / (Math.sin(t0) * (hl + Math.sin(t0))), full = ct >= 1; say(out, 'Poisson’s ratio at the start <strong>' + (Math.abs(s.a) < 3 ? 'very large' : num(nu, 1)) + '</strong>.' + (s.e ? ' Stretched by ' + (100 * dx).toFixed(0) + '%, it has become <strong>' + Math.abs(100 * dy).toFixed(1) + '% ' + (dy > 0 ? 'taller' : 'lower') + '</strong>.' : '') + '<br>' + (full ? 'The walls are straight: it cannot be stretched any further this way.' : s.a < -3 ? '<strong>Auxetic.</strong> The cells are bent inwards and unfold.' : s.a > 3 ? 'An ordinary honeycomb: longer means lower.' : 'Walls almost straight: hardly anything can be stretched.'), 'Dashed: size before pulling. The walls are rigid and turn only at their joints.');
+    });
+  });
+
+  /* Figure: swallow */
+  mk('fig-mm10-swallow', function (q) {
+    fig(q, 'mm10-swallow', { a: 8, r: 30 }, [['s', 'a', 'Inner loss', 1, 100, 1, ''], ['s', 'r', 'Radiation', 5, 80, 1, '']], function (s, out) {
+      var A = function (x, a) { return 4 * a * s.r / (x * x + Math.pow(a + s.r, 2)); }, h = two(s, 270, 'Absorption against pitch and against loss', { x0: -150, x1: 150, y0: 0, y1: 1.05, xt: [[-100, 'deeper'], [0, 'resonance'], [100, 'higher']], yt: [0, 0.5, 1].map(function (v) { return [v, 100 * v + '%']; }), yl: 'swallowed' }, { x0: 0, x1: 100, y0: 0, y1: 1.05, xt: [0, 25, 50, 75, 100].map(function (v) { return [v, v]; }), yt: [0, 0.5, 1].map(function (v) { return [v, 100 * v + '%']; }), xl: 'inner loss', yl: 'swallowed at resonance' }); crv(h.A, function (x) { return A(x, s.a); }, RED, 3); crv(h.B, function (a) { return A(0, a); }, PURPLE, 3); vline(h.svg, h.B.ax, h.B.o, s.r, GREEN); txt(h.svg, h.B.ax.X(s.r) + 5, h.B.ax.Y(0.08), 'balance', { size: h.fs(10), fill: GREEN, weight: 600, anchor: 'start' }); mark(h.B, s.a, A(0, s.a), RED); var m = A(0, s.a);
+      say(out, 'At resonance <strong>' + (100 * m).toFixed(m > 0.99 ? 1 : 0) + '%</strong> is swallowed, ' + (100 - 100 * m).toFixed(m > 0.99 ? 1 : 0) + '% comes back.<br>' + (m > 0.995 ? '<strong>Balance.</strong> Nothing comes back.' : s.a < s.r ? 'Too little loss: the energy comes out again.' : 'Too much loss: the wave hardly gets in.'), 'One resonator in front of a perfect mirror. The sum of both rates sets the width of the range.');
+    });
+  });
+
+  /* Figure: heat */
+  mk('fig-mm10-heat', function (q) {
+    fig(q, 'mm10-heat', { k: 10, b: 15 }, [['s', 'k', 'Conductivity of the outer ring', 1, 80, 1, function (v) { return (v / 10).toFixed(1) + ' ×'; }], ['s', 'b', 'Outer radius', 12, 22, 1, function (v) { return (v / 10).toFixed(1) + ' ×'; }]], function (s, out) {
+      var nx = 96, ny = 48, c = fit(s, nx, 7), h = canvas(s, ny * c + 12, 'Temperature in the plate'), x0 = (h.W - nx * c) / 2, y0 = 6, a2 = 1, b = s.b / 10, b2 = b * b, k2 = s.k / 10, ke = k2 * (b2 - a2) / (b2 + a2), B = b2 * (1 - ke) / (1 + ke), C = (b + B / b) / (b + 1 / b), Lx = 9, u = Lx / nx, T = function (x, y) { var r2 = x * x + y * y; return r2 < 1 ? null : r2 < b2 ? C * x * (1 + 1 / r2) : x * (1 + B / r2); }; pic(h.svg, x0, y0, nx, ny, c, function (i, j) { var t = T((i + 0.5 - nx / 2) * u, (j + 0.5 - ny / 2) * u); if (t === null) return h.c.surface; var v = Math.max(0, Math.min(1, 0.5 - t / 9)), q = Math.floor(v * 18), band = q % 2 ? 0.12 : 0; return rgbmix(rgbmix([37, 99, 235], [220, 38, 38], v).match(/\d+/g).map(Number), [255, 255, 255], 0.18 + band * 2.2); }); var S = c / u, cx = x0 + nx * c / 2, cy = y0 + ny * c / 2; [1, b].forEach(function (r) { el('circle', { cx: cx, cy: cy, r: r * S, fill: 'none', stroke: '#111', 'stroke-width': r === 1 ? 3 : 1.3 }, h.svg); }); txt(h.svg, cx, cy + 4, c > 5 ? 'protected' : '', { size: h.fs(10), fill: h.c.ink2 });
+      var id = (b2 + a2) / (b2 - a2), d = Math.abs(B) / b2; say(out, 'Disturbance outside the ring: <strong>' + Math.round(100 * d) + '%</strong>.<br>' + (d < 0.03 ? '<strong>Hidden.</strong> Outside, the stripes are straight as if there were no hole.' : B > 0 ? 'The ring conducts too badly: the stripes bulge round the hole.' : 'The ring conducts too well: it draws in heat, and the stripes bend the other way.') + ' For this ring the right value would be ' + id.toFixed(1) + '.', 'Conductivity compared with the plate, radius compared with the hole. Left hot, right cold. Edges between the stripes are lines of equal temperature. The thick black ring is the insulation.');
+    });
+  });
+
+  quiz([
+    ['What does the recipe of metamaterials need?', 'Building blocks much smaller than the wave', 'Light', 'Gold', 'Low temperature', 'It holds for sound and ground waves, too.'],
+    ['Why do you hear mostly bass through a wall?', 'The wall follows slow oscillations more easily', 'Bass is always louder', 'High notes are illegal', 'The wall makes bass', 'That is the mass law.'],
+    ['How do weights on springs stop sound?', 'They swing against the wall', 'They warm the wall', 'They close holes', 'They make counter-noise with a battery', 'In a narrow range around their resonance.'],
+    ['What does an auxetic material do when pulled?', 'It gets thicker', 'It gets thinner', 'It breaks', 'It melts', 'Its cells unfold.'],
+    ['Why do corks go so easily into bottles?', 'Their Poisson’s ratio is almost zero', 'They are auxetic', 'They are wet', 'They are heavy', 'They hardly get wider when pushed.'],
+    ['When does a resonator in front of a mirror swallow everything?', 'When loss and radiation are equal', 'When the loss is as large as possible', 'When there is no loss', 'Never', 'Critical coupling.'],
+    ['What does the outer ring of the heat cloak do?', 'It conducts heat quickly round the hole', 'It insulates', 'It cools with water', 'It makes heat', 'It makes up for the insulating inner ring.'],
+    ['Why are cloaks for heat easier than for light?', 'Heat does not have to arrive in step', 'Heat is brighter', 'Heat is slower than sound', 'They are not', 'There is no wavelength.'],
+    ['What was tested near Grenoble?', 'Rows of boreholes against ground vibrations', 'A cloak of invisibility', 'A lens', 'A noise barrier of lead', 'At fifty oscillations per second.'],
+    ['What is the lasting insight of the series?', 'Materials can be designed within the limits of physics', 'Everything is possible', 'Light is a particle', 'Glass is obsolete', 'Structure is as important as substance.']
+  ]);

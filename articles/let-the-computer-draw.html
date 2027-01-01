@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let the Computer Draw — RNLearn</title>
+  <meta name="description" content="Tell the computer what the light is to do, and it draws a shape no person would have thought of. How inverse design works, why it is so fast, and where it gets stuck.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/let-the-computer-draw.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Let the Computer Draw — RNLearn">
+  <meta property="og:description" content="Tell the computer what the light is to do, and it draws a shape no person would have thought of. How inverse design works, why it is so fast, and where it gets stuck.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/let-the-computer-draw.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Let the Computer Draw — RNLearn">
+  <meta name="twitter:description" content="Tell the computer what the light is to do, and it draws a shape no person would have thought of. How inverse design works, why it is so fast, and where it gets stuck.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Let the Computer Draw",
+    "description": "Tell the computer what the light is to do, and it draws a shape no person would have thought of. How inverse design works, why it is so fast, and where it gets stuck.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2027-01-02",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/let-the-computer-draw.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Let the Computer Draw</h1>
+        <p class="article-standfirst">
+          The pattern looks like a map of islands drawn by a child. It is two thousandths of a millimetre wide and sorts two colours better than anything designed by hand at that size.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2027-01-02">2 January 2027</time>
+          <span class="article-meta-sep">•</span>
+          <span>8 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/metamaterials-series.html">Metamaterials and Flat Optics: Designing How Waves Behave</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="holograms-and-painted-light.html">← Part 8: Holograms and Painted Light</a>
+    <a href="sound-heat-and-earthquakes.html">Part 10: Sound, Heat and Earthquakes →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Backwards</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Climbing in the Fog</a></li>
+              <li><a class="toc-link" href="#section-4">4. A Mirror Designs Itself</a></li>
+              <li><a class="toc-link" href="#section-5">5. Two Calculations for a Million Answers</a></li>
+              <li><a class="toc-link" href="#section-6">6. Fit for the Factory</a></li>
+              <li><a class="toc-link" href="#section-7">7. What the Machine Cannot Do</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how to turn a wish into a shape, why the computer climbs hills, how two calculations give a million answers, and what has to be done so that the result can be built.</p>
+            <p><strong>You need:</strong> None of the earlier parts is strictly needed. Part 5 helps.</p>
+            <p><strong>Try:</strong> four interactive figures: a landscape with many summits, a stack of layers that improves itself, a comparison of computing time and a pattern made fit for the factory, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. Backwards</h2>
+            <p>So far we have gone <strong>forwards</strong>: think of a shape, calculate what it does, improve it. For lenses and rings there are good rules. But what about a part that sends green light to the left and red light to the right, on two micrometres? There is no rule for that.</p>
+            <p><strong>Inverse design</strong> reverses the question. You write down the <strong>wish</strong> as a number: for instance how much green arrives on the left plus how much red on the right. Then you allow the computer to put glass or air at <strong>every point</strong> of a small area. And you let it search.</p>
+            <p>That means thousands of points. With only 100 points that can be full or empty there are 2¹⁰⁰ patterns, more than a computer could ever try. Without a clever idea it would be hopeless.</p>
+            <figure class="fig" data-fig="fig-mm-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 9. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-mm9-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From bridges to light.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Climbing in the Fog</h2>
+            <p>Imagine the wish as a <strong>landscape</strong>. Every possible shape is a place, and its height says how good it is. You stand somewhere in thick fog and want to go up. What do you do? You feel with your foot where it rises most steeply, and take a <strong>step</strong> in this direction. Then again.</p>
+            <p>This is how <strong>gradient ascent</strong> works. It is quick. But it always ends at the <strong>nearest</strong> summit, and this need not be the highest. Who starts somewhere else ends up somewhere else.</p>
+            <p>With light the landscapes are full of such side summits, because waves interfere: a little thicker is worse, still thicker is better again. So one starts <strong>many times</strong> from random places and takes the best. Or one blurs the landscape at first and sharpens it slowly.</p>
+            <figure class="fig" data-fig="fig-mm9-climb">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Start and arrive.</strong> Choose a starting place and climb. Then let many climb.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. A Mirror Designs Itself</h2>
+            <p>Let us watch it with something simple: twelve thin layers of two kinds of glass in turn. The wish is a curve: which colours are to be reflected and which to pass through. The computer may change only the twelve <strong>thicknesses</strong>.</p>
+            <p>At the start they are random, and the curve is a muddle. Step by step it approaches the wish. Some layers become thick, others almost disappear. In the end the filter works, though nobody could say <strong>why</strong> precisely these thicknesses.</p>
+            <p>Filters for cameras, fluorescence microscopes and telescopes have been calculated in this way for decades, with up to hundreds of layers. It is the oldest inverse design in optics.</p>
+            <figure class="fig" data-fig="fig-mm9-stack">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Twelve layers and a wish.</strong> Choose a wish and run the steps.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. Two Calculations for a Million Answers</h2>
+            <p>To find out in which direction it goes up, one would have to change <strong>every</strong> point a little and calculate each time. With a million points that is a million simulations per step. Each may take minutes.</p>
+            <p>There is a way round it that seems like magic: the <strong>adjoint method</strong>. Calculate once how the light goes from the source to the target. Then calculate once <strong>backwards</strong>, as if the target were the source. Multiply the two fields at every point. Done: you know for <strong>all</strong> points at once whether more glass there would help. Two calculations, no matter how many points.</p>
+            <p>The trick rests on a symmetry: if A acts on B, B acts on A in the same way. It was used earlier for bridges and aircraft wings. And the training of neural networks uses the same mathematics, where it is called <strong>backpropagation</strong>. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span></p>
+            <figure class="fig" data-fig="fig-mm9-cost">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. How long does it take?</strong> Change the number of points and the time per simulation.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Fit for the Factory</h2>
+            <p>The computer does not know what can be built. It likes to use <strong>half</strong> glass, tiny islands and hair-thin bridges. So it has to be taught manners.</p>
+            <p>First the pattern is <strong>smoothed</strong>, so that nothing is finer than the machine can write. Then it is <strong>sharpened</strong>, step by step, until only glass and air are left. And one demands that it still works if everything turns out a little too thick or too thin. Ole Sigmund and Jakob Jensen in Denmark carried over these methods from mechanics to optics. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <p>In 2015 Alexander Piggott, Jelena Vučković and colleagues at Stanford built a splitter for two infrared colours in silicon, 2.8 by 2.8 micrometres in size. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> Ordinary ones are tens of times larger.</p>
+            <figure class="fig" data-fig="fig-mm9-fab">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. From fog to islands.</strong> Smooth, then sharpen, then test errors of manufacture.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. What the Machine Cannot Do</h2>
+            <p>Inverse design has made small things possible. But some of its charm fades on closer inspection. One does not <strong>understand</strong> the result, so one learns little from it. It is only as good as the wish: what has been forgotten in it will be missing. And it cannot get round the <strong>limits</strong> of physics. If Part 7 says that a thin layer is not enough, no computer finds one.</p>
+            <p>For some years neural networks have been used as well, which guess shapes at once. They are quick, but only within what they have seen.</p>
+            <p>So the best results are often made together: people set the frame, machines fill it in.</p>
+            <p>All this also works for waves that have nothing to do with light. For the last part we leave optics. On to <a href="sound-heat-and-earthquakes.html">Part 10</a>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Patterns</div>
+              <p>How many patterns are possible with 10 × 10 points, each glass or air?</p>
+              <details><summary>Show solution</summary>
+              <p>2¹⁰⁰ = 1.3 × 10³⁰.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Trying everything</div>
+              <p>A computer checks a billion patterns per second. How long does that take?</p>
+              <details><summary>Show solution</summary>
+              <p>1.3 × 10²¹ s, about 40 trillion years.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Gradient by hand</div>
+              <p>A design has 10,000 points, a simulation takes 1 minute. How long does one step take if each point is tried singly?</p>
+              <details><summary>Show solution</summary>
+              <p>10,001 minutes, about 7 days.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Adjoint</div>
+              <p>And with the adjoint method, for 200 steps?</p>
+              <details><summary>Show solution</summary>
+              <p>2 × 200 = 400 minutes, under 7 hours in total.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Many starts</div>
+              <p>One in ten starts finds the best summit. How many are needed to find it with 95% certainty?</p>
+              <details><summary>Show solution</summary>
+              <p>0.9ⁿ = 0.05: n = 29.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Error budget</div>
+              <p>Lines of 100 nm turn out up to 10 nm too narrow. What share is that?</p>
+              <details><summary>Show solution</summary>
+              <p>10%. A design that is not prepared for it can lose much of its effect.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>How do you know how far from the best you are?</strong> For some tasks mathematicians can now prove upper bounds. For many a gap between bound and design remains.</li>
+                <li><strong>Can one learn principles from the odd shapes?</strong> Sometimes: one finds hidden gratings or lenses in them. Mostly it remains a mystery.</li>
+                <li><strong>What happens with very large components?</strong> Simulating a lens of a centimetre exactly is beyond any computer. One works with pieces.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Hot and cold.</strong> Look for something in the room with a partner who says only “warmer” or “colder”. That is ascent without a gradient.</li>
+                <li><strong>Two summits.</strong> Look for a place on a map from which, always climbing most steeply, you do not reach the highest mountain.</li>
+                <li><strong>The wish.</strong> Formulate a good wish for a cup. What does a computer build if you forget the handle?</li>
+                <li><strong>Calculate.</strong> In Python there are free programs for inverse design with light. Look for one and run its example.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The computer invents things on its own. <strong>Reality:</strong> It climbs where the wish formulated by people points.</li>
+                <li><strong>Myth:</strong> It always finds the best solution. <strong>Reality:</strong> It finds a good one near the start.</li>
+                <li><strong>Myth:</strong> Inverse design needs neural networks. <strong>Reality:</strong> The classical method manages without.</li>
+                <li><strong>Myth:</strong> The strange shapes are art. <strong>Reality:</strong> Every bay has a purpose, even if nobody can name it.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>Inverse design starts from the wish and looks for the shape.</li>
+                <li>Gradient ascent is quick but ends at the nearest summit.</li>
+                <li>The adjoint method needs two calculations, however many points there are.</li>
+                <li>Patterns have to be smoothed and sharpened to be built.</li>
+                <li>The limits of physics hold for computers too.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Ole Sigmund</td>
+                <td style="padding:0.6rem 0.8rem;">Denmark</td>
+                <td style="padding:0.6rem 0.8rem;">Topology optimisation (from the 1990s)</td>
+                <td style="padding:0.6rem 0.8rem;">Came from mechanics, and published a famous program of 99 lines.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Martin Bendsøe</td>
+                <td style="padding:0.6rem 0.8rem;">Denmark</td>
+                <td style="padding:0.6rem 0.8rem;">Topology optimisation (1988)</td>
+                <td style="padding:0.6rem 0.8rem;">With Noboru Kikuchi, first for light and stiff components.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jelena Vučković</td>
+                <td style="padding:0.6rem 0.8rem;">Serbia, United States</td>
+                <td style="padding:0.6rem 0.8rem;">Inverse design on chips (2015)</td>
+                <td style="padding:0.6rem 0.8rem;">The group at Stanford has built many such parts.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Alexander Piggott</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">The colour splitter (2015)</td>
+                <td style="padding:0.6rem 0.8rem;">Made the design as a doctoral student.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on drawing computers.</p>
+            <figure class="fig" data-fig="fig-quiz-mm9">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Jensen, J. S. &amp; Sigmund, O.</strong> (2011). "Topology optimization for nano-photonics." <em>Laser &amp; Photonics Reviews</em>, 5: 308–321.</li>
+              <li id="ref-2"><strong>Piggott, A. Y. et al.</strong> (2015). "Inverse design and demonstration of a compact and broadband on-chip wavelength demultiplexer." <em>Nature Photonics</em>, 9: 374–377.</li>
+              <li id="ref-3"><strong>Molesky, S. et al.</strong> (2018). "Inverse design in nanophotonics." <em>Nature Photonics</em>, 12: 659–670.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/metamaterials-series.html">Metamaterials and Flat Optics: Designing How Waves Behave</a> (Part 9 of 10)</div>
+  <div class="series-banner-links">
+    <a href="holograms-and-painted-light.html">← Part 8: Holograms and Painted Light</a>
+    <a href="sound-heat-and-earthquakes.html">Part 10: Sound, Heat and Earthquakes →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/let-the-computer-draw.js"></script>
+</body>
+</html>

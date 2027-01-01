@@ -523,6 +523,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Metamaterials and Flat Optics: Designing How Waves Behave* (subject: Science)
+Ten parts on materials whose properties come from their structure. They start with the idea of a designed atom, go through negative refraction, the perfect lens and cloaking to metasurfaces, flat lenses, colour, holograms and inverse design, and end with sound, heat and earthquakes. Each part has interactive figures, worked problems and a quiz.
+- **Part 1: [Atoms You Can Design](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-you-can-design.html)**: When structure becomes a material.
+- **Part 2: [Bending the Wrong Way](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/bending-the-wrong-way.html)**: Negative refraction, from idea to wedge.
+- **Part 3: [The Perfect Lens](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-perfect-lens.html)**: Rescuing the details that never arrive.
+- **Part 4: [The Art of Hiding](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-art-of-hiding.html)**: Cloaks, and what limits them.
+- **Part 5: [A Skin That Steers Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-skin-that-steers-light.html)**: Metasurfaces and the new law of refraction.
+- **Part 6: [Build a Flat Lens](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/build-a-flat-lens.html)**: Pillar by pillar to a sharp focus.
+- **Part 7: [The Trouble with Colour](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-trouble-with-colour.html)**: Why flat lenses see rainbows, and what helps.
+- **Part 8: [Holograms and Painted Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/holograms-and-painted-light.html)**: Pictures, polarisation and colours without dye.
+- **Part 9: [Let the Computer Draw](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/let-the-computer-draw.html)**: Inverse design and its odd shapes.
+- **Part 10: [Sound, Heat and Earthquakes](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/sound-heat-and-earthquakes.html)**: The same tricks for every kind of wave.
+
 ### New Series: *Knots in Nature: Topological Physics and Photonics* (subject: Science)
 A ten-part series on things that bending cannot change: knots, winding numbers and the whole numbers hidden in electrons, light, magnets and the sea. Each part has four interactive figures, six worked problems and a quiz.
 - **Part 1: [Coffee Cups and Doughnuts](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/coffee-cups-and-doughnuts.html)**: Counting what bending cannot change.

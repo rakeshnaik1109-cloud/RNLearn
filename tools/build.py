@@ -332,6 +332,12 @@ SERIES = {
         "label": "Topological Physics Part",
         "lede": "A ten-part series on topological physics and photonics, from winding numbers and geometric phases to the quantum Hall effect, chains with end states, Chern numbers, topological insulators, one-way light, topological lasers, vortices, skyrmions, ocean waves and protected qubits, with interactive figures and worked problems in every part.",
     },
+    "metamaterials-series": {
+        "title": "Metamaterials and Flat Optics: Designing How Waves Behave",
+        "parts": 10,
+        "label": "Metamaterials Part",
+        "lede": "How tiny building blocks give light, sound and heat properties that no natural substance has: negative refraction, cloaks, flat lenses and materials drawn by computers.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -907,6 +913,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Seeing the Very Small: a ten-part series on microscopes, from the first glass beads and glowing cells to electron beams and needles that feel single atoms."
             if any((x.get("series") or {}).get("id") == "topological-physics-series" for x in posts):
                 lede += " Knots in Nature: a ten-part series on topological physics and photonics, from winding numbers and the quantum Hall effect to one-way light, skyrmions and protected qubits."
+            if any((x.get("series") or {}).get("id") == "metamaterials-series" for x in posts):
+                lede += " Metamaterials and flat optics: how structure finer than a wave bends, hides and focuses it."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):
