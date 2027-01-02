@@ -25,6 +25,15 @@ A 12-part master series chronicling the history, epistemology, and methodology o
 11. **Part 11**: *Mathematics Becomes Infinite: Calculus, Rigour, and the Limits of Reason* (Analysis, set theory & Gödel)
 12. **Part 12**: *What is Science, Really? Demarcation, Revolutions, and the Fabric of Truth* (Popper, Kuhn & epistemology)
 
+### Exam Section: *NET & GATE Physics*
+
+Preparation for CSIR NET Physical Sciences and GATE Physics, chapter by chapter: [all pages](https://rakeshnaik1109-cloud.github.io/RNLearn/subjects/net-gate-physics.html), [how the exams work](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/exam-how-net-and-gate-work.html), [what is asked most](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/exam-what-is-asked-most.html), [study plan](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/exam-study-plan.html).
+
+- **95 chapters in 11 subjects**: ideas, printable formula sheet with conditions, shortcuts and when they fail, solved problems, practice, previous questions, timed test
+- **17 solved papers** (GATE 2019–2026, CSIR NET June 2015–June 2019; 1,195 questions, restated in our own words, checked against the official keys) that can be taken as mock tests with the real negative marking
+- **11 formula pages** and **5 guide pages**
+- Sources and generator: [`tools/exam`](tools/exam/README.md)
+
 ### New Series: *How Machines Learned to Think*
 An 8-part history of artificial intelligence, from the first dreams of thinking machines to today's AI and where it may lead:
 1. **Part 1**: *Dreams of Thinking Machines: From Bronze Giants to Babbage's Engines* (Myths, automata, Llull, Leibniz, Babbage, Lovelace & Boole)

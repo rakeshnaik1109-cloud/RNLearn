@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Walk, Diffusion and Brownian Motion — RNLearn</title>
+  <meta name="description" content="Random walks, diffusion, Brownian motion, Langevin and master equations, detailed balance for CSIR NET and GATE: formula sheet, shortcuts with limits, solved examples and previous questions.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/exam-random-walk-and-diffusion.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Random Walk, Diffusion and Brownian Motion — RNLearn">
+  <meta property="og:description" content="Random walks, diffusion, Brownian motion, Langevin and master equations, detailed balance for CSIR NET and GATE: formula sheet, shortcuts with limits, solved examples and previous questions.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/exam-random-walk-and-diffusion.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random Walk, Diffusion and Brownian Motion — RNLearn">
+  <meta name="twitter:description" content="Random walks, diffusion, Brownian motion, Langevin and master equations, detailed balance for CSIR NET and GATE: formula sheet, shortcuts with limits, solved examples and previous questions.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/exam.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Random Walk, Diffusion and Brownian Motion",
+    "description": "Random walks, diffusion, Brownian motion, Langevin and master equations, detailed balance for CSIR NET and GATE: formula sheet, shortcuts with limits, solved examples and previous questions.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2027-01-02",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/exam-random-walk-and-diffusion.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/net-gate-physics.html" class="post-subject-tag" data-subject="net-gate-physics">NET &amp; GATE Physics</a>
+        </div>
+        <h1 class="article-title">Random Walk, Diffusion and Brownian Motion</h1>
+        <p class="article-standfirst">
+          A drunkard, a pollen grain and a chemical reaction follow the same rules. Means and variances, not full solutions, answer the questions.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2027-01-02">2 January 2027</time>
+          <span class="article-meta-sep">•</span>
+          <span>8 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/net-gate-physics.html">NET & GATE Physics</a> › Series: <a href="../series/exam-thermal-and-statistical-physics-series.html">Thermodynamics and Statistical Physics for NET and GATE</a> (Part 10 of 11)</div>
+  <div class="series-banner-links">
+    <a href="exam-phase-transitions-and-ising-model.html">← Part 9: Phase Transitions and the Ising Model</a>
+    <a href="exam-formulas-thermal-and-statistical-physics.html">Part 11: Formula Sheet: Thermal and Statistical Physics →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. Random walk</a></li>
+              <li><a class="toc-link" href="#section-2">2. Diffusion</a></li>
+              <li><a class="toc-link" href="#section-3">3. Brownian motion</a></li>
+              <li><a class="toc-link" href="#section-4">4. Master equation and detailed balance</a></li>
+              <li><a class="toc-link" href="#formulas">Formula sheet</a></li>
+              <li><a class="toc-link" href="#shortcuts">Shortcuts, and when they fail</a></li>
+              <li><a class="toc-link" href="#solved">Solved problems: the full way and the fast way</a></li>
+              <li><a class="toc-link" href="#mistakes">Common mistakes</a></li>
+              <li><a class="toc-link" href="#practice">Practice questions</a></li>
+              <li><a class="toc-link" href="#pyq">Previous questions, solved (8)</a></li>
+              <li><a class="toc-link" href="#test">Timed test</a></li>
+              <li><a class="toc-link" href="#sources">Sources</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+<div class="callout callout-info"><div class="callout-header">At a glance</div><p><strong>Exams:</strong> mainly CSIR NET · advanced syllabus (NET Part C)</p><p><strong>Asked:</strong> 0 questions in 8 GATE papers (0 marks) and 8 in 9 CSIR NET papers (37 marks). <a href="exam-what-is-asked-most.html">All chapters compared</a></p><p><strong>First read:</strong> <a href="exam-probability-and-statistics.html">Probability and Statistics</a>, <a href="exam-partial-differential-equations-and-greens-functions.html">Partial Differential Equations and Green’s Functions</a></p><p><strong>Explained at length on RNLearn:</strong> <a href="the-law-of-large-numbers-and-the-central-limit-theorem.html">The Law of Large Numbers and the Central Limit Theorem</a>, <a href="answers-from-dice.html">Answers from Dice</a>, <a href="how-heat-moves.html">How Heat Moves</a></p></div>
+<section id="section-1">
+<h2>1. Random walk</h2>
+<p>$N$ independent steps with mean $\mu$ and variance $\sigma^2$: $\langle x\rangle=N\mu$, $\mathrm{Var}x=N\sigma^2$. Steps $\pm a$ with probabilities $p,q$: $\langle x\rangle=Na(p-q)$, $\mathrm{Var}=4Npqa^2$,</p>
+<p class="exam-display">$$P(n_+)=\binom N{n_+}p^{n_+}q^{N-n_+}$$</p>
+<p>Steps of length $a$ in random directions in $d$ dimensions: $\langle r^2\rangle=Na^2$. Return to the origin after $2n$ steps in one dimension: $\binom{2n}n2^{-2n}\approx\frac1{\sqrt{\pi n}}$. Walkers return surely in $d=1,2$, not in $d=3$ (34 %).</p>
+</section>
+<section id="section-2">
+<h2>2. Diffusion</h2>
+<p>Fick: $\vec j=-D\nabla n$ and continuity give $\dot n=D\nabla^2n$; with drift $\dot n=D\nabla^2n-\nabla\cdot(n\vec v)$. $\langle r^2\rangle=2dDt$, $D=\frac{a^2}{2d\tau}$.</p>
+<p>Anomalous: $\langle x^2\rangle\propto t^{2H}$; ballistic $\propto t^2$; self-avoiding walk: exponent $\nu=\frac3{d+2}$ for the size.</p>
+</section>
+<section id="section-3">
+<h2>3. Brownian motion</h2>
+<p>Langevin: $m\dot v=-\gamma v+\xi(t)$, $\langle\xi(t)\xi(t')\rangle=2\gamma kT\,\delta(t-t')$. Then</p>
+<ul><li>$\langle v(t)\rangle=v_0e^{-\gamma t/m}$; $\langle v(t)v(0)\rangle=\frac{kT}me^{-\gamma|t|/m}$.</li><li>$\langle x^2\rangle\approx\frac{kT}mt^2$ for $t\ll\frac m\gamma$ and $2Dt$ for $t\gg\frac m\gamma$.</li><li>Einstein relation $D=\frac{kT}\gamma$; sphere in a liquid: $\gamma=6\pi\eta R$.</li></ul>
+<p>In a harmonic trap ($\dot x=-\frac k\gamma x+\dots$): variance $\frac{kT}k(1-e^{-2kt/\gamma})$.</p>
+</section>
+<section id="section-4">
+<h2>4. Master equation and detailed balance</h2>
+<p>$\dot P_i=\sum_j(W_{ij}P_j-W_{ji}P_i)$, with $W_{ij}$ the rate from $j$ to $i$. Stationary state: $\dot P=0$. Detailed balance, $W_{ij}P_j=W_{ji}P_i$ for every pair, holds in thermal equilibrium: $\frac{W_{ij}}{W_{ji}}=e^{-\beta(E_i-E_j)}$. A current in a cycle shows a stationary state out of equilibrium. Two states: relaxation with the rate $W_{12}+W_{21}$.</p>
+<p>Thermal noise of a resistor: $\langle V^2\rangle=4kTR\,\Delta f$.</p>
+</section>
+<section id="formulas">
+<h2>Formula sheet</h2>
+<p><button type="button" class="exam-btn" data-print>Print this sheet</button></p><div class="table-container"><table class="exam-table exam-formulas"><thead><tr><th>Quantity</th><th>Formula</th><th>Valid when</th></tr></thead><tbody><tr><td>Mean and variance</td><td>$Na(p-q)$, $4Npqa^2$</td><td>steps ±a</td></tr><tr><td>Probability to be at $x$</td><td>$\binom N{(N+x/a)/2}p^{(N+x/a)/2}q^{(N-x/a)/2}$</td><td>$N+x/a$ even</td></tr><tr><td>Continuous limit</td><td>$\frac1{\sqrt{4\pi Dt}}e^{-(x-vt)^2/4Dt}$</td><td>large $N$</td></tr><tr><td>Mean square distance</td><td>$2dDt$</td><td>$d$ dimensions</td></tr><tr><td>Einstein relation</td><td>$D=\frac{kT}\gamma=\mu kT$</td><td>equilibrium; charges: $\frac D\mu=\frac{kT}q$</td></tr><tr><td>Stokes–Einstein</td><td>$D=\frac{kT}{6\pi\eta R}$</td><td>sphere in a liquid</td></tr><tr><td>Velocity correlation</td><td>$\frac{kT}me^{-t/\tau}$, $\tau=\frac m\gamma$</td><td>equilibrium</td></tr><tr><td>Green–Kubo</td><td>$D=\int_0^\infty\langle v_x(t)v_x(0)\rangle dt$</td><td>always</td></tr><tr><td>First passage</td><td>mean time to leave $[0,L]$ from $x$: $\frac{x(L-x)}{2D}$</td><td>both ends absorbing</td></tr><tr><td>Gambler</td><td>$P(\text{reach }L\text{ before }0)=\frac xL$</td><td>symmetric walk</td></tr><tr><td>Trap</td><td>$\langle x^2\rangle=\frac{kT}k$</td><td>long times</td></tr><tr><td>Two states</td><td>$P_1^{eq}=\frac{W_{12}}{W_{12}+W_{21}}$</td><td>$W_{12}$: rate $2\to1$</td></tr><tr><td>Nyquist</td><td>$\langle V^2\rangle=4kTR\Delta f$</td><td>$hf\ll kT$</td></tr></tbody></table></div>
+</section>
+<section id="shortcuts">
+<h2>Shortcuts, and when they fail</h2>
+<div class="exam-trick"><p><strong>Add variances, not distances.</strong> Independent displacements: $\langle r^2\rangle=\sum\langle r_i^2\rangle$; cross terms vanish.</p><p class="exam-fails"><strong>Fails when:</strong> steps are correlated: for a fixed angle $\theta$ between steps multiply by $\frac{1+\cos\theta}{1-\cos\theta}$.</p></div><div class="exam-trick"><p><strong>Parity.</strong> After an even number of ±1 steps the walker is at an even place: odd options have probability 0.</p><p class="exam-fails"><strong>Fails when:</strong> steps of zero length are allowed.</p></div><div class="exam-trick"><p><strong>Equations for moments.</strong> Multiply the Langevin or diffusion equation by $x$ or $x^2$ and average: ordinary equations remain.</p><p class="exam-fails"><strong>Fails when:</strong> nonlinear forces.</p></div><div class="exam-trick"><p><strong>Time scale.</strong> $t\sim\frac{L^2}{D}$; 1 µm in water for a small molecule ($D=10^{-9}$ m²/s): 0.5 ms.</p><p class="exam-fails"><strong>Fails when:</strong> flow carries the particles.</p></div>
+</section>
+<section id="solved">
+<h2>Solved problems: the full way and the fast way</h2>
+<div class="exam-ex"><h3>Problem 1: Walk with unequal steps</h3><p>Steps are +2 with probability ⅓ and −1 with probability ⅔. Find mean and variance after $N$ steps.</p><div class="exam-two"><div><h4>Full solution</h4><ol><li>Per step: $\mu=\frac23-\frac23=0$, $\langle x^2\rangle=\frac43+\frac23=2$.</li><li>$\langle x\rangle=0$, $\mathrm{Var}=2N$.</li></ol></div><div class="exam-fast"><h4>In the exam</h4><p>Calculate one step, multiply by $N$.</p></div></div></div>
+<div class="exam-ex"><h3>Problem 2: Diffusion constant of a colloid</h3><p>A sphere with $R=0.5$ µm moves in water ($\eta=10^{-3}$ Pa s, 300 K). How far does it get in 1 minute (rms, one direction)?</p><div class="exam-two"><div><h4>Full solution</h4><ol><li>$D=\frac{4.14\times10^{-21}}{6\pi\cdot10^{-3}\cdot5\times10^{-7}}=4.4\times10^{-13}$ m²/s.</li><li>$\sqrt{2Dt}=7.3$ µm.</li></ol></div><div class="exam-fast"><h4>In the exam</h4><p>1 µm sphere in water: $D\approx0.44$ µm²/s.</p></div></div></div>
+</section>
+<section id="mistakes">
+<h2>Common mistakes</h2>
+<ul><li>Using $2Dt$ for the distance in three dimensions ($6Dt$).</li><li>Mixing up $W_{ij}$ (to $i$ from $j$) with its transpose.</li><li>Applying detailed balance to a driven system.</li></ul>
+</section>
+<section id="practice">
+<h2>Practice questions</h2>
+<p>Exam-style questions written for this chapter. They were not asked in an exam. Tap an option to check it.</p><div class="exq" id="p-sm10-1" data-t="MCQ" data-k="B" data-m="2" data-neg="0.6667" data-c="sm10">
+<div class="exq-head"><span class="exq-tag exq-own">Practice</span> 1 <span class="exq-info">exam-style · one correct</span></div>
+<div class="exq-q">A walker makes 4 steps of ±1 with equal probability. The probability to be back at the origin is</div>
+<ol class="exq-o exq-upper-alpha"><li>1/4</li><li>3/8</li><li>1/2</li><li>5/16</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>$\binom42/16$.</li></ol>
+<p class="exq-ans"><strong>Answer: B</strong></p>
+</details></div>
+<div class="exq" id="p-sm10-2" data-t="MCQ" data-k="D" data-m="2" data-neg="0.6667" data-c="sm10">
+<div class="exq-head"><span class="exq-tag exq-own">Practice</span> 2 <span class="exq-info">exam-style · one correct</span></div>
+<div class="exq-q">A particle diffuses 1 µm (rms) in 1 s. In 100 s it gets</div>
+<ol class="exq-o exq-upper-alpha"><li>100 µm</li><li>50 µm</li><li>1000 µm</li><li>10 µm</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>$\sqrt{100}$.</li></ol>
+<p class="exq-ans"><strong>Answer: D</strong></p>
+</details></div>
+<div class="exq" id="p-sm10-3" data-t="MCQ" data-k="A" data-m="2" data-neg="0.6667" data-c="sm10">
+<div class="exq-head"><span class="exq-tag exq-own">Practice</span> 3 <span class="exq-info">exam-style · one correct</span></div>
+<div class="exq-q">A two-state molecule changes 1 → 2 with 3 s⁻¹ and 2 → 1 with 1 s⁻¹. In the stationary state the probability of state 1 is</div>
+<ol class="exq-o exq-upper-alpha"><li>1/4</li><li>3/4</li><li>1/3</li><li>1/2</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>$3P_1=P_2$.</li></ol>
+<p class="exq-ans"><strong>Answer: A</strong></p>
+</details></div>
+<div class="exq" id="p-sm10-4" data-t="MCQ" data-k="C" data-m="2" data-neg="0.6667" data-c="sm10">
+<div class="exq-head"><span class="exq-tag exq-own">Practice</span> 4 <span class="exq-info">exam-style · one correct</span></div>
+<div class="exq-q">The velocity correlation function of a Brownian particle is $\frac{kT}me^{-t/\tau}$. $D$ equals</div>
+<ol class="exq-o exq-upper-alpha"><li>$\frac{kT}{m\tau}$</li><li>$kTm\tau$</li><li>$\frac{kT\tau}m$</li><li>$\frac{2kT\tau}m$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>$\int_0^\infty$.</li></ol>
+<p class="exq-ans"><strong>Answer: C</strong></p>
+</details></div>
+<div class="exq" id="p-sm10-5" data-t="NAT" data-k="0.19:0.21" data-m="2" data-neg="0" data-c="sm10">
+<div class="exq-head"><span class="exq-tag exq-own">Practice</span> 5 <span class="exq-info">exam-style · numerical answer</span></div>
+<div class="exq-q">A symmetric walk starts 2 steps from the left end of an interval of 10 steps. What is the probability to leave at the right end?</div>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>$\frac xL=\frac2{10}$.</li></ol>
+<p class="exq-ans"><strong>Answer: 0.2</strong></p>
+</details></div>
+</section>
+<section id="pyq">
+<h2>Previous questions, solved (8)</h2>
+<p>Every question of this chapter in the papers covered here, newest first, restated in short form. Tap an option to check it, or open the solution.</p><div class="exq" id="q-CJune2019-60" data-t="MCQ" data-k="3" data-m="5" data-neg="1.25" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET June 2019</span> Q. 60 <span class="exq-info">5 marks · one correct</span></div>
+<div class="exq-q">At each step a random walker stays with probability ¼ or moves by $\Delta$ to the right or left with probability 3/8 each. The rms displacement after $N$ steps is</div>
+<ol class="exq-o exq-decimal"><li>$\Delta\sqrt N$</li><li>$\Delta\sqrt{\frac{9N}{16}}$</li><li>$\Delta\sqrt{\frac{3N}4}$</li><li>$\Delta\sqrt{\frac{3N}8}$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>One step: $\langle x^2\rangle=2\cdot\frac38\Delta^2=\frac34\Delta^2$, mean zero.</li><li>Variances add.</li></ol>
+<p class="exq-ans"><strong>Answer: 3</strong> <span>Official key: 3</span></p>
+</details></div>
+<div class="exq" id="q-CDec2018-62" data-t="MCQ" data-k="3" data-m="5" data-neg="1.25" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET December 2018</span> Q. 62 <span class="exq-info">5 marks · one correct</span></div>
+<div class="exq-q">A particle hops on a lattice of spacing $a$, to the right with probability $p$, to the left with $q=1-p$. What is $\sqrt{\langle x^2\rangle-\langle x\rangle^2}$ after $N$ steps?</div>
+<ol class="exq-o exq-decimal"><li>$a\sqrt{Npq}$</li><li>$aN\sqrt{pq}$</li><li>$2a\sqrt{Npq}$</li><li>$a\sqrt N$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>One step: $\langle x^2\rangle-\langle x\rangle^2=a^2[1-(p-q)^2]=4a^2pq$.</li><li>Variances of independent steps add.</li></ol>
+<p class="exq-ans"><strong>Answer: 3</strong> <span>Official key: 3</span></p>
+<p class="exq-t"><strong>Faster:</strong> $p=q=\frac12$ must give $a\sqrt N$: only option 3 (and 4, which ignores $p$).</p>
+</details></div>
+<div class="exq" id="q-CJune2018-61" data-t="MCQ" data-k="1,3" data-m="5" data-neg="1.25" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET June 2018</span> Q. 61 <span class="exq-info">5 marks · one correct</span></div>
+<div class="exq-q">A particle diffuses in a liquid in a large box, $D=1.0\times10^{-2}$ cm²/s. After which time does its rms displacement exceed 6 cm?</div>
+<ol class="exq-o exq-decimal"><li>10 min</li><li>6 min</li><li>30 min</li><li>$\sqrt6$ min</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>Three dimensions: $\langle r^2\rangle=6Dt$: $t=\frac{36}{0.06}=600$ s.</li></ol>
+<p class="exq-ans"><strong>Answer: 1</strong> <span>Official key: 1 or 3</span></p>
+<p class="exq-n"><strong>Note:</strong> The official key accepts 1 and 3; 30 min follows from $\langle x^2\rangle=2Dt$ (one dimension).</p>
+</details></div>
+<div class="exq" id="q-CDec2016-39" data-t="MCQ" data-k="4" data-m="3.5" data-neg="0.875" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET December 2016</span> Q. 39 <span class="exq-info">3.5 marks · one correct</span></div>
+<div class="exq-q">After a step at $t=0$, the next step happens between $t$ and $t+dt$ with the probability $bt\,dt$. What is the average time between steps?</div>
+<ol class="exq-o exq-decimal"><li>$\sqrt{\frac{2\pi}b}$</li><li>$\sqrt{\frac\pi b}$</li><li>$\frac12\sqrt{\frac\pi b}$</li><li>$\sqrt{\frac\pi{2b}}$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>Probability of no step until $t$: $\dot S=-btS$, $S=e^{-bt^2/2}$.</li><li>$\langle t\rangle=\int_0^\infty S\,dt=\frac12\sqrt{\frac{2\pi}b}=\sqrt{\frac\pi{2b}}$.</li></ol>
+<p class="exq-ans"><strong>Answer: 4</strong> <span>Official key: 4</span></p>
+</details></div>
+<div class="exq" id="q-CDec2016-61" data-t="MCQ" data-k="3" data-m="5" data-neg="1.25" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET December 2016</span> Q. 61 <span class="exq-info">5 marks · one correct</span></div>
+<div class="exq-q">A random walk on a triangular lattice goes to each of the 6 neighbours with equal probability. What is the probability of being back after exactly three steps?</div>
+<ol class="exq-o exq-decimal"><li>$\frac1{36}$</li><li>$\frac1{216}$</li><li>$\frac1{18}$</li><li>$\frac1{12}$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>First step: anything (6).</li><li>Second step: to one of the 2 common neighbours of the place and the origin.</li><li>Third step: back (1). $\frac{6\cdot2\cdot1}{216}=\frac1{18}$.</li></ol>
+<p class="exq-ans"><strong>Answer: 3</strong> <span>Official key: 3</span></p>
+</details></div>
+<div class="exq" id="q-CDec2015-62" data-t="MCQ" data-k="4" data-m="5" data-neg="1.25" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET December 2015</span> Q. 62 <span class="exq-info">5 marks · one correct</span></div>
+<div class="exq-q">A walker on a square lattice makes 3 steps from the origin, each to one of the four neighbours with equal probability. What is the probability that no site is visited twice?</div>
+<ol class="exq-o exq-decimal"><li>12/27</li><li>27/64</li><li>3/8</li><li>9/16</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>First step: 4 ways, second: 3 (not back), third: 3.</li><li>A closed loop needs 4 steps, so nothing else is excluded.</li><li>$\frac{36}{64}=\frac9{16}$.</li></ol>
+<p class="exq-ans"><strong>Answer: 4</strong> <span>Official key: 4</span></p>
+</details></div>
+<div class="exq" id="q-CJune2015-40" data-t="MCQ" data-k="1" data-m="3.5" data-neg="0.875" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET June 2015</span> Q. 40 <span class="exq-info">3.5 marks · one correct</span></div>
+<div class="exq-q">The transition rate from state 1 to state 2 is $t_{12}$, from 2 to 1 $t_{21}$. In the steady state the probability of state 1 is</div>
+<ol class="exq-o exq-decimal"><li>$\frac{t_{21}}{t_{12}+t_{21}}$</li><li>$\frac{t_{12}}{t_{12}+t_{21}}$</li><li>$\frac{t_{12}t_{21}}{t_{12}+t_{21}}$</li><li>$\frac{t_{12}-t_{21}}{t_{12}+t_{21}}$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>Balance: $P_1t_{12}=P_2t_{21}$.</li><li>With $P_1+P_2=1$: $P_1=\frac{t_{21}}{t_{12}+t_{21}}$.</li></ol>
+<p class="exq-ans"><strong>Answer: 1</strong> <span>Official key: 1</span></p>
+</details></div>
+<div class="exq" id="q-CJune2015-61" data-t="MCQ" data-k="*" data-m="5" data-neg="1.25" data-c="sm10">
+<div class="exq-head"><span class="exq-tag">CSIR NET June 2015</span> Q. 61 <span class="exq-info">5 marks · one correct</span></div>
+<div class="exq-q">$N$ Brownian particles start from the origin at $t=0$ and diffuse in one dimension with constant $D$. The number crossing a point at distance $L$ per unit time depends on $L$ and $t$ as</div>
+<ol class="exq-o exq-decimal"><li>$\frac N{\sqrt{4\pi Dt}}e^{-L^2/4Dt}$</li><li>$\frac{NL}{\sqrt{4\pi Dt}}e^{-4Dt/L^2}$</li><li>$\frac N{\sqrt{16\pi Dt^3}}e^{-L^2/4Dt}$</li><li>$Ne^{-4Dt/L^2}$</li></ol>
+<details class="exq-s"><summary>Solution</summary><ol class="exq-steps"><li>$n(x,t)=\frac N{\sqrt{4\pi Dt}}e^{-x^2/4Dt}$.</li><li>Flux $J=-D\frac{\partial n}{\partial x}=\frac x{2t}n$.</li><li>At $x=L$: $J=\frac{NL}{\sqrt{16\pi Dt^3}}e^{-L^2/4Dt}$.</li></ol>
+<p class="exq-ans"><strong>Answer: none of the options</strong> <span>Official key: marks to all</span></p>
+<p class="exq-n"><strong>Note:</strong> Option 3 lacks the factor $L$, and its unit is wrong. The official key gives the marks to everybody.</p>
+</details></div>
+</section>
+<section id="test">
+<h2>Timed test</h2>
+<p>The test draws from the questions on this page and uses the marks and negative marks of the real papers.</p><div class="exam-test" data-label="Random Walk, Diffusion and Brownian Motion" ><p class="exam-noscript">The timed test needs JavaScript. Without it, use the questions above with a clock.</p></div>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<p>Questions are restated in our own words; the solutions are our own. Official papers and keys:</p><ul><li><a href="https://www.csirhrdg.res.in/Home/Index/1/Default/3545/81">CSIR HRDG, previous question papers and answer keys</a> (June 2019, December 2018, June 2018, December 2016, December 2015, June 2015, Physical Sciences, booklet A).</li><li><a href="https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/PH_GATE2027_Syllabus.pdf">GATE 2027 syllabus, Physics</a>.</li><li><a href="https://csirhrdg.res.in/">CSIR HRDG</a>, syllabus of the Physical Sciences paper.</li></ul>
+</section>
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/net-gate-physics.html">NET & GATE Physics</a> › Series: <a href="../series/exam-thermal-and-statistical-physics-series.html">Thermodynamics and Statistical Physics for NET and GATE</a> (Part 10 of 11)</div>
+  <div class="series-banner-links">
+    <a href="exam-phase-transitions-and-ising-model.html">← Part 9: Phase Transitions and the Ising Model</a>
+    <a href="exam-formulas-thermal-and-statistical-physics.html">Part 11: Formula Sheet: Thermal and Statistical Physics →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/exam.js"></script>
+</body>
+</html>

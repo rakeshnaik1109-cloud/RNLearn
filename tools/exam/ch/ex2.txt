@@ -1,0 +1,75 @@
+sum: Linear least squares, straight-line fits, chi-square test and choosing plots for CSIR NET and GATE: formulas with errors, degrees of freedom, linearisation, shortcuts, solved questions.
+intro: Draw the best line through points, and then ask whether the line deserves belief. Both take one formula each.
+need: [[ex1]]
+read: least-squares, correlation-and-regression, counts-and-categories, estimation-and-confidence-intervals
+# Least squares
+Minimise $\chi^2=\sum\frac{(y_i-f(x_i))^2}{\sigma_i^2}$. For equal errors and $y=mx+c$:
+$$m=\frac{N\sum xy-\sum x\sum y}{N\sum x^2-(\sum x)^2}=\frac{\overline{xy}-\bar x\bar y}{\overline{x^2}-\bar x^2},\qquad c=\bar y-m\bar x$$
+The line passes through $(\bar x,\bar y)$. Through the origin, $y=mx$: $m=\frac{\sum xy}{\sum x^2}$. A constant: the mean.
+For any model that is linear in its parameters, $f=\sum a_k\phi_k(x)$, the normal equations $A^TA\vec a=A^T\vec y$ are linear.
+# Errors of the fit
+$\sigma_m^2=\frac{\sigma^2}{\sum(x_i-\bar x)^2}$, $\sigma_c^2=\sigma^2\left(\frac1N+\frac{\bar x^2}{\sum(x_i-\bar x)^2}\right)$; if $\sigma$ is unknown, $\sigma^2=\frac{\sum(y_i-mx_i-c)^2}{N-2}$. Points far from the centre fix the slope best.
+# Chi-square test
+Degrees of freedom $\nu$ = points − fitted parameters. Expect $\chi^2\approx\nu\pm\sqrt{2\nu}$, i.e. reduced $\frac{\chi^2}\nu\approx1$.
+- $\gg1$: wrong model or errors too small. $\ll1$: errors overestimated.
+- For counts: $\chi^2=\sum\frac{(O_i-E_i)^2}{E_i}$; $\nu$ = classes − 1 − fitted parameters.
+- One parameter's error: where $\chi^2$ is larger than the minimum by 1.
+# Linearisation
+| Law | Plot | Slope |
+| $y=Ae^{-kx}$ | $\ln y$ against $x$ | $-k$ |
+| $y=Ax^n$ | $\ln y$ against $\ln x$ | $n$ |
+| $y=\frac{ax}{b+x}$ | $\frac1y$ against $\frac1x$ | $\frac ba$ |
+| $R=R_0e^{E/2kT}$ | $\ln R$ against $\frac1T$ | $\frac E{2k}$ |
+The errors change too: $\sigma_{\ln y}=\frac{\sigma_y}y$.
+#F
+Slope ;; $m=\frac{\overline{xy}-\bar x\bar y}{\overline{x^2}-\bar x^2}$ ;; equal errors in $y$, none in $x$
+Intercept ;; $c=\bar y-m\bar x$ ;; same
+Through the origin ;; $m=\frac{\sum xy}{\sum x^2}$ ;; equal errors
+Error of the slope ;; $\frac\sigma{\sqrt{\sum(x_i-\bar x)^2}}$ ;; independent errors
+Chi-square ;; $\sum\frac{(y_i-f_i)^2}{\sigma_i^2}$ ;; normal errors
+Degrees of freedom ;; $\nu=N-p$ ;; $p$ fitted parameters
+Expectation ;; $\langle\chi^2\rangle=\nu$, variance $2\nu$ ;; correct model
+Counts ;; $\sum\frac{(O-E)^2}E$ ;; $E\gtrsim5$ in each class
+Correlation ;; $r=\frac{\overline{xy}-\bar x\bar y}{\sigma_x\sigma_y}$ ;; $-1\le r\le1$
+Logarithmic slope ;; $n=\frac{\ln(y_2/y_1)}{\ln(x_2/x_1)}$ ;; power law
+Weighted fit ;; weights $\frac1{\sigma_i^2}$ ;; different errors
+#T
+Shift the origin. ;; With $x_i$ equally spaced put 0 in the middle: $m=\frac{\sum xy}{\sum x^2}$, $c=\bar y$. ;; unequal spacing.
+Check by the centre. ;; The correct line passes through $(\bar x,\bar y)$: this excludes options in seconds. ;; a fit through the origin.
+Residuals. ;; They add to zero for a fit with intercept. A curved pattern means a wrong model, whatever $r$ says. ;; weighted fits: the weighted sum is zero.
+#E
+=Three points
+Q: Fit a line to $(1,2),(2,3),(3,5)$.
+S: $\bar x=2$, $\bar y=\frac{10}3$. // $m=\frac{(-1)(2)+(1)(5)}{2}=1.5$. // $c=\frac{10}3-3=\frac13$.
+T: For three equidistant points the slope is $\frac{y_3-y_1}{2h}$: the middle one does not matter.
+C: np.allclose(np.polyfit([1,2,3],[2,3,5],1),[1.5,1/3])
+=Is the die fair?
+Q: 60 throws give 8, 9, 12, 11, 6, 14 for the six faces. Test it ($\chi^2_{0.05}=11.1$ for 5 degrees of freedom).
+S: $E=10$: $\frac{4+1+4+1+16+16}{10}=4.2$. // $\nu=5$: $4.2<11.1$: no evidence against a fair die.
+T: $\chi^2\approx\nu$: nothing unusual.
+C: near(sum((o-10)**2 for o in (8,9,12,11,6,14))/10,4.2)
+#M
+- Forgetting to subtract the fitted parameters from the degrees of freedom.
+- Using percentages instead of counts in $\chi^2$.
+- Plotting $\log_{10}$ and reading the slope as if it were $\ln$: factor 2.303.
+#P
+=B
+Q: The least-squares slope of a line through the origin for $(1,1),(2,3)$ is
+O: 1.5 ;; 1.4 ;; 2 ;; 1.25
+S: $\frac{1+6}{1+4}$.
+=D
+Q: A parabola is fitted to 12 points. The number of degrees of freedom is
+O: 12 ;; 11 ;; 10 ;; 9
+S: $12-3$.
+=A
+Q: $y=Ax^n$: $y$ grows from 3 to 24 while $x$ doubles. $n$ is
+O: 3 ;; 8 ;; 2 ;; 4
+S: $\log_28$.
+=C
+Q: A fit with 20 degrees of freedom gives $\chi^2=2$. Most likely
+O: the model is wrong ;; the fit is perfect ;; the errors were overestimated ;; there are too few points
+S: Expected $20\pm6$.
+=2
+Q: What is the slope of the best line through $(-1,-1),(0,2),(1,3)$?
+S: $\frac{1+3}{2}$.
+C: near(np.polyfit([-1,0,1],[-1,2,3],1)[0],2)

@@ -1,0 +1,77 @@
+sum: Operational amplifiers for CSIR NET and GATE: golden rules, inverting and summing circuits, integrator, comparator, Schmitt trigger, filters, real limits, shortcuts and solved questions.
+intro: Two rules solve every linear circuit: no current into the inputs, equal voltages at the inputs. The rest is Kirchhoff.
+need: [[el2]]
+read: the-useful-triangle, making-a-rhythm
+# The golden rules
+Ideal op-amp with **negative** feedback: (1) $V_+=V_-$, (2) $I_+=I_-=0$. Without feedback or with positive feedback the output is saturated: $\pm V_{sat}$, with the sign of $V_+-V_-$.
+# Linear circuits
+- **Inverting**: $V_o=-\frac{R_f}{R_1}V_i$; input resistance $R_1$. **Non-inverting**: $V_o=\left(1+\frac{R_f}{R_1}\right)V_i$. **Follower**: $V_o=V_i$.
+@fig opamps | The two basic circuits.
+- **Adder**: $V_o=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\dots\right)$.
+- **Difference**: $V_o=\frac{R_2}{R_1}(V_2-V_1)$ for equal ratios.
+- **Integrator**: $V_o=-\frac1{RC}\int V_idt$; **differentiator**: $V_o=-RC\dot V_i$.
+- **Current to voltage**: $V_o=-I_iR_f$. **Logarithmic**: diode in the feedback, $V_o=-\frac{\eta kT}e\ln\frac{V_i}{RI_0}$.
+- General with impedances: $-\frac{Z_f}{Z_1}$, $1+\frac{Z_f}{Z_1}$.
+# Comparators and oscillators
+**Schmitt trigger** with divider $\beta=\frac{R_1}{R_1+R_2}$ from the output to $V_+$: switches at $\pm\beta V_{sat}$, hysteresis $2\beta V_{sat}$. With an $RC$ at the inverting input: square-wave generator with
+$$T=2RC\ln\frac{1+\beta}{1-\beta}$$
+Equal divider resistors: $T=2.2RC$. Precision rectifier: a diode inside the loop, its 0.7 V is divided by the open gain.
+# Real op-amps
+Open gain $A_0\sim10^5$, falling above a few Hz: gain × bandwidth = $f_T$: closed bandwidth $\frac{f_T}{1+R_f/R_1}$. Slew rate $S$: $2\pi fV_p\le S$. Common-mode rejection $\mathrm{CMRR}=\frac{A_d}{A_c}$. Offset voltage appears amplified by the non-inverting gain.
+#F
+Inverting ;; $-\frac{R_f}{R_1}$ ;; ideal, not saturated
+Non-inverting ;; $1+\frac{R_f}{R_1}$ ;; ideal
+Finite gain ;; $\frac{A}{1+A\beta}$, $\beta=\frac{R_1}{R_1+R_f}$ ;; non-inverting
+Adder ;; $-\sum\frac{R_f}{R_i}V_i$ ;; ideal
+Difference amplifier ;; $\frac{R_2}{R_1}(V_2-V_1)$ ;; matched ratios
+Instrumentation amplifier ;; $\left(1+\frac{2R}{R_g}\right)\frac{R_2}{R_1}(V_2-V_1)$ ;; three op-amps
+Integrator ;; $|A|=\frac1{\omega RC}$, phase +90° ;; sine signal
+First-order low-pass ;; $f_c=\frac1{2\pi RC}$ ;; −20 dB per decade
+Schmitt trigger ;; $\pm\frac{R_1}{R_1+R_2}V_{sat}$ ;; reference 0
+Square-wave generator ;; $T=2RC\ln\frac{1+\beta}{1-\beta}$ ;; symmetric supply
+Gain–bandwidth ;; $A\cdot f=f_T$ ;; single pole
+Slew rate ;; $f_{max}=\frac S{2\pi V_p}$ ;; undistorted sine
+CMRR ;; $20\log\frac{A_d}{A_c}$ dB ;; always
+Wien bridge ;; $f=\frac1{2\pi RC}$, gain 3 ;; oscillator
+#T
+Virtual ground. ;; If $V_+=0$, then $V_-=0$: all input currents add and flow through $R_f$. ;; the output is saturated or feedback is positive.
+Superposition. ;; For several inputs set all but one to zero: each then sees an inverting or a non-inverting amplifier. ;; diodes or comparators.
+Check the supply. ;; A calculated output above $V_{sat}$ means: output is $\pm V_{sat}$ and the golden rule is dead. ;; no exception.
+Capacitors at the limits. ;; $\omega\to0$: open; $\omega\to\infty$: wire. Two drawings tell low-pass, high-pass or band-pass. ;; the corner frequency itself is asked.
+#E
+=T network
+Q: Inverting amplifier with $R_1=10$ kΩ; the feedback is a T: 100 kΩ from the input to a node, 1 kΩ from the node to ground, 100 kΩ from the node to the output. Find the gain.
+S: $I=\frac{V_i}{R_1}$; node $V_x=-10V_i$. // Current from ground through 1 kΩ: $\frac{10V_i}{1\text{k}}=10V_i$ mA per volt; through the first 100 kΩ: $0.1V_i$ mA. // $V_o=V_x-100\cdot10.1V_i=-1020V_i$.
+T: $-\frac{1}{R_1}\left(R_a+R_b+\frac{R_aR_b}{R_c}\right)=-\frac{10200}{10}$.
+C: near((100+100+1e4)/10,1020)
+=Integrator with a step
+Q: $R=100$ kΩ, $C=1$ µF, input step of +0.5 V. When does the output reach the saturation −12 V?
+S: Slope $-\frac{0.5}{0.1}=-5$ V/s. // $t=2.4$ s.
+T: $t=RC\frac{V_{sat}}{V_i}$.
+C: near(.1*12/.5,2.4)
+#M
+- Using $V_+=V_-$ in a comparator or Schmitt trigger.
+- Forgetting the 1 in $1+\frac{R_f}{R_1}$.
+- Taking the input resistance of the inverting circuit as infinite: it is $R_1$.
+#P
+=A
+Q: An inverting adder has $R_f=20$ kΩ, $R_1=10$ kΩ (1 V) and $R_2=40$ kΩ (−2 V). $V_o$ is
+O: −1 V ;; +1 V ;; −3 V ;; −2 V
+S: $-(2-1)$.
+=C
+Q: A non-inverting amplifier with gain 20 uses an op-amp with $f_T=1$ MHz. Its bandwidth is
+O: 1 MHz ;; 20 MHz ;; 50 kHz ;; 5 kHz
+S: $\frac{10^6}{20}$.
+=D
+Q: A square wave is applied to an integrator. The output is
+O: a square wave ;; a sine ;; spikes ;; a triangle
+S: Integral of a constant: straight line.
+=B
+Q: Slew rate 0.5 V/µs, amplitude 8 V. The largest frequency without distortion is about
+O: 62 kHz ;; 10 kHz ;; 1 kHz ;; 100 kHz
+S: $\frac{5\times10^5}{2\pi\cdot8}$.
+C: near(5e5/(16*pi),9947,.01)
+=2.2 2.15 2.25
+Q: A square-wave generator has equal divider resistors. What is $T/RC$?
+S: $2\ln\frac{1.5}{0.5}=2\ln3$.
+C: near(2*log(3),2.2,.01)

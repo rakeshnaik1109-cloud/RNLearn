@@ -1,0 +1,85 @@
+sum: Laplace transforms, step function and Dirac delta function for CSIR NET and GATE: table, rules, inverse by partial fractions, differential equations, delta identities, shortcuts, solved questions.
+intro: Laplace transforms turn initial-value problems into algebra. The delta function describes points, kicks and edges; its rules are asked again and again.
+need: [[mp3]]
+read: differential-equations, signals-and-systems
+# Laplace transform
+$$F(s)=\int_0^\infty f(t)e^{-st}dt$$
+| $f(t)$ | $F(s)$
+| 1 | $\frac1s$
+| $t^n$ | $\frac{n!}{s^{n+1}}$
+| $e^{at}$ | $\frac1{s-a}$
+| $\sin\omega t$, $\cos\omega t$ | $\frac\omega{s^2+\omega^2}$, $\frac s{s^2+\omega^2}$
+| $\sinh at$, $\cosh at$ | $\frac a{s^2-a^2}$, $\frac s{s^2-a^2}$
+| $\frac1{\sqrt t}$ | $\sqrt{\frac\pi s}$
+| $\delta(t-a)$ | $e^{-as}$
+# Rules
+- $f'\to sF-f(0)$; $f''\to s^2F-sf(0)-f'(0)$; $\int_0^tf\to\frac Fs$.
+- $e^{at}f\to F(s-a)$; $\theta(t-a)f(t-a)\to e^{-as}F(s)$.
+- $tf\to-F'(s)$; $\frac ft\to\int_s^\infty F(s')ds'$; $f(bt)\to\frac1bF(\frac sb)$.
+- Convolution $\int_0^tf(t')g(t-t')dt'\to FG$.
+- Period $T$: $F=\frac{\int_0^Tfe^{-st}dt}{1-e^{-sT}}$.
+- Limits: $f(0)=\lim_{s\to\infty}sF$; $f(\infty)=\lim_{s\to0}sF$, if the limit exists.
+Inverse: partial fractions. For a simple pole at $s=a$ the term is $\mathrm{Res}F\cdot e^{at}$.
+# The delta function
+$\int f(x)\delta(x-a)dx=f(a)$ if $a$ lies inside the range.
+- $\delta(ax)=\frac{\delta(x)}{|a|}$ and, for simple zeros $x_i$ of $g$: $\delta(g(x))=\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}$.
+- $\int f\delta'(x-a)dx=-f'(a)$; $x\delta(x)=0$; $x\delta'(x)=-\delta(x)$; $\theta'(x)=\delta(x)$.
+- $\delta(x)=\frac1{2\pi}\int e^{ikx}dk$; it is the limit of narrow Gaussians, Lorentzians $\frac1\pi\frac\epsilon{x^2+\epsilon^2}$ and $\frac{\sin Nx}{\pi x}$.
+- Spherical: $\delta^3(\vec r-\vec r_0)=\frac1{r^2\sin\theta}\delta(r-r_0)\delta(\theta-\theta_0)\delta(\phi-\phi_0)$.
+#F
+Definition ;; $F(s)=\int_0^\infty fe^{-st}dt$ ;; $\mathrm{Re}\,s$ large enough
+Powers ;; $t^a\to\frac{\Gamma(a+1)}{s^{a+1}}$ ;; $a>-1$
+Damped oscillation ;; $e^{-at}\sin\omega t\to\frac\omega{(s+a)^2+\omega^2}$ ;; always
+Derivatives ;; $f''\to s^2F-sf(0)-f'(0)$ ;; always
+Delay ;; $\theta(t-a)f(t-a)\to e^{-as}F$ ;; $a>0$
+Multiplication by $t$ ;; $t^nf\to(-1)^nF^{(n)}$ ;; always
+Division by $t$ ;; $\frac ft\to\int_s^\infty F\,ds'$ ;; $f/t$ finite at 0
+Convolution ;; $\int_0^tf(t')g(t-t')dt'\to FG$ ;; always
+Periodic function ;; $\frac1{1-e^{-sT}}\int_0^Tfe^{-st}dt$ ;; period $T$
+Delta of a function ;; $\delta(g(x))=\sum\frac{\delta(x-x_i)}{|g'(x_i)|}$ ;; simple zeros
+Example ;; $\delta(x^2-a^2)=\frac{\delta(x-a)+\delta(x+a)}{2|a|}$ ;; $a\ne0$
+Derivative of delta ;; $\int f\delta^{(n)}(x-a)dx=(-1)^nf^{(n)}(a)$ ;; $a$ inside the range
+Charge distributions ;; ring: $\rho=\frac{Q}{2\pi R^2}\delta(r-R)\delta(\cos\theta)$; shell: $\frac Q{4\pi R^2}\delta(r-R)$ ;; spherical coordinates
+#T
+Integrals at $s$. ;; $\int_0^\infty e^{-2t}t\sin t\,dt$ is $-F'(s)$ at $s=2$. ;; the integral does not begin at 0.
+Put $s=0$. ;; $\int_0^\infty\frac{f(t)}tdt=\int_0^\infty F(s)ds$: gives $\int_0^\infty\frac{\sin t}tdt=\frac\pi2$ at once. ;; the integral diverges at 0.
+Check limits. ;; $sF$ for $s\to\infty$ must equal $f(0)$: this excludes wrong inverses. ;; $f$ contains a delta function at 0.
+Kick at $t=0$. ;; $\ddot x+\omega^2x=\frac Jm\delta(t)$ is the same as the initial velocity $\frac Jm$. ;; the force is not short compared with the period.
+#E
+=Initial-value problem
+Q: $y''+3y'+2y=e^{-3t}$, $y(0)=0$, $y'(0)=0$.
+S: $F=\frac1{(s+1)(s+2)(s+3)}$. // Cover-up rule: $\frac{1/2}{s+1}-\frac1{s+2}+\frac{1/2}{s+3}$. // $y=\frac12e^{-t}-e^{-2t}+\frac12e^{-3t}=\frac12e^{-t}(1-e^{-t})^2$.
+T: Cover a factor and insert its root in the rest. Check: the coefficients add to $y(0)=0$.
+C: (lambda y:near((y(1.001)-2*y(1)+y(.999))/1e-6+3*(y(1.001)-y(.999))/2e-3+2*y(1),exp(-3),1e-3))(lambda t:.5*exp(-t)*(1-exp(-t))**2)
+=Delta function with two zeros
+Q: Calculate $\int_{-\infty}^\infty e^{-x}\delta(x^2-3x+2)dx$.
+S: Zeros 1 and 2, $g'=2x-3=\mp1$. // $e^{-1}+e^{-2}=0.503$.
+T: Sum of the function at the zeros, each divided by $|g'|$.
+C: near(exp(-1)+exp(-2),.503,.002)
+#M
+- Losing the absolute value in $\delta(ax)=\delta(x)/|a|$.
+- Counting a zero outside the integration range.
+- Using the final-value theorem for an oscillating function.
+#P
+=B
+Q: The inverse transform of $\frac{s+3}{(s+1)^2+4}$ is
+O: $e^{-t}\cos2t$ ;; $e^{-t}(\cos2t+\sin2t)$ ;; $e^{-t}(\cos2t+2\sin2t)$ ;; $e^{t}\cos2t$
+S: $\frac{(s+1)+2}{(s+1)^2+4}$.
+C: near(quad(lambda t:exp(-2*t)*(cos(2*t)+sin(2*t)),0,40),4/8)
+=C
+Q: $\int_0^3x^2\delta(2x-4)dx$ equals
+O: 4 ;; 8 ;; 2 ;; 0
+S: $\frac12\cdot2^2$.
+=A
+Q: $\int_0^\infty te^{-2t}\cos t\,dt$ equals
+O: 3/25 ;; 4/25 ;; 2/5 ;; 1/25
+S: $F=\frac s{s^2+1}$, $-F'=\frac{s^2-1}{(s^2+1)^2}$ at 2.
+C: near(quad(lambda t:t*exp(-2*t)*cos(t),0,40),3/25)
+=D
+Q: $\int_{-1}^1(x^3+2x)\,\delta'(x)dx$ equals
+O: 2 ;; 0 ;; 3 ;; −2
+S: $-f'(0)=-2$.
+=0.5 0.49 0.51
+Q: $F(s)=\frac{s+4}{s(s^2+3s+8)}$. What is $f(\infty)$?
+S: $sF\to\frac48$.
+C: near(4/8,.5)

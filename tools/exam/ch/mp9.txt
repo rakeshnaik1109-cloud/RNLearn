@@ -1,0 +1,74 @@
+sum: Probability for physicists: binomial, Poisson and normal distributions, central limit theorem, change of variables, conditional probability for CSIR NET and GATE, with shortcuts and solved questions.
+intro: Counting, averages and three distributions. The same tools serve statistical mechanics, error analysis and Part A.
+read: the-rules-of-chance, conditional-probability-and-bayes-rule, random-variables-and-the-bell-curve, the-law-of-large-numbers-and-the-central-limit-theorem
+# Rules
+$P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Conditional: $P(A|B)=\frac{P(A\cap B)}{P(B)}$. Independent events: $P(A\cap B)=P(A)P(B)$. Bayes: $P(A|B)=\frac{P(B|A)P(A)}{P(B)}$.
+Mean $\mu=\sum xP(x)$, variance $\sigma^2=\langle x^2\rangle-\mu^2$. Means always add; variances add for independent variables. $\mathrm{Var}(ax+b)=a^2\mathrm{Var}x$.
+# Three distributions
+- **Binomial**: $P(k)=\binom Nkp^k(1-p)^{N-k}$, mean $Np$, variance $Np(1-p)$.
+- **Poisson**: $P(k)=\frac{\lambda^k}{k!}e^{-\lambda}$, mean = variance = $\lambda$: rare, independent events. Sums of Poisson variables are Poisson.
+- **Normal**: $p(x)=\frac1{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$: 68.3 % within $\sigma$, 95.4 % within $2\sigma$, 99.7 % within $3\sigma$.
+Waiting times of a Poisson process are exponential: $p(t)=\lambda e^{-\lambda t}$, mean and standard deviation $\frac1\lambda$, without memory.
+# Sums and the central limit theorem
+The sum of $N$ independent variables with finite variance approaches a normal distribution with mean $N\mu$ and variance $N\sigma^2$. The mean of $N$ measurements has the standard deviation $\frac\sigma{\sqrt N}$. The Lorentz (Cauchy) distribution has no variance: the mean of $N$ values is as broad as one value.
+The density of a sum is a convolution: two uniform variables on $[0,1]$ give a triangle.
+# Change of variable
+If $y=g(x)$: $p(y)=\sum_i\frac{p(x_i)}{|g'(x_i)|}$ over all $x_i$ with $g(x_i)=y$. Example: uniform phase $\phi$, $y=A\cos\phi$: $p(y)=\frac1{\pi\sqrt{A^2-y^2}}$.
+Cumulants: $\ln\langle e^{tx}\rangle=\mu t+\frac{\sigma^2t^2}2+\dots$; for a Gaussian with mean 0, $\langle e^{tx}\rangle=e^{\sigma^2t^2/2}$ and $\langle x^4\rangle=3\sigma^4$.
+#F
+Binomial ;; mean $Np$, $\sigma^2=Np(1-p)$ ;; $N$ independent trials
+Poisson ;; $P(k)=\frac{\lambda^ke^{-\lambda}}{k!}$, $\sigma=\sqrt\lambda$ ;; rare independent events
+Poisson as a limit ;; $N\to\infty$, $p\to0$, $Np=\lambda$ ;; of the binomial distribution
+Normal ;; $\frac1{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$ ;; large $N$
+Gaussian moments ;; $\langle x^4\rangle=3\sigma^4$, $\langle x^6\rangle=15\sigma^6$, $\langle|x|\rangle=\sigma\sqrt{2/\pi}$ ;; mean 0
+Uniform on $[a,b]$ ;; $\mu=\frac{a+b}2$, $\sigma^2=\frac{(b-a)^2}{12}$ ;; continuous
+Exponential ;; $\mu=\sigma=\frac1\lambda$ ;; $p=\lambda e^{-\lambda t}$
+Geometric ;; $P(n)=(1-p)^{n-1}p$, mean $\frac1p$ ;; first success
+Change of variable ;; $p_y=\frac{p_x}{|dy/dx|}$ ;; sum over all branches
+Characteristic function ;; $\langle e^{ikx}\rangle$; of a sum: product ;; independent variables
+Covariance ;; $\mathrm{Var}(x+y)=\sigma_x^2+\sigma_y^2+2\mathrm{Cov}(x,y)$ ;; always
+Minimum of two exponentials ;; rate $\lambda_1+\lambda_2$ ;; independent
+Bayes ;; $P(A|B)=\frac{P(B|A)P(A)}{\sum P(B|A_i)P(A_i)}$ ;; complete set $A_i$
+#T
+"At least one" ;; $P=1-P(\text{none})$. ;; the events are not independent: then multiply conditional probabilities.
+Symmetry argument. ;; Among $n$ equivalent arrangements each has the probability $\frac1n$. For three independent equal variables $P(x_1<x_2<x_3)=\frac16$. ;; the distributions differ.
+Area instead of integral. ;; Two uniform variables: draw the unit square and measure an area. $P(x+y<\frac12)=\frac18$. ;; the density is not uniform.
+Ratio of Poisson probabilities. ;; $\frac{P(k+1)}{P(k)}=\frac\lambda{k+1}$: gives $\lambda$ from two probabilities. ;; other distributions.
+#E
+=Counting decays
+Q: A counter registers 3 pulses per second on average. What is the probability of at least two pulses in one second?
+S: $P(0)=e^{-3}=0.0498$, $P(1)=3e^{-3}=0.149$. // $1-0.199=0.801$.
+T: $1-4e^{-3}=0.80$.
+C: near(1-4*exp(-3),.801,.002)
+=Distribution of a product variable
+Q: $x$ is uniform on $[0,1]$. Find the density of $y=-\ln x$.
+S: $x=e^{-y}$, $\left|\frac{dx}{dy}\right|=e^{-y}$. // $p(y)=e^{-y}$ for $y>0$.
+T: This is how exponential random numbers are made.
+#M
+- Adding standard deviations instead of variances.
+- Using $\sqrt N$ for the error of a count rate: divide also by the time.
+- Forgetting the second branch in $y=x^2$.
+- Assuming that uncorrelated means independent.
+#P
+=B
+Q: The mean of a Poisson distribution is 2. The ratio $P(3)/P(1)$ is
+O: 1/3 ;; 2/3 ;; 4/3 ;; 2
+S: $\frac{\lambda^2}{6}=\frac46$.
+=C
+Q: $x$ and $y$ are independent with $\sigma_x=3$ and $\sigma_y=2$. The standard deviation of $x-2y$ is
+O: 7 ;; −1 ;; 5 ;; $\sqrt{13}$
+S: $\sqrt{9+4\cdot4}$.
+=D
+Q: A test detects a fault with probability 0.9 and gives a false alarm with probability 0.1. One part in ten is faulty. An alarm occurs; the probability of a fault is
+O: 0.9 ;; 0.1 ;; 0.81 ;; 0.5
+S: $\frac{0.09}{0.09+0.09}$.
+C: near(.9*.1/(.9*.1+.1*.9),.5)
+=A
+Q: $x$ is normally distributed with mean 0 and $\sigma=1$. $\langle e^{x}\rangle$ is
+O: $\sqrt e$ ;; $e$ ;; 1 ;; $e^2$
+S: $e^{\sigma^2/2}$.
+C: near(quad(lambda x:exp(x-x*x/2)/sqrt(2*pi),-20,20),sqrt(exp(1)))
+=100
+Q: How many equal measurements are needed to make the error of the mean ten times smaller than the error of a single one?
+S: $\sqrt N=10$.
+C: sqrt(100)==10

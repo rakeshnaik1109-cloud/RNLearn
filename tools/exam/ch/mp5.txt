@@ -1,0 +1,83 @@
+sum: Fourier series and transforms for CSIR NET and GATE: coefficients by symmetry, convergence, Parseval, convolution, standard pairs, sums of series, shortcuts and solved previous questions.
+intro: Symmetry, shifting and scaling turn a small table of Fourier pairs into the answer to almost every question.
+read: fourier-series, fourier-transform-and-fft, fourier-optics-and-holography
+# Fourier series
+A function with period $L$ is
+$$f(x)=\frac{a_0}2+\sum_{n=1}^\infty\left(a_n\cos\frac{2\pi nx}L+b_n\sin\frac{2\pi nx}L\right),\quad a_n=\frac2L\int_Lf\cos\frac{2\pi nx}L\,dx$$
+and $b_n$ with the sine; $\frac{a_0}2$ is the mean value. In complex form $f=\sum c_ne^{2\pi inx/L}$, $c_n=\frac1L\int fe^{-2\pi inx/L}dx$.
+- Even function: only cosines. Odd function: only sines. $f(x+\frac L2)=-f(x)$: only odd $n$.
+- At a jump the series gives the mean of both sides.
+- Decay: jump $\sim\frac1n$, kink $\sim\frac1{n^2}$, smooth functions faster than every power.
+Parseval: $\frac1L\int|f|^2dx=\sum|c_n|^2=\frac{a_0^2}4+\frac12\sum(a_n^2+b_n^2)$.
+# Fourier transforms
+Convention here: $F(k)=\int f(x)e^{-ikx}dx$, $f(x)=\frac1{2\pi}\int F(k)e^{ikx}dk$.
+| $f(x)$ | $F(k)$
+| $\delta(x-a)$ | $e^{-ika}$
+| $e^{ik_0x}$ | $2\pi\delta(k-k_0)$
+| $e^{-x^2/2\sigma^2}$ | $\sigma\sqrt{2\pi}\,e^{-\sigma^2k^2/2}$
+| $e^{-\alpha\lvert x\rvert}$ | $\frac{2\alpha}{\alpha^2+k^2}$
+| box of width $2a$, height 1 | $\frac{2\sin ka}k$
+| $\theta(x)e^{-\alpha x}$ | $\frac1{\alpha+ik}$
+| $\frac1{x^2+a^2}$ | $\frac\pi ae^{-a\lvert k\rvert}$
+# Rules
+- Shift: $f(x-a)\to e^{-ika}F(k)$; $e^{iqx}f\to F(k-q)$. Scale: $f(bx)\to\frac1{|b|}F\left(\frac kb\right)$.
+- Derivative: $f'\to ikF$; multiplication: $xf\to i\frac{dF}{dk}$.
+- Convolution: $f*g\to FG$. Parseval: $\int|f|^2dx=\frac1{2\pi}\int|F|^2dk$.
+- $F(0)=\int f\,dx$: the area. $\sigma_x\sigma_k\ge\frac12$.
+In three dimensions: $\frac{e^{-\mu r}}r\to\frac{4\pi}{k^2+\mu^2}$, $\frac1r\to\frac{4\pi}{k^2}$.
+#F
+Mean value ;; $\frac{a_0}2=\frac1L\int_Lf\,dx$ ;; period $L$
+Square wave ±1 ;; $\frac4\pi\left(\sin\omega t+\frac{\sin3\omega t}3+\frac{\sin5\omega t}5+\dots\right)$ ;; odd
+Sawtooth $f=x$ ;; $2\left(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\dots\right)$ ;; $-\pi<x<\pi$
+Triangle $|x|$ ;; $\frac\pi2-\frac4\pi\left(\cos x+\frac{\cos3x}9+\dots\right)$ ;; $-\pi<x<\pi$
+Parabola $x^2$ ;; $\frac{\pi^2}3+4\sum\frac{(-1)^n}{n^2}\cos nx$ ;; $-\pi<x<\pi$
+Full-wave rectified sine ;; $\frac2\pi-\frac4\pi\left(\frac{\cos2\omega t}3+\frac{\cos4\omega t}{15}+\dots\right)$ ;; amplitude 1
+Parseval (series) ;; $\overline{|f|^2}=\frac{a_0^2}4+\frac12\sum(a_n^2+b_n^2)$ ;; always
+Sums ;; $\sum\frac1{n^2}=\frac{\pi^2}6$, $\sum_{odd}\frac1{n^2}=\frac{\pi^2}8$, $\sum\frac1{n^4}=\frac{\pi^4}{90}$ ;; $n=1,2,\dots$
+Gaussian ;; $e^{-ax^2}\to\sqrt{\frac\pi a}e^{-k^2/4a}$ ;; $a>0$
+Derivative ;; $f^{(n)}\to(ik)^nF$ ;; $f\to0$ at infinity
+Convolution ;; $\int f(y)g(x-y)dy\to F(k)G(k)$ ;; always
+Symmetry ;; real $f$: $F(-k)=F^*(k)$; real and even: $F$ real and even ;; always
+Comb ;; $\sum\delta(x-na)\to\frac{2\pi}a\sum\delta(k-\frac{2\pi n}a)$ ;; infinite comb
+#T
+Look at symmetry before integrating. ;; Half of the coefficients vanish by parity or by $f(x+\frac L2)=-f(x)$. ;; the origin is badly chosen: shift it.
+Insert a point. ;; A series evaluated at $x=0$ or $x=\frac\pi2$ gives sums like $1-\frac13+\frac15-\dots=\frac\pi4$. ;; the point is a jump: take the mean.
+Area and value. ;; $F(0)$ is the area of $f$; $f(0)=\frac1{2\pi}\int F\,dk$. Both test options in seconds. ;; other conventions: then check the factor $2\pi$.
+Differentiate until deltas appear. ;; The second derivative of a triangle is three delta functions: $-k^2F=e^{ika}-2+e^{-ika}$. ;; the function is not piecewise linear.
+#E
+=Triangle by derivatives
+Q: Find the Fourier transform of the triangle $f=1-\frac{|x|}a$ for $|x|<a$.
+S: $f''=\frac1a[\delta(x+a)-2\delta(x)+\delta(x-a)]$. // $-k^2F=\frac1a(2\cos ka-2)$. // $F=\frac{2(1-\cos ka)}{ak^2}=a\left(\frac{\sin(ka/2)}{ka/2}\right)^2$.
+T: Triangle = box convolved with box: square of a sinc function. Check: $F(0)=a$ = area.
+C: near(quad(lambda x:2*(1-x)*cos(2*x),0,1),2*(1-cos(2))/4)
+=A sum from Parseval
+Q: Use $f(x)=x$ on $(-\pi,\pi)$ to find $\sum\frac1{n^2}$.
+S: $b_n=\frac{2(-1)^{n+1}}n$. // $\overline{x^2}=\frac{\pi^2}3=\frac12\sum\frac4{n^2}$. // $\sum\frac1{n^2}=\frac{\pi^2}6$.
+T: Parseval turns coefficients into sums of squares.
+#M
+- Taking $a_0$ as the mean: the mean is $\frac{a_0}2$.
+- Mixing conventions for the factor $2\pi$: check with $F(0)$.
+- Forgetting the absolute value in $\frac1{|b|}$ for scaling.
+#P
+=C
+Q: $f$ has period $2\pi$ and a kink, but no jump. For large $n$ the coefficients fall as
+O: $1/n$ ;; $e^{-n}$ ;; $1/n^2$ ;; $1/n^3$
+S: The first derivative jumps: one more power than for a jump.
+=A
+Q: The transform of $e^{-|x|}\cos5x$ is largest at
+O: $k=\pm5$ ;; $k=0$ ;; $k=\pm1$ ;; $k=\pm\sqrt{24}$
+S: Two Lorentzians shifted to ±5.
+=B
+Q: If $F(k)=\frac{2}{1+k^2}$, then the transform of $e^{-2|x|}$ is
+O: $\frac4{1+k^2}$ ;; $\frac4{4+k^2}$ ;; $\frac2{1+4k^2}$ ;; $\frac1{4+k^2}$
+S: $f(2x)\to\frac12F(\frac k2)=\frac{1}{1+k^2/4}$.
+C: near(quad(lambda x:2*exp(-2*x)*cos(3*x),0,40),4/13)
+=D
+Q: The mean of $f^2$ for $f=3+4\cos x+2\sin3x$ is
+O: 29 ;; 9 ;; 25 ;; 19
+S: $9+\frac12(16+4)$.
+C: near(quad(lambda x:(3+4*cos(x)+2*sin(3*x))**2,0,2*pi)/(2*pi),19)
+=0.785 0.77 0.8
+Q: What is the value of $1-\frac13+\frac15-\frac17+\dots$?
+S: Square wave at $x=\frac\pi2$: $1=\frac4\pi(1-\frac13+\dots)$.
+C: near(atan(1),.785,.001)

@@ -21,6 +21,7 @@ AUTHOR = "Rakesh Naik"
 CORRECTIONS_EMAIL = "rakesh_n@cpqct.iitr.ac.in"
 
 CANONICAL_SUBJECTS = [
+    "NET & GATE Physics",
     "Science",
     "Research",
     "Technology",
@@ -436,6 +437,11 @@ SERIES = {
     },
 }
 
+# The exam section describes its series in tools/exam/chapters.py.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam"))
+import chapters as exam_section
+SERIES = {**exam_section.series(), **SERIES}
+
 def series_meta(s_id, n_posts=0):
     meta = SERIES.get(s_id, {})
     title = meta.get("title") or s_id.replace("-", " ").title()
@@ -606,7 +612,10 @@ def render_subject_shelves(subj, posts, series_map, rel_prefix="../"):
         pub = [p for p in series_map.get(sid, []) if not p.get("draft", False)]
         if pub:
             cards.append((max(p.get("date", "") for p in pub), sid, render_series_card(sid, pub, rel_prefix)))
-    cards.sort(key=lambda c: (c[0], c[1]), reverse=True)
+    if subj == exam_section.SUBJECT:
+        cards.sort(key=lambda c: list(SERIES).index(c[1]))   # guide, papers, then subjects
+    else:
+        cards.sort(key=lambda c: (c[0], c[1]), reverse=True)
     standalone = sorted([p for p in posts if not p.get("series")], key=lambda p: (p.get("date", ""), p.get("title", "")), reverse=True)
     n_ser, n_std = len(cards), len(standalone)
     chips = (f'<div class="shelf-filter" role="group" aria-label="Show">'
@@ -1006,6 +1015,9 @@ def build_site(root_dir, check_mode=False):
         elif subj == "Electronics & Computing" and any((x.get("series") or {}).get("id") == "from-switch-to-supercomputer" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "From Switch to Supercomputer: a fourteen-part series on electronics, from logic gates and Boolean algebra through semiconductor physics, diodes and transistors to CMOS chips, processors and GPUs, with interactive figures and worked problems."
+        elif subj == exam_section.SUBJECT:
+            eyebrow = "Subject Archive • Exam preparation"
+            lede = "CSIR NET and GATE Physics, chapter by chapter: concepts, formula sheets, shortcuts, previous questions solved step by step, and seventeen full papers as timed mock tests."
         elif subj == "Finance & Economics" and any((x.get("series") or {}).get("id") == "money-risk-and-time-series" for x in posts):
             eyebrow = "Subject Archive • Series"
             lede = "Money, Risk and Time: a ten-part series on the mathematics of finance, from interest and loans to random prices, options, bank runs and the question whether anyone can beat the market."

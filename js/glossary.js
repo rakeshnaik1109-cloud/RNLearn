@@ -12,7 +12,7 @@
 
   var SKIP = 'h1,h2,h3,h4,h5,h6,a,button,input,select,textarea,label,code,pre,script,style,noscript,' +
              'svg,canvas,nav,figure,.fig,.fig-container,.katex,.katex-display,.toc,.article-references,' +
-             '.references-list,.series-banner,.article-meta,.gloss-term,blockquote cite';
+             '.exq,.exam-table,.exam-test,.references-list,.series-banner,.article-meta,.gloss-term,blockquote cite';
 
   var entries = [];   // [{term, def}]
   var lookup = {};    // lower-case form -> entry index

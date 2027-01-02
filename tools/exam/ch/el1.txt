@@ -1,0 +1,71 @@
+sum: Diodes for CSIR NET and GATE: pn junction, diode equation, depletion width, rectifiers, clippers, clampers, Zener regulators, load line, shortcuts and solved previous questions.
+intro: Decide which diodes conduct, replace them by 0.7 V or a wire, and solve an ordinary circuit. That is most of this chapter.
+read: pn-junction-and-diode, the-one-way-street, how-charge-moves
+# The junction
+Built-in voltage $V_{bi}=\frac{kT}e\ln\frac{N_AN_D}{n_i^2}$. Depletion width
+$$W=\sqrt{\frac{2\epsilon(V_{bi}-V)}e\left(\frac1{N_A}+\frac1{N_D}\right)},\qquad N_Ax_p=N_Dx_n$$
+The layer lies mainly in the weakly doped side. Highest field $\frac{2(V_{bi}-V)}W$. Junction capacitance $C=\frac{\epsilon A}W\propto(V_{bi}-V)^{-1/2}$ (abrupt), exponent $-\frac13$ (linearly graded).
+# The diode equation
+$$I=I_0\left(e^{eV/\eta kT}-1\right)$$
+$\frac{kT}e=25.9$ mV at 300 K; $\eta=1$ to 2. Dynamic resistance $r_d=\frac{\eta kT/e}I$: 26 Ω at 1 mA. A factor 10 in current costs 60 mV ($\eta=1$). $I_0$ doubles about every 10 K, and at constant current $V$ falls by about 2 mV/K. In reverse: $-I_0$ until breakdown (Zener below about 5 V, avalanche above).
+# Circuits
+- **Half-wave rectifier**: mean $\frac{V_m}\pi$, rms $\frac{V_m}2$, ripple factor 1.21, efficiency at most 40.6 %.
+- **Full-wave**: mean $\frac{2V_m}\pi$, rms $\frac{V_m}{\sqrt2}$, ripple factor 0.48, efficiency 81.2 %, ripple frequency $2f$. Bridge: 2 diode drops, peak inverse voltage $V_m$; centre tap: $2V_m$.
+- **With capacitor**: ripple $\Delta V\approx\frac I{fC}$ (half-wave), $\frac I{2fC}$ (full-wave).
+- **Clipper**: diode plus battery cuts the signal at $V_B\pm0.7$ V. **Clamper**: capacitor plus diode shifts the signal without changing its shape.
+- **Zener regulator**: $I_s=\frac{V_{in}-V_Z}{R_s}$, $I_Z=I_s-I_L$; it works as long as $I_Z>I_{Z,min}$; largest power at the highest $V_{in}$ and no load.
+#F
+Diode equation ;; $I=I_0(e^{eV/\eta kT}-1)$ ;; no breakdown, no series resistance
+Thermal voltage ;; $\frac{kT}e=25.9$ mV ;; 300 K
+Dynamic resistance ;; $r_d=\frac{\eta kT}{eI}$ ;; forward
+Built-in voltage ;; $\frac{kT}e\ln\frac{N_AN_D}{n_i^2}$ ;; no bias
+Depletion width ;; $\sqrt{\frac{2\epsilon V_j}e\frac{N_A+N_D}{N_AN_D}}$ ;; abrupt junction
+Capacitance ;; $\frac1{C^2}\propto V_{bi}-V$ ;; abrupt junction: straight line
+Half-wave ;; $V_{dc}=\frac{V_m}\pi$ ;; ideal diode, resistive load
+Full-wave ;; $V_{dc}=\frac{2V_m}\pi$ ;; ideal diodes
+Ripple ;; $\Delta V=\frac{I_L}{f_rC}$ ;; $f_r$: frequency of the ripple, $\Delta V\ll V$
+Ripple factor ;; $\sqrt{\left(\frac{V_{rms}}{V_{dc}}\right)^2-1}$ ;; always
+Series resistor for a Zener diode ;; $R_s=\frac{V_{in,min}-V_Z}{I_{Z,min}+I_{L,max}}$ ;; worst case
+Voltage doubler ;; $2V_m$ ;; no load
+Saturation current ;; $I_0\propto n_i^2\propto T^3e^{-E_g/kT}$ ;; diffusion current
+#T
+Assume and check. ;; Assume states of the diodes, solve, check: current through conducting ones > 0, voltage across blocking ones < 0.7 V. ;; $n$ diodes: start with the one that sees the largest forward voltage.
+Open-circuit test. ;; Remove the diode: if the voltage at its terminals is above 0.7 V forward, it conducts. ;; several diodes influence each other.
+Two currents, no constant. ;; $V_2-V_1=\frac{\eta kT}e\ln\frac{I_2}{I_1}$ eliminates $I_0$. ;; temperature changes.
+Transfer curve. ;; Draw $V_{out}(V_{in})$ for the clipper: pieces with slope 0, 1 or a divider ratio; the kinks are where a diode switches. ;; capacitors in the circuit.
+#E
+=Zener regulator
+Q: $V_{in}=15$ V, $R_s=250$ Ω, $V_Z=10$ V, load 1 kΩ. Find all currents and the smallest load resistance.
+S: $I_s=\frac5{250}=20$ mA. // $I_L=10$ mA, $I_Z=10$ mA. // Limit $I_Z=0$: $I_L=20$ mA, $R_L=500$ Ω.
+T: Divider rule: the diode works if $\frac{R_L}{R_L+R_s}V_{in}>V_Z$: $R_L>500$ Ω.
+C: near(500/750*15,10)
+=Ideality factor
+Q: A diode carries 1 mA at 0.60 V and 10 mA at 0.69 V (300 K). Find $\eta$.
+S: $\Delta V=\frac{\eta kT}e\ln10=\eta\cdot59.5$ mV. // $\eta=\frac{90}{59.5}=1.5$.
+T: 60 mV per decade for $\eta=1$.
+C: near(90/(25.85*log(10)),1.51,.01)
+#M
+- Forgetting the sign of the bias in $V_{bi}-V$: reverse bias makes the layer wider.
+- Using 0.7 V although the question says "ideal diode".
+- Counting one diode drop in a bridge rectifier: there are two.
+#P
+=B
+Q: A half-wave rectifier without filter gets 10 V peak. The dc output is (ideal diode)
+O: 5 V ;; 3.18 V ;; 6.37 V ;; 7.07 V
+S: $\frac{10}\pi$.
+=C
+Q: The reverse voltage of an abrupt junction ($V_{bi}$ neglected) is raised fourfold. Its capacitance becomes
+O: ¼ ;; 2 times ;; ½ ;; 4 times
+S: $C\propto V^{-1/2}$.
+=A
+Q: The dynamic resistance of a diode ($\eta=1$) at 2 mA and 300 K is about
+O: 13 Ω ;; 26 Ω ;; 52 Ω ;; 350 Ω
+S: $\frac{25.9}2$.
+=D
+Q: $N_A=100N_D$. The part of the depletion layer on the p side is
+O: 99 % ;; 50 % ;; 10 % ;; 1 %
+S: $\frac{x_p}{x_n}=\frac{N_D}{N_A}$.
+=0.5
+Q: A full-wave rectifier (50 Hz mains) feeds 50 mA from a 1000 µF capacitor. What is the ripple voltage (peak to peak) in volt?
+S: $\frac{0.05}{100\cdot10^{-3}}$.
+C: near(.05/(100*1e-3),.5)

@@ -1,0 +1,81 @@
+sum: Rigid body dynamics for CSIR NET and GATE: inertia tensor, principal axes, Euler equations, rolling, precession of tops, Euler angles, shortcuts and every previous question solved.
+intro: Mass becomes a matrix, and angular momentum no longer points along the axis. A few symmetric bodies cover the exam.
+need: [[cm1]], [[mp2]]
+# Inertia tensor
+$$I_{ij}=\int\rho\,(r^2\delta_{ij}-x_ix_j)dV,\qquad\vec L=\mathbf I\vec\omega,\qquad T=\frac12\vec\omega^T\mathbf I\vec\omega$$
+Eigenvectors are the principal axes; symmetry axes are principal axes. $I_1+I_2\ge I_3$; flat body: $I_x+I_y=I_z$. Parallel axes: $I=I_{cm}+Md^2$. About any axis $\hat n$: $I=\hat n^T\mathbf I\hat n$.
+| Body | Moment of inertia |
+| ring, axis | $MR^2$ |
+| disc, cylinder, axis | $\frac12MR^2$ |
+| disc, diameter | $\frac14MR^2$ |
+| solid sphere; shell | $\frac25MR^2$; $\frac23MR^2$ |
+| rod, centre; end | $\frac1{12}ML^2$; $\frac13ML^2$ |
+| plate $a\times b$, normal | $\frac1{12}M(a^2+b^2)$ |
+| cone, axis | $\frac3{10}MR^2$ |
+| cube, any axis through the centre | $\frac16Ma^2$ |
+# Motion
+Torque: $\dot{\vec L}=\vec N$ about a fixed point or the centre of mass. Euler's equations in the body frame:
+$$I_1\dot\omega_1-(I_2-I_3)\omega_2\omega_3=N_1\ \text{and cyclic}$$
+- **Free rotation** is stable about the axes with the largest and the smallest moment, unstable about the middle one.
+- **Free symmetric top** ($I_1=I_2$): in the body, $\vec\omega$ circles the symmetry axis with $\Omega=\frac{I_3-I_1}{I_1}\omega_3$; in space the axis precesses about $\vec L$ with $\frac L{I_1}$.
+- **Heavy top**, fast: precession $\Omega=\frac{Mgl}{I_3\omega_3}$. Sleeping top stable for $I_3^2\omega_3^2>4I_1Mgl$.
+# Rolling
+$v=\omega R$; $T=\frac12Mv^2(1+\beta)$ with $\beta=\frac I{MR^2}$. Incline: $a=\frac{g\sin\alpha}{1+\beta}$, friction needed $\mu\ge\frac{\beta\tan\alpha}{1+\beta}$. Order of arrival: sphere, disc, shell, ring.
+Sliding ball that begins to roll: $v=\frac57v_0$ (from angular momentum about the contact line).
+# Euler angles
+Rotations $\phi$ about $z$, $\theta$ about the new $x$, $\psi$ about the new $z$. $\omega_3=\dot\psi+\dot\phi\cos\theta$, $T=\frac12I_1(\dot\theta^2+\dot\phi^2\sin^2\theta)+\frac12I_3(\dot\psi+\dot\phi\cos\theta)^2$.
+#F
+Inertia tensor ;; $I_{xx}=\int(y^2+z^2)dm$, $I_{xy}=-\int xy\,dm$ ;; note the minus sign
+Parallel axes ;; $I=I_{cm}+Md^2$ ;; one axis through the centre of mass
+Flat body ;; $I_z=I_x+I_y$ ;; body in the $xy$ plane
+Kinetic energy ;; $\frac12Mv_{cm}^2+\frac12\vec\omega\cdot\mathbf I_{cm}\vec\omega$ ;; always
+Angular momentum ;; $\vec L=M\vec R\times\vec V+\mathbf I_{cm}\vec\omega$ ;; about the origin
+Free symmetric top ;; $\Omega=\frac{I_3-I_1}{I_1}\omega_3$ ;; body frame
+Axis in space ;; $\dot\phi=\frac L{I_1}$ ;; free symmetric top
+Precession ;; $\Omega=\frac{Mgl}{I_3\omega_3}$ ;; fast heavy top
+Incline ;; $a=\frac{g\sin\alpha}{1+\beta}$ ;; rolling, $\beta=\frac I{MR^2}$
+Centre of percussion ;; $d=\frac I{Ml}$ from the pivot ;; no reaction at the pivot
+Cube about an edge ;; $\frac23Ma^2$ ;; uniform
+Torque of rotation about a fixed oblique axis ;; $\vec N=\vec\omega\times\vec L$ ;; constant $\omega$
+Triangle plate ;; $\frac1{12}Ma^2$ about the normal through the centre ;; equilateral, side $a$
+#T
+Symmetry makes it a sphere. ;; Cube, tetrahedron and every body with more than one axis of order 3 or higher have $\mathbf I\propto1$: same moment about all axes through the centre. ;; axes that miss the centre.
+Point masses. ;; Write $\mathbf I=\sum m(r^2-\vec r\vec r^T)$ and use the trace $=2\sum mr^2$. ;; continuous bodies.
+Angular momentum about the contact point. ;; For impacts and the start of rolling choose the contact point: friction has no torque. ;; the contact point accelerates relative to the centre in a way that is not parallel to the velocity.
+Energy for rolling. ;; Replace $M$ by $M(1+\beta)$ and forget the rotation. ;; there is slipping.
+#E
+=Principal axes of four masses
+Q: Masses $m$ at $(a,a,0)$ and $(-a,-a,0)$. Find the principal moments about the origin.
+S: $I_{xx}=2ma^2$, $I_{yy}=2ma^2$, $I_{xy}=-2ma^2$, $I_{zz}=4ma^2$. // Eigenvalues of the block: $2\mp2$: 0, 4. // Moments $0,4ma^2,4ma^2$.
+T: It is a dumbbell along the diagonal: 0 about its own axis, $2m(\sqrt2a)^2=4ma^2$ about the others.
+C: np.allclose(np.linalg.eigvalsh([[2,-2,0],[-2,2,0],[0,0,4]]),[0,4,4])
+=Cue ball
+Q: A ball slides with $v_0$ without rotation on a table with friction $\mu$. When does it roll, and how fast?
+S: $v=v_0-\mu gt$, $\omega R=\frac52\mu gt$. // Equal at $t=\frac{2v_0}{7\mu g}$. // $v=\frac57v_0$.
+T: $L$ about a point on the table: $Mv_0R=MvR+\frac25MvR$.
+#M
+- Forgetting the minus sign of the off-diagonal elements.
+- Using $\vec L=I\vec\omega$ with a number for an axis that is not principal.
+- Taking the torque about an accelerating point that is not the centre of mass.
+- Writing friction as $\mu N$ while the body rolls without slipping.
+#P
+=A
+Q: A solid sphere rolls down an incline of height $h$. Its speed at the bottom is
+O: $\sqrt{\frac{10}7gh}$ ;; $\sqrt{2gh}$ ;; $\sqrt{\frac43gh}$ ;; $\sqrt{gh}$
+S: $\frac12v^2\cdot\frac75=gh$.
+=D
+Q: A body has the principal moments 1, 2 and 2.5 (arbitrary units). Free rotation is unstable about the axis with
+O: 1 ;; 2.5 ;; none ;; 2
+S: The middle one.
+=B
+Q: The moment of inertia of a uniform disc about a tangent in its plane is
+O: $\frac32MR^2$ ;; $\frac54MR^2$ ;; $\frac34MR^2$ ;; $\frac12MR^2$
+S: $\frac14+1$.
+=C
+Q: Which set can be the principal moments of a rigid body?
+O: 1, 1, 3 ;; 1, 2, 4 ;; 2, 3, 4 ;; 1, 1, 2.5
+S: The sum of two must not be less than the third.
+=305
+Q: The Earth has $\frac{I_3-I_1}{I_1}=\frac1{305}$. How many days would the free precession of a rigid Earth take?
+S: $\Omega=\frac\omega{305}$. (Observed: about 430 days, because the Earth is not rigid.)
+C: near(1/(1/305),305)

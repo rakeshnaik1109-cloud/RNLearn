@@ -1,0 +1,80 @@
+sum: Numerical methods for CSIR NET and GATE: Newton–Raphson, bisection, interpolation, trapezoidal and Simpson rules, Euler and Runge–Kutta steps, error orders, shortcuts and solved questions.
+intro: The questions are small calculations by hand: one or two steps of a method, or the order of its error. Know five formulas and their errors.
+read: numbers-that-almost-fit, one-step-at-a-time, answers-from-dice
+# Roots of equations
+- **Bisection**: halves the interval each step; after $n$ steps the error is at most $\frac{b-a}{2^{n+1}}$.
+- **Newton–Raphson**: $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$. Near a simple root the number of correct digits doubles: $\epsilon_{n+1}\approx\frac{f''}{2f'}\epsilon_n^2$. At a double root it is only linear, factor ½.
+- **Secant**: replaces $f'$ by a difference quotient, order 1.62.
+- **Fixed point** $x=g(x)$: converges if $|g'|<1$ at the solution.
+For $\sqrt a$: $x_{n+1}=\frac12\left(x_n+\frac a{x_n}\right)$.
+# Interpolation
+Lagrange: through $n+1$ points goes exactly one polynomial of degree $\le n$:
+$$P(x)=\sum_iy_i\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}$$
+For equal steps use forward differences: $\Delta y_i=y_{i+1}-y_i$; the $n$-th differences of a polynomial of degree $n$ are constant.
+# Integration
+Step $h=\frac{b-a}n$:
+- **Trapezoidal**: $\frac h2[f_0+2(f_1+\dots+f_{n-1})+f_n]$, error $-\frac{(b-a)h^2}{12}f''$. Too large for curves that bend upward.
+- **Simpson ⅓** ($n$ even): $\frac h3[f_0+4(f_1+f_3+\dots)+2(f_2+f_4+\dots)+f_n]$, error $-\frac{(b-a)h^4}{180}f^{(4)}$. Exact up to cubic polynomials.
+Simpson = $\frac{4T(h/2)-T(h)}3$.
+# Differential equations
+$y'=f(x,y)$:
+- **Euler**: $y_{n+1}=y_n+hf(x_n,y_n)$, global error $\propto h$.
+- **Midpoint or Heun** (second order): error $\propto h^2$.
+- **Runge–Kutta 4**: $y_{n+1}=y_n+\frac h6(k_1+2k_2+2k_3+k_4)$, error $\propto h^4$.
+Differences: $f'\approx\frac{f(x+h)-f(x-h)}{2h}$, error $\frac{h^2}6f'''$; $f''\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2}$, error $\frac{h^2}{12}f^{(4)}$.
+#F
+Newton–Raphson ;; $x_{n+1}=x_n-\frac{f}{f'}$ ;; good start, $f'\ne0$
+Bisection steps ;; $n\ge\log_2\frac{b-a}\epsilon$ ;; interval length $\epsilon$ at the end
+Lagrange, two points ;; $y=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1)$ ;; linear
+Trapezoidal rule ;; $\frac h2(f_0+2f_1+\dots+f_n)$ ;; error $\propto h^2$
+Simpson's rule ;; $\frac h3(f_0+4f_1+2f_2+\dots+f_n)$ ;; even number of intervals, error $\propto h^4$
+Gauss, two points ;; $\int_{-1}^1f\,dx\approx f(\frac1{\sqrt3})+f(-\frac1{\sqrt3})$ ;; exact up to degree 3
+Euler ;; $y_{n+1}=y_n+hf_n$ ;; error $\propto h$
+Heun ;; $y_{n+1}=y_n+\frac h2[f_n+f(x_{n+1},y_n+hf_n)]$ ;; error $\propto h^2$
+Runge–Kutta 4 ;; $\frac h6(k_1+2k_2+2k_3+k_4)$ ;; error $\propto h^4$
+First derivative ;; $\frac{f(x+h)-f(x-h)}{2h}$ ;; error $\propto h^2$
+Second derivative ;; $\frac{f(x+h)-2f(x)+f(x-h)}{h^2}$ ;; error $\propto h^2$
+Monte Carlo ;; error $\propto\frac1{\sqrt N}$ ;; every dimension
+Stability of Euler ;; $|1-h\lambda|<1$, $h<\frac2\lambda$ ;; $y'=-\lambda y$
+#T
+Order by halving. ;; If halving $h$ divides the error by 4, the method is of second order; by 16: fourth order. ;; rounding errors dominate.
+Simpson from two trapezoids. ;; $S=\frac{4T_{h/2}-T_h}3$ saves a new calculation. ;; the values belong to different intervals.
+Exactness. ;; Simpson is exact for cubics: if $f$ is a cubic, integrate by hand. ;; degree four and higher.
+Sign of the error. ;; Trapezoid lies above the curve when $f''>0$, the midpoint rule below. ;; $f''$ changes sign.
+#E
+=Trapezoid against Simpson
+Q: Find $\int_0^1e^{-x}dx$ with two intervals by both rules.
+S: Values: 1, 0.60653, 0.36788. // Trapezoid: $\frac14(1+1.21306+0.36788)=0.64524$. // Simpson: $\frac16(1+2.42612+0.36788)=0.63233$. // Exact: 0.63212.
+T: Error of the trapezoid $\frac{h^2}{12}\cdot[f'(1)-f'(0)]=\frac{0.25}{12}\cdot0.632=0.0132$: predicts 0.6453.
+C: near((1+4*exp(-.5)+exp(-1))/6,.63233,1e-5)
+=One step of Newton
+Q: Solve $x=\cos x$, start at $x_0=1$.
+S: $f=x-\cos x$, $f'=1+\sin x$. // $x_1=1-\frac{1-0.5403}{1.8415}=0.7504$. // $x_2=0.7391$; exact 0.73909.
+T: Angles in radians. One step gives two digits, two steps four.
+C: near(1-(1-cos(1))/(1+sin(1)),.7504,1e-4)
+#M
+- Using Simpson with an odd number of intervals.
+- Calculator in degrees instead of radians.
+- Confusing local error ($h^{p+1}$) and global error ($h^p$).
+#P
+=C
+Q: One Newton step for $\sqrt{10}$ from $x_0=3$ gives
+O: 3.162 ;; 3.2 ;; 3.167 ;; 3.333
+S: $\frac12(3+\frac{10}3)=3.1667$.
+C: near((3+10/3)/2,3.1667,1e-4)
+=A
+Q: Euler's method with $h=0.1$ for $y'=-2y$, $y(0)=1$ gives $y(0.2)=$
+O: 0.64 ;; 0.67 ;; 0.60 ;; 0.80
+S: $(1-0.2)^2$.
+=D
+Q: The step of a fourth-order Runge–Kutta method is reduced to one third. The error falls by about
+O: 3 ;; 9 ;; 27 ;; 81
+S: $3^4$.
+=B
+Q: Simpson's rule with two intervals for $\int_0^2x^3dx$ gives
+O: 4.5 ;; 4 (exact) ;; 3.5 ;; 4.25
+S: $\frac13(0+4+8)=4$.
+=10
+Q: How many bisection steps reduce an interval of length 1 to less than 0.001?
+S: $2^{10}=1024$.
+C: 2**10>1000>2**9

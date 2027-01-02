@@ -1,0 +1,83 @@
+sum: Measuring techniques for CSIR NET and GATE: two- and four-probe resistance, sensors, lock-in amplifier, noise, vacuum and temperature, grounding, magnetometers, shortcuts, solved questions.
+intro: Which instrument for which quantity, and how to find a small signal in noise. New in GATE 2027 and a classic of Part C.
+need: [[ex1]], [[el4]]
+read: noise-and-the-matched-filter, the-faintest-signal, quantum-magnetometers, every-colour-at-once
+# Resistance
+Two-probe: cables and contacts are included. **Four-probe**: current through the outer, voltage at the inner contacts; no current flows in the voltage leads, so their resistance does not matter.
+- Bar: $\rho=\frac VI\frac Ad$. Collinear probes with distance $s$ on a thick sample: $\rho=2\pi s\frac VI$; on a thin sheet ($t\ll s$): $\rho=\frac{\pi t}{\ln2}\frac VI=4.53t\frac VI$. Van der Pauw: four contacts at the edge of any flat shape.
+- Thermal voltages are removed by reversing the current. Very high resistances: guard ring, electrometer.
+# Sensors
+| Quantity | Sensor | Range or remark |
+| temperature | thermocouple (Seebeck) | 4 K to 2000 K, needs a reference |
+| | platinum resistance | 14 K to 1200 K, linear |
+| | thermistor | $R\propto e^{B/T}$, very sensitive, non-linear |
+| | semiconductor diode, germanium | low temperatures |
+| | pyrometer | no contact, above about 1000 K |
+| strain | strain gauge | gauge factor $\frac{\Delta R/R}{\epsilon}\approx2$, in a bridge |
+| force, pressure | piezoelectric | dynamic only |
+| displacement | LVDT, capacitance, interferometer | µm, nm, pm |
+| magnetic field | Hall probe; NMR; SQUID | $10^{-4}$ T; $10^{-6}$ relative; $10^{-14}$ T |
+| vacuum | Pirani; Penning, ionisation gauge | $10^{-3}$ mbar; down to $10^{-10}$ mbar |
+| light | photodiode, photomultiplier, bolometer | gain $\delta^n$ for $n$ dynodes |
+Pumps: rotary $10^{-3}$, diffusion and turbo $10^{-7}$–$10^{-10}$, ion pump $10^{-11}$ mbar.
+# Small signals in noise
+Johnson noise $\sqrt{4kTR\Delta f}$; shot noise $\sqrt{2eI\Delta f}$; $\frac1f$ noise at low frequencies. Averaging $N$ times improves signal to noise by $\sqrt N$.
+**Lock-in amplifier**: modulate the signal at $f_r$, multiply by a reference of the same frequency, and average with a low-pass (time constant $\tau$). Output $\frac12V_sV_r\cos\varphi$; noise bandwidth $\sim\frac1{4\tau}$. It moves the measurement away from $\frac1f$ noise and mains hum. Small modulation gives the derivative of the signal; detection at $2f$ the second derivative.
+**Boxcar integrator**: averages a repeated pulse in a gate of fixed delay. **Coincidence**: counts only simultaneous events; accidental rate $2\tau R_1R_2$.
+# Grounding and shielding
+One ground point for the signal circuit; shield connected at one end for low frequencies; twisted pairs against magnetic pick-up; differential input against common disturbances.
+#F
+Four probes, thick sample ;; $\rho=2\pi s\frac VI$ ;; sample $\gg s$
+Four probes, thin sheet ;; $\rho=\frac{\pi t}{\ln2}\frac VI$ ;; $t\ll s$, wide sheet
+Van der Pauw ;; $e^{-\pi tR_1/\rho}+e^{-\pi tR_2/\rho}=1$ ;; contacts at the edge
+Strain gauge ;; $\frac{\Delta R}R=G\epsilon$; quarter bridge $V_o\approx\frac{V G\epsilon}4$ ;; small strain
+Hall probe ;; $V_H=\frac{IB}{net}$ ;; one carrier type, thickness $t$
+Johnson noise ;; $V_n=\sqrt{4kTR\Delta f}$ ;; 1 kΩ, 300 K, 1 Hz: 4.1 nV
+Shot noise ;; $I_n=\sqrt{2eI\Delta f}$ ;; independent electrons
+Averaging ;; $\frac SN\propto\sqrt N\propto\sqrt t$ ;; white noise
+Lock-in output ;; $\frac12V_sV_r\cos\varphi$ ;; $\tau\gg\frac1{f_r}$
+Accidental coincidences ;; $2\tau R_1R_2$ ;; resolving time $\tau$
+Photomultiplier ;; gain $\delta^n$ ;; $n$ dynodes, factor $\delta$
+Conductance quantum ;; $\frac{2e^2}h=77.5$ µS, $\frac h{e^2}=25.8$ kΩ ;; ballistic transport, quantum Hall effect
+Thermometer, platinum ;; $R=R_0(1+\alpha T)$, $\alpha=0.0039$ K⁻¹ ;; near 0 °C
+#T
+Small resistance: four probes; large: two. ;; When the sample is much larger than contacts and leads, two probes are enough. ;; currents so small that the voltmeter's input resistance matters.
+Frequency where it is quiet. ;; Choose the modulation above the $\frac1f$ region and not near 50 Hz or its multiples. ;; slow samples that cannot follow.
+Square-root law. ;; Half the noise costs four times the time. ;; drift and $\frac1f$ noise.
+Match sensor and range. ;; Ask first: absolute or relative, static or dynamic, contact allowed? ;; several sensors fit: then choose by sensitivity.
+#E
+=Sheet resistance
+Q: A film of 200 nm shows $V=3.0$ mV at $I=1.0$ mA with four collinear probes. Find sheet resistance and resistivity.
+S: $R_\square=4.53\cdot3.0=13.6$ Ω. // $\rho=13.6\cdot2\times10^{-7}=2.7\times10^{-6}$ Ω m.
+T: Factor $\frac\pi{\ln2}=4.53$; the distance of the probes does not appear.
+C: near(pi/log(2)*3*2e-7,2.72e-6,.01)
+=Noise of a resistor
+Q: A 1 MΩ sensor at 300 K is read with 10 kHz bandwidth. What is the noise voltage, and after a lock-in with 1 Hz?
+S: $\sqrt{4\cdot4.14\times10^{-21}\cdot10^6\cdot10^4}=12.9$ µV. // Factor $\sqrt{10^4}=100$: 0.13 µV.
+T: 4 nV per $\sqrt{\text{Hz}}$ at 1 kΩ; scales with $\sqrt{R\Delta f}$: $4\cdot\sqrt{10^3\cdot10^4}$ nV.
+C: near(sqrt(4*K.k*300*1e10),12.9e-6,.01)
+#M
+- Using the thick-sample formula for a thin film.
+- Forgetting that a lock-in measures only the component in phase with the reference.
+- Measuring static forces with a piezoelectric sensor.
+#P
+=C
+Q: Which pressure gauge suits $10^{-9}$ mbar?
+O: Pirani gauge ;; mercury manometer ;; ionisation gauge ;; McLeod gauge
+S: Ions from residual gas: current proportional to the pressure.
+=A
+Q: A signal is averaged 64 times. Signal to noise improves by
+O: 8 ;; 64 ;; 32 ;; 6
+S: $\sqrt{64}$.
+=B
+Q: Signal and reference of a lock-in have the phase difference 90°. The output is
+O: maximal ;; zero ;; half ;; negative
+S: $\cos90°$.
+=D
+Q: Two counters with 1000 s⁻¹ each and a resolving time of 50 ns have accidental coincidences at the rate
+O: 1 s⁻¹ ;; 0.01 s⁻¹ ;; 10 s⁻¹ ;; 0.1 s⁻¹
+S: $2\cdot5\times10^{-8}\cdot10^6$.
+=1000000
+Q: A photomultiplier has 10 dynodes with factor 3.98 each. What is its gain? (Round to one significant figure.)
+S: $3.98^{10}\approx10^6$.
+C: near(3.98**10,1e6,.01)

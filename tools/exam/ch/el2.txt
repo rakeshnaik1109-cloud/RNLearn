@@ -1,0 +1,80 @@
+sum: Bipolar transistors, JFET and MOSFET for CSIR NET and GATE: biasing, operating point, load line, small-signal gain, amplifier types, transfer curves, shortcuts and solved questions.
+intro: First the dc point with 0.7 V between base and emitter, then the small signals with two parameters. Field-effect transistors need one square law.
+need: [[el1]]
+read: bipolar-transistor, the-mosfet, the-art-of-amplifying
+# Bipolar transistor
+$I_E=I_B+I_C$, $I_C=\beta I_B=\alpha I_E$, $\beta=\frac\alpha{1-\alpha}$.
+| Region | Emitter junction | Collector junction |
+| active | forward | reverse |
+| saturation | forward | forward |
+| cut-off | reverse | reverse |
+Silicon: $V_{BE}\approx0.7$ V, in saturation $V_{CE}\approx0.2$ V. Test: calculate $\beta I_B$; if it is larger than $\frac{V_{CC}-0.2}{R_C+R_E}$, the transistor is saturated.
+# Biasing
+- **Base resistor**: $I_B=\frac{V_{CC}-0.7}{R_B}$: point depends on $\beta$.
+- **Collector feedback**: $I_B=\frac{V_{CC}-0.7}{R_B+(\beta+1)R_C}$.
+- **Voltage divider**: $V_{Th}=V_{CC}\frac{R_2}{R_1+R_2}$, $R_{Th}=R_1\parallel R_2$, $I_B=\frac{V_{Th}-0.7}{R_{Th}+(\beta+1)R_E}$; for $\beta R_E\gg R_{Th}$: $I_C\approx\frac{V_{Th}-0.7}{R_E}$, independent of $\beta$.
+Load line: $V_{CE}=V_{CC}-I_C(R_C+R_E)$.
+# Small signals
+$g_m=\frac{I_C}{25.9\text{ mV}}$, $r_e=\frac1{g_m}$, $r_\pi=\beta r_e$.
+| Circuit | Voltage gain | Input | Output |
+| common emitter, $R_E$ bypassed | $-g_mR_C$ | $r_\pi$ | $R_C$ |
+| common emitter with $R_E$ | $-\frac{R_C}{r_e+R_E}$ | $\beta(r_e+R_E)$ | $R_C$ |
+| emitter follower | ≈ 1 | $\beta(r_e+R_E)$ | $r_e+\frac{R_s}\beta$ |
+| common base | $+g_mR_C$ | $r_e$ | $R_C$ |
+Coupling capacitors set the lower limit frequency, the Miller capacitance $C_{bc}(1+|A|)$ the upper one. $f_\beta=\frac{f_T}\beta$.
+# Field-effect transistors
+JFET: $I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2$, $g_m=\frac{2I_{DSS}}{|V_P|}\left(1-\frac{V_{GS}}{V_P}\right)$. MOSFET (n, enhancement): off for $V_{GS}<V_T$; saturation ($V_{DS}>V_{GS}-V_T$): $I_D=\frac k2(V_{GS}-V_T)^2$; linear region: $I_D=k\left[(V_{GS}-V_T)V_{DS}-\frac{V_{DS}^2}2\right]$, $k=\mu C_{ox}\frac WL$. Gain $-g_mR_D$, input resistance practically infinite. CMOS: no static current.
+#F
+Currents ;; $I_C=\beta I_B$, $I_E=(\beta+1)I_B$ ;; active region
+$\alpha$ and $\beta$ ;; $\beta=\frac\alpha{1-\alpha}$ ;; always
+Saturation ;; $\beta I_B>I_{C,sat}=\frac{V_{CC}-0.2}{R_C+R_E}$ ;; switch
+Divider bias ;; $I_C\approx\frac{V_{Th}-0.7}{R_E+R_{Th}/\beta}$ ;; active region
+Transconductance ;; $g_m=\frac{eI_C}{kT}=\frac{I_C}{25.9\text{ mV}}$ ;; bipolar, 300 K
+Voltage gain ;; $-\frac{R_C\parallel R_L}{r_e+R_E}$ ;; common emitter
+Collector leakage ;; $I_{CEO}=(\beta+1)I_{CBO}$ ;; open base
+Early effect ;; $r_o=\frac{V_A}{I_C}$ ;; output resistance
+JFET ;; $I_D=I_{DSS}(1-V_{GS}/V_P)^2$ ;; $|V_{DS}|>|V_{GS}-V_P|$
+MOSFET, saturation ;; $I_D=\frac k2(V_{GS}-V_T)^2$ ;; $V_{DS}>V_{GS}-V_T$
+MOSFET, transconductance ;; $g_m=\sqrt{2kI_D}$ ;; saturation
+Darlington pair ;; $\beta\approx\beta_1\beta_2$, $V_{BE}=1.4$ V ;; two transistors
+Cascade ;; $A=A_1A_2$; in decibel: add ;; loading included
+#T
+Ratio of resistors. ;; With an emitter resistor the gain is simply $-\frac{R_C}{R_E}$ if $R_E\gg r_e$. ;; $R_E$ is bypassed by a capacitor.
+Emitter follows base. ;; $V_E=V_B-0.7$ V, so $I_E=\frac{V_E}{R_E}$: three numbers give the operating point. ;; the base divider is weakly dimensioned (large $R_{Th}$).
+Best operating point. ;; Largest undistorted swing: $V_{CE}=\frac{V_{CC}}2$. ;; the ac load differs strongly from the dc load.
+pnp like npn. ;; Turn all voltages and currents around and calculate as for npn. ;; no exception.
+#E
+=Divider-biased stage
+Q: $V_{CC}=12$ V, $R_1=47$ kΩ, $R_2=10$ kΩ, $R_C=3.3$ kΩ, $R_E=1$ kΩ, $\beta=100$. Find $I_C$, $V_{CE}$ and the gain with bypassed $R_E$.
+S: $V_{Th}=2.105$ V, $R_{Th}=8.25$ kΩ. // $I_B=\frac{1.405}{8.25+101}=12.9$ µA, $I_C=1.29$ mA. // $V_{CE}=12-1.29\cdot3.3-1.30\cdot1=6.4$ V. // $g_m=49.7$ mS: $A=-164$.
+T: $V_E\approx1.4$ V: $I_C\approx1.4$ mA; the exact value is 8 % lower because of $R_{Th}$.
+C: near(100*(12*10/57-.7)/(47*10/57+101),1.286,.01)
+=Is it saturated?
+Q: $V_{CC}=5$ V, $R_C=1$ kΩ, $R_B=20$ kΩ from 5 V, $\beta=50$.
+S: $I_B=\frac{4.3}{20}=0.215$ mA. // $\beta I_B=10.8$ mA, but at most $\frac{4.8}1=4.8$ mA can flow: saturated.
+T: Compare $\frac{R_B}{R_C}=20$ with $\beta=50$: if $\frac{R_B}{R_C}<\beta$, saturation.
+#M
+- Calculating with $I_C=\beta I_B$ in saturation.
+- Forgetting $(\beta+1)$ when a base circuit sees the emitter resistor.
+- Ignoring the minus sign (phase inversion) of the common-emitter stage.
+#P
+=C
+Q: $\alpha=0.98$. $\beta$ is
+O: 98 ;; 50 ;; 49 ;; 0.02
+S: $\frac{0.98}{0.02}$.
+=A
+Q: A MOSFET has $V_T=1$ V and $I_D=2$ mA at $V_{GS}=3$ V (saturation). At $V_{GS}=5$ V
+O: 8 mA ;; 4 mA ;; 3.3 mA ;; 32 mA
+S: $2\cdot\left(\frac42\right)^2$.
+=D
+Q: Which stage has a low output resistance and a gain near 1?
+O: common emitter ;; common base ;; common source ;; common collector
+S: Emitter follower.
+=B
+Q: JFET: $I_{DSS}=8$ mA, $V_P=-4$ V, $V_{GS}=-2$ V. $g_m$ is
+O: 4 mS ;; 2 mS ;; 1 mS ;; 8 mS
+S: $\frac{16}4\cdot\frac12$.
+=-100 -102 -97
+Q: What is the voltage gain of a common-emitter stage with $I_C=1$ mA, $R_C=2.6$ kΩ, emitter bypassed, 300 K?
+S: $-\frac{2600}{25.9}$.
+C: near(-2600/25.85,-100,.01)

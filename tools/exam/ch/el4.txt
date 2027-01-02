@@ -1,0 +1,79 @@
+sum: Network theorems, filters, resonance, feedback, oscillators and power supplies for CSIR NET and GATE: Thevenin, Bode slopes, Barkhausen criterion, shortcuts and solved previous questions.
+intro: The tools behind all circuits: equivalent sources, phasors, feedback. They appear in electronics and in the new measurement section of GATE.
+need: [[el3]]
+read: current-resistance-and-circuits, electricity-and-circuits, complex-numbers-and-phasors, making-a-rhythm
+# Networks
+- **Thevenin**: every linear two-terminal circuit is a source $V_{Th}$ (open voltage) with $R_{Th}$ (resistance with sources off: voltage sources shorted, current sources open). Norton: $I_N=\frac{V_{Th}}{R_{Th}}$.
+- **Maximum power**: $R_L=R_{Th}$, $P=\frac{V_{Th}^2}{4R_{Th}}$; with ac $Z_L=Z_{Th}^*$.
+- **Symmetry**: points at equal potential may be joined or separated. Cube of resistors $R$: $\frac56R$ (space diagonal), $\frac34R$ (face), $\frac7{12}R$ (edge). Infinite ladder: $R_{in}$ solves $x=R_1+\frac{R_2x}{R_2+x}$.
+- **Wheatstone bridge**: balance $\frac{R_1}{R_2}=\frac{R_3}{R_4}$; ac bridges: both modulus and phase.
+# Filters and resonance
+Low-pass $RC$: $H=\frac1{1+i\omega RC}$; high-pass $\frac{i\omega RC}{1+i\omega RC}$; at $f_c=\frac1{2\pi RC}$ −3 dB and 45°; slope 20 dB per decade (6 dB per octave) and order.
+Series $RLC$: $\omega_0=\frac1{\sqrt{LC}}$, $Q=\frac{\omega_0L}R=\frac1R\sqrt{\frac LC}$, bandwidth $\frac{\omega_0}Q=\frac RL$; voltage at $C$ is $Q$ times the source. Parallel: $Q=R\sqrt{\frac CL}$.
+# Feedback
+$A_f=\frac A{1+A\beta}$ (negative feedback). Gain becomes stable: $\frac{dA_f}{A_f}=\frac1{1+A\beta}\frac{dA}A$; bandwidth grows by $1+A\beta$, distortion falls by it. Voltage (shunt) sampling lowers, current sampling raises the output resistance; series mixing raises, shunt mixing lowers the input resistance.
+**Oscillation** (Barkhausen): $|A\beta|=1$ and total phase 360°.
+| Oscillator | Frequency | Condition |
+| RC phase shift (3 stages) | $\frac1{2\pi\sqrt6RC}$ | gain 29 |
+| Wien bridge | $\frac1{2\pi RC}$ | gain 3 |
+| Hartley | $\frac1{2\pi\sqrt{(L_1+L_2)C}}$ | $\frac{L_1}{L_2}$ |
+| Colpitts | $\frac1{2\pi}\sqrt{\frac{C_1+C_2}{LC_1C_2}}$ | $\frac{C_1}{C_2}$ |
+Quartz: $Q\sim10^5$. Timer 555: $T=0.693(R_A+2R_B)C$; single pulse $1.1RC$.
+# Power supplies and grounding
+Transformer, rectifier, capacitor, regulator. Regulation $\frac{V_{no\,load}-V_{full}}{V_{full}}$. Series regulator: loss $(V_{in}-V_{out})I$. Ground loops: two ground connections form a loop that picks up mains hum; cure: one common ground point, twisted or shielded cables, differential input, isolation.
+#F
+Thevenin and Norton ;; $V_{Th}=I_NR_{Th}$ ;; linear circuit
+Maximum power ;; $\frac{V_{Th}^2}{4R_{Th}}$ ;; matched load, efficiency 50 %
+RC corner ;; $f_c=\frac1{2\pi RC}$ ;; −3 dB
+Charging ;; $V=V_0(1-e^{-t/RC})$ ;; rise time 10–90 %: $2.2RC=\frac{0.35}{f_c}$
+Resonance ;; $f_0=\frac1{2\pi\sqrt{LC}}$ ;; series and ideal parallel
+Quality ;; series $\frac1R\sqrt{\frac LC}$, parallel $R\sqrt{\frac CL}$ ;; bandwidth $\frac{f_0}Q$
+Decibel ;; $20\log\frac{V_2}{V_1}=10\log\frac{P_2}{P_1}$ ;; equal resistances
+Negative feedback ;; $A_f=\frac A{1+A\beta}$ ;; $\to\frac1\beta$ for $A\beta\gg1$
+Bandwidth ;; $f_H(1+A\beta)$ ;; single pole
+Input and output with series–shunt feedback ;; $R_i(1+A\beta)$, $\frac{R_o}{1+A\beta}$ ;; voltage amplifier
+Barkhausen ;; $A\beta=1$ ;; oscillation
+Star and delta ;; $R_\Delta=3R_Y$ ;; equal resistors
+Infinite ladder ;; $x=\frac{R_1+\sqrt{R_1^2+4R_1R_2}}2$ ;; series $R_1$, shunt $R_2$; equal: 1.618 R
+Real power ;; $VI\cos\varphi$ ;; rms values
+#T
+Cut and replace. ;; Mark the element in question, take it out, find $V_{Th}$ and $R_{Th}$, put it back: no system of equations. ;; non-linear source parts.
+Limits for filters. ;; Draw the circuit for $\omega=0$ and $\omega=\infty$. ;; resonant circuits: look at $\omega_0$ too.
+Feedback in one number. ;; Everything changes by the same factor $1+A\beta$. ;; $A\beta$ with phase: near instability.
+Percentage ripple. ;; Small changes: $\frac{\Delta A_f}{A_f}=\frac{\Delta A/A}{1+A\beta}$. ;; large changes: calculate $A_f$ twice.
+#E
+=Current in a bridge
+Q: Bridge with 10 V: left arm 1 kΩ (top), 3 kΩ (bottom), right arm 2 kΩ (top), 2 kΩ (bottom); a meter with 250 Ω joins the middles. Find its current.
+S: $V_{Th}=7.5-5=2.5$ V. // $R_{Th}=750+1000=1750$ Ω. // $I=\frac{2.5}{2000}=1.25$ mA.
+T: Each side is a divider; its Thevenin resistance is the parallel connection.
+C: near(2.5/2000,1.25e-3)
+=Stabilised gain
+Q: An amplifier has $A=2000\pm20$ %. Which $\beta$ reduces the variation to about 1 %, and what is the gain?
+S: $1+A\beta=20$: $\beta=\frac{19}{2000}=0.0095$. // $A_f=100$.
+T: Trade gain for stability one to one.
+#M
+- Shorting current sources or opening voltage sources when finding $R_{Th}$: it is the other way round.
+- Taking 20 log for power ratios.
+- Using $Q=\frac{\omega L}R$ for a parallel resistor.
+#P
+=B
+Q: A signal passes two amplifiers with 20 dB and 26 dB (voltage). The total voltage gain is about
+O: 46 ;; 200 ;; 520 ;; 2000
+S: 46 dB = $10^{2.3}$.
+C: near(10**2.3,200,.01)
+=D
+Q: At $f=10f_c$ the output of a first-order RC low-pass is about
+O: 0.5 ;; 0.01 ;; 0.7 ;; 0.1 of the input
+S: $\frac1{\sqrt{101}}$.
+=A
+Q: $L=1$ mH, $C=1$ nF, $R=10$ Ω in series. The quality factor is
+O: 100 ;; 10 ;; 1000 ;; 31.6
+S: $\frac1{10}\sqrt{10^6}$.
+=C
+Q: With negative feedback $A\beta=9$ the bandwidth of 20 kHz becomes
+O: 2 kHz ;; 180 kHz ;; 200 kHz ;; 20 kHz
+S: Factor 10.
+=1.618 1.6 1.63
+Q: An infinite ladder has series and shunt resistors of 1 Ω. What is its input resistance in ohm?
+S: $x=1+\frac x{1+x}$: $x^2-x-1=0$.
+C: near((1+sqrt(5))/2,1.618,.001)

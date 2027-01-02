@@ -1,0 +1,82 @@
+sum: Flip-flops, counters, registers, D/A and A/D converters, memory and microprocessor basics for CSIR NET and GATE: modulus, timing, resolution, shortcuts and solved previous questions.
+intro: Circuits that remember. Draw a table of states clock by clock: every counter question is solved with it.
+need: [[el5]]
+read: memory-and-time, from-smooth-to-steps, the-processor, sampling-and-aliasing
+# Flip-flops
+| Type | Next state |
+| SR | $S+\bar RQ$, $SR=0$ |
+| JK | $J\bar Q+\bar KQ$ (J=K=1: toggles) |
+| D | $D$ |
+| T | $T\oplus Q$ |
+Conversion: JK with $K=\bar J$ is D; with $J=K$ is T. A toggling flip-flop halves the frequency. Setup and hold times limit the clock: $f_{max}=\frac1{t_{pd}+t_{logic}+t_{setup}}$.
+# Counters and registers
+- $n$ flip-flops: at most $2^n$ states. **Modulo** $N$ needs $n\ge\log_2N$.
+- **Ripple counter**: each output drives the next clock; delay $n\,t_{pd}$; stages divide by 2, 4, 8, … With a reset gate at state $N$ it counts $0\dots N-1$.
+- **Synchronous**: common clock.
+- **Ring counter**: $n$ states; **Johnson** (twisted ring): $2n$ states.
+- **Shift register**: serial to parallel; shift left = times 2. Linear feedback: up to $2^n-1$ states.
+# Converters
+**D/A**: $V_o=V_{ref}\sum\frac{b_i}{2^i}$; step (LSB) $\frac{V_{FS}}{2^n}$ or, with the full-scale value defined as the largest output, $\frac{V_{FS}}{2^n-1}$. R–2R ladder needs only two resistor values.
+**A/D**:
+| Type | Time | Remark |
+| flash | 1 step | $2^n-1$ comparators |
+| successive approximation | $n$ clocks | always the same time |
+| counter (ramp) | up to $2^n$ clocks | depends on the signal |
+| dual slope | $2\cdot2^n$ clocks | accurate, suppresses hum |
+Quantisation error $\pm\frac12$ LSB, rms $\frac{LSB}{\sqrt{12}}$; signal to noise $6.02n+1.76$ dB. Sampling theorem: $f_s>2f_{max}$; otherwise alias at $|f-mf_s|$.
+# Memory and microprocessor
+$n$ address lines: $2^n$ places; $64$ K × 8: 16 address, 8 data lines. A microprocessor has an arithmetic unit, registers (accumulator, program counter, stack pointer, flags) and a control unit, joined by address, data and control buses. 8085: 8-bit data, 16-bit addresses.
+#F
+JK flip-flop ;; $Q^+=J\bar Q+\bar KQ$ ;; at the clock edge
+States ;; $N\le2^n$ ;; $n$ flip-flops
+Ripple counter ;; $f_{max}=\frac1{n\,t_{pd}}$ ;; $n$ stages
+Synchronous counter ;; $f_{max}=\frac1{t_{pd}+t_{gate}}$ ;; independent of $n$
+Ring, Johnson ;; $n$, $2n$ states ;; $n$ flip-flops
+Frequency division ;; $\frac fN$ ;; modulo-$N$ counter; in series: product
+D/A output ;; $\frac{V_{ref}}{2^n}\cdot$ number ;; binary input
+Resolution ;; $\frac{V_{FS}}{2^n}$ ;; $n$ bits
+Flash converter ;; $2^n-1$ comparators ;; $n$ bits
+Quantisation noise ;; $\frac{LSB}{\sqrt{12}}$ ;; uniform error
+Dynamic range ;; $6.02n+1.76$ dB ;; full-scale sine
+Nyquist ;; $f_s>2f_{max}$ ;; band from 0
+Memory size ;; $2^n\times m$ bits ;; $n$ address, $m$ data lines
+#T
+State table. ;; Write present state, inputs $J,K$ or $D$, next state, line by line until a state repeats. ;; a ripple counter: later stages change only when the earlier output falls (or rises).
+Reset gate. ;; The state that triggers the reset is never counted: gate at 1010 means modulo 10. ;; synchronous reset: then the state counts, modulo 11.
+Weight of a bit. ;; The highest bit gives half of the full scale, the next a quarter. ;; weighted-resistor converters with faults.
+Alias by folding. ;; Subtract the nearest multiple of $f_s$. ;; the signal has several frequencies: fold each.
+#E
+=Counter with feedback
+Q: Three D flip-flops with $D_1=\overline{Q_3}$, $D_2=Q_1$, $D_3=Q_2$ start at 000. Which sequence follows?
+S: 000 → 100 → 110 → 111 → 011 → 001 → 000. // Six states.
+T: Twisted ring: $2n=6$. Two states (010, 101) are never reached.
+=Choice of converter
+Q: A signal 0–5 V must be resolved to 2 mV and contains up to 20 kHz. How many bits and which sampling rate are needed? How fast must the clock of a successive-approximation converter be?
+S: $\frac5{0.002}=2500\le2^{12}$: 12 bits. // $f_s>40$ kHz. // 12 clocks per sample: > 480 kHz.
+T: $2^{10}\approx1000$: two more bits for the factor 2.5.
+C: 2**11<2500<=2**12
+#M
+- Reading outputs of a counter in the wrong order (which bit is the lowest?).
+- Taking $n\,t_{pd}$ for a synchronous counter.
+- Confusing resolution $\frac V{2^n}$ and $\frac V{2^n-1}$: read the definition in the question.
+#P
+=B
+Q: A 10-bit converter has 10.24 V full scale. One step is
+O: 1 mV ;; 10 mV ;; 5 mV ;; 100 mV
+S: $\frac{10.24}{1024}$.
+=D
+Q: How many flip-flops needs a modulo-100 counter at least?
+O: 100 ;; 10 ;; 6 ;; 7
+S: $2^7=128$.
+=A
+Q: A signal of 7 kHz is sampled with 10 kHz. It appears at
+O: 3 kHz ;; 7 kHz ;; 17 kHz ;; 4 kHz
+S: $|7-10|$.
+=C
+Q: A clock of 1 MHz passes a decade counter and a modulo-8 counter. The output frequency is
+O: 55.6 kHz ;; 125 kHz ;; 12.5 kHz ;; 8 kHz
+S: $\frac{10^6}{80}$.
+=255
+Q: How many comparators has an 8-bit flash converter?
+S: $2^8-1$.
+C: 2**8-1==255
