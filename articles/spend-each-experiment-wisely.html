@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spend Each Experiment Wisely — RNLearn</title>
+  <meta name="description" content="If every attempt costs a day and a hundred euros, one should think before trying. How a model that admits its ignorance chooses the next experiment, and why luck is mistaken for success.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spend-each-experiment-wisely.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Spend Each Experiment Wisely — RNLearn">
+  <meta property="og:description" content="If every attempt costs a day and a hundred euros, one should think before trying. How a model that admits its ignorance chooses the next experiment, and why luck is mistaken for success.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spend-each-experiment-wisely.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spend Each Experiment Wisely — RNLearn">
+  <meta name="twitter:description" content="If every attempt costs a day and a hundred euros, one should think before trying. How a model that admits its ignorance chooses the next experiment, and why luck is mistaken for success.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Spend Each Experiment Wisely",
+    "description": "If every attempt costs a day and a hundred euros, one should think before trying. How a model that admits its ignorance chooses the next experiment, and why luck is mistaken for success.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2027-01-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spend-each-experiment-wisely.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Spend Each Experiment Wisely</h1>
+        <p class="article-standfirst">
+          One furnace, one week, twenty attempts. Temperature, time, pressure and recipe are open. Most laboratories turn one knob after the other. There is a better way, and it comes from gold mines.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2027-01-10">10 January 2027</time>
+          <span class="article-meta-sep">•</span>
+          <span>9 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/smart-design-series.html">Smart Design: When Computers Invent Optics</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="a-model-of-the-model.html">← Part 7: A Model of the Model</a>
+    <a href="machines-that-dream-up-designs.html">Part 9: Machines That Dream Up Designs →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. When Trying Is Expensive</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. A Model That Admits Ignorance</a></li>
+              <li><a class="toc-link" href="#section-4">4. Promising or Unknown?</a></li>
+              <li><a class="toc-link" href="#section-5">5. How Much Does One Save?</a></li>
+              <li><a class="toc-link" href="#section-6">6. Luck Looks Like Skill</a></li>
+              <li><a class="toc-link" href="#section-7">7. People in the Loop</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how a model can know what it does not know, how it chooses the next experiment, how much one saves, and how to deal with results that scatter.</p>
+            <p><strong>You need:</strong> <a href="a-model-of-the-model.html">Part 7</a>: stand-ins and their errors.</p>
+            <p><strong>Try:</strong> four interactive figures: a guess with honest limits, the choice of the next experiment, a race of four strategies and a plan for noisy results, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. When Trying Is Expensive</h2>
+            <p>So far we could calculate what we wanted to know. Thousands of tries were no problem. In the <strong>laboratory</strong> that is different. Growing a layer takes an afternoon. A chip run costs as much as a car and takes three months. A clinical study takes years.</p>
+            <p>There every attempt counts. One has perhaps <strong>twenty</strong>. With twenty tries evolution is hopeless, and descent has no slope, because nobody can wiggle a furnace by a hair and read a clean difference.</p>
+            <p>But there is something in between that we have much of: <strong>time to think</strong>. While the furnace is cooling, a computer can brood for hours over the results so far. So one should turn the ratio round: try little, think a lot.</p>
+            <p>The idea comes from a place where a try is really expensive. A drill hole in a gold mine costs a fortune. Where should the <strong>next</strong> one go? For that one needs not only a guess of how much gold lies at each place. One also has to know how <strong>sure</strong> this guess is.</p>
+            <figure class="fig" data-fig="fig-sd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 8. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sd8-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From gold to chemistry.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. A Model That Admits Ignorance</h2>
+            <p>Take a machine with one knob and an unknown yield. We have four results. What lies in between?</p>
+            <p>An ordinary model draws one line through the points. A <strong>Gaussian process</strong> does something wiser. It thinks of all smooth curves that go through the points, and asks how far they spread. Near a point they are all close together. In the gaps they fan out. So for each place one gets a <strong>guess and a band</strong>.</p>
+            <p>The method needs one assumption: how far a result <strong>reaches</strong>. Does a measurement at 300 degrees say something about 310? And about 400? Set the reach too large, and the model is proud and wrong: the truth lies outside its band. Set it too small, and it trusts nothing but the points themselves.</p>
+            <p>Programs choose the reach so that it suits the data. With few points that is shaky, and one should look at the result critically.</p>
+            <p>Here the apprentice from Part 7 has learned a second sentence: “I do not know.” This sentence is worth more than some digits after the point. For it tells us <strong>where there is something to learn</strong>.</p>
+            <figure class="fig" data-fig="fig-sd8-guess">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. A guess with honest limits.</strong> Add experiments. Then change the reach and show the truth.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Promising or Unknown?</h2>
+            <p>Where should the next experiment go? Two voices quarrel.</p>
+            <p>One says: to the place with the <strong>best guess</strong>. We know that it is good there. The other says: to the place with the <strong>widest band</strong>. Something great could be hidden there.</p>
+            <p>Both are right, and both alone are foolish. Who listens only to the first stays at the first good place for ever. Who listens only to the second measures everywhere a bit and finds nothing properly. So one adds the two: guess plus <strong>curiosity</strong> times uncertainty. At the highest point of this sum one measures. Then everything is worked out anew.</p>
+            <p>Watch how the program behaves with medium curiosity. At first it jumps about. Then it circles around the two hills. At the end it sits on the summit and refines. Nobody has told it to do so. This change from searching to settling down comes out <strong>by itself</strong>, because the unknown gets used up.</p>
+            <p>The idea matured over decades, from Harold Kushner in 1964 through Jonas Mockus to a well-known paper of 1998. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> Today it is called <strong>Bayesian optimisation</strong>, after the rule by which one corrects beliefs with evidence (<a href="../series/chance-and-evidence-series.html">Chance and Evidence</a>).</p>
+            <figure class="fig" data-fig="fig-sd8-next">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Choosing the next experiment.</strong> Go through it experiment by experiment with curiosity 0 and with 2.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. How Much Does One Save?</h2>
+            <p>Let us compare. Four laboratories get the same machine with <strong>two knobs</strong> and the same money. The first measures by chance. The second goes through a tidy grid. The third does what most people do: first turn one knob until it is good, then the other, then the first again. The fourth lets the model decide.</p>
+            <p>After 20 experiments the fourth has come within 5% of the best in <strong>96 of 100</strong> cases. Turning one knob at a time reaches that in 59, grid and chance in about 30.</p>
+            <p>Why does turning one after the other fail so often? Because knobs <strong>influence each other</strong>. At a higher temperature a shorter time may be better. Then the summit lies on a slanting ridge, and who walks only north and east gets stuck on its flank.</p>
+            <p>Honesty demands a footnote. In this race the model knew how smooth the landscapes are. In reality it has to find out, and its lead shrinks. And with very many knobs, more than about twenty, it gets lost like everybody else. Reviews of the field say so openly. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <figure class="fig" data-fig="fig-sd8-race">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. Four laboratories.</strong> How many experiments can you pay for?
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Luck Looks Like Skill</h2>
+            <p>Real experiments <strong>scatter</strong>. Do the same twice, and you get 61 and 74. So what does it mean when recipe number 17 gives the record?</p>
+            <p>We know this from Part 7: the best of many uncertain values is usually flattered by luck. In the figure one has money for 24 experiments. One can try 24 recipes once each or fewer recipes more often. With strong scatter and single tries one believes in a fantastic yield and has a <strong>mediocre one</strong>.</p>
+            <p>There are two lessons, and they seem to contradict each other. For <strong>finding</strong>, trying many different things is often better than repeating few, even with scatter. But for <strong>believing</strong> one has to repeat the winner, with fresh experiments. So first search widely, then confirm. Whoever publishes the record without confirmation publishes luck.</p>
+            <p>Does this work with real chemistry? In 2021 a group at Princeton had expert chemists play against such a program, in an online game with real measured reactions. On average the program needed <strong>fewer experiments</strong> and was less erratic. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> The authors add that it works best if people who know chemistry set the frame.</p>
+            <figure class="fig" data-fig="fig-sd8-noise">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Many once or few often?</strong> Increase the scatter. Compare belief and truth.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. People in the Loop</h2>
+            <p>Does this make the experimenter superfluous? No, but the work changes. The program does not decide <strong>which knobs</strong> exist. It does not notice that the sample smells burnt. It does not ask whether a completely different material would be better. And it gets the merit from people, with all the traps of Part 1.</p>
+            <p>What it can do is to keep a cool head with five knobs, where people fall back on habits. And it is not vain. It also measures where nobody expects anything.</p>
+            <p>In some laboratories robots now carry out the proposals, day and night. That works well where the steps are standardised. What the robots find has to be checked as strictly as anything else, and the lesson of the lucky winner holds for them as well.</p>
+            <p>All methods up to now search for <strong>one</strong> design, step by step, and each new wish starts from the beginning. Could a machine not learn the whole way from the wish to the thing at once? You say what you want, and it answers with a design? That is where things become strange. On to <a href="machines-that-dream-up-designs.html">Part 9</a>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Upper limit</div>
+              <p>At A the guess is 60 with an uncertainty of 2, at B 50 with 8. Curiosity is 2. Where does one measure next?</p>
+              <details><summary>Show solution</summary>
+              <p>A: 64. B: 66. At B.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Less curious</div>
+              <p>And with a curiosity of 1?</p>
+              <details><summary>Show solution</summary>
+              <p>A: 62, B: 58. At A.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Repeat</div>
+              <p>A single experiment scatters by 12 points. How much does the average of nine scatter?</p>
+              <details><summary>Show solution</summary>
+              <p>12 ÷ √9 = 4 points.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Grid</div>
+              <p>Five settings per knob. How many experiments for two, three and five knobs?</p>
+              <details><summary>Show solution</summary>
+              <p>25, 125 and 3,125.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Ridge</div>
+              <p>The yield is 100 − (x + y − 10)² − 0.1(x − y)². Start at x = 2, y = 2 and turn only x. Where does one end, roughly, and how good is it? The best is x = y = 5.</p>
+              <details><summary>Show solution</summary>
+              <p>Best x for y = 2 is about 7.5. The yield there is about 97. Further single turns now bring tiny steps.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Value of thinking</div>
+              <p>An experiment costs 400 euros. The model saves 15 of 40. An hour of computing costs 1 euro, and it needs half an hour per choice. Does it pay?</p>
+              <details><summary>Show solution</summary>
+              <p>Saved: 6,000 euros. Computing for 25 choices: 12.50 euros. Yes.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>How does one deal with many knobs?</strong> One looks for the few that matter, or for directions in which something changes. This is an active field.</li>
+                <li><strong>Can one use old data from other machines?</strong> Yes, with care. It is hard to know how far results from one furnace hold for another.</li>
+                <li><strong>How does one enter into the program what an expert feels?</strong> One can give it starting guesses. If they are wrong, they cost time. If they are right, they save much.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Find the hill.</strong> Let someone draw a hidden curve on paper. You may ask for ten heights. Write down before each question why you ask there.</li>
+                <li><strong>Your band.</strong> Estimate the temperature tomorrow, in a week and in a month, each with a range that you are 90% sure of. How does the range grow?</li>
+                <li><strong>Bake.</strong> Improve a pancake recipe with two knobs, milk and heat, in eight tries. Would turning one after the other have been worse?</li>
+                <li><strong>Repeat the record.</strong> Throw darts or paper balls, twenty times. Then try to repeat the best throw.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> One should change only one thing at a time. <strong>Reality:</strong> For understanding a cause, yes. For finding the best, this is often slow.</li>
+                <li><strong>Myth:</strong> The best measured value is the true value of the recipe. <strong>Reality:</strong> It is probably too high. Repeat it.</li>
+                <li><strong>Myth:</strong> Such a program needs huge amounts of data. <strong>Reality:</strong> It was made for very few.</li>
+                <li><strong>Myth:</strong> It replaces the experimenter. <strong>Reality:</strong> It proposes the next step. People set knobs, limits and the wish.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>If tries are expensive, think long and try little.</li>
+                <li>A Gaussian process gives a guess and its uncertainty.</li>
+                <li>The next experiment goes where promise and ignorance together are greatest.</li>
+                <li>Turning one knob at a time often misses the summit.</li>
+                <li>The winner of a noisy contest must be repeated.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Harold Kushner</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Searching for a summit in noise (1964)</td>
+                <td style="padding:0.6rem 0.8rem;">An expert in control theory at Brown University.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jonas Mockus</td>
+                <td style="padding:0.6rem 0.8rem;">Lithuania</td>
+                <td style="padding:0.6rem 0.8rem;">Bayesian methods for the search for extremes (1970s)</td>
+                <td style="padding:0.6rem 0.8rem;">Worked in Vilnius, long before the method became fashionable.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Donald Jones</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Efficient search for expensive calculations (1998)</td>
+                <td style="padding:0.6rem 0.8rem;">Worked at General Motors. With Matthias Schonlau and William Welch.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Abigail Doyle</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Bayesian optimisation for chemical reactions (2021)</td>
+                <td style="padding:0.6rem 0.8rem;">With Ryan Adams and colleagues at Princeton.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on experiments with a plan.</p>
+            <figure class="fig" data-fig="fig-quiz-sd8">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Jones, D. R., Schonlau, M. &amp; Welch, W. J.</strong> (1998). "Efficient global optimization of expensive black-box functions." <em>Journal of Global Optimization</em>, 13: 455–492.</li>
+              <li id="ref-2"><strong>Shahriari, B. et al.</strong> (2016). "Taking the human out of the loop: A review of Bayesian optimization." <em>Proceedings of the IEEE</em>, 104: 148–175.</li>
+              <li id="ref-3"><strong>Shields, B. J. et al.</strong> (2021). "Bayesian reaction optimization as a tool for chemical synthesis." <em>Nature</em>, 590: 89–96.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/smart-design-series.html">Smart Design: When Computers Invent Optics</a> (Part 8 of 10)</div>
+  <div class="series-banner-links">
+    <a href="a-model-of-the-model.html">← Part 7: A Model of the Model</a>
+    <a href="machines-that-dream-up-designs.html">Part 9: Machines That Dream Up Designs →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/spend-each-experiment-wisely.js"></script>
+</body>
+</html>

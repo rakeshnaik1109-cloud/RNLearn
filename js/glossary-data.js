@@ -23889,5 +23889,128 @@ window.RNLEARN_GLOSSARY = [
   [
    "opsins"
   ]
+ ],
+ [
+  "Merit function",
+  "A rule that gives every design one number for how well it fulfils the wish. Also called objective or cost function.",
+  [
+   "merit functions"
+  ]
+ ],
+ [
+  "Search space",
+  "All designs that are possible with the given choices.",
+  [
+   "search spaces"
+  ]
+ ],
+ [
+  "Transfer matrix method",
+  "An exact calculation for stacks of layers in which each layer is a small table of numbers and the stack is their product.",
+  [
+   "matrix method"
+  ]
+ ],
+ [
+  "Needle method",
+  "A way of designing films in which a very thin new layer is inserted where it helps most, and then all thicknesses are improved.",
+  []
+ ],
+ [
+  "Local optimum",
+  "A design that is better than all its neighbours, although a better one may exist elsewhere.",
+  [
+   "local optima"
+  ]
+ ],
+ [
+  "Multistart",
+  "Running a search many times from different starting points and comparing the results.",
+  []
+ ],
+ [
+  "Genetic algorithm",
+  "A search that keeps many designs, lets good ones have more offspring, mixes them and adds small copying errors.",
+  [
+   "genetic algorithms"
+  ]
+ ],
+ [
+  "Simulated annealing",
+  "A search that at first also accepts worse steps and allows them less and less, like metal that cools slowly.",
+  []
+ ],
+ [
+  "Particle swarm optimisation",
+  "A search with many moving points, each pulled towards its own best place and the best place of all.",
+  [
+   "particle swarm"
+  ]
+ ],
+ [
+  "Reciprocity",
+  "The symmetry by which source and receiver of a wave can be exchanged without changing what arrives.",
+  []
+ ],
+ [
+  "Minimum feature size",
+  "The finest line or gap that a manufacturing process can make reliably.",
+  [
+   "smallest feature"
+  ]
+ ],
+ [
+  "Surrogate model",
+  "A quick model that learned from examples to imitate a slow calculation or an experiment.",
+  [
+   "surrogate models"
+  ]
+ ],
+ [
+  "Extrapolation",
+  "Concluding beyond the range of the known examples, where a model has no support.",
+  [
+   "extrapolate",
+   "extrapolating"
+  ]
+ ],
+ [
+  "Optimiser’s curse",
+  "The effect that the option with the best estimate usually turns out worse than estimated, because the choice favours lucky errors.",
+  []
+ ],
+ [
+  "Active learning",
+  "Learning in which the model itself chooses the examples or experiments from which it wants to learn next.",
+  []
+ ],
+ [
+  "Exploration and exploitation",
+  "The choice between trying unknown things and using what is known to be good.",
+  []
+ ],
+ [
+  "Tandem network",
+  "Two coupled networks: one proposes a design, and a second, fixed one judges it by its predicted effect.",
+  [
+   "tandem networks"
+  ]
+ ],
+ [
+  "Robust design",
+  "Designing so that the result stays good when dimensions or materials differ a little from the plan.",
+  []
+ ],
+ [
+  "Pareto front",
+  "All designs that cannot be improved in one respect without getting worse in another.",
+  [
+   "Pareto fronts"
+  ]
+ ],
+ [
+  "Yield (manufacturing)",
+  "The share of produced parts that are good enough to be used.",
+  []
  ]
 ];

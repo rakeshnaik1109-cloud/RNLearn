@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Calculations Instead of a Million — RNLearn</title>
+  <meta name="description" content="How does one find out for every spot of a chip whether glass would help there? Let the light run once forwards and once backwards, and multiply. The adjoint method, built and checked.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/two-calculations-instead-of-a-million.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Two Calculations Instead of a Million — RNLearn">
+  <meta property="og:description" content="How does one find out for every spot of a chip whether glass would help there? Let the light run once forwards and once backwards, and multiply. The adjoint method, built and checked.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/two-calculations-instead-of-a-million.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Two Calculations Instead of a Million — RNLearn">
+  <meta name="twitter:description" content="How does one find out for every spot of a chip whether glass would help there? Let the light run once forwards and once backwards, and multiply. The adjoint method, built and checked.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Two Calculations Instead of a Million",
+    "description": "How does one find out for every spot of a chip whether glass would help there? Let the light run once forwards and once backwards, and multiply. The adjoint method, built and checked.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2027-01-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/two-calculations-instead-of-a-million.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">Two Calculations Instead of a Million</h1>
+        <p class="article-standfirst">
+          Three hundred switches, and for each the question: on or off? Trying them costs three hundred calculations. Somebody noticed that two are enough. Even for a million switches.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2027-01-10">10 January 2027</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/smart-design-series.html">Smart Design: When Computers Invent Optics</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="breeding-better-mirrors.html">← Part 4: Breeding Better Mirrors</a>
+    <a href="shapes-nobody-would-draw.html">Part 6: Shapes Nobody Would Draw →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. What We Throw Away</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. There and Back</a></li>
+              <li><a class="toc-link" href="#section-4">4. Trust, but Check</a></li>
+              <li><a class="toc-link" href="#section-5">5. A Lens Grows</a></li>
+              <li><a class="toc-link" href="#section-6">6. What the Trick Saves</a></li>
+              <li><a class="toc-link" href="#section-7">7. What It Cannot Do</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> why a field knows more than a number, how source and target change places, why one multiplies two waves, how to check the trick, and how much it saves.</p>
+            <p><strong>You need:</strong> <a href="lost-in-the-mountains.html">Part 3</a>: walking along a slope.</p>
+            <p><strong>Try:</strong> four interactive figures with real wave calculations: two waves and their advice, a test of the advice, a lens that grows and a race against simpler methods, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. What We Throw Away</h2>
+            <p>Here is a new playground. Light comes from the left. On the right there is a small spot, the <strong>target</strong>, that is to become as bright as possible. Between them lies an area of 300 cells. Each can hold glass or air. So we look for a kind of lens, about one wavelength thick.</p>
+            <p>In the last part we would have flipped cells: this one glass, calculate, better? Next. Each calculation tells us <strong>one number</strong>, the brightness at the target.</p>
+            <p>But to get this number the computer had to work out the wave in the <strong>whole room</strong>. It knows at every place how strongly the light swings, and when. Then it reads one single value and throws the rest away. That is like surveying a whole country to find out the height of one church.</p>
+            <p>Is there a way to use the rest? The question we would like to ask is: <strong>what would happen at the target if a little glass were added at place A?</strong> And the same for B, C and the other 297. We are looking for the slope from <a href="lost-in-the-mountains.html">Part 3</a>, for all sliders at once.</p>
+            <figure class="fig" data-fig="fig-sd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 5. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sd5-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From a symmetry to chips.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. There and Back</h2>
+            <p>Think it through for one cell. Put a speck of glass at A. What does it do? It is hit by the wave and sends out a small <strong>extra wave</strong> of its own, like a stone in a stream. This extra wave spreads, and a part of it arrives at the target.</p>
+            <p>So the effect of the speck is a product of two things. First: <strong>how strong is the light at A?</strong> We know that from our one calculation. Second: <strong>how well does the target hear a sound made at A?</strong> For that one would have to put a small lamp at A and calculate. And then at B, and at C. That would be 300 calculations again.</p>
+            <p>Now comes the trick. In 1896 Hendrik Lorentz showed that source and receiver can be <strong>exchanged</strong>: if I see you, you see me. What the target hears from A is exactly what A hears from the target. So put the lamp <strong>at the target</strong>, calculate once, and one knows the answer for A, B, C and all others at the same time.</p>
+            <p>Two calculations: the wave from the lamp and the wave from the target. Multiply them cell by cell, and you have the advice for every cell. This is the <strong>adjoint method</strong>.</p>
+            <figure class="fig" data-fig="fig-sd5-both">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Two waves and their advice.</strong> Look at 1, 2 and 3 in turn. Then put in the block.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Trust, but Check</h2>
+            <p>That sounds too good. So let us test it, as one should with every clever program. We pick 18 cells at random, really put a little glass into each, calculate anew and compare with the advice.</p>
+            <p>With <strong>1% glass</strong> the points lie on the line. The trick is not an estimate. It is the exact slope.</p>
+            <p>With more glass they spread. A whole block is no longer a speck. It changes the waves themselves, and the advice was calculated for the waves before. So the slope says in which <strong>direction</strong> to go, but not how far. It is the foot in the fog, no more and no less.</p>
+            <p>For this reason one does not simply fill all green cells with glass. One takes a <strong>small step</strong>, with a little more glass in the green cells and a little less in the red, and asks again.</p>
+            <p>This comparison with small trial changes is a habit of everybody who writes such programs. If it does not agree to several digits, there is a mistake, and it is usually a sign or a factor of two.</p>
+            <figure class="fig" data-fig="fig-sd5-check">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Advice against trying.</strong> Increase the amount of glass.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. A Lens Grows</h2>
+            <p>Now let it run. The area is empty at first. In each step: lamp, target, multiply, a little more glass here and a little less there.</p>
+            <p>Move the slider and watch. After a few steps stripes appear, then arches. After some twenty steps one thinks one sees something familiar: thick in the middle, curved at the sides, with jumps. It looks like a relative of the flat lenses in lighthouses. Nobody has told the computer what a lens is. It only knows that the spot should get brighter.</p>
+            <p>A group in Berkeley described exactly this recipe in 2013 and applied it to a tiny fork for light on a silicon chip. Before, others had improved the same fork with methods of chance like those in Part 4. The new way needed far fewer calculations. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span> And the colour splitter from Stanford in Part 1 is a child of the same idea. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span></p>
+            <p>One more thing can be seen here: the glass is often <strong>half glass</strong>. The computer likes it, but the workshop does not have it. Part 6 deals with that.</p>
+            <figure class="fig" data-fig="fig-sd5-grow">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. From nothing to a lens.</strong> Move the slider slowly from 0 to 60.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. What the Trick Saves</h2>
+            <p>Let three methods compete on the same 300 cells. Blind trying, flip and keep from <a href="breeding-better-mirrors.html">Part 4</a>, and the trick.</p>
+            <p>The trick reaches 1.9 times the brightness after fewer than 20 calculations. Flip and keep needs more than 200. Blind trying does not get there at all.</p>
+            <p>And here there are only 300 cells. With 30,000 cells flipping needs a hundred times more, and the trick still needs <strong>two per step</strong>. Only so can parts with millions of cells be designed.</p>
+            <p>Other fields had discovered this long before. In 1988 Antony Jameson used it for wings: once the flow forwards, once a made-up flow backwards. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> And in 1986 the same idea made <strong>neural networks</strong> learn: there the error is sent backwards through the network, and every connection learns at once whether it should become stronger. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>]</span> It is called backpropagation there. A wing, a lens and a machine that recognises cats are all improved with the same mathematics.</p>
+            <figure class="fig" data-fig="fig-sd5-race">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. Three methods, one target.</strong> Ask for more and more brightness.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. What It Cannot Do</h2>
+            <p>It is a slope, nothing more. So all the worries of Part 3 remain. It leads to the <strong>nearest top</strong>. It needs good steps, good starts and a good wish. And it needs a merit that changes smoothly. “At least 90%, otherwise worthless” has no slope.</p>
+            <p>The exchange of lamp and target also has an exception. Some materials in a <strong>magnetic field</strong> treat light there and back differently. That is how one-way streets for light are made. There one may still use the trick, but for the way back one has to turn the magnet round.</p>
+            <p>For things that change with <strong>time</strong>, the way back runs backwards in time. Then one has to remember the whole film of the way there, and that needs much memory.</p>
+            <p>But otherwise the door is wide open. If every cell costs nothing extra, one can have <strong>as many cells as one likes</strong>. So we no longer need to say: a lens of this thickness, a ring of that size. We give an empty field and say: draw. What comes out has astonished even experts. On to <a href="shapes-nobody-would-draw.html">Part 6</a>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Saving</div>
+              <p>A part has 20,000 cells, and a calculation takes 3 minutes. How long does one slope take by trying, and how long with the trick?</p>
+              <details><summary>Show solution</summary>
+              <p>20,001 × 3 min = 42 days. With the trick 6 minutes.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: A whole design</div>
+              <p>How long do 150 steps with the trick take?</p>
+              <details><summary>Show solution</summary>
+              <p>150 × 6 min = 15 hours.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Product</div>
+              <p>At cell A the lamp wave has strength 2 and the target wave 0.1. At B both have 0.6. Where does a speck have more effect, if both are in step?</p>
+              <details><summary>Show solution</summary>
+              <p>A: 0.2. B: 0.36. At B, although it is darker there.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: In step</div>
+              <p>The product of the two waves at C is 0.5, but the extra wave arrives a quarter of a swing late. What does it change in the brightness, for small specks?</p>
+              <details><summary>Show solution</summary>
+              <p>Almost nothing: waves a quarter apart neither add nor cancel at first.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Several wishes</div>
+              <p>A splitter is to send red to the left and green to the right. How many calculations per step?</p>
+              <details><summary>Show solution</summary>
+              <p>Two per colour and target, so four.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Check</div>
+              <p>The advice says that the brightness changes by 0.0200 per 1% glass. Trying gives 0.0199 at 1% and 0.16 at 10%. Is there an error in the program?</p>
+              <details><summary>Show solution</summary>
+              <p>No. At small changes both agree. At 10% the change is no longer small (0.16 instead of 0.20).</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Can one have the slope of the slope as well?</strong> Yes, with more calculations. It says how large the steps should be. Whether that is worth the effort differs from case to case.</li>
+                <li><strong>Can a real part measure its own advice?</strong> Yes, this has been shown: one sends light through a chip from both sides and measures. So chips can learn without a computer model.</li>
+                <li><strong>How does one do it with very large parts?</strong> One divides them into pieces and accepts small errors at the seams. How to do that well is still being worked on.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>I see you.</strong> Stand in front of a bent mirror with a friend. If you can see the eyes of your friend, can your friend see yours? Try to find an exception.</li>
+                <li><strong>Whispering.</strong> In a large room one person whispers at A and one listens at B. Then exchange. Is it equally loud?</li>
+                <li><strong>Draw the product.</strong> Draw two sets of circles around two points. Where are both strong?</li>
+                <li><strong>Calculate the slope.</strong> For f = (3a + 2b)², a = 1, b = 1: what is the slope in a and in b? Check it with a change of 0.01.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> The adjoint method is an approximation. <strong>Reality:</strong> It gives the exact slope, as good as the calculation of the waves itself.</li>
+                <li><strong>Myth:</strong> Light really runs backwards. <strong>Reality:</strong> The second calculation is an ordinary one with the lamp at the target.</li>
+                <li><strong>Myth:</strong> With the trick one finds the best design. <strong>Reality:</strong> One finds the next hilltop quickly.</li>
+                <li><strong>Myth:</strong> This was invented for artificial intelligence. <strong>Reality:</strong> Engineers used it for wings at about the same time.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>One wave calculation contains far more than one number.</li>
+                <li>The effect of a cell is how much light it gets times how well the target hears it.</li>
+                <li>Source and target can be exchanged, so two calculations are enough for all cells.</li>
+                <li>The advice is exact only for small changes, so one takes small steps.</li>
+                <li>The same mathematics trains neural networks and shapes wings.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Hendrik Lorentz</td>
+                <td style="padding:0.6rem 0.8rem;">1853–1928<br>Netherlands</td>
+                <td style="padding:0.6rem 0.8rem;">Source and receiver can be exchanged (1896)</td>
+                <td style="padding:0.6rem 0.8rem;">Nobel Prize in Physics in 1902.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Antony Jameson</td>
+                <td style="padding:0.6rem 0.8rem;">United Kingdom and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Wings from two flow calculations (1988)</td>
+                <td style="padding:0.6rem 0.8rem;">His programs have been used for many airliners.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Eli Yablonovitch</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">Adjoint design for photonics (2013)</td>
+                <td style="padding:0.6rem 0.8rem;">Also one of the founders of photonic crystals.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Jelena Vučković</td>
+                <td style="padding:0.6rem 0.8rem;">Serbia and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Inverse design on a chip (2015)</td>
+                <td style="padding:0.6rem 0.8rem;">Leads a laboratory at Stanford.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on the trick with two calculations.</p>
+            <figure class="fig" data-fig="fig-quiz-sd5">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Lalau-Keraly, C. M., Bhargava, S., Miller, O. D. &amp; Yablonovitch, E.</strong> (2013). "Adjoint shape optimization applied to electromagnetic design." <em>Optics Express</em>, 21: 21693–21701.</li>
+              <li id="ref-2"><strong>Piggott, A. Y. et al.</strong> (2015). "Inverse design and demonstration of a compact and broadband on-chip wavelength demultiplexer." <em>Nature Photonics</em>, 9: 374–377.</li>
+              <li id="ref-3"><strong>Jameson, A.</strong> (1988). "Aerodynamic design via control theory." <em>Journal of Scientific Computing</em>, 3: 233–260.</li>
+              <li id="ref-4"><strong>Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J.</strong> (1986). "Learning representations by back-propagating errors." <em>Nature</em>, 323: 533–536.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/smart-design-series.html">Smart Design: When Computers Invent Optics</a> (Part 5 of 10)</div>
+  <div class="series-banner-links">
+    <a href="breeding-better-mirrors.html">← Part 4: Breeding Better Mirrors</a>
+    <a href="shapes-nobody-would-draw.html">Part 6: Shapes Nobody Would Draw →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/two-calculations-instead-of-a-million.js"></script>
+</body>
+</html>

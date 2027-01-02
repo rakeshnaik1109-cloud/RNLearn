@@ -532,6 +532,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Smart Design: When Computers Invent Optics* (subject: Science)
+Ten parts on inverse design, from a single film on glass to neural networks that propose whole structures. The figures calculate real optics, among them a wave solver that designs patterns while you watch.
+- **Part 1: [Asking Backwards](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/asking-backwards.html)**: Wishes, merit functions and why the way back is hard.
+- **Part 2: [Layers That Obey](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/layers-that-obey.html)**: Thin films, mirrors on demand and the needle method.
+- **Part 3: [Lost in the Mountains](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/lost-in-the-mountains.html)**: Descent in the fog, many starts and heavy balls.
+- **Part 4: [Breeding Better Mirrors](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/breeding-better-mirrors.html)**: Evolution, annealing and swarms.
+- **Part 5: [Two Calculations Instead of a Million](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/two-calculations-instead-of-a-million.html)**: The adjoint method: light run backwards gives all slopes at once.
+- **Part 6: [Shapes Nobody Would Draw](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/shapes-nobody-would-draw.html)**: Topology optimisation, and how to keep a pattern buildable.
+- **Part 7: [A Model of the Model](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-model-of-the-model.html)**: Neural networks as stand-ins, and how a search falls for their errors.
+- **Part 8: [Spend Each Experiment Wisely](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/spend-each-experiment-wisely.html)**: Bayesian optimisation and the luck of the winner.
+- **Part 9: [Machines That Dream Up Designs](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/machines-that-dream-up-designs.html)**: Tandem networks and designs condensed out of noise.
+- **Part 10: [Will It Survive the Workshop?](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/will-it-survive-the-workshop.html)**: Tolerances, compromises, limits of nature and honest tests.
+
 ### New Series: *Light in Living Tissue: How Light Reads, Moves and Heals Life* (subject: Science)
 Ten parts on biophotonics, from a glass of milk to a light switch for nerve cells. Each part has interactive figures, worked problems and a quiz.
 - **Part 1: [Why Milk Is White](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-milk-is-white.html)**: Scattering, or how light loses its way.

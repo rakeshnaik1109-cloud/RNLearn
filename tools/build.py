@@ -381,6 +381,12 @@ SERIES = {
         "label": "Tissue Part",
         "lede": "What light does in milk, skin, blood and brain: how it gets lost, finds tumours, holds molecules, heals and switches nerves, with figures in which you focus light through paint, operate under a blue lamp and watch a molecule walk.",
     },
+    "smart-design-series": {
+        "title": "Smart Design: When Computers Invent Optics",
+        "parts": 10,
+        "label": "Design Part",
+        "lede": "How one tells a computer a wish and gets back a mirror, a lens or a shape nobody would have drawn: descent, evolution, light run backwards, neural networks and honest tests, with figures in which you let all of them work.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -980,6 +986,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Build a bridge and break it in How Structures Stand."
             if any((x.get("series") or {}).get("id") == "light-in-living-tissue-series" for x in posts):
                 lede += " Light in living tissue: how light reads, moves and heals life."
+            if any((x.get("series") or {}).get("id") == "smart-design-series" for x in posts):
+                lede += " Smart Design: a ten-part series on computers that invent optics, from a single film to neural networks that dream up designs."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):

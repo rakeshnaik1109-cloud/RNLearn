@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Model of the Model — RNLearn</title>
+  <meta name="description" content="A neural network watches physics at work and soon answers a thousand times faster. But it knows only what it has seen, and a clever search finds exactly the places where it is wrong.">
+  <meta name="author" content="Rakesh Naik">
+  <link rel="canonical" href="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-model-of-the-model.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Model of the Model — RNLearn">
+  <meta property="og:description" content="A neural network watches physics at work and soon answers a thousand times faster. But it knows only what it has seen, and a clever search finds exactly the places where it is wrong.">
+  <meta property="og:url" content="https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-model-of-the-model.html">
+  <meta property="og:site_name" content="RNLearn">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Model of the Model — RNLearn">
+  <meta name="twitter:description" content="A neural network watches physics at work and soon answers a thousand times faster. But it knows only what it has seen, and a clever search finds exactly the places where it is wrong.">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="../css/print.css" media="print">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "A Model of the Model",
+    "description": "A neural network watches physics at work and soon answers a thousand times faster. But it knows only what it has seen, and a clever search finds exactly the places where it is wrong.",
+    "author": {
+      "@type": "Person",
+      "name": "Rakesh Naik",
+      "url": "https://rakeshnaik1109-cloud.github.io/RakeshNaik/"
+    },
+    "datePublished": "2027-01-10",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-model-of-the-model.html"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="site-brand" href="../index.html" aria-label="RNLearn Home">
+        <span class="site-brand-badge">RN</span>
+        <span>RNLearn</span>
+        <span class="site-brand-tagline">Long-form learning & essays</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../search.html">Search</a></li>
+          <li><a class="nav-link" href="../glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../search.html" class="btn-icon" aria-label="Search articles">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-icon nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="container container-wide">
+      <header class="article-header">
+        <div class="article-eyebrow">
+          <a href="../subjects/science.html" class="post-subject-tag" data-subject="science">Science</a>
+        </div>
+        <h1 class="article-title">A Model of the Model</h1>
+        <p class="article-standfirst">
+          The network answers in a thousandth of a second, with a steady voice and two digits after the point. Right or completely wrong: the voice is the same.
+        </p>
+        <div class="article-meta">
+          <span style="text-transform: capitalize;">tutorial</span>
+          <span class="article-meta-sep">•</span>
+          <time datetime="2027-01-10">10 January 2027</time>
+          <span class="article-meta-sep">•</span>
+          <span>10 min read</span>
+          <span class="article-meta-sep">•</span>
+          <span>By Rakesh Naik</span>
+        </div>
+      </header>
+
+      <!-- build:start series-top -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/smart-design-series.html">Smart Design: When Computers Invent Optics</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="shapes-nobody-would-draw.html">← Part 6: Shapes Nobody Would Draw</a>
+    <a href="spend-each-experiment-wisely.html">Part 8: Spend Each Experiment Wisely →</a>
+  </div>
+</div>
+<!-- build:end series-top -->
+
+      <div class="article-layout">
+        <!-- Sticky Left Sidebar with Table of Contents -->
+        <aside class="article-sidebar" aria-label="Table of contents">
+          <div class="article-toc">
+            <h2 class="toc-title">On this page</h2>
+            <ul class="toc-list" id="toc-list">
+              <li><a class="toc-link" href="#section-1">1. The Apprentice</a></li>
+              <li><a class="toc-link" href="#section-2">2. The Story at a Glance</a></li>
+              <li><a class="toc-link" href="#section-3">3. Inside Its World, and Outside</a></li>
+              <li><a class="toc-link" href="#section-4">4. Learning or Learning by Heart</a></li>
+              <li><a class="toc-link" href="#section-5">5. The Search Finds the Errors</a></li>
+              <li><a class="toc-link" href="#section-6">6. Does It Pay?</a></li>
+              <li><a class="toc-link" href="#section-7">7. How to Use an Apprentice</a></li>
+              <li><a class="toc-link" href="#section-8">8. Worked Problems</a></li>
+              <li><a class="toc-link" href="#section-9">9. Open Questions</a></li>
+              <li><a class="toc-link" href="#section-10">10. Try It Yourself</a></li>
+              <li><a class="toc-link" href="#section-11">11. Myth vs Reality</a></li>
+              <li><a class="toc-link" href="#section-12">12. Key Takeaways</a></li>
+              <li><a class="toc-link" href="#section-13">13. People in This Part</a></li>
+              <li><a class="toc-link" href="#section-14">14. Test Yourself</a></li>
+              <li><a class="toc-link" href="#section-15">15. References &amp; Further Reading</a></li>
+              <li><a class="toc-link" href="#corrections">Corrections</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="article-content">
+          <div class="callout callout-info">
+            <div class="callout-header">At a glance</div>
+            <p><strong>In this part:</strong> how a network learns to imitate physics, what it does outside its world, how many examples it needs, why the best proposal is often a fraud, and when the whole effort pays.</p>
+            <p><strong>You need:</strong> <a href="layers-that-obey.html">Part 2</a> for the layers. What a network is gets explained in <a href="../series/how-machines-learned-to-think.html">How Machines Learned to Think</a>.</p>
+            <p><strong>Try:</strong> four interactive figures, two of them with a real trained network: network against truth, learning curves, a search that falls for errors, and a calculation of whether it pays, plus six worked problems.</p>
+          </div>
+
+          <section id="section-1">
+            <h2>1. The Apprentice</h2>
+            <p>Imagine an old master who can work out for any stack of films what it reflects, exactly, but takes an hour for it. An apprentice watches for a year. After that the apprentice <strong>guesses</strong> the result at a glance, and is almost always nearly right.</p>
+            <p>This apprentice is called a <strong>surrogate model</strong>: a quick stand-in for a slow calculation. It does not know the laws. It has seen examples and found a smooth rule that fits them.</p>
+            <p>Stand-ins are old. In South Africa around 1951 Danie Krige estimated the gold between the drill holes, from the holes that had already been paid for. Today one mostly takes <strong>neural networks</strong>, because they cope with many inputs at once.</p>
+            <p>In this part we use a real one. It is small, with 1,388 adjustable numbers, and was trained for this page. It gets the thicknesses of three films and is to say how much is reflected in 16 colours. Here we would not need it at all, since our exact formula is quick. That is just why it is a good example: we can <strong>check it at any time</strong>.</p>
+            <figure class="fig" data-fig="fig-sd-map">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 1. The map of the series.</strong> You are in Part 7. Tap a part to see what it covers.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-2">
+            <h2>2. The Story at a Glance</h2>
+            <p>Tap any point on the timeline to read about it.</p>
+            <figure class="fig" data-fig="fig-sd7-timeline">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 2. From drill holes to neural networks.</strong> The points are in order but not to scale.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-3">
+            <h2>3. Inside Its World, and Outside</h2>
+            <p>Our apprentice has seen 1,000 stacks. In all of them the films were between 50 and 150 nanometres thick. Move the sliders within this range: the blue dots lie on the curve. The average error is about half a percentage point. That is quite an achievement for something that does not know what light is.</p>
+            <p>Now make a film <strong>thicker than 150</strong>. The dots turn red, and they leave the curve. Soon the network claims things that are impossible, such as reflections of less than nothing or more than everything.</p>
+            <p>The bad thing is not the error but the <strong>silence</strong>. The network gives no warning. Every input gets an answer, and all answers look equally serious. To judge something new from old examples is called interpolation if it lies between them, and <strong>extrapolation</strong> if it lies outside. The first often works, the second only by luck.</p>
+            <p>So the most important question about any trained model is not “how good is it?” but “<strong>on what was it trained?</strong>”. John Peurifoy and colleagues, who taught a network the scattering of tiny balls with many shells, reported both: fast and good inside, and where it ends. <span class="cite-group">[<a class="cite" href="#ref-1">1</a>]</span></p>
+            <figure class="fig" data-fig="fig-sd7-net">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 3. Network against truth.</strong> First stay below 150 nm. Then go beyond.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-4">
+            <h2>4. Learning or Learning by Heart</h2>
+            <p>How many examples does it take? We trained the same network five times, with 10 up to 3,000 stacks.</p>
+            <p>With <strong>ten</strong> examples the error on these ten soon falls to almost nothing. Perfect! But on new stacks it stays at almost ten points. The network has learned <strong>by heart</strong>. This is called overfitting, and we met it with medical tests in <a href="the-fingerprint-of-an-illness.html">The Fingerprint of an Illness</a>.</p>
+            <p>With 100 examples it has understood a lot, and with 300 both errors are nearly equal. Another ten times more brings little. Here the size of the network is the limit, not the data.</p>
+            <p>Three films are an easy case. Each further slider makes the world larger, and the examples lie <strong>thinner</strong> in it. With 20 sliders one often needs hundreds of thousands of calculations.</p>
+            <p>And one has to test honestly. If the same or almost the same examples are in the training and in the test, one measures memory. In 2023 Sayash Kapoor and Arvind Narayanan counted at least <strong>294 papers in 17 fields</strong> with such leaks. <span class="cite-group">[<a class="cite" href="#ref-2">2</a>]</span> After correction some of the wonders were gone.</p>
+            <figure class="fig" data-fig="fig-sd7-data">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 4. Known and new examples.</strong> Go from 10 to 3,000 examples.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-5">
+            <h2>5. The Search Finds the Errors</h2>
+            <p>Now we use the network for design. We let it judge thousands of random stacks in a flash, and we take the best. What could go wrong?</p>
+            <p>As long as the films stay in the known range: nothing. The red dot, the winner, delivers what it promises.</p>
+            <p>Then allow thicker films. The network now makes errors in both directions. Some stacks it rates too low, some too high. And which one does the search choose? The one with the <strong>highest promise</strong>. That is very often one that was rated much too high. The search does not find the best design. It finds the <strong>best error</strong>.</p>
+            <p>This is called the optimiser’s curse. James Smith and Robert Winkler showed in 2006 that it strikes whenever one picks the best of many uncertain estimates, even if the estimates are fair on average. <span class="cite-group">[<a class="cite" href="#ref-3">3</a>]</span> It explains disappointing investments, star players and bargains.</p>
+            <p>The more proposals one lets compete, the worse it gets. A cleverer search makes it <strong>worse still</strong>, for it is better at finding errors. The remedy is simple: calculate the winner exactly. If it was wrong, add this example to the training and begin again. So the apprentice learns where it matters. This cycle is called active learning, and it is the subject of the <a href="spend-each-experiment-wisely.html">next part</a>.</p>
+            <figure class="fig" data-fig="fig-sd7-fool">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 5. The winner disappoints.</strong> Allow thicker films and watch the red dot.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-6">
+            <h2>6. Does It Pay?</h2>
+            <p>Training examples are not free. Each one is an exact calculation. Suppose one takes a minute, and we need 3,000: that is two days before the network says its first word.</p>
+            <p>For <strong>one</strong> design that is madness. The trick from <a href="two-calculations-instead-of-a-million.html">Part 5</a> would be finished after a few hundred calculations. Many proud papers compare the thousandth of a second of the trained network with the minute of the exact calculation and forget the two days.</p>
+            <p>It pays if one asks the <strong>same kind of question again and again</strong>. A lens of ten million tiny posts needs the effect of each post. A measuring device has to read the thickness of a film from its colour a thousand times a second. A designer wants to play live with sliders. There a stand-in is worth gold.</p>
+            <p>The reviews of the field judge in the same way: networks do not replace the calculation, they are fed by it. <span class="cite-group">[<a class="cite" href="#ref-4">4</a>, <a class="cite" href="#ref-5">5</a>]</span></p>
+            <figure class="fig" data-fig="fig-sd7-pay">
+              <div class="fig-container"></div>
+              <figcaption>
+                <strong>Figure 6. When does training pay?</strong> Look for the point where the lines cross.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="section-7">
+            <h2>7. How to Use an Apprentice</h2>
+            <p>Good practice fits into five sentences. Say what the model was <strong>trained on</strong>. Test it with examples it has <strong>never</strong> seen. Keep the search <strong>inside</strong> its world. Check every winner with the <strong>exact</strong> calculation. And count the <strong>whole</strong> effort, training included.</p>
+            <p>There is also a middle way: one teaches the network a bit of physics, for instance that reflection and passage must add up to one, or one punishes it for violating the wave equation. Then it needs fewer examples and talks less nonsense.</p>
+            <p>And best of all would be a model that <strong>knows what it does not know</strong>. One that says: here I have examples close by, trust me. There I have none, I am only guessing. Such models exist. They are slower and can handle fewer sliders. But they can do something wonderful: they can tell which experiment one should do <strong>next</strong>. On to <a href="spend-each-experiment-wisely.html">Part 8</a>.</p>
+          </section>
+
+          <section id="section-8">
+            <h2>8. Worked Problems</h2>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 1: Counting numbers</div>
+              <p>A network has 3 inputs, two hidden layers of 28 units and 16 outputs. Each unit has one weight per input and one offset. How many numbers is that?</p>
+              <details><summary>Show solution</summary>
+              <p>(3 + 1)·28 + (28 + 1)·28 + (28 + 1)·16 = 112 + 812 + 464 = 1,388.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 2: Two days</div>
+              <p>How long do 3,000 examples of one minute take? And with ten computers?</p>
+              <details><summary>Show solution</summary>
+              <p>50 hours. With ten computers 5 hours.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 3: Break-even</div>
+              <p>An exact calculation takes 10 s. Training needs 1,000 examples and 10 minutes. From how many questions does the stand-in pay?</p>
+              <details><summary>Show solution</summary>
+              <p>(10,000 + 600) ÷ 10 = 1,060.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 4: Thin data</div>
+              <p>One wants ten examples along each slider. How many for 3 sliders and for 8?</p>
+              <details><summary>Show solution</summary>
+              <p>1,000 and 100 million. So nobody fills the space evenly.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 5: Curse</div>
+              <p>Five designs are equally good (merit 50). A model errs by +6, −3, +1, −7 and +3. What does it promise for the winner, and what does one get?</p>
+              <details><summary>Show solution</summary>
+              <p>It promises 56 and delivers 50. The average error is zero, and still one is disappointed.</p>
+              </details>
+            </div>
+            <div class="callout callout-method">
+              <div class="callout-header">Problem 6: Impossible</div>
+              <p>A network says: 104% reflected. What does one learn from that?</p>
+              <details><summary>Show solution</summary>
+              <p>That one is surely outside its world. But an answer between 0 and 100% is no proof of the opposite.</p>
+              </details>
+            </div>
+          </section>
+
+          <section id="section-9">
+            <h2>9. Open Questions</h2>
+            <div class="callout callout-evidence">
+              <div class="callout-header">Still being explored</div>
+              <ul>
+                <li><strong>Can a network know that it is guessing?</strong> One can train several and see whether they agree. That helps, but they can also be wrong together.</li>
+                <li><strong>Can one network serve for many kinds of parts?</strong> People are trying this with very large models trained on many simulations. How far it carries is not yet clear.</li>
+                <li><strong>How much physics should one put in?</strong> More physics means fewer examples but more work for every new case. There is no general answer.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-10">
+            <h2>10. Try It Yourself</h2>
+            <div class="callout callout-tip">
+              <div class="callout-header">Activities</div>
+              <ul>
+                <li><strong>Continue the row.</strong> Show somebody 2, 4, 8 and ask for the next number. Then say that it was 14. Find the rule (the steps grow by 2 each time) and see how three examples can mislead.</li>
+                <li><strong>Leave the range.</strong> Measure your height growth from old marks on a door frame and extend the line to the age of 60.</li>
+                <li><strong>The best of many.</strong> Let ten friends guess the number of beans in a glass. Is the highest guess a good estimate?</li>
+                <li><strong>Learn by heart.</strong> Learn ten products of the 17 times table by heart. Which question shows whether somebody can calculate or has only learned them?</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-11">
+            <h2>11. Myth vs Reality</h2>
+            <div class="callout callout-legend">
+              <div class="callout-header">Common misconceptions</div>
+              <ul>
+                <li><strong>Myth:</strong> A network with a small error understands physics. <strong>Reality:</strong> It fits the examples. Outside them it knows nothing.</li>
+                <li><strong>Myth:</strong> More search gives a better design. <strong>Reality:</strong> With an imperfect model it also gives better errors.</li>
+                <li><strong>Myth:</strong> Networks are a thousand times faster. <strong>Reality:</strong> After training. The effort before counts too.</li>
+                <li><strong>Myth:</strong> A model that is right on average cannot mislead the search. <strong>Reality:</strong> The search does not take the average but the extreme.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-12">
+            <h2>12. Key Takeaways</h2>
+            <div class="callout callout-key">
+              <div class="callout-header">Remember</div>
+              <ul>
+                <li>A surrogate model imitates a slow calculation from examples.</li>
+                <li>Inside its world it can be excellent, and outside it fails silently.</li>
+                <li>Only the error on new examples counts.</li>
+                <li>A search exploits the errors of a model, so check each winner exactly.</li>
+                <li>It pays if many similar questions are asked.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="section-13">
+            <h2>13. People in This Part</h2>
+            <div class="table-container" style="overflow-x:auto; margin:2rem 0;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.95rem; line-height:1.5;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--color-border, #ddd); text-align:left;">
+                    <th style="padding:0.6rem 0.8rem;">Person</th>
+                    <th style="padding:0.6rem 0.8rem;">When and where</th>
+                    <th style="padding:0.6rem 0.8rem;">Key work</th>
+                    <th style="padding:0.6rem 0.8rem;">Why they matter</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Danie Krige</td>
+                <td style="padding:0.6rem 0.8rem;">1919–2013<br>South Africa</td>
+                <td style="padding:0.6rem 0.8rem;">Estimates between drill holes (1951)</td>
+                <td style="padding:0.6rem 0.8rem;">A mining engineer. The method kriging is named after Krige.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Marin Soljačić</td>
+                <td style="padding:0.6rem 0.8rem;">Croatia and United States</td>
+                <td style="padding:0.6rem 0.8rem;">A network for light on tiny balls (2018)</td>
+                <td style="padding:0.6rem 0.8rem;">With John Peurifoy and colleagues at MIT. Also known for power without cables.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">James Smith and Robert Winkler</td>
+                <td style="padding:0.6rem 0.8rem;">United States</td>
+                <td style="padding:0.6rem 0.8rem;">The optimiser’s curse (2006)</td>
+                <td style="padding:0.6rem 0.8rem;">Came from research on decisions.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--color-border, #eee);">
+                <td style="padding:0.6rem 0.8rem; font-weight:600;">Arvind Narayanan</td>
+                <td style="padding:0.6rem 0.8rem;">India and United States</td>
+                <td style="padding:0.6rem 0.8rem;">Leaks in studies with machine learning (2023)</td>
+                <td style="padding:0.6rem 0.8rem;">With Sayash Kapoor at Princeton.</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="section-14">
+            <h2>14. Test Yourself</h2>
+            <p>Ten quick questions on apprentices made of numbers.</p>
+            <figure class="fig" data-fig="fig-quiz-sd7">
+              <div class="fig-container"></div>
+            </figure>
+          </section>
+
+          <section id="section-15">
+            <h2>15. References &amp; Further Reading</h2>
+            <p>The facts, dates and figures in this article come from these sources:</p>
+            <ol class="references-list" style="font-size:0.9rem; line-height:1.6;">
+              <li id="ref-1"><strong>Peurifoy, J. et al.</strong> (2018). "Nanophotonic particle simulation and inverse design using artificial neural networks." <em>Science Advances</em>, 4: eaar4206.</li>
+              <li id="ref-2"><strong>Kapoor, S. &amp; Narayanan, A.</strong> (2023). "Leakage and the reproducibility crisis in machine-learning-based science." <em>Patterns</em>, 4: 100804.</li>
+              <li id="ref-3"><strong>Smith, J. E. &amp; Winkler, R. L.</strong> (2006). "The optimizer’s curse: Skepticism and postdecision surprise in decision analysis." <em>Management Science</em>, 52: 311–322.</li>
+              <li id="ref-4"><strong>Ma, W. et al.</strong> (2021). "Deep learning for the design of photonic structures." <em>Nature Photonics</em>, 15: 77–90.</li>
+              <li id="ref-5"><strong>Jiang, J., Chen, M. &amp; Fan, J. A.</strong> (2021). "Deep neural networks for the evaluation and design of photonic devices." <em>Nature Reviews Materials</em>, 6: 679–700.</li>
+            </ol>
+          </section>
+
+          <!-- Corrections Section -->
+          <section class="article-corrections" id="corrections">
+            <h3>Corrections & Feedback</h3>
+            <p>
+              Accuracy is paramount. If you spot an error of fact, dating, attribution, or calculation in this article,
+              please write directly to <a href="mailto:rakesh_n@cpqct.iitr.ac.in">rakesh_n@cpqct.iitr.ac.in</a>.
+              Corrections are acknowledged publicly in this section.
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- build:start series-bottom -->
+<div class="series-banner">
+  <div class="series-banner-title"><a href="../subjects/science.html">Science</a> › Series: <a href="../series/smart-design-series.html">Smart Design: When Computers Invent Optics</a> (Part 7 of 10)</div>
+  <div class="series-banner-links">
+    <a href="shapes-nobody-would-draw.html">← Part 6: Shapes Nobody Would Draw</a>
+    <a href="spend-each-experiment-wisely.html">Part 8: Spend Each Experiment Wisely →</a>
+  </div>
+</div>
+<!-- build:end series-bottom -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">RNLearn</h2>
+          <p style="font-size:0.9rem; max-width:38ch; margin-bottom:1rem;">
+            A static notebook for long-form learning articles, derivations, and essays across science, economics, and history.
+          </p>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">
+            Written and maintained by Rakesh Naik.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="../index.html">Home</a></li>
+            <li><a class="footer-link" href="../search.html">Search</a></li>
+            <li><a class="footer-link" href="../glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">More</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://rakeshnaik1109-cloud.github.io/RakeshNaik/">Author Homepage ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Rakesh Naik. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: free to use with attribution.</div>
+        <div>Zero tracking · Zero ads · Pure static HTML/CSS/JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script defer src="../js/glossary-data.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/fig-core.js"></script>
+  <script defer src="../js/figs/a-model-of-the-model.js"></script>
+</body>
+</html>
