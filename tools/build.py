@@ -375,6 +375,12 @@ SERIES = {
         "label": "Structures Part",
         "lede": "Why houses, arches, bridges and towers stay up, and what makes them fall, from a stone on two others to a structure that designs itself, with figures in which you build a bridge and load it until it breaks.",
     },
+    "light-in-living-tissue-series": {
+        "title": "Light in Living Tissue: How Light Reads, Moves and Heals Life",
+        "parts": 10,
+        "label": "Tissue Part",
+        "lede": "What light does in milk, skin, blood and brain: how it gets lost, finds tumours, holds molecules, heals and switches nerves, with figures in which you focus light through paint, operate under a blue lamp and watch a molecule walk.",
+    },
     "games-and-strategy-series": {
         "title": "Games and Strategy: The Mathematics of Dealing with Others",
         "parts": 10,
@@ -972,6 +978,8 @@ def build_site(root_dir, check_mode=False):
                 lede += " Crack a cipher yourself in Secrets and Codes."
             if any((x.get("series") or {}).get("id") == "how-structures-stand-series" for x in posts):
                 lede += " Build a bridge and break it in How Structures Stand."
+            if any((x.get("series") or {}).get("id") == "light-in-living-tissue-series" for x in posts):
+                lede += " Light in living tissue: how light reads, moves and heals life."
             if any((x.get("series") or {}).get("id") == "display-science-series" for x in posts):
                 lede += " How Screens Make Pictures: an eleven-part series on displays, from the eye and the cathode-ray tube to plasma, LCDs, quantum dots, OLED phones, HDR and microLED."
             if any((x.get("series") or {}).get("id") == "sound-and-music-series" for x in posts):

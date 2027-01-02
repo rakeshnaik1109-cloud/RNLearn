@@ -1,0 +1,69 @@
+  var ERAS = [{ name: 'Finding the glow', color: '#2563eb' }, { name: 'Jellyfish and fireflies', color: '#16a34a' }, { name: 'In the operating theatre', color: '#db2777' }];
+  var EVENTS = [
+    { year: '1852', icon: '💎', era: 0, sec: 3, title: 'A new word', text: 'George Stokes studies a mineral that glows blue in ultraviolet light and coins the word fluorescence after the mineral fluorite.' },
+    { year: '1947', icon: '🧠', era: 2, sec: 4, title: 'A first attempt', text: 'George Moore tries the dye fluorescein to tell tumours from healthy tissue.' },
+    { year: '1959', icon: '🟢', era: 2, sec: 3, title: 'The dye from a photo laboratory', text: 'Indocyanine green, developed at Kodak, is approved for use in people.' },
+    { year: '1962', icon: '🪼', era: 1, sec: 6, title: 'The light of the jellyfish', text: 'Osamu Shimomura and colleagues isolate a glowing protein and notice a second, green one.' },
+    { year: '1994', icon: '🪱', era: 1, sec: 6, title: 'A gene that glows', text: 'Martin Chalfie and colleagues make cells of other living things glow green.' },
+    { year: '2006', icon: '🔵', era: 2, sec: 1, title: 'The blue lamp', text: 'A trial in 17 German hospitals shows that more of the tumour is removed with 5-ALA.' },
+    { year: '2021', icon: '🎣', era: 2, sec: 5, title: 'A dye with a hook', text: 'In the United States a dye is approved that is caught by ovarian cancer cells.' }
+  ];
+/* figures */
+  /* Figure: filter */
+  mk('fig-bt5-filter', function (q) {
+    var K = [['5-ALA (pink)', 405, 635, 14, 700, 24, 1, 0.5], ['Fluorescein (green)', 490, 521, 16, 560, 26, 0.45, 1], ['Indocyanine green', 790, 822, 18, 860, 28, 0.004, 0.6]], f = function (l, m, a, b) { var s = l < m ? a : b; return Math.exp(-Math.pow((l - m) / s, 2) / 2); };
+    fig(q, 'bt5-filter', { k: 0, c: 560, d: 0 }, [['p', 'k', K.map(function (k) { return k[0]; })], ['s', 'c', 'Filter lets through from', 400, 900, 5, 'nm'], ['s', 'd', 'Depth of the tumour', 0, 6, 0.25, 'mm']], function (s, out) {
+      if (s._k !== undefined && s._k !== s.k) { s.c = [560, 510, 815][s.k]; setR(s._q, 'bt5-filter-c', s.c); setVal(s._q, 'bt5-filter-c', s.c + ' nm'); } s._k = s.k;
+      var k = K[s.k], at = function (l) { return Math.exp(-s.d / 10 * fade(0.01 * aBlood(l, 0.65) + 0.7 * aWater(l), sTis('soft', l))); }, em = function (l) { return k[7] * (f(l, k[2], k[3], 26) + (s.k === 0 ? 0.25 * f(l, 704, 12, 18) : 0.25 * f(l, k[4], 20, 32))) * at(k[1]) * at(l); }, lamp = function (l) { return 300 * f(l, k[1], 9, 9) + 0.02 * Math.exp(-Math.abs(l - k[1]) / 25); }, auto = function (l) { return l < k[1] + 5 ? 0 : 0.25 * k[6] * f(l, k[1] + 95, 45, 85); }, S = 0, L = 0, A = 0, l;
+      for (l = s.c; l < 1000; l += 2) { S += em(l); L += lamp(l); A += auto(l); }
+      var h = chart(s, 290, 'Lamp, glow and background by colour', { x0: 380, x1: 920, y0: 0, y1: 1.15, yt: [], xt: [400, 500, 600, 700, 800, 900].map(function (v) { return [v, v]; }), xl: 'wavelength, nm', yl: 'brightness' }); box(h.g, h.ax.X(380), h.o.T, h.ax.X(s.c) - h.ax.X(380), h.o.B - h.o.T, h.c.ink, 0.1); vline(h.svg, h.ax, h.o, s.c, h.c.ink); txt(h.svg, h.ax.X(s.c) + (s.c > 700 ? -6 : 6), h.o.T + 12, s.c > 700 ? 'blocked' : 'let through', { size: h.fs(10.5), fill: h.c.ink2, anchor: s.c > 700 ? 'end' : 'start' }); for (l = 400; l < 700; l += 10) box(h.svg, h.ax.X(l), h.o.B - 5, h.ax.X(l + 10) - h.ax.X(l) + 0.5, 5, wcol(l + 5));
+      crv(h, function (x) { return Math.min(1, lamp(x)); }, BLUE, 2.4, null, 500); crv(h, auto, '#65a30d', 2.4, null, 400); crv(h, em, '#db2777', 3.2, null, 400); vleg(h.svg, [[BLUE, 'lamp (cut off at the top)'], ['#db2777', 'glow of the dye'], ['#65a30d', 'glow of the body']], s.k === 2 ? h.o.L + 14 : h.o.R - 158, h.o.T + 32, h.fs, h.c.ink2);
+      var r = S / (L + A + 0.02);
+      say(out, 'Glow against background: <strong>' + (r > 100 ? 'more than 100' : p2(r)) + ' to 1</strong>.<br>' + (S < 0.25 * k[7] ? (s.c > k[2] ? 'The filter cuts away the glow as well.' : 'Hardly any glow comes out of this depth.') : L > S ? 'The lamp drowns everything. Move the filter to the right.' : A > S * 0.3 ? 'The greenish glow of the body disturbs.' : 'A clear picture.'), ['Blue light does not get deep, so only the surface glows.', 'Lamp and glow lie close together, which makes it hard for the filter.', 'In the infrared the body itself hardly glows, and light gets deeper.'][s.k] + ' Simplified curves.');
+    });
+  });
+
+  /* Figure: cut */
+  mk('fig-bt5-cut', function (q) {
+    var nx = 46, ny = 28, D = [], G0 = [], r0 = warm(12); for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) { var b = Math.exp(-(Math.pow((i - 19) / 7.5, 2) + Math.pow((j - 14) / 6, 2))), arm = [[19, 14, 40, 6], [19, 14, 35, 24], [19, 14, 5, 5]].reduce(function (m, a) { var dx = a[2] - a[0], dy = a[3] - a[1], t = Math.max(0, Math.min(1, ((i - a[0]) * dx + (j - a[1]) * dy) / (dx * dx + dy * dy))), d = Math.hypot(i - a[0] - t * dx, j - a[1] - t * dy + 1.6 * Math.sin(t * 9)); return Math.max(m, 0.55 * (1 - 0.35 * t) * Math.exp(-d * d / 2.6)); }, 0), v = Math.min(1, Math.max(b * 1.15, arm)); D.push(v); G0.push(Math.max(0, v + 0.09 * gauss(r0) + (Math.hypot(i - 36, j - 14) < 2.5 ? 0.22 : 0))); }
+    fig(q, 'bt5-cut', { b: 0, t: 55, x: [0] }, [['p', 'b', ['White lamp', 'Blue lamp']], ['s', 't', 'Cut out what looks', 5, 95, 5, function (v) { return v < 25 ? 'faintly suspicious' : v < 50 ? 'suspicious' : v < 75 ? 'clearly ill' : 'certainly ill'; }], ['t', 'x', ['Show the truth']]], function (s, out) {
+      var c = fit(s, nx, 15), h = canvas(s, ny * c + 8, 'Operating field'), x0 = (h.W - nx * c) / 2, seen = function (k) { return s.b ? G0[k] : Math.max(0, (D[k] - 0.55) * 2); }, left = 0, good = 0, tot = 0, cut = [], k; for (k = 0; k < nx * ny; k++) { cut[k] = seen(k) * 100 >= s.t; var ill = D[k] > 0.22; if (ill) { tot++; if (!cut[k]) left++; } else if (cut[k]) good++; }
+      pic(h.svg, x0, 4, nx, ny, c, function (i, j) { var k = j * nx + i, v = seen(k); return s.b ? rgbmix([28, 24, 70], [255, 92, 190], Math.min(1, v * 1.25)) : rgbmix([226, 178, 168], [190, 122, 122], Math.min(1, v)); }); for (k = 0; k < nx * ny; k++) { var X = x0 + (k % nx) * c, Y = 4 + Math.floor(k / nx) * c, e = '#facc15'; if (cut[k]) { if (k % nx === 0 || !cut[k - 1]) line(h.svg, X, Y, X, Y + c, e, 2); if (k % nx === nx - 1 || !cut[k + 1]) line(h.svg, X + c, Y, X + c, Y + c, e, 2); if (k < nx || !cut[k - nx]) line(h.svg, X, Y, X + c, Y, e, 2); if (k >= nx * (ny - 1) || !cut[k + nx]) line(h.svg, X, Y + c, X + c, Y + c, e, 2); } if (s.x[0] && D[k] > 0.22 && !cut[k]) dot(h.svg, X + c / 2, Y + c / 2, c * 0.3, '#22d3ee'); }
+      say(out, 'Removed: <strong>' + Math.round(100 * (1 - left / tot)) + '%</strong> of the tumour and <strong>' + good + '</strong> healthy fields.<br>' + (left / tot < 0.15 ? (good > 90 ? 'Nothing left behind, but much healthy brain is gone.' : 'Very good.') : left / tot < 0.3 ? 'Some remains. Would you cut more?' : s.b ? 'You cut too timidly: branches stay behind.' : 'In white light the branches stay invisible, whatever you set.'), 'Yellow line: what is cut out. ' + (s.x[0] ? 'Turquoise dots: tumour left behind.' : 'Press the button to see what was left behind.') + ' Invented example. On the right a spot of inflammation glows too.');
+    });
+  });
+
+  /* Figure: wait */
+  mk('fig-bt5-wait', function (q) {
+    var K = [['Free dye', 0.3, 1, 0.5, 2], ['Dye with a small hook', 1.2, 0.6, 1, 16], ['Dye on an antibody', 30, 14, 2.2, 90]];
+    fig(q, 'bt5-wait', { k: 1, t: 2 }, [['p', 'k', K.map(function (k) { return k[0]; })], ['s', 't', 'Operation after', 1, 120, 1, 'h']], function (s, out) {
+      var k = K[s.k], lb = Math.LN2 / k[1], lt = Math.LN2 / k[4], up = Math.LN2 / k[2], tb = function (t) { return Math.exp(-lb * t) + 0.01; }, tt = function (t) { return k[3] * up / (up - lt) * (Math.exp(-lt * t) - Math.exp(-up * t)) + 0.35 * tb(t); }, h = two(s, 280, 'Dye in tumour and surroundings, and their ratio', { x0: 0, x1: 120, y0: -2.2, y1: 0.5, yt: [[0, '100%'], [-1, '10%'], [-2, '1%']], xt: [0, 24, 48, 72, 96, 120].map(function (v) { return [v, v]; }), xl: 'hours after the injection', yl: 'dye' }, { x0: 0, x1: 120, y0: -0.6, y1: 2, yt: [[0, '1'], [1, '10'], [2, '100']], xt: [0, 24, 48, 72, 96, 120].map(function (v) { return [v, v]; }), xl: 'hours', yl: 'tumour : surroundings' }), lg = Math.log10, ra = function (t) { return tt(t) / tb(t); };
+      box(h.A.g, h.A.o.L, h.A.ax.Y(-1), h.A.o.R - h.A.o.L, h.A.o.B - h.A.ax.Y(-1), h.c.muted, 0.13); txt(h.svg, h.A.o.R - 4, h.A.ax.Y(-1) + 14, 'too faint', { size: h.fs(10), fill: h.c.muted, anchor: 'end' }); crv(h.A, function (t) { return lg(tb(t)); }, BLUE, 2.6); crv(h.A, function (t) { return t ? lg(Math.max(1e-4, tt(t))) : -3; }, '#db2777', 3); vline(h.svg, h.A.ax, h.A.o, s.t, h.c.ink); vleg(h.svg, [['#db2777', 'tumour'], [BLUE, 'surroundings']], h.A.o.R - 100, h.A.o.T + 8, h.fs, h.c.ink2);
+      hline(h.svg, h.B.ax, h.B.o, lg(2), h.c.muted); crv(h.B, function (t) { return lg(ra(t)); }, TEAL, 3); mark(h.B, s.t, lg(ra(s.t)), RED); var v = tt(s.t), a = ra(s.t);
+      say(out, 'After ' + s.t + ' hours the tumour glows <strong>' + num(a, 1) + ' times</strong> as strongly as its surroundings, with ' + (v < 0.001 ? 'less than 0.1' : p2(100 * v)) + '% of the original dye.<br>' + (v < 0.1 ? 'Too late: the contrast may be good, but the glow is too faint for the camera.' : a < 2 ? 'Too early: everything glows.' : 'A good moment.'), s.k === 0 ? 'Without a hook the dye does not stay anywhere for long.' : s.k === 1 ? 'Small molecules leave the blood fast. One can operate on the same day.' : 'Antibodies circulate for days but stick well.');
+    });
+  });
+
+  /* Figure: glow */
+  mk('fig-bt5-glow', function (q) {
+    var CL = [[540, 'Green'], [620, 'Red'], [720, 'Near infrared']], N = powS(2, 7);
+    fig(q, 'bt5-glow', { c: 1, d: 5, v: 60 }, [['p', 'c', CL.map(function (c) { return c[1]; })], ['s', 'd', 'Depth', 1, 25, 1, 'mm'], ['s', 'v', 'Cells', 0, 100, 1, function (v) { return v > 79 ? p2(N(v) / 1e6) + ' million' : whole(Number(N(v).toPrecision(2))); }]], function (s, out) {
+      var l = CL[s.c][0], m = half(aTis('soft', l), sTis('soft', l)), n = N(s.v) * 100, J = function (x) { return n * leaves(m, Math.abs(x) / 10, s.d / 10); }, j0 = J(0), w = 0.1; while (J(w) > j0 / 2 && w < 100) w += 0.1; w *= 2; var bg = 1000, h = two(s, 280, 'A source in the body and the glow on the skin', null, { x0: -25, x1: 25, y0: 0, y1: 1.1, yt: [[0, '0'], [1, 'max']], xl: 'place on the skin, mm', yl: 'glow' }), o = h.A.o, x = o.L - 30, W = o.R - x, sc = W / 50, top = o.T + 46, g = clipG(h.svg, x, o.T, W, o.B + 30 - o.T);
+      box(g, x, top, W, 300, '#e7b9a0'); for (var i = -25; i < 25; i++) { var v = J(i + 0.5) / j0 * Math.min(1, Math.pow(j0 / bg, 0.25) * 0.5); box(g, x + (i + 25) * sc, top - 16, sc + 0.5, 16, wcol(Math.min(l, 690)), Math.min(1, v)); } txt(h.svg, x + 4, top - 24, 'on the skin', { size: h.fs(10.5), fill: h.c.ink2, anchor: 'start' }); var yy = top + s.d * sc; [14, 9, 5].forEach(function (r, i) { dot(g, x + W / 2, yy, r, wcol(Math.min(l, 690))).setAttribute('fill-opacity', [0.25, 0.5, 1][i]); });
+      crv(h.B, function (x) { return J(x) / j0; }, '#db2777', 3); line(h.svg, h.B.ax.X(-w / 2), h.B.ax.Y(0.5), h.B.ax.X(w / 2), h.B.ax.Y(0.5), h.c.ink2, 1.5, '4 3'); txt(h.svg, h.B.ax.X(0), h.B.ax.Y(0.5) - 7, num(w, 0) + ' mm', { size: h.fs(11), fill: h.c.ink2 });
+      say(out, 'At the surface <strong>' + (j0 < 1 ? 'less than one photon' : whole(Number(j0.toPrecision(2))) + ' photons') + '</strong> per second and square centimetre arrive. The spot is ' + num(w, 0) + ' mm wide.<br>' + (j0 > 3 * bg ? 'Easy to see for a sensitive camera.' : j0 > bg / 3 ? 'Just at the limit.' : 'Too faint. Take more cells, a redder light or less depth.'), 'Assumption: 100 photons per cell and second. The limit of the camera is set at 1,000. The width is ' + num(w / s.d, 1) + ' times the depth.');
+    });
+  });
+
+  quiz([
+    ['What does the patient drink before the operation?', 'A substance from which tumour cells make a glowing pigment', 'Radioactive sugar', 'Blue ink', 'Milk', '5-ALA is a building block of the blood pigment.'],
+    ['What did the German trial show?', 'The tumour was completely removed in 65% instead of 36%', 'All patients were cured', 'There was no difference', 'Blue light does harm', 'And it took longer to grow back.'],
+    ['What colour is the glow of a dye?', 'Redder than the light of the lamp', 'Bluer than the light of the lamp', 'Exactly the same', 'Always green', 'Some of the energy becomes heat.'],
+    ['Why does one need a filter?', 'The lamp is far brighter than the glow', 'For protection against dust', 'To save electricity', 'For a nice colour', 'Without it one sees only the lamp.'],
+    ['What is the advantage of infrared dyes?', 'The body itself hardly glows there', 'They taste better', 'They are heavier', 'One sees them with the naked eye', 'And light gets deeper.'],
+    ['Why does one wait after the injection?', 'Until the healthy tissue has washed out the dye', 'So that the patient sleeps', 'Until it gets dark', 'So that the dye dries', 'At first everything glows.'],
+    ['Which takes longest to leave the blood?', 'A dye on an antibody', 'A free dye', 'A dye with a small hook', 'All the same', 'Antibodies circulate for days.'],
+    ['How wide is the spot on the skin?', 'About as wide as the source is deep', 'Always one millimetre', 'As wide as the mouse', 'Infinitely wide', 'So one can estimate the depth.'],
+    ['What is special about the light of fireflies?', 'It needs no lamp, so there is no background', 'It is the brightest light', 'It is invisible', 'It is hot', 'It comes from a chemical reaction.'],
+    ['Where is glowing most useful in medicine?', 'Where the body is open or can be reached with a tube', 'Deep in the thigh', 'In the bones', 'Nowhere', 'After a few centimetres the glow is lost.']
+  ]);

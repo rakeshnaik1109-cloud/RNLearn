@@ -532,6 +532,19 @@ A ten-part series on how physics is solved on a computer, and when to believe th
 - **Part 9: [Atoms in a Box](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/atoms-in-a-box.html)**: molecular dynamics of argon
 - **Part 10: [When to Believe It](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/when-to-believe-it.html)**: verification, validation, ensembles and uncertainty
 
+### New Series: *Light in Living Tissue: How Light Reads, Moves and Heals Life* (subject: Science)
+Ten parts on biophotonics, from a glass of milk to a light switch for nerve cells. Each part has interactive figures, worked problems and a quiz.
+- **Part 1: [Why Milk Is White](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/why-milk-is-white.html)**: Scattering, or how light loses its way.
+- **Part 2: [What Swallows the Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-swallows-the-light.html)**: Blood, water, melanin and the window in the red.
+- **Part 3: [A Banana Through the Head](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-banana-through-the-head.html)**: Measuring the brain with light that wanders.
+- **Part 4: [Unscrambling Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/unscrambling-light.html)**: Speckles, shaped waves and skin made clear.
+- **Part 5: [The Tumour That Glows](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-tumour-that-glows.html)**: Dyes and filters in the operating theatre.
+- **Part 6: [The Fingerprint of an Illness](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/the-fingerprint-of-an-illness.html)**: Raman light, hot spots and honest tests.
+- **Part 7: [A Needle in a Drop of Blood](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-needle-in-a-drop-of-blood.html)**: Biosensors and the limit of detection.
+- **Part 8: [Fingers Made of Light](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/fingers-made-of-light.html)**: Optical tweezers, walking molecules and DNA.
+- **Part 9: [Light as Medicine](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/light-as-medicine.html)**: Blue lamps, short flashes, dyes and the eye.
+- **Part 10: [A Switch for Nerves](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/a-switch-for-nerves.html)**: Optogenetics, cause and effect, and a little sight.
+
 ### New Series: *How Structures Stand* (subject: Science)
 Ten parts on the art of staying up: loads and materials, beams, arches, trusses, cables, towers, earthquakes, cracks and building with less. The figures calculate real forces, among them a bridge builder that loads your design until it breaks.
 - **Part 1: [What Holds a House Up](https://rakeshnaik1109-cloud.github.io/RNLearn/articles/what-holds-a-house-up.html)**: Pushing, pulling and the way down to the ground.

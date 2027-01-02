@@ -2733,7 +2733,7 @@ window.RNLEARN_GLOSSARY = [
  ],
  [
   "Speckle contrast",
-  "The spread of brightness in a speckle pattern divided by its average; 1 for fully developed speckle.",
+  "How rough the grainy pattern of laser light is. Where something moves, it gets smoother.",
   []
  ],
  [
@@ -23719,5 +23719,175 @@ window.RNLEARN_GLOSSARY = [
   "Embodied carbon",
   "The greenhouse gases released in making, transporting and assembling the materials of a building.",
   []
+ ],
+ [
+  "Anisotropy factor",
+  "A number, called g, that says how much of its direction light keeps on average when it is scattered: 0 means none, 1 means all. In tissue it is about 0.9.",
+  []
+ ],
+ [
+  "Reduced scattering",
+  "The effective strength of scattering once the forward preference is taken into account: the number of hits per centimetre times (1 − g).",
+  [
+   "reduced scattering coefficient"
+  ]
+ ],
+ [
+  "Biophotonics",
+  "The science of light and living things: observing, measuring, moving and treating them with light.",
+  []
+ ],
+ [
+  "Chromophore",
+  "A molecule, or the part of a molecule, that swallows light of certain colours and so gives a substance its colour.",
+  [
+   "chromophores"
+  ]
+ ],
+ [
+  "Optical window",
+  "The range of colours, from about 650 to 950 nanometres, in which light gets deepest into the body, because neither blood nor water swallows much of it.",
+  [
+   "therapeutic window"
+  ]
+ ],
+ [
+  "Melanin",
+  "The brown to black pigment of skin, hair and eyes. It swallows ultraviolet and blue light most strongly.",
+  []
+ ],
+ [
+  "Haemoglobin",
+  "The red protein in blood cells that carries oxygen. Its colour depends on whether oxygen is bound.",
+  [
+   "hemoglobin"
+  ]
+ ],
+ [
+  "Near-infrared spectroscopy",
+  "Measuring blood and oxygen in tissue with light just beyond the red, which gets several centimetres deep.",
+  [
+   "NIRS"
+  ]
+ ],
+ [
+  "Diffuse light",
+  "Light that has been scattered so often that it has forgotten its original direction and wanders through a material at random.",
+  []
+ ],
+ [
+  "Wavefront shaping",
+  "Delaying the parts of a light beam so that they arrive in step behind or inside a scattering material and form a focus there.",
+  []
+ ],
+ [
+  "Optical clearing",
+  "Making tissue see-through by filling it with a liquid that bends light as strongly as fat and protein do.",
+  [
+   "tissue clearing"
+  ]
+ ],
+ [
+  "Bioluminescence",
+  "Light that a living thing makes itself by a chemical reaction, as in fireflies. It needs no lamp.",
+  []
+ ],
+ [
+  "Autofluorescence",
+  "The faint glow of substances that occur naturally in tissue, such as collagen. It disturbs the glow of dyes.",
+  []
+ ],
+ [
+  "Indocyanine green",
+  "A dye approved in 1959 that is excited by near-infrared light and glows in it, used to make blood vessels visible.",
+  [
+   "ICG"
+  ]
+ ],
+ [
+  "Fluorescence-guided surgery",
+  "Operating with the help of a dye that glows in the tissue one wants to find.",
+  []
+ ],
+ [
+  "Spectral unmixing",
+  "Working out from the spectrum of a mixture how much of each known substance it contains.",
+  []
+ ],
+ [
+  "Biosensor",
+  "A device that catches certain molecules with a biological trap, such as an antibody, and turns the catch into a measurable signal.",
+  [
+   "biosensors"
+  ]
+ ],
+ [
+  "Non-specific binding",
+  "The sticking of molecules that one is not looking for. It limits how small an amount a sensor can find in blood.",
+  []
+ ],
+ [
+  "Troponin",
+  "A protein of the heart muscle. If it turns up in the blood, heart muscle has been damaged.",
+  []
+ ],
+ [
+  "Optical tweezers",
+  "A strongly focused laser beam that holds small transparent things at its focus without touching them.",
+  [
+   "optical trap"
+  ]
+ ],
+ [
+  "Trap stiffness",
+  "How strongly optical tweezers pull back for each nanometre of displacement, like the constant of a spring.",
+  []
+ ],
+ [
+  "Worm-like chain",
+  "A model for thread-like molecules that bend gently everywhere. One length, over which the thread stays roughly straight, describes it.",
+  []
+ ],
+ [
+  "Bilirubin",
+  "A yellow waste product of the blood pigment. In newborn babies it can build up, and blue light helps to remove it.",
+  []
+ ],
+ [
+  "Thermal relaxation time",
+  "The time in which a heated target loses a large part of its heat to its surroundings. It grows with the square of its size.",
+  []
+ ],
+ [
+  "Photodynamic therapy",
+  "Treatment in which a dye, light and oxygen together kill cells. Each of the three alone is almost harmless.",
+  []
+ ],
+ [
+  "Singlet oxygen",
+  "An excited, very reactive form of oxygen that arises when a dye passes on the energy of light.",
+  []
+ ],
+ [
+  "Selective photothermolysis",
+  "Destroying a target in tissue with short flashes of a colour that only the target absorbs, so that the surroundings stay cool.",
+  []
+ ],
+ [
+  "Optogenetics",
+  "Giving cells a gene for a light-sensitive protein so that one can switch them on or off with light.",
+  []
+ ],
+ [
+  "Channelrhodopsin",
+  "A protein from green algae that forms a pore in the cell wall and opens it when light falls on it.",
+  []
+ ],
+ [
+  "Opsin",
+  "A protein that holds a light-sensitive dye, as in the eye or in some microbes.",
+  [
+   "opsins"
+  ]
  ]
 ];
